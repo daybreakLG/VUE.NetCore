@@ -1,16 +1,41 @@
 # Vue+.NetCore前后端分离，支持对前端、后台基础业务代码扩展的快速发开框架
+
+## 框架核心
+ - 快速开发
+ - 支持前端、后台自定义扩展
+ - 代码生成(20多属性在线配置表单、table)
+ - table自动转换key/value
+ - 表单select/checkbox自动绑定数据源
+ - 支持(主从表)一对一代码生成 ， 一对多从表使用扩展可轻松实现
+
 ## 框架可直上手开发这些功能
  - Vol.WebApi类库可独立用于restful api服务单独部署,用于其他系统单独提供接口,直接上手编写业务代码即可。
  -  Vue+Vol.WebApi 可用于现有框架前后端分离进行开发
- - Vol.Web类库可用于传统MVC+Razor方式进行项目开发
- -  Vol.Builder类库可作为一个独立的代码生成器,可生成cshtml页面、Vue页面、Model文件、Service与Repository.cs业务处理代码类
+ -  Vol.Builder类库可作为一个独立的代码生成器,可定制生成cshtml页面、Vue页面、Model文件、Service.cs业务处理代码类
  -  可作为一个独立站点来发布Editor编辑器生成的静态html网页.
  - 可直接用于H5移动App开发H5开发看这里
+
+## 框架2.0已更新(部分新增功能截图)
+增加切换皮肤功能
+![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/home_them.png)  
+增加文本编辑器直接发布静态页面功能
+增加可复用的后台请求参数校验
+![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/validator.png)  
+增加文本编辑器直接发布静态页面功能
+![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/editor.png)  
+增加真实可用的一对多从表(不限从表数量)扩展
+![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/multi.png)  
+图表
+![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/charts.png)  
+
+其他功能。。自己去看
+
+
 
 ## 框架特点
  - 支持前端、后台基础业务代码动态扩展，可在现有框架增、删、改、查、导入、导出、审核基础业务上扩展复杂的业务代码
  - 基本业务全部由框架完成，上手即可对基础业务以外的代码进行扩展
- - 上手简单，需要.net core2.1、VsCode mysql/sqlservcer 2012、redis(可选) 及以上版本的开发环境
+ - 上手简单，需要.net core3.1、VsCode mysql/sqlservcer 2012、redis(可选) 及以上版本的开发环境
  - 学习成本低，封装了常用可扩展组件及Demo(前端基于Iview/Element-UI组件进行了二次封装、后台提供了大量的扩展方法)
  - 开发效率高,内定制开发的代码生成器,生成前端(Vue、后台代码),代码生成器已完成90%以上的重复工作，只需要在提供的扩展类型中实现其他业务
  - 前端vue页面表单下拉/多选框完成自动绑定数据源，不需要写任何代码,并支持扩展自定开发绑定。
@@ -20,7 +45,7 @@
 
 
 ## 开发及依赖环境
-VS2017 、.NetCore2.1 、EFCore2.1、JWT、Dapper、Autofac、SqlServer/MySql、Redis(可选，没有redis的在appsetting.json中不用配置，默认使用内置IMemory)、<br>VsCode、Vue2.0（webpack、node.js,如果没有此环境自行搜索:vue webpack npm)、Vuex、axios、promise、IView、Element-ui
+VS2019 、.NetCore3.1 、EFCore3.1、JWT、Dapper、Autofac、SqlServer/MySql、Redis(可选，没有redis的在appsetting.json中不用配置，默认使用内置IMemory)、<br>VsCode、Vue2.0（webpack、node.js,如果没有此环境自行搜索:vue webpack npm)、Vuex、axios、promise、IView、Element-ui
 
 ## 项目运行
 如果你没有前端环境，请先安装node.js, 前端开发使用VsCode  
@@ -108,7 +133,7 @@ H5只是做了一个简单的Demo,如果你有H5开发经验，请忽略，如�
 - 此框架由代码生成器完成了大部分工作能极大减少代码量,并支持前台端代码的扩展。如果你对前后端分离开发的方式或H5开发有兴趣,那么希望此框架对能你有所帮助！
 - 如果你觉得框架对你有用，帮忙点个星，非常感谢!
 - 如果有什么问题或建议，提issue或加QQ283591387
-- [Demo地址： 帐号：admin666密码：123456（本地超级管理员帐号：admin密码123456](http://132.232.2.109)
+- [Demo地址：http://www.volcore.xyz 帐号：admin666密码：123456（本地超级管理员帐号：admin密码123456](http://www.volcore.xyz)
 - [GitHub地址：](https://github.com/cq-panda/Vue.NetCore.git)https://github.com/cq-panda/Vue.NetCore.git
 - [如果你需要Quartz.Net做定时任务管理，你可以试试这个：](https://github.com/cq-panda/Quartz.NetUI)https://github.com/cq-panda/Quartz.NetUI
 - (站点与MySql部署在同一个1G1核1M带宽的Centos服务器上,访问可能会出现延迟现象)
