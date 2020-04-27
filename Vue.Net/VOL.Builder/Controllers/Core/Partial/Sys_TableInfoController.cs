@@ -45,9 +45,9 @@ namespace VOL.Builder.Controllers
             return Content(await Task.Run(() => Service.CreateServices(tableName, nameSpace, foldername,true, false)));
         }
         [Route("LoadTableInfo")]
-        public async Task<ActionResult> LoadTable(int parentId, string tableName, string columnCNName, string nameSpace, string foldername, int table_Id, bool isTreeLoad)
+        public async Task<ActionResult> LoadTable(int parentId,string tableSchema, string tableName, string columnCNName, string nameSpace, string foldername, int table_Id, bool isTreeLoad)
         {
-            return Json(await Task.Run(() => Service.LoadTable(parentId, tableName, columnCNName, nameSpace, foldername, table_Id, isTreeLoad)));
+            return Json(await Task.Run(() => Service.LoadTable(parentId, tableSchema, tableName, columnCNName, nameSpace, foldername, table_Id, isTreeLoad)));
 
         }
     }

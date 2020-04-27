@@ -202,6 +202,8 @@ export default {
         let queryParam =
           "parentId=" +
           this.layOutOptins.fileds.parentId +
+          "&tableSchema=" +
+          this.layOutOptins.fileds.tableSchema +
           "&tableName=" +
           this.layOutOptins.fileds.tableName +
           "&columnCNName=" +
@@ -350,12 +352,16 @@ export default {
       });
     },
     syncTable() {
+      debugger
+      if (!this.layOutOptins.fileds.tableSchema)
+        return this.$Message.error("请选数据库");
       if (!this.layOutOptins.fileds.tableName)
         return this.$Message.error("请选模块");
+  
       this.http
         .post(
-          "/api/builder/syncTable?tableName=" +
-            this.layOutOptins.fileds.tableName,
+          "/api/builder/syncTable?tableSchema="+this.layOutOptins.fileds.tableSchema
+           +"&tableName=" + this.layOutOptins.fileds.tableName,
           {},
           true
         )

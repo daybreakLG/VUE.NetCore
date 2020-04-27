@@ -122,6 +122,7 @@ namespace VOL.Core.Configuration
     public class CreateMember: TableDefaultColumns
     {
     }
+
     public class ModifyMember: TableDefaultColumns
     {
     }

@@ -255,6 +255,7 @@ namespace VOL.Core.CacheManager
 
             return Add(key, value, expiresSliding, expiressAbsoulte);
         }
+
         /// <summary>
         /// 修改缓存
         /// </summary>

@@ -12,17 +12,28 @@ namespace VOL.Entity.DomainModels
         [Key]
         [Column(TypeName = "int")]
         public int Table_Id { get; set; }
+
         [Editable(true)]
         [Column(TypeName = "int")]
         public int? ParentId { get; set; }
 
+        /// <summary>
+        /// 数据库名称
+        /// </summary>
+        [Editable(true)]
+        public string TableSchema { get; set; }
+
+        /// <summary>
+        /// 数据库表名
+        /// </summary>
         [Editable(true)]
         public string TableName { get; set; }
+
         [Editable(true)]
         public string TableTrueName { get; set; }
+
         [Editable(true)]
         public string ColumnCNName { get; set; }
-
 
         public string Namespace { get; set; }
 
@@ -34,24 +45,31 @@ namespace VOL.Entity.DomainModels
 
         [Editable(true)]
         public string EditorType { get; set; }
+
         [Editable(true)]
         [Column(TypeName = "int")]
         public int? OrderNo { get; set; }
+
         [Editable(true)]
         public string UploadField { get; set; }
+
         [Editable(true)]
         public int? UploadMaxCount { get; set; }
+
         [Editable(true)]
         public string RichText { get; set; }
+
         [Editable(true)]
         public string ExpressField { get; set; }
+
         [Editable(true)]
         public string DBServer { get; set; }
+
         [Editable(true)]
         public string SortName { get; set; }
+
         [Editable(true)]
         public string DetailCnName { get; set; }
-
 
         [Editable(true)]
         public string DetailName { get; set; }
@@ -59,7 +77,6 @@ namespace VOL.Entity.DomainModels
         [Editable(true)]
         [Column(TypeName = "int")]
         public int? Enable { get; set; }
-
 
         [Editable(true)]
         public string CnName { get; set; }

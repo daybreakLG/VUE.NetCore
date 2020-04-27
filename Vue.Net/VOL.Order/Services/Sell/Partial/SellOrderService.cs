@@ -139,7 +139,6 @@ namespace VOL.Order.Services
         /// <returns></returns>
         public override object GetDetailPage(PageDataOptions pageData)
         {
-
             return base.GetDetailPage(pageData);
         }
 
