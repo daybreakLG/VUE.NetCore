@@ -145,7 +145,7 @@ let param = {
         methods: [{ name: "delRow", desc: "删除选中行，this.$refs.自定义的名字.delRow()", param: "" },
         { name: "add", desc: "添加行，this.$refs.自定义的名字.add({'字段1':'值1'})", param: "" },
         { name: "selection", desc: "获取选中的行，this.$refs.自定义的名字.selection,注意此处selection是属性", param: "" },
-        { name: "load", desc: "刷新表数据，this.$refs.自定义的名字.load({条件:}),条件可以任意写你自己接收的格式", param: "" },
+        { name: "load", desc: "刷新表数据，this.$refs.自定义的名字.load({条件:xx},true),条件可以任意写你自己接收的格式,第二个参数是否重置分页信息", param: "" },
         { name: "resetPage", desc: "重置分页信息，this.$refs.自定义的名字.resetPage()", param: "" },
         { name: "loadBefore", desc: `从后台加载数据前处理，也可参照【从api加载数据】Demo", param: "(param, callBack) 参数：param为查询相关配置，可自己修改此配置;callBack回调方法，callBack(true),如果回调传入false，将中断代码执行,<span style="display:none;"></span><span style="line-height:2;font-size:18px;"><span style="display:none;"></span><span style="font-size:14px;">&nbsp; &nbsp;
         <br/>
@@ -282,10 +282,21 @@ let param = {
         <p>&nbsp;</p>`, type: "json", default: ""
         },
         ],
+
+
         methods: [{ name: "refresh", desc: "刷新查询界面的表数据,使用：this.refresh()", param: "" },
         { name: "getSelectRows", desc: "查询界面获取选中的行,使用：this.getSelectRows()", param: "" },
         { name: "获取从表明细选择中的行", desc: "获取从表明细选择中的行,使用：this.$refs.detail.getSelected()", param: "" },
-        { name: "刷新从表数量", desc: " this.resetDetailTable()", param: "" },
+        { name: "刷新从表数据", desc: `<p> this.resetDetailTable()</p>
+        <br />
+//如果是新建弹出框中，此方法不会执行<br />
+//新建中刷新从表解决办法：<br />
+/*<br />
+&nbsp;let _currentAction= this.currentAction;<br />
+&nbsp; this.currentAction="";<br />
+&nbsp; this.resetDetailTable()<br />
+&nbsp; this.currentAction=_currentAction;<br />
+*/<br />`, param: "" },
         { name: "扩展js方法使用", desc: "扩展js为当前数据库表生成页面扩展js,如:SellOrder.js,文件由代码生成，可自行在js中实现下面列出的方法", param: "" },
         {
             name: "扩展js方法使用", desc: `<div class="cnblogs_code">
@@ -402,17 +413,26 @@ let param = {
                     </span><span style="color: #008000;">//</span><span style="color: #008000;">   this.$Notice.success({ title: 'create方法执行后', desc: '你可以SellOrder.js中编写业务逻辑,其他方法同样适用' });</span>
         <span style="color: #000000;">        },
                 searchBefore(param) { </span><span style="color: #008000;">//</span><span style="color: #008000;">查询ViewGird表数据前,param查询参数</span>
-                    <span style="color: #008000;">//</span><span style="color: #008000;">你可以指定param查询的参数，处如果返回false，则不会执行查询</span>
-                    <span style="color: #008000;">//</span><span style="color: #008000;"> this.$Notice.success({ title: this.table.cnName + ',查询前' });</span>
-                    <span style="color: #008000;">//</span><span style="color: #008000;"> console.log("扩展的"this.detailOptions.cnName + '触发loadDetailTableBefore');</span>
-                    <span style="color: #0000ff;">return</span> <span style="color: #0000ff;">true</span><span style="color: #000000;">;
+                  &nbsp; &nbsp; //添加任意查询参数
+                  &nbsp; &nbsp; //在后台GetPageData()方法读取options.value
+                  &nbsp; &nbsp; //见后台开发-&gt;后台代码扩展实现
+                  &nbsp; &nbsp; //param.value="xxx";
+
+                  &nbsp; &nbsp; //添加其他查询条件,也可以在后台扩展中写查询条件
+                  &nbsp; &nbsp; // param.wheres = [{
+                  &nbsp; &nbsp; //&nbsp; &nbsp;'name': '字段名',
+                  &nbsp; &nbsp; //&nbsp; &nbsp;'value': '查询的值',
+                  &nbsp; &nbsp; //&nbsp; &nbsp;'displayType': 'like'//设置为模糊查询
+                  &nbsp; &nbsp; // }]
+                  &nbsp; &nbsp; //返回false，则不会执行查询
+                   &nbsp; return true;
                 },
                 searchAfter(result) { </span><span style="color: #008000;">//</span><span style="color: #008000;">查询ViewGird表数据后param查询参数,result回返查询的结果</span>
                     <span style="color: #0000ff;">this</span>.$Notice.success({ title: <span style="color: #0000ff;">this</span>.table.cnName + ',查询结果', desc: '返回的对象：' +<span style="color: #000000;"> JSON.stringify(result) });
                     </span><span style="color: #0000ff;">return</span> <span style="color: #0000ff;">true</span><span style="color: #000000;">;
                 },
                 searchDetailBefore(param) {</span><span style="color: #008000;">//</span><span style="color: #008000;">查询从表表数据前,param查询参数</span>
-                    <span style="color: #008000;">//</span><span style="color: #008000;">  this.$Notice.success({ title: this.detailOptions.cnName + '查询前' });</span>
+                    <span style="color: #008000;">//</span><span style="color: #008000;"> 同上searchBefore操作</span>
                     <span style="color: #0000ff;">return</span> <span style="color: #0000ff;">true</span><span style="color: #000000;">;
                 },
                 searchDetailAfter(data) {</span><span style="color: #008000;">//</span><span style="color: #008000;">查询从表后param查询参数,result回返查询的结果</span>
@@ -523,7 +543,7 @@ let param = {
                 },
                 detailRowChange(row) {  </span><span style="color: #008000;">//</span><span style="color: #008000;">明细表界面table点击行事件，只有设置了single=true单选才会生效</span>
                 },
-                reloadDicSource() { <span style="color: #008000;">//重新加载字典绑定的数据源</span>
+                onActivated() { <span style="color: #008000;">//重新加载字典绑定的数据源(如果需要每次点击页面时刷新字典数据源，直接将整个方法添加到js的methods中即可使用)</span>
                 &nbsp;&nbsp;&nbsp; <span style="color: #0000ff;">this</span>.initDicKeys();
                 }
 
