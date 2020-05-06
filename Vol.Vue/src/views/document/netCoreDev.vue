@@ -4,10 +4,7 @@
       <el-scrollbar style="height:100%;">
         <ul>
           <li class="n-item" v-for="(item,index) in items" :key="index">
-            <a
-              :class="{active:active==index}"
-              @click="scrollIntoView(index)"
-            >{{item.title}}</a>
+            <a :class="{active:active==index}" @click="scrollIntoView(index)">{{item.title}}</a>
           </li>
         </ul>
       </el-scrollbar>
@@ -31,9 +28,9 @@
         提示
         <template slot="desc">
           <p>每个表由代码生成器生后的文件名都包括表名,直接在vs中搜索表名就可以看到所有生成相关表的文件</p>
-            <p>所有自定义接口与业务实现都统一在Partial文件夹下实现</p>
-            <p>表xxRepository.Instance用于调用仓储方法，如SellOrderRepository.Instance</p>
-            <p>表xxService.Instance用于调用或编写业务，如SellOrderService.Instance，建议接口注入IxxService</p>
+          <p>所有自定义接口与业务实现都统一在Partial文件夹下实现</p>
+          <p>表xxRepository.Instance用于调用仓储方法，如SellOrderRepository.Instance</p>
+          <p>表xxService.Instance用于调用或编写业务，如SellOrderService.Instance，建议接口注入IxxService</p>
         </template>
       </Alert>
 
@@ -57,10 +54,6 @@
 export default {
   methods: {
     scrollIntoView(index) {
-
-
-
-
       let top = document.getElementById("i-" + index).offsetTop - 100;
       if (index == 0) {
         top = 0;
@@ -113,9 +106,26 @@ export default {
           ],
           tips: ` repository.DapperContext或DBServerProvider.SqlDapper可直接使用dapper，内部已封装好常用功能`
         },
-          {
+        {
+          title: "获取表依赖注入service实例",
+          content: [
+            `表名xxxService.Instance；如:Sys_UserService.Instance(仅限在同一个类库中使用)`
+          ],
+          tips: ` 还没想好`,
+          img: ""
+        },
+        {
+          title: "获取表依赖注入Repository实例",
+          content: [
+            `表名xxxRepository.Instance；如:Sys_UserRepository.Instance(仅限在同一个类库中使用)`
+          ],
+          tips: ` 还没想好`,
+          img: ""
+        },
+        {
           title: "使用EF事务",
-          content: [`<div style="color:#D4D4D4;background-color:#1E1E1E;font-family:Consolas, &quot;font-size:14px;line-height:19px;white-space:pre;">
+          content: [
+            `<div style="color:#D4D4D4;background-color:#1E1E1E;font-family:Consolas, &quot;font-size:14px;line-height:19px;white-space:pre;">
 	<br />
 	<div>
 		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#6a9955;">//repository.DbContextBeginTransaction或&nbsp;SellOrderRepository.Instance.DbContextBeginTransaction</span>
@@ -149,12 +159,14 @@ export default {
 		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 	</div>
 <br />
-</div>`],
+</div>`
+          ],
           tips: ` 在表的业务类,xxxService.cs中文件直接可调用EF事务,或使用SellOrderRepository.Instance.DbContextBeginTransaction(()=> { })`
         },
-    {
+        {
           title: "Memory/Redis对象",
-          content: [`<div style="color:#D4D4D4;background-color:#1E1E1E;font-family:Consolas, &quot;font-size:14px;line-height:19px;white-space:pre;">
+          content: [
+            `<div style="color:#D4D4D4;background-color:#1E1E1E;font-family:Consolas, &quot;font-size:14px;line-height:19px;white-space:pre;">
 	<div style="color:#D4D4D4;background-color:#1E1E1E;font-family:Consolas, &quot;font-size:14px;line-height:19px;white-space:pre;">
 		<br />
 		<div>
@@ -179,13 +191,25 @@ export default {
 			<br />
 		</div>
 	</div>
-</div>`],
+</div>`
+          ],
+          tips: `还没想好`,
+          img: ""
+        },
+        {
+          title: "读写分离与分库",
+          content: [`<p style="line-height: 34px;">读写分离与分库，不同的业务实现细节区别很大，可以根据自己实际情况修改框架</p>
+          <p style="line-height: 34px;">1、将所有数据库连接配置缓存到DBServerProvider.ConnectionPool中</p>
+          <p style="line-height: 34px;">2、根据登陆用户操作所属数据库：EF修改DBServerProvider.GetDbContextConnection()，如果是读写分离，可以考虑增加ToList扩展方法</p>
+          <p style="line-height: 34px;">3、使用Dapper读写分离或分库:DBServerProvider.GetSqlDapper('数据库连接key),key为ConnectionPool中的key'</p>
+          <p style="line-height: 34px;">4、全自动操作读写分离或分库，可以考虑在model上使用Attribute(需要改代码生成器，将model对应数据库生成上去),使用EF或Dapper时，从model上获取Attribute里的数据库配置信息</p>`],
           tips: `还没想好`,
           img: ""
         },
         {
           title: "实体校验",
-          content: [`<div style="color:#D4D4D4;background-color:#1E1E1E;font-family:Consolas, &quot;font-size:14px;line-height:19px;white-space:pre;">
+          content: [
+            `<div style="color:#D4D4D4;background-color:#1E1E1E;font-family:Consolas, &quot;font-size:14px;line-height:19px;white-space:pre;">
 	<br />
 	<div>
 		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#9cdcfe;">SellOrder</span>&nbsp;<span style="color:#9cdcfe;">order</span>&nbsp;=&nbsp;<span style="color:#569cd6;">new</span>&nbsp;<span style="color:#4ec9b0;">SellOrder</span>();
@@ -200,41 +224,133 @@ export default {
 		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#6a9955;">//如果是list调用&nbsp;ValidationEntityList方法</span>
 	</div>
 <br />
-</div>`],
+</div>`
+          ],
           tips: ` 必须指定要校验的字段`,
           img: ""
         },
-         {
+        {
           title: "获取当前用户信息",
-          content: [`
-            UserContext.Current/UserContext.Current.Permissions`],
+          content: [
+            `
+            UserContext.Current.xxx`
+          ],
           tips: ` 还没想好`,
           img: ""
         },
-            {
+        {
+          title: "获取当前用户权限",
+          content: [
+            `<p>UserContext.Current.Permissions</p>
+             <p>UserContext.Current.GetPermissions("菜单上配置的表名")</p>
+             <p>UserContext.Current.GetPermissions(x => x.TableName.ToLower()=="xxx")</p>
+             <p>获取更多用户信息：UserContext.Current.xxx</p>
+             `
+          ],
+          tips: ` 还没想好`,
+          img: ""
+        },
+        {
+          title: "接口(控制器方法)添加权限过滤",
+          content: [
+            `
+            <div style="color:#D4D4D4;background-color:#1E1E1E;font-family:Consolas, &quot;font-size:14px;line-height:19px;white-space:pre;">
+	<div>
+		&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<span style="color:#9cdcfe;">[HttpPost,&nbsp;</span><span style="color:#dcdcaa;">Route</span><span style="color:#9cdcfe;">(</span><span style="color:#ce9178;">"xxx"</span><span style="color:#9cdcfe;">)]</span>
+	</div>
+	<div>
+		<span style="color:#9cdcfe;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[</span><span style="color:#dcdcaa;">ApiActionPermission</span><span style="color:#9cdcfe;">(</span><span style="color:#ce9178;">"Sys_Role"</span><span style="color:#9cdcfe;">,&nbsp;ActionPermissionOptions.Update)]</span>
+	</div>
+	<div>
+		<span style="color:#9cdcfe;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#6a9955;">//ApiActionPermission权限过滤,第一个参数为菜单上配置的表名，如果是代码生成的partial控制器中的方法，表名不用填写</span>
+	</div>
+	<div>
+		<span style="color:#9cdcfe;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#6a9955;">//更多参数见方法重载</span>
+	</div>
+	<div>
+		<span style="color:#9cdcfe;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;public&nbsp;async&nbsp;Task&lt;IActionResult&gt;&nbsp;xxx()</span>
+	</div>
+	<div>
+		<span style="color:#9cdcfe;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{</span>
+	</div>
+	<div>
+		<span style="color:#9cdcfe;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;Json(await&nbsp;Task.FromResult(1));</span>
+	</div>
+	<div>
+		<span style="color:#9cdcfe;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>
+	</div>
+</div>`
+          ],
+          tips: ` 还没想好`,
+          img: ""
+        },
+        {
+          title: "手动获取HttpContext参数",
+          content: [
+            `<p>VOL.Core.Utilities.HttpContext.Current.Request<T>("参数名")</p>
+             <p>VOL.Core.Utilities.HttpContext.Current.RequestString("参数名")</p>`
+          ],
+          tips: ` 还没想好`,
+          img: ""
+        },
+        {
+          title: "手动获取依赖注入的对象",
+          content: [
+            `<p>VOL.Core.Utilities.HttpContext.Current.GetService<T>("如：IxxService")</p>`
+          ],
+          tips: ` 还没想好`,
+          img: ""
+        },
+        {
           title: "接口不验证是否登陆",
-          content: [`
-            在控制器的方法上加属性[AllowAnonymous]`],
+          content: [
+            `
+            在控制器的方法上加属性[AllowAnonymous]`
+          ],
           tips: ` 还没想好`,
           img: ""
         },
-             {
+        {
           title: "接口token永不过期",
-          content: [`
-            在控制器的方法上加属性[FixedToken]`],
+          content: [
+            `
+            在控制器的方法上加属性[FixedToken]`
+          ],
           tips: ` 还没想好`,
           img: ""
         },
         {
           title: "写入日志",
-          content: [`
-             VOL.Core.Services.Logger.Info()/Error()`],
+          content: [
+            `
+             VOL.Core.Services.Logger.Info()/Error()`
+          ],
           tips: ` 还没想好`,
           img: ""
         },
-          {
+        {
+          title: "获取字典数据源",
+          content: [
+            ` <p> DictionaryManager.Dictionaries</p>
+            <p> DictionaryManager.GetDictionary("字典编号")</p>`
+          ],
+          tips: ` 还没想好`,
+          img: ""
+        },
+        {
+          title: "SqlBulkInsert批量插入",
+          content: [
+            ` <p> DBServerProvider.SqlDapper.BulkInsert()</p>
+              <p>sqlserver与mysql都可以使用</p>`
+          ],
+          tips: ` 还没想好`,
+          img: ""
+        },
+        {
           title: "其他常用工具",
-          content: [`<p>扩展方法：Vol.Core->Extensions</p><p>工具类：Vol.Core->Utilities </p>`],
+          content: [
+            `<p>扩展方法：Vol.Core->Extensions</p><p>工具类：Vol.Core->Utilities </p>`
+          ],
           tips: ` 还没想好`,
           img: ""
         },
@@ -244,9 +360,11 @@ export default {
           tips: ` 可复用后台校验，一次性配置好参数，不再需要在方法中写if else判断参数合法性`,
           img: ""
         },
+
         {
-          title: "后台代码扩展实现",
-          content: [`<div style="color:#D4D4D4;background-color:#1E1E1E;font-family:Consolas, &quot;font-size:14px;line-height:19px;white-space:pre;">
+          title: "后台基础代码扩展实现",
+          content: [
+            `<div style="color:#D4D4D4;background-color:#1E1E1E;font-family:Consolas, &quot;font-size:14px;line-height:19px;white-space:pre;">
 	<br />
 	<div>
 		<span style="color:#6a9955;">//后台代码扩展实现，如果代码生成的增加改查，满足不了业务，请根据需要实现以下代码</span>
@@ -906,15 +1024,57 @@ export default {
 	<div>
 		&nbsp;&nbsp;&nbsp;&nbsp;}
 	</div>
-</div>`],
-          tips: `后面扩展实现覆盖了常用业务，请根据需要实现对应方法`,
+</div>`
+          ],
+          tips: `后面扩展实现覆盖了常用业务，请根据需要实现对应方法`
         }
+          ,   {
+          title: "绑定数据源及自定义sql数据源",
+          content: [`<p>前端数据源绑定在菜单：系统->下拉框绑定设置中配置</p>
+          <p>同时可以配置成自定义成sql语句,参照现有的配置</p>`],
+          tips: `前端数据源绑定及导出，都在菜单:下拉框绑定设置中配置好，代码生成器中选择数据源后，其他都全部由框架自动完成`,
+          img: ""
+        },
+        {
+          title: "根据用户绑定数据源",
+          content: [`根据用户信息动态绑定前端数据源:实现后台：在DictionaryHandler.GetCustomDBSql方法中添加`],
+          tips: `某些情况可能用户只需要看到自己权限内的数据，可按此方法实现`,
+          img: ""
+        },
+        {
+          title: "视图操作",
+          content: [`如果查询过于复杂或不想多表关联，请创建视图，再将视图生成代码`],
+          tips: `使用视图某些情况能减下操作的复杂性`,
+          img: ""
+        },   {
+          title: "视图新增/删除/修改",
+          content: [`<p>视图不能直接新增/删除/修改操作</p>
+          <p>&nbsp; &nbsp; //以视图为例：VAppOrderWxPaid<br />
+&nbsp; &nbsp; public partial class VAppOrderWxPaidService<br />
+&nbsp; &nbsp; {<br />
+&nbsp; &nbsp; &nbsp; &nbsp; /// &lt;summary&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; /// 编辑操作<br />
+&nbsp; &nbsp; &nbsp; &nbsp; /// &lt;/summary&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; /// &lt;param name="saveModel"&gt;&lt;/param&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; /// &lt;returns&gt;&lt;/returns&gt;<br />
+&nbsp; &nbsp; &nbsp; &nbsp; public override WebResponseContent Update(SaveModel saveModel)<br />
+&nbsp; &nbsp; &nbsp; &nbsp; {<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; //VAppOrderWxPaid为视图<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; //直接操作原表App_OrderWxPaid的编辑功能<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; //saveModel为视图编辑字段信息，如果当前视图提交的saveModel字段与原表App_OrderWxPaid不一致，<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; //可以直接修改视图提交saveModel里面的字段信息<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; return App_OrderWxPaidService.Instance.Update(saveModel);<br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; //&nbsp; return base.Update(saveModel);<br />
+&nbsp; &nbsp; &nbsp; &nbsp; }<br />
+&nbsp; &nbsp; &nbsp; &nbsp; //其他删除、新增处理方式同上<br />
+&nbsp; &nbsp; }<br /></p>`],
+          tips: `使用视图某些情况能减下操作的复杂性`,
+          img: ""
+        },
       ]
     };
   }
 };
-
-
 </script>
 <style lang="less" scoped>
 .doc {
@@ -923,7 +1083,7 @@ export default {
     margin-right: 30px;
     color: #d2d2d2;
     position: fixed;
-    width: 180px;
+    width: 250px;
     padding: 0 10px;
     bottom: 20px;
     top: 81px;
@@ -937,10 +1097,10 @@ export default {
   }
   display: flex;
   .doc-right {
-    margin-left: 210px;
+    margin-left: 270px;
 
     flex: 1;
-    width: 1000px;
+    width: 900px;
   }
 }
 h2 {
