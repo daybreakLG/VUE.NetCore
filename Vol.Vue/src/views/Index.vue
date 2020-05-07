@@ -2,8 +2,17 @@
   <div id="vol-container" :class="['vol-theme-'+theme]">
     <div class="vol-aside">
       <div class="header">
-        <img v-bind:src="log" />
+          <!-- <img v-bind:src="log" /> -->
+            <div class="logo">
+            <span class="big">系统</span>
+            <!-- <span class="min">{{ $Config.minSiteMame }}</span> -->
+            <span class="min">
+               <img v-bind:src="log" />
+              <!-- <img width="40" style="margin-top: 5px" src="../../assets/images/logo.svg" alt> -->
+            </span>
+          </div>
       </div>
+      
       <div class="vol-menu">
         <el-scrollbar style="height:100%;">
           <VolMenu theme="dark" :onSelect="onSelect" :options="menuOptions"></VolMenu>
@@ -12,6 +21,9 @@
     </div>
     <div class="vol-container">
       <div class="vol-header">
+        <span class="header-btn" @click="hiddenSidebar">
+          <i class="el-icon-menu"></i>
+        </span> 
         <span class="header-text">支持前端、后台业务代码扩展的快速开发框架</span>
         <div class="header-info">
           <div class="h-link">
@@ -41,7 +53,12 @@
         </div>
       </div>
       <div class="vol-path">
-        <ul class="header-navigation">
+           <NavBar
+            id="nav-bar"
+            v-if="switchTabBar"
+            :style="fixedTabBar && switchTabBar?'position: fixed;top: 0;':''"
+          ></NavBar>
+        <!-- <ul class="header-navigation">
           <li
             :class="{active:item.id==selectId}"
             v-for="(item,navIndex) in navigation"
@@ -57,7 +74,7 @@
               @click.stop
             />
           </li>
-        </ul>
+        </ul> -->
       </div>
       <div class="vol-main" id="vol-main">
         <el-scrollbar style="height:100%;">
@@ -84,11 +101,20 @@
 </template>
 <script>
 import VolMenu from "@/components/basic/VolMenu.vue";
+import NavBar from "./NavBar.vue";
 let imgUrl = require("@/assets/imgs/log.png");
 var $vueIndex;
 export default {
+   components: {
+    NavBar , VolMenu
+  },  
   data() {
     return {
+      fixedTabBar: false,
+      switchTabBar: false,
+      siteName: "this.$Config.siteName",
+      isCollapse: false,
+     // menu: Menu,
       theme_moel: false,
       theme_color: [
         { name: "dark", color: "#272929" },
@@ -115,9 +141,7 @@ export default {
       menuOptions: []
     };
   },
-  components: {
-    VolMenu
-  },
+ 
   created() {
     let theme = localStorage.getItem("vol_theme");
     if (theme) {
@@ -204,6 +228,12 @@ export default {
       this.$router.push({
         path: this.getNavigation(id).path
       });
+    },
+    hiddenSidebar(e){
+      alert("1")
+      // e.preventDefault();
+       document.body.classList.toggle("sidebar-close");
+      // this.NavBarWidth();
     },
     removeNav(id) {
       var _index = -1;
@@ -309,11 +339,63 @@ export default {
 };
 </script>
 
+<style lang="less">
+.sidebar-hidden {
+  .header {
+    .logo {
+      .big {
+        display: none;
+      }
+      .min {
+        display: block;
+      }
+      width: 64px;
+    }
+  }
+  .aside {
+    .sidebar-toggle {
+      .icon-left {
+        transform: rotate(180deg);
+      }
+    }
+  }
+  .main {
+    .app-body {
+      margin-left: 64px;
+    }
+  }
+}
+
+.sidebar-close {
+  .header {
+    .logo {
+      width: 0;
+      overflow: hidden;
+    }
+  }
+  .aside {
+    margin-left: -230px;
+  }
+  .main {
+    .app-body {
+      margin-left: 0;
+    }
+  }
+}
+.sidebar-hidden.sidebar-close {
+  .aside {
+    margin-left: -64px;
+  }
+}
+</style>
+
 <style scoped>
+
 body {
   height: 100%;
   width: 100%;
 }
+
 .vol-aside {
   height: 100%;
   position: absolute;
@@ -344,7 +426,7 @@ body {
   bottom: 0;
   border-right: 1px solid #e3e3e3;
 }
-.vol-aside .vol-menu >>> .ivu-menu {
+.vol-aside .vol-menu .ivu-menu {
   text-align: left;
   width: 100% !important;
 }
@@ -564,22 +646,20 @@ img:not([src]) {
 }
 </style>
 
-<style  scoped>
+<style  lang="less" scoped>
 /* 黑色左侧菜单 */
-.vol-theme-dark .vol-aside .vol-menu >>> .ivu-menu {
+.vol-theme-dark .vol-aside .vol-menu  .ivu-menu {
   color: hsla(0, 0%, 100%, 0.7);
   background: black;
 }
 .vol-theme-dark
   .vol-aside
   .vol-menu
-  >>> .ivu-menu-item-active.ivu-menu-item-selected {
+  .ivu-menu-item-active.ivu-menu-item-selected {
   color: white !important;
   background: #0fa0e1 !important;
 }
 </style>
-
-
 
 <style lang="less" scoped>
 //红色
@@ -620,8 +700,6 @@ img:not([src]) {
 }
 </style>
 
-
-
 <style lang="less" scoped>
 //橙色
 .vol-theme-orange {
@@ -661,7 +739,6 @@ img:not([src]) {
 }
 </style>
 
-
 <style lang="less" scoped>
 //绝色
 .vol-theme-green {
@@ -700,7 +777,6 @@ img:not([src]) {
   }
 }
 </style>
-
 
 <style lang="less" scoped>
 //蓝色
