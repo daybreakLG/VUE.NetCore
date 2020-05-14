@@ -147,11 +147,7 @@ namespace VOL.Core.Filters
         /// 审核后处理
         /// </summary>
         protected Func<List<T>, WebResponseContent> AuditOnExecuted;
-<<<<<<< HEAD
-        
-=======
-
->>>>>>> upstream/master
+ 
         /// <summary>
         ///导出前处理,DataTable导出的表数据
         ///List<T>导出的数据, List<string>忽略不需要导出的字段
