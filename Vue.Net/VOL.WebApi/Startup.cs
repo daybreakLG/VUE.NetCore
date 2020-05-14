@@ -116,7 +116,7 @@ namespace VOL.WebApi
             services.AddControllers();
 
             services.AddMiniProfiler(options =>
-             options.RouteBasePath = "/profiler"
+              options.RouteBasePath = "/profiler"
             );
 
           
