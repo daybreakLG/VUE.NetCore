@@ -22,6 +22,7 @@ using Microsoft.Extensions.PlatformAbstractions;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Newtonsoft.Json;
+using StackExchange.Profiling;
 using VOL.Core.Configuration;
 using VOL.Core.Extensions;
 using VOL.Core.Filters;
@@ -113,15 +114,28 @@ namespace VOL.WebApi
                     });
             });
             services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+
             services.AddControllers();
 
+            //services.AddMiniProfiler(options =>
+            // options.RouteBasePath = "/profiler"
+            //);
+
+            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
+
+            // 首先添加一个性能检测,配置选项，用于访问分析结果：
             services.AddMiniProfiler(options =>
-             options.RouteBasePath = "/profiler"
-            );
+            {
+                // 设定弹出窗口的位置是左下角
+                options.PopupRenderPosition = RenderPosition.BottomRight;
+                // 设定在弹出的明细窗口里会显式Time With Children这列
+                options.PopupShowTimeWithChildren = true;
+                // 设定访问分析结果URL的路由基地址
+                options.RouteBasePath = "/profiler";
+            })
+            // 然后在之前的配置后边加上AddEntityFramework()：
+            .AddEntityFramework();
 
-          
-
-          
             services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "VOL.Core后台Api", Version = "v1" });
@@ -169,7 +183,7 @@ namespace VOL.WebApi
             });
             //ApiBehaviorOptions
 
-            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+          
 
         }
         public void ConfigureContainer(ContainerBuilder builder)
@@ -190,6 +204,9 @@ namespace VOL.WebApi
             });
             app.UseDefaultFiles();
             app.Use(HttpRequestMiddleware.Context);
+
+            app.UseMiniProfiler();
+
             app.UseStaticFiles(new StaticFileOptions()
             {
                 FileProvider = new PhysicalFileProvider(
@@ -209,8 +226,13 @@ namespace VOL.WebApi
             app.UseSwagger();
             app.UseSwaggerUI(c =>
             {
+                c.RoutePrefix = "swagger";
                 c.SwaggerEndpoint("/swagger/v1/swagger.json", "VOL.Core后台Api");
-               // c.IndexStream = () => GetType().GetTypeInfo().Assembly.GetManifestResourceStream("MiniProfilerSample.index.html");
+                // c.IndexStream = () => GetType().GetTypeInfo().Assembly.GetManifestResourceStream("MiniProfilerSample.index.html");
+                //VOL.WebApi 是项目命名空间名称
+                c.IndexStream = () => GetType().GetTypeInfo().Assembly.GetManifestResourceStream("VOL.WebApi.index.html");
+
+                c.InjectJavascript("/swagger_lang.js"); // 加载中文包
             });
             app.UseRouting();
             //UseCors,UseAuthenticationg两个位置的顺序很重要 
@@ -224,7 +246,7 @@ namespace VOL.WebApi
                 pattern: "{controller=ApiHome}/{action=Index}/{id?}");
             });
 
-            app.UseMiniProfiler();
+            
         }
     }
 }
