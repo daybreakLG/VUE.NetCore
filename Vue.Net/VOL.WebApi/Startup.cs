@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using Autofac;
@@ -17,6 +18,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.PlatformAbstractions;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Newtonsoft.Json;
@@ -112,9 +114,23 @@ namespace VOL.WebApi
             });
             services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
             services.AddControllers();
+
+            services.AddMiniProfiler(options =>
+             options.RouteBasePath = "/profiler"
+            );
+
+          
+
+          
             services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "VOL.Core后台Api", Version = "v1" });
+
+                var basePath = PlatformServices.Default.Application.ApplicationBasePath;
+                //Set the comments path for the swagger json and ui.  
+                var xmlPath = Path.Combine(basePath, "MiniProfilerSample.xml");
+                c.IncludeXmlComments(xmlPath);
+
                 var security = new Dictionary<string, IEnumerable<string>>
                 { { AppSetting.Secret.Issuer, new string[] { } }};
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme()
@@ -152,6 +168,9 @@ namespace VOL.WebApi
                     "https://*/404";
             });
             //ApiBehaviorOptions
+
+            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+
         }
         public void ConfigureContainer(ContainerBuilder builder)
         {
@@ -191,6 +210,7 @@ namespace VOL.WebApi
             app.UseSwaggerUI(c =>
             {
                 c.SwaggerEndpoint("/swagger/v1/swagger.json", "VOL.Core后台Api");
+               // c.IndexStream = () => GetType().GetTypeInfo().Assembly.GetManifestResourceStream("MiniProfilerSample.index.html");
             });
             app.UseRouting();
             //UseCors,UseAuthenticationg两个位置的顺序很重要 
@@ -203,6 +223,8 @@ namespace VOL.WebApi
                 name: "default",
                 pattern: "{controller=ApiHome}/{action=Index}/{id?}");
             });
+
+            app.UseMiniProfiler();
         }
     }
 }
