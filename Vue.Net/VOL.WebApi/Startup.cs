@@ -19,6 +19,7 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.PlatformAbstractions;
+
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Newtonsoft.Json;
@@ -57,7 +58,20 @@ namespace VOL.WebApi
                 //  options.SuppressAsyncSuffixInActionNames = false;
             }).SetCompatibilityVersion(CompatibilityVersion.Latest);
 
-           // services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
+            // services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
+
+            // 首先添加一个配置选项，用于访问分析结果：
+            services.AddMiniProfiler(options =>
+            {
+                // 设定弹出窗口的位置是左下角
+                // options.PopupRenderPosition = RenderPosition.BottomLeft;
+                // 设定在弹出的明细窗口里会显式Time With Children这列
+                options.PopupShowTimeWithChildren = true;
+                // 设定访问分析结果URL的路由基地址
+                options.RouteBasePath = "/profiler";
+            })
+            // 然后在之前的配置后边加上AddEntityFramework()：
+            .AddEntityFramework();
 
 
             services.AddControllers()
@@ -120,19 +134,7 @@ namespace VOL.WebApi
             services.AddControllers();
 
 
-            // 首先添加一个配置选项，用于访问分析结果：
-            services.AddMiniProfiler(options =>
-            {
-                // 设定弹出窗口的位置是左下角
-                options.PopupRenderPosition = RenderPosition.BottomLeft;
-                // 设定在弹出的明细窗口里会显式Time With Children这列
-                options.PopupShowTimeWithChildren = true;
-                // 设定访问分析结果URL的路由基地址
-                options.RouteBasePath = "/profiler";
-            })
-            // 然后在之前的配置后边加上AddEntityFramework()：
-            .AddEntityFramework();
-
+       
 
 
 
