@@ -14,6 +14,7 @@ namespace VOL.WebApi
     {
         public static void Main(string[] args)
         {
+            throw new Exception();
             CreateHostBuilder(args).Build().Run();
         }
 
