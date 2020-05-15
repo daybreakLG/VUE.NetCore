@@ -19,6 +19,11 @@ namespace VOL.System.Controllers
     [Route("api/User")]
     public partial class Sys_UserController
     {
+        /// <summary>
+        /// 用户登录
+        /// </summary>
+        /// <param name="loginInfo"></param>
+        /// <returns></returns>
         [HttpPost, HttpGet, Route("login"), AllowAnonymous]
         [ObjectModelValidatorFilter(ValidatorModel.Login)]
         public async Task<IActionResult> Login([FromBody]LoginInfo loginInfo)
@@ -26,12 +31,22 @@ namespace VOL.System.Controllers
             return Json(await Service.Login(loginInfo));
         }
 
+        /// <summary>
+        /// 替换Token
+        /// </summary>
+        /// <returns></returns>
         [HttpPost, Route("replaceToken"), AllowAnonymous]
         public async Task<IActionResult> ReplaceToken()
         {
             return Json(await Service.ReplaceToken());
         }
 
+        /// <summary>
+        /// 校验密码,并修改密码
+        /// </summary>
+        /// <param name="oldPwd"></param>
+        /// <param name="newPwd"></param>
+        /// <returns></returns>
         [HttpPost, Route("modifyPwd")]
         [ApiActionPermission]
         //通过ObjectGeneralValidatorFilter校验参数，不再需要if esle判断OldPwd与NewPwd参数
@@ -40,7 +55,10 @@ namespace VOL.System.Controllers
         {
             return Json(await Service.ModifyPwd(oldPwd, newPwd));
         }
-
+        /// <summary>
+        /// 获取当前用户信息
+        /// </summary>
+        /// <returns></returns>
         [HttpPost, Route("getCurrentUserInfo")]
         public async Task<IActionResult> GetCurrentUserInfo()
         {

@@ -8,12 +8,18 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace VOL.WebApi.Controllers
 {
+    /// <summary>
+    /// 
+    /// </summary>
     [AllowAnonymous]
     public class ApiHomeController : Controller
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public IActionResult Index()
         {
-            
             return new RedirectResult("/swagger/");
         }
 

@@ -12,8 +12,13 @@ namespace VOL.System.Controllers
 {
     [Route("api/Sys_User")]
     [PermissionTable(Name = "Sys_User")]
+    
     public partial class Sys_UserController : ApiBaseController<ISys_UserService>
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="service"></param>
         public Sys_UserController(ISys_UserService service)
         : base("System", "System", "Sys_User", service)
         {

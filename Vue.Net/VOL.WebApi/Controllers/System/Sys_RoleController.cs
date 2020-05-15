@@ -15,6 +15,10 @@ namespace VOL.System.Controllers
     [PermissionTable(Name = "Sys_Role")]
     public partial class Sys_RoleController : ApiBaseController<ISys_RoleService>
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="service"></param>
         public Sys_RoleController(ISys_RoleService service)
         : base("System", "System", "Sys_Role", service)
         {
