@@ -7,7 +7,11 @@ namespace VOL.System.IServices
 {
     public partial interface ISys_UserService
     {
-
+        /// <summary>
+        /// 用户登录
+        /// </summary>
+        /// <param name="roleId"></param>
+        /// <returns></returns>
         Task<WebResponseContent> Login(LoginInfo loginInfo, bool verificationCode = true);
         Task<WebResponseContent> ReplaceToken();
         Task<WebResponseContent> ModifyPwd(string oldPwd, string newPwd);

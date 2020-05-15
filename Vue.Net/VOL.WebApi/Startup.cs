@@ -18,11 +18,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.PlatformAbstractions;
-
+using Microsoft.Extensions.PlatformAbstractions; 
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Newtonsoft.Json;
+using StackExchange.Profiling;
 using VOL.Core.Configuration;
 using VOL.Core.Extensions;
 using VOL.Core.Filters;
@@ -46,6 +46,7 @@ namespace VOL.WebApi
             //初始化模型验证配置
             services.UseMethodsModelParameters().UseMethodsGeneralParameters();
             services.AddSingleton<IObjectModelValidator>(new NullObjectModelValidator());
+
             Services = services;
             // services.Replace( ServiceDescriptor.Transient<IControllerActivator, ServiceBasedControllerActivator>());
             services.AddSession();
@@ -55,16 +56,18 @@ namespace VOL.WebApi
             {
                 options.Filters.Add(typeof(ApiAuthorizeFilter));
                 options.Filters.Add(typeof(ActionExecuteFilter));
-                //  options.SuppressAsyncSuffixInActionNames = false;
-            }).SetCompatibilityVersion(CompatibilityVersion.Latest);
+                //options.SuppressAsyncSuffixInActionNames = false;
+            });//.SetCompatibilityVersion(CompatibilityVersion.Latest);
 
-            // services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
 
+            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
+
+            //services.AddMiniProfiler(options => options.RouteBasePath = "/profiler").AddEntityFramework();
             // 首先添加一个配置选项，用于访问分析结果：
             services.AddMiniProfiler(options =>
             {
                 // 设定弹出窗口的位置是左下角
-                // options.PopupRenderPosition = RenderPosition.BottomLeft;
+                options.PopupRenderPosition = RenderPosition.BottomRight;
                 // 设定在弹出的明细窗口里会显式Time With Children这列
                 options.PopupShowTimeWithChildren = true;
                 // 设定访问分析结果URL的路由基地址
@@ -131,12 +134,10 @@ namespace VOL.WebApi
                     });
             });
             services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+
             services.AddControllers();
 
-
-       
-
-
+             
 
             services.AddSwaggerGen(c =>
             {
@@ -144,7 +145,7 @@ namespace VOL.WebApi
 
                 var basePath = PlatformServices.Default.Application.ApplicationBasePath;
                 //Set the comments path for the swagger json and ui.  
-                var xmlPath = Path.Combine(basePath, "MiniProfilerSample.xml");
+                var xmlPath = Path.Combine(basePath, "VOL.WebApi.xml");
                 c.IncludeXmlComments(xmlPath);
 
                 var security = new Dictionary<string, IEnumerable<string>>
@@ -199,6 +200,10 @@ namespace VOL.WebApi
             {
                 app.UseDeveloperExceptionPage();
             }
+
+            app.UseMiniProfiler();
+
+
             app.UseMiddleware<ExceptionHandlerMiddleWare>();
             app.UseStaticFiles().UseStaticFiles(new StaticFileOptions
             {  
@@ -221,18 +226,22 @@ namespace VOL.WebApi
             });
             //配置HttpContext
             app.UseStaticHttpContext();
-              
+
+          
+
             app.UseSwagger();
             app.UseSwaggerUI(c =>
             {
                 c.SwaggerEndpoint("/swagger/v1/swagger.json", "VOL.Core后台Api");
-               // c.IndexStream = () => GetType().GetTypeInfo().Assembly.GetManifestResourceStream("MiniProfilerSample.index.html");
+                c.IndexStream = () => GetType().GetTypeInfo().Assembly.GetManifestResourceStream("VOL.WebApi.index.html");
             });
             app.UseRouting();
             //UseCors,UseAuthenticationg两个位置的顺序很重要 
             app.UseCors();
             app.UseAuthentication();
             app.UseAuthorization();
+            
+
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapControllerRoute(
@@ -240,7 +249,8 @@ namespace VOL.WebApi
                 pattern: "{controller=ApiHome}/{action=Index}/{id?}");
             });
 
-            app.UseMiniProfiler();
+
+           
         }
     }
 }
