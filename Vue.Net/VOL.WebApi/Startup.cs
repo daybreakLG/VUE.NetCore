@@ -55,7 +55,11 @@ namespace VOL.WebApi
                 options.Filters.Add(typeof(ApiAuthorizeFilter));
                 options.Filters.Add(typeof(ActionExecuteFilter));
                 //  options.SuppressAsyncSuffixInActionNames = false;
-            });
+            }).SetCompatibilityVersion(CompatibilityVersion.Latest);
+
+           // services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
+
+
             services.AddControllers()
               .AddNewtonsoftJson(op =>
               {
@@ -115,13 +119,23 @@ namespace VOL.WebApi
             services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
             services.AddControllers();
 
+
+            // 首先添加一个配置选项，用于访问分析结果：
             services.AddMiniProfiler(options =>
-             options.RouteBasePath = "/profiler"
-            );
+            {
+                // 设定弹出窗口的位置是左下角
+                options.PopupRenderPosition = RenderPosition.BottomLeft;
+                // 设定在弹出的明细窗口里会显式Time With Children这列
+                options.PopupShowTimeWithChildren = true;
+                // 设定访问分析结果URL的路由基地址
+                options.RouteBasePath = "/profiler";
+            })
+            // 然后在之前的配置后边加上AddEntityFramework()：
+            .AddEntityFramework();
 
-          
 
-          
+
+
             services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "VOL.Core后台Api", Version = "v1" });
@@ -169,7 +183,7 @@ namespace VOL.WebApi
             });
             //ApiBehaviorOptions
 
-            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+         
 
         }
         public void ConfigureContainer(ContainerBuilder builder)
