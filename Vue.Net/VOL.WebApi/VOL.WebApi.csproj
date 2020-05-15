@@ -5,11 +5,21 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <DocumentationFile>F:\Git gitee\Vue.NetCore\Vue.Net\VOL.WebApi\VOL.WebApi.xml</DocumentationFile>
+    <DocumentationFile>bin\Debug\netcoreapp3.1\VOL.WebApi.xml</DocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="wwwroot\swaggerui\swagger_lang.js" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Remove="index.html" />
+    <None Remove="VOL.WebApi.xml" />
+    <None Remove="wwwroot\swaggerui\swagger_lang.js" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="VOL.WebApi.xml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -18,6 +28,8 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </EmbeddedResource>
+    <EmbeddedResource Include="swagger_lang.js" />
+    <EmbeddedResource Include="wwwroot\swaggerui\swagger_lang.js" />
   </ItemGroup>
 
   <ItemGroup>
