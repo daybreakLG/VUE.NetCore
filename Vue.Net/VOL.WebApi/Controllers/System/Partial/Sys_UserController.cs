@@ -16,6 +16,9 @@ using VOL.System.IServices;
 
 namespace VOL.System.Controllers
 {
+    /// <summary>
+    /// 用户管理 3
+    /// </summary>
     [Route("api/User")]
     public partial class Sys_UserController
     {

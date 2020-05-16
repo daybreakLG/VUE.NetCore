@@ -14,12 +14,7 @@
 
   <ItemGroup>
     <None Remove="index.html" />
-    <None Remove="VOL.WebApi.xml" />
     <None Remove="wwwroot\swaggerui\swagger_lang.js" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="VOL.WebApi.xml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -38,7 +33,7 @@
     <PackageReference Include="Microsoft.Extensions.PlatformAbstractions" Version="1.1.0" />
     <PackageReference Include="MiniProfiler.AspNetCore.Mvc" Version="4.0.180" />
     <PackageReference Include="MiniProfiler.EntityFrameworkCore" Version="4.0.180" />
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="5.4.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="5.0.0" />
   </ItemGroup>
 
   <ItemGroup>

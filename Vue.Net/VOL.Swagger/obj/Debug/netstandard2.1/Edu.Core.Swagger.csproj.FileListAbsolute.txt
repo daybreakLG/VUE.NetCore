@@ -1,0 +1,9 @@
+F:\Git gitee\learngit\Vue.Net\Edu.Core.Swagger\bin\Debug\netstandard2.1\Edu.Core.Swagger.deps.json
+F:\Git gitee\learngit\Vue.Net\Edu.Core.Swagger\bin\Debug\netstandard2.1\Edu.Core.Swagger.dll
+F:\Git gitee\learngit\Vue.Net\Edu.Core.Swagger\bin\Debug\netstandard2.1\Edu.Core.Swagger.pdb
+F:\Git gitee\learngit\Vue.Net\Edu.Core.Swagger\obj\Debug\netstandard2.1\Edu.Core.Swagger.csproj.CoreCompileInputs.cache
+F:\Git gitee\learngit\Vue.Net\Edu.Core.Swagger\obj\Debug\netstandard2.1\Edu.Core.Swagger.AssemblyInfoInputs.cache
+F:\Git gitee\learngit\Vue.Net\Edu.Core.Swagger\obj\Debug\netstandard2.1\Edu.Core.Swagger.AssemblyInfo.cs
+F:\Git gitee\learngit\Vue.Net\Edu.Core.Swagger\obj\Debug\netstandard2.1\Edu.Core.Swagger.dll
+F:\Git gitee\learngit\Vue.Net\Edu.Core.Swagger\obj\Debug\netstandard2.1\Edu.Core.Swagger.pdb
+F:\Git gitee\learngit\Vue.Net\Edu.Core.Swagger\obj\Debug\netstandard2.1\Edu.Core.Swagger.csprojAssemblyReference.cache

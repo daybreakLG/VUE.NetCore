@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using Autofac;
@@ -17,6 +19,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using StackExchange.Profiling;
+using Swashbuckle.AspNetCore.SwaggerUI;
 using VOL.Core.Configuration;
 using VOL.Core.Extensions;
 using VOL.Core.Filters;
@@ -147,17 +150,24 @@ namespace VOL.WebApi
                 //var xmlPath = Path.Combine(basePath, "VOL.WebApi.xml");
                 //c.IncludeXmlComments(xmlPath);
 
-                var baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
-                var xmlFile = AppDomain.CurrentDomain.FriendlyName + ".xml";
-                var xmlPath = Path.Combine(baseDirectory, xmlFile);
-                c.IncludeXmlComments(xmlPath);
-             
+                //方法自动加载注释
+                //var baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+                //var xmlFile = AppDomain.CurrentDomain.FriendlyName + ".xml";
+                //var xmlPath = Path.Combine(baseDirectory, xmlFile);
+                //c.IncludeXmlComments(xmlPath);
 
+                //加载相关类文件注释
+                foreach (var name in Directory.GetFiles(AppContext.BaseDirectory, "*.*", SearchOption.AllDirectories).Where(f => Path.GetExtension(f).ToLower() == ".xml"))
+                {
+                    c.IncludeXmlComments(name, includeControllerXmlComments: true);
+                    // logger.LogInformation($"find api file{name}");
+                }
 
                 var security = new Dictionary<string, IEnumerable<string>>
                 { { AppSetting.Secret.Issuer, new string[] { } }};
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme()
                 {
+                    
                     Description = "JWT授权token前面需要加上字段Bearer与一个空格,如Bearer token",
                     Name = "Authorization",
                     In = ParameterLocation.Header,
@@ -238,20 +248,16 @@ namespace VOL.WebApi
             app.UseSwagger();
             app.UseSwaggerUI(c =>
             {
-                
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "VOL.Core后台Api");
-                // c.IndexStream = () => GetType().GetTypeInfo().Assembly.GetManifestResourceStream("VOL.WebApi.index.html");
                 //注入汉化文件
-                c.InjectJavascript($"/swaggerui/jquery-1.10.2.min.js");
-                c.InjectJavascript($"/swaggerui/swagger_lang.js");
-                //c.InjectOnCompleteJavaScript($"/swagger_translator.js");
-                var baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+              //  c.InjectJavascript($"/swaggerui/jquery-1.10.2.min.js");
+               // c.InjectJavascript($"/swaggerui/swagger_lang.js");
+                c.SwaggerEndpoint("/swagger/v1/swagger.json", "VOL.Core后台Api");
 
-                //  var xmlFile = AppDomain.CurrentDomain.FriendlyName + ".xml";
-                //   var xmlPath = Path.Combine(baseDirectory, xmlFile);
-                // c.InjectJavascript(baseDirectory, "swagger_lang.js");
-                //c.EnableSwaggerUi();
-                
+                // c.IndexStream = () => GetType().GetTypeInfo().Assembly.GetManifestResourceStream("VOL.WebApi.index.html");
+                c.DocExpansion(DocExpansion.None);
+
+
+
             });
             
             app.UseRouting();

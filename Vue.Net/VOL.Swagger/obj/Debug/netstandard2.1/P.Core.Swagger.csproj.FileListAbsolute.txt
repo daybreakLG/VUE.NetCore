@@ -1,0 +1,17 @@
+F:\Git gitee\learngit\Vue.Net\P.Swagger\bin\Debug\netstandard2.1\P.Core.Swagger.deps.json
+F:\Git gitee\learngit\Vue.Net\P.Swagger\bin\Debug\netstandard2.1\P.Core.Swagger.dll
+F:\Git gitee\learngit\Vue.Net\P.Swagger\bin\Debug\netstandard2.1\P.Core.Swagger.pdb
+F:\Git gitee\learngit\Vue.Net\P.Swagger\obj\Debug\netstandard2.1\P.Core.Swagger.csproj.CoreCompileInputs.cache
+F:\Git gitee\learngit\Vue.Net\P.Swagger\obj\Debug\netstandard2.1\P.Core.Swagger.AssemblyInfoInputs.cache
+F:\Git gitee\learngit\Vue.Net\P.Swagger\obj\Debug\netstandard2.1\P.Core.Swagger.AssemblyInfo.cs
+F:\Git gitee\learngit\Vue.Net\P.Swagger\obj\Debug\netstandard2.1\P.Core.Swagger.dll
+F:\Git gitee\learngit\Vue.Net\P.Swagger\obj\Debug\netstandard2.1\P.Core.Swagger.pdb
+F:\Git gitee\learngit\Vue.Net\P.Core.Swagger\bin\Debug\netstandard2.1\P.Core.Swagger.deps.json
+F:\Git gitee\learngit\Vue.Net\P.Core.Swagger\bin\Debug\netstandard2.1\P.Core.Swagger.dll
+F:\Git gitee\learngit\Vue.Net\P.Core.Swagger\bin\Debug\netstandard2.1\P.Core.Swagger.pdb
+F:\Git gitee\learngit\Vue.Net\P.Core.Swagger\obj\Debug\netstandard2.1\P.Core.Swagger.csprojAssemblyReference.cache
+F:\Git gitee\learngit\Vue.Net\P.Core.Swagger\obj\Debug\netstandard2.1\P.Core.Swagger.csproj.CoreCompileInputs.cache
+F:\Git gitee\learngit\Vue.Net\P.Core.Swagger\obj\Debug\netstandard2.1\P.Core.Swagger.AssemblyInfoInputs.cache
+F:\Git gitee\learngit\Vue.Net\P.Core.Swagger\obj\Debug\netstandard2.1\P.Core.Swagger.AssemblyInfo.cs
+F:\Git gitee\learngit\Vue.Net\P.Core.Swagger\obj\Debug\netstandard2.1\P.Core.Swagger.dll
+F:\Git gitee\learngit\Vue.Net\P.Core.Swagger\obj\Debug\netstandard2.1\P.Core.Swagger.pdb
