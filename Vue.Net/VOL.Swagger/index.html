@@ -1,4 +1,11 @@
-﻿<!-- HTML for static distribution bundle build -->
+﻿<script async="async" id="mini-profiler" src="/profiler/includes.min.js?v=4.0.138+gcc91adf599"
+        data-version="4.0.138+gcc91adf599" data-path="/profiler/"
+        data-current-id="4ec7c742-49d4-4eaf-8281-3c1e0efa748a" data-ids="" data-position="Left"
+        data-authorized="true" data-max-traces="15" data-toggle-shortcut="Alt+P"
+        data-trivial-milliseconds="2.0" data-ignored-duplicate-execute-types="Open,OpenAsync,Close,CloseAsync">
+</script>
+
+<!-- HTML for static distribution bundle build -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,13 +32,15 @@
             margin: 0;
             background: #fafafa;
         }
+        .btn {
+            margin-top:10px;
+        }
     </style>
     %(HeadContent)
 </head>
 <body>
-   
-    <div id="swagger-ui"></div>
 
+    <div id="swagger-ui"></div>
     <!-- Workaround for https://github.com/swagger-api/swagger-editor/issues/1371 -->
     <script>
         if (window.navigator.userAgent.indexOf("Edge") > -1) {
@@ -39,6 +48,8 @@
             window.fetch = undefined;
         }
     </script>
+    <!--<script src="./jquery-1.10.2.min.js"></script>
+    <script src="./swagger_lang.js"></script>-->
 
     <script src="./swagger-ui-bundle.js"></script>
     <script src="./swagger-ui-standalone-preset.js"></script>
@@ -65,7 +76,7 @@
             //  document.getElementsByTagName('span')[1].innerText = document.getElementsByTagName('span')[1].innerText.replace('Select a spec', '版本选择')
             if (configObject.deepLinking) {
                 var logOutEle = document.createElement('button');
-                logOutEle.className = "btn ";
+                logOutEle.className = "btn";
                 logOutEle.innerText = "退出";
                 logOutEle.onclick = function () {
                     location.href = configObject.oauth2RedirectUrl;
@@ -73,47 +84,44 @@
                 document.getElementsByClassName('topbar-wrapper')[0].appendChild(logOutEle)
             }
         }
-        window.swaggerUi = new SwaggerUi(
-		{
-			url : url,
-			validatorUrl : null,
-			dom_id : "swagger-ui-container",
-			supportedSubmitMethods : [ 'get', 'post', 'put', 'delete','patch' ],
-			//字符集设置
-			//en:英文
-			//zh_CN:中文(简体)
-			locale : "en",
-			onComplete : function(swaggerApi, swaggerUi) {
-				if (typeof initOAuth == "function") {
-					initOAuth({
-						clientId : "your-client-id",
-						clientSecret : "your-client-secret",
-						realm : "your-realms",
-						appName : "your-app-name",
-						scopeSeparator : ","
-					});
-				}
-		
-				if (window.SwaggerTranslator) {
-					window.SwaggerTranslator.translate();
-				}
-		
-				$('pre code').each(function(i, e) {
-					hljs.highlightBlock(e)
-				});
-		
-				addApiKeyAuthorization();
-			},
-			onFailure : function(data) {
-				log("Unable to Load SwaggerUI");
-			},
-			docExpansion : "none",
-			apisSorter : "alpha",
-			showRequestHeaders : false
-		});
-    </script>
-    <script>
-    </script>
-</body>
+                        //window.swaggerUi = new SwaggerUi(
+                        //    {
+                        //        url: url,
+                        //        validatorUrl: null,
+                        //        dom_id: "swagger-ui-container",
+                        //        supportedSubmitMethods: ['get', 'post', 'put', 'delete', 'patch'],
+                        //        //字符集设置
+                        //        //en:英文
+                        //        //zh_CN:中文(简体)
+                        //        locale: "en",
+                        //        onComplete: function (swaggerApi, swaggerUi) {
+                        //            if (typeof initOAuth == "function") {
+                        //                initOAuth({
+                        //                    clientId: "your-client-id",
+                        //                    clientSecret: "your-client-secret",
+                        //                    realm: "your-realms",
+                        //                    appName: "your-app-name",
+                        //                    scopeSeparator: ","
+                        //                });
+                        //            }
+                        //            if (window.SwaggerTranslator) {
+                        //                window.SwaggerTranslator.translate();
+                        //            }
 
+                        //            $('pre code').each(function (i, e) {
+                        //                hljs.highlightBlock(e)
+                        //            });
+
+                        //            addApiKeyAuthorization();
+                        //        },
+                        //        onFailure: function (data) {
+                        //            log("Unable to Load SwaggerUI");
+                        //        },
+                        //        docExpansion: "none",
+                        //        apisSorter: "alpha",
+                        //        showRequestHeaders: false
+                        //    });
+    </script>
+
+</body>
 </html>

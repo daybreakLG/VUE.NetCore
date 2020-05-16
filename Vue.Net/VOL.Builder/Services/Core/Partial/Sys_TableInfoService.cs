@@ -283,10 +283,11 @@ DISTINCT
         public async Task<WebResponseContent> SyncTable(string tableSchema, string tableName)
         {
             WebResponseContent webResponse = new WebResponseContent();
+
             if (string.IsNullOrEmpty(tableName)) return webResponse.OK("表名不能为空");
 
             Sys_TableInfo tableInfo = repository.FindAsIQueryable(x => x.TableName == tableName)
-          .Include(o => o.TableColumns).FirstOrDefault();
+                                     .Include(o => o.TableColumns).FirstOrDefault();
             if (tableInfo == null)
                 return webResponse.Error("未获取到【" + tableName + "】的配置信息，请使用新建功能");
             if (!string.IsNullOrEmpty(tableInfo.TableTrueName) && tableInfo.TableTrueName != tableName)
@@ -1137,7 +1138,7 @@ DISTINCT
 
             //var tableInfosql = repository
             //    .FindAsIQueryable(x => x.Table_Id == tableId).ToSql();
-               // .Include(c => c.TableColumns);
+            // .Include(c => c.TableColumns);
 
             if (tableInfo.TableColumns != null)
             {
@@ -1696,13 +1697,21 @@ DISTINCT
         public string text { get; set; }
 
         public string id { get; set; }
+
         public string displayType { get; set; }
+
         public string dataSource { get; set; }
+
         public string columnType { get; set; }
+
         public bool require { get; set; }
+
         public bool disabled { get; set; }
+
         public int colSize { get; set; }
+
         public int fileMaxCount { get; set; }
+
     }
 }
 

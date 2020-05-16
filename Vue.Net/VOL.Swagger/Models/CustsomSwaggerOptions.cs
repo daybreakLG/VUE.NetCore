@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text; 
 
-namespace Edu.Core.Swagger
+namespace VOL.Swagger
 {
     public class CustsomSwaggerOptions
     {

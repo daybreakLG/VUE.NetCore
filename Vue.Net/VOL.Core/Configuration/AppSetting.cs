@@ -41,7 +41,6 @@ namespace VOL.Core.Configuration
         /// </summary>
         public static GlobalFilter GlobalFilter { get; set; }
 
-
         /// <summary>
         /// JWT有效期(分钟=默认120)
         /// </summary>
@@ -67,6 +66,7 @@ namespace VOL.Core.Configuration
 
             //设置修改或删除时需要设置为默认用户信息的字段
             CreateMember = provider.GetRequiredService<IOptions<CreateMember>>().Value ?? new CreateMember();
+
             ModifyMember = provider.GetRequiredService<IOptions<ModifyMember>>().Value ?? new ModifyMember();
 
             GlobalFilter = provider.GetRequiredService<IOptions<GlobalFilter>>().Value ?? new GlobalFilter();

@@ -8,7 +8,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 
-namespace Edu.Core.Swagger
+namespace VOL.Swagger
 {
     /// <summary>
     /// 添加swagger接口版本默认值
@@ -63,5 +63,7 @@ namespace Edu.Core.Swagger
                 //}
             }
         }
+
+
     }
 }

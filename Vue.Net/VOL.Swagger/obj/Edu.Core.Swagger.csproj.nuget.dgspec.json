@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "F:\\Git gitee\\learngit\\Vue.Net\\Edu.Core.Swagger\\Edu.Core.Swagger.csproj": {}
+    "F:\\Git gitee\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\Edu.Core.Swagger.csproj": {}
   },
   "projects": {
-    "F:\\Git gitee\\learngit\\Vue.Net\\Edu.Core.Swagger\\Edu.Core.Swagger.csproj": {
+    "F:\\Git gitee\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\Edu.Core.Swagger.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\Git gitee\\learngit\\Vue.Net\\Edu.Core.Swagger\\Edu.Core.Swagger.csproj",
+        "projectUniqueName": "F:\\Git gitee\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\Edu.Core.Swagger.csproj",
         "projectName": "Edu.Core.Swagger",
-        "projectPath": "F:\\Git gitee\\learngit\\Vue.Net\\Edu.Core.Swagger\\Edu.Core.Swagger.csproj",
+        "projectPath": "F:\\Git gitee\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\Edu.Core.Swagger.csproj",
         "packagesPath": "C:\\Users\\Jerry\\.nuget\\packages\\",
-        "outputPath": "F:\\Git gitee\\learngit\\Vue.Net\\Edu.Core.Swagger\\obj\\",
+        "outputPath": "F:\\Git gitee\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Jerry\\AppData\\Roaming\\NuGet\\NuGet.Config",

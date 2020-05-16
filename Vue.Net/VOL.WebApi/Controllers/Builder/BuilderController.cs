@@ -16,9 +16,13 @@ namespace VOL.WebApi.Controllers.Builder
         {
             Service = service;
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         [HttpPost]
         [Route("GetTableTree")]
-        //[ApiActionPermission(ActionRolePermission.SuperAdmin)]
+        [ApiActionPermission(ActionRolePermission.SuperAdmin)]
         public async Task<ActionResult> GetTableTree()
         {
             try

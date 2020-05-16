@@ -5,14 +5,13 @@ using System.Reflection;
 using Swashbuckle.AspNetCore.SwaggerUI;
 using Microsoft.AspNetCore.Http;
 
-namespace Edu.Core.Swagger
+namespace VOL.Swagger
 {
     public static class SwaggerBuilderExtensions
     {
         public static IApplicationBuilder UseSwaggerCustom(this IApplicationBuilder app, CustsomSwaggerOptions options)
         {
-            app
-            .UseSwaggerCustomAuth(options)
+            app.UseSwaggerCustomAuth(options)
             .UseSwagger(opt =>
             {
                 if (options.UseSwaggerAction == null) return;
@@ -32,6 +31,19 @@ namespace Edu.Core.Swagger
                 {
                     c.ConfigObject.DeepLinking = true;
                     c.ConfigObject.OAuth2RedirectUrl = $"/{options.RoutePrefix}/logout";
+
+                     //if (options.ApiVersions == null) return;
+                     //   c.RoutePrefix = options.RoutePrefix;
+                     //   c.DocumentTitle = options.ProjectName;
+                     //   if (options.UseCustomIndex)
+                     //   {
+                     //       c.UseCustomSwaggerIndex();
+                     //   }
+                     //   foreach (var item in options.ApiVersions)
+                     //   {
+                     //       c.SwaggerEndpoint($"/swagger/{item}/swagger.json", $"{item}");
+                     //   }
+                     //   options.UseSwaggerUIAction?.Invoke(c);
                     // c.SwaggerEndpoint($"/{options.RoutePrefix}/login.html","登录");
                     // c.SwaggerEndpoint($"/{options.RoutePrefix}/logout", "退出");
                     //c.ConfigObject.Urls.Intersect((
@@ -68,6 +80,8 @@ namespace Edu.Core.Swagger
 
                 });
                 c.SwaggerEndpoint("/swagger/NoGroup/swagger.json", "无分组");
+
+              
                 options.UseSwaggerUIAction?.Invoke(c);
             });
 
@@ -95,12 +109,6 @@ namespace Edu.Core.Swagger
                     {
                         //使用登录页
                         context.Response.WriteSwaggerPage("login");
-                        //var stream = currentAssembly.GetManifestResourceStream($"{currentAssembly.GetName().Name}.login.html");
-                        //byte[] buffer = new byte[stream.Length];
-                        //stream.Read(buffer, 0, buffer.Length);
-                        //context.Response.ContentType = "text/html;charset=utf-8";
-                        //context.Response.StatusCode = StatusCodes.Status200OK;
-                        //context.Response.Body.Write(buffer, 0, buffer.Length);
                         return;
                     }
                     else if (_method == "post")
@@ -139,6 +147,7 @@ namespace Edu.Core.Swagger
             });
             return app;
         }
+
         /// <summary>
         /// 使用自定义首页
         /// </summary>
@@ -148,6 +157,7 @@ namespace Edu.Core.Swagger
             var currentAssembly = typeof(CustsomSwaggerOptions).GetTypeInfo().Assembly;
             c.IndexStream = () => currentAssembly.GetManifestResourceStream($"{currentAssembly.GetName().Name}.index.html");
         }
+
         /// <summary>
         /// 使用登录页
         /// </summary>

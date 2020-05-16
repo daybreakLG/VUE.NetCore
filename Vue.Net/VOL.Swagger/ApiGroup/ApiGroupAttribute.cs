@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Edu.Core.Swagger
+namespace VOL.Swagger
 {
     /// <summary>
     /// 系统分组特性

@@ -5,12 +5,13 @@ using Swashbuckle.AspNetCore.Swagger;
 using Swashbuckle.AspNetCore.SwaggerUI;
 using System;
 using System.Collections.Generic;
-using System.Text; 
+using System.Text;
 using Microsoft.OpenApi.Models;
-using Edu.Core.Swagger;
+using VOL.Swagger;
 using System.Linq;
+using System.IO;
 
-namespace Edu.Core.Swagger
+namespace VOL.Swagger
 {
     public static class CustomSwaggerServiceCollectionExtensions
     {
@@ -19,6 +20,7 @@ namespace Edu.Core.Swagger
             #region Swagger 文档分组
             services.AddSwaggerGen(c =>
             {
+
                 // c.SwaggerDoc("v1", new OpenApiInfo { Title = "P.Core后台Api", Version = "v1" });
                 //遍历ApiGroupNames所有枚举值生成接口文档，Skip(1)是因为Enum第一个FieldInfo是内置的一个Int值
                 typeof(ApiGroupNames).GetFields().Skip(1).ToList().ForEach(f =>
@@ -50,6 +52,22 @@ namespace Edu.Core.Swagger
                         return apiDescription.GroupName == docName;
                     }
                 });
+
+
+                //方法自动加载注释 方式:1
+                //var baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+                //var xmlFile = AppDomain.CurrentDomain.FriendlyName + ".xml";
+                //var xmlPath = Path.Combine(baseDirectory, xmlFile);
+                //c.IncludeXmlComments(xmlPath);
+
+                // //controller及action注释 方式:1
+                foreach (var name in Directory.GetFiles(AppContext.BaseDirectory, "*.*", SearchOption.AllDirectories).Where(f => Path.GetExtension(f).ToLower() == ".xml"))
+                {
+                    c.IncludeXmlComments(name, includeControllerXmlComments: true);
+                }
+
+
+                //密钥 ?
                 //var security = new Dictionary<string, IEnumerable<string>>
                 //{ {
                 //        AppSetting.Secret.Issuer,
@@ -65,6 +83,7 @@ namespace Edu.Core.Swagger
                     BearerFormat = "JWT",
                     Scheme = "Bearer"
                 });
+
                 //设置请求带上Token
                 c.AddSecurityRequirement(new OpenApiSecurityRequirement
                 {
