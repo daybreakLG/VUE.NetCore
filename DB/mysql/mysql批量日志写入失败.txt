@@ -5,3 +5,12 @@
 2、日志批量写入数据时出错:To use MySq1Bu1kLoader. Loca1=true, set A11owLoadLocalInfile=true in the connection string.
       解决办法：在后台项目appsettings.json中找到mysql数据库链接配置中添加：A11owLoadLocalInfile=true
 
+Allow User Variables=True;
+
+
+1.新增登录验证码；
+2.新增账号登录密码输错次数，锁定账号；
+3.新增单位时间内登录访问次数限制
+4.新增超级管理员轮次管理，配置相关学校轮次信息
+5.新增人脸设备导入
+6.新增老师学生头像导入，下发人脸设备。

@@ -231,6 +231,7 @@ namespace VOL.Core.BaseProvider
                  .MakeGenericMethod(new Type[] { detailType }).Invoke(this, new object[] { pageData });
             return obj;
         }
+
         protected override object GetDetailSummary<Detail>(IQueryable<Detail> queryeable)
         {
             return null;

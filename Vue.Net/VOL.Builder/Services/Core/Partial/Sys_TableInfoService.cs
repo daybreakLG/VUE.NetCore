@@ -280,13 +280,14 @@ DISTINCT
         /// </summary>
         /// <param name="tableName"></param>
         /// <returns></returns>
-        public async Task<WebResponseContent> SyncTable(string tableName)
+        public async Task<WebResponseContent> SyncTable(string tableSchema, string tableName)
         {
             WebResponseContent webResponse = new WebResponseContent();
+
             if (string.IsNullOrEmpty(tableName)) return webResponse.OK("表名不能为空");
 
             Sys_TableInfo tableInfo = repository.FindAsIQueryable(x => x.TableName == tableName)
-          .Include(o => o.TableColumns).FirstOrDefault();
+                                     .Include(o => o.TableColumns).FirstOrDefault();
             if (tableInfo == null)
                 return webResponse.Error("未获取到【" + tableName + "】的配置信息，请使用新建功能");
             if (!string.IsNullOrEmpty(tableInfo.TableTrueName) && tableInfo.TableTrueName != tableName)
@@ -297,8 +298,8 @@ DISTINCT
             //获取表结构
             List<Sys_TableColumn> columns = repository.DapperContext
                   .QueryList<Sys_TableColumn>(
-                  IsMysql() ? GetMySqlStructure(tableName) : GetSqlServerStructure(tableName),
-                  new { tableName });
+                  IsMysql() ? GetMySqlStructure(tableSchema, tableName) : GetSqlServerStructure(tableName),
+                  new { tableName, tableSchema });
             if (columns == null || columns.Count == 0)
                 return webResponse.Error("未获取到【" + tableName + "】表结构信息，请确认表是否存在");
 
@@ -878,11 +879,12 @@ DISTINCT
         /// </summary>
         /// <param name="tableName"></param>
         /// <returns></returns>
-        private string GetMySqlStructure(string tableName)
+        private string GetMySqlStructure(string tableSchema, string tableName)
         {
-            return $@"SELECT  DISTINCT
+            var sql = $@"SELECT  DISTINCT
                     Column_Name AS ColumnName,
-                     '{ tableName}'  as tableName,
+                     '{tableName}'  as tableName,
+                     '{tableSchema}'  as tableSchema,
 	                Column_Comment AS ColumnCnName,
                         CASE
                           WHEN data_type IN( 'BIT', 'BOOL', 'bit', 'bool') THEN
@@ -923,7 +925,8 @@ DISTINCT
                 FROM
                     information_schema.COLUMNS
                 WHERE
-                    table_name = ?tableName";
+                    table_name = ?tableName and table_schema= ?tableSchema ";
+            return sql;
         }
 
         /// <summary>
@@ -1064,6 +1067,7 @@ DISTINCT
         /// 初始化生成配置对应表的数据信息
         /// </summary>
         /// <param name="parentId"></param>
+        /// <param name="tableSchema"></param>
         /// <param name="tableName"></param>
         /// <param name="columnCNName"></param>
         /// <param name="nameSpace"></param>
@@ -1071,7 +1075,7 @@ DISTINCT
         /// <param name="tableId"></param>
         /// <param name="isTreeLoad"></param>
         /// <returns></returns>
-        private int InitTable(int parentId, string tableName, string columnCNName, string nameSpace, string foldername, int tableId, bool isTreeLoad)
+        private int InitTable(int parentId, string tableSchema, string tableName, string columnCNName, string nameSpace, string foldername, int tableId, bool isTreeLoad)
         {
             if (isTreeLoad)
                 return tableId;
@@ -1084,6 +1088,7 @@ DISTINCT
             Sys_TableInfo tableInfo = new Sys_TableInfo()
             {
                 ParentId = parentId,
+                TableSchema = tableSchema,
                 ColumnCNName = columnCNName,
                 CnName = columnCNName,
                 TableName = tableName,
@@ -1093,8 +1098,8 @@ DISTINCT
             };
             List<Sys_TableColumn> columns = repository.DapperContext
                 .QueryList<Sys_TableColumn>(
-                isMySql ? GetMySqlStructure(tableName) : GetSqlServerStructure(tableName),
-                new { tableName });
+                isMySql ? GetMySqlStructure(tableSchema, tableName) : GetSqlServerStructure(tableName),
+                new { tableName, tableSchema });
 
             int orderNo = (columns.Count + 10) * 50;
             for (int i = 0; i < columns.Count; i++)
@@ -1119,17 +1124,22 @@ DISTINCT
         /// <param name="tableId"></param>
         /// <param name="isTreeLoad">true只加载表数据</param>
         /// <returns></returns>
-        public object LoadTable(int parentId, string tableName, string columnCNName, string nameSpace, string foldername, int tableId, bool isTreeLoad)
+        public object LoadTable(int parentId, string tableSchema, string tableName, string columnCNName, string nameSpace, string foldername, int tableId, bool isTreeLoad)
         {
             if (!UserContext.Current.IsSuperAdmin && !isTreeLoad)
             {
                 return new WebResponseContent().Error("只有超级管理员才能进行此操作");
             }
-            tableId = InitTable(parentId, tableName?.Trim(), columnCNName, nameSpace, foldername, tableId, isTreeLoad);
+            tableId = InitTable(parentId, tableSchema?.Trim(), tableName?.Trim(), columnCNName, nameSpace, foldername, tableId, isTreeLoad);
             Sys_TableInfo tableInfo = repository
                 .FindAsIQueryable(x => x.Table_Id == tableId)
                 .Include(c => c.TableColumns)
                 .FirstOrDefault();
+
+            //var tableInfosql = repository
+            //    .FindAsIQueryable(x => x.Table_Id == tableId).ToSql();
+            // .Include(c => c.TableColumns);
+
             if (tableInfo.TableColumns != null)
             {
                 tableInfo.TableColumns = tableInfo.TableColumns.OrderByDescending(x => x.OrderNo).ToList();
@@ -1352,9 +1362,9 @@ DISTINCT
                     column.Maxlength = 0;
                 }
 
-                if (column.ColumnType == "string" && column.Maxlength > 0&& column.Maxlength < 8000)
+                if (column.ColumnType == "string" && column.Maxlength > 0 && column.Maxlength < 8000)
                 {
-                 
+
                     AttributeBuilder.Append("       [MaxLength(" + column.Maxlength + ")]");
                     AttributeBuilder.Append("\r\n");
                 }
@@ -1366,7 +1376,7 @@ DISTINCT
                     AttributeBuilder.Append("\r\n");
                 }
                 //[Column(TypeName="bigint")]如果与字段类型不同会产生异常
-          
+
                 if (tableColumnInfo != null)
                 {
                     if (!string.IsNullOrEmpty(tableColumnInfo.Prec_Scale) && !tableColumnInfo.Prec_Scale.EndsWith(",0"))
@@ -1388,8 +1398,8 @@ DISTINCT
                         if (column.IsKey != 1 && column.ColumnType.ToLower() == "string")
                         {
                             //没有指定长度的字符串字段 ，如varchar,nvarchar，text等都默认生成varchar(max),nvarchar(max)
-                            if (column.Maxlength <= 0 
-                                || (tableColumnInfo.ColumnType=="varchar"&& column.Maxlength>8000)
+                            if (column.Maxlength <= 0
+                                || (tableColumnInfo.ColumnType == "varchar" && column.Maxlength > 8000)
                                 || (tableColumnInfo.ColumnType == "nvarchar" && column.Maxlength > 4000))
                             {
                                 maxLength = "(max)";
@@ -1687,13 +1697,21 @@ DISTINCT
         public string text { get; set; }
 
         public string id { get; set; }
+
         public string displayType { get; set; }
+
         public string dataSource { get; set; }
+
         public string columnType { get; set; }
+
         public bool require { get; set; }
+
         public bool disabled { get; set; }
+
         public int colSize { get; set; }
+
         public int fileMaxCount { get; set; }
+
     }
 }
 

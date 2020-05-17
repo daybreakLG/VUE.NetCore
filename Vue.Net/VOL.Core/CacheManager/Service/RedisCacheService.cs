@@ -28,6 +28,7 @@ namespace VOL.Core.CacheManager
         {
             return _instance + key;
         }
+
         /// <summary>
         /// 验证缓存项是否存在
         /// </summary>
@@ -51,7 +52,6 @@ namespace VOL.Core.CacheManager
         {
             _cache.ListRightPush(key, val);
         }
-
 
         public T ListDequeue<T>(string key) where T : class
         {
@@ -96,6 +96,7 @@ namespace VOL.Core.CacheManager
         {
             return _cache.StringSet(key, value, expiresIn);
         }
+
         /// <summary>
         /// 删除缓存
         /// </summary>
@@ -109,6 +110,7 @@ namespace VOL.Core.CacheManager
             }
             return _cache.KeyDelete(key);
         }
+
         /// <summary>
         /// 批量删除缓存
         /// </summary>
@@ -123,6 +125,7 @@ namespace VOL.Core.CacheManager
 
             keys.ToList().ForEach(item => Remove(item));
         }
+
         /// <summary>
         /// 获取缓存
         /// </summary>
@@ -139,6 +142,7 @@ namespace VOL.Core.CacheManager
 
             return JsonConvert.DeserializeObject<T>(value);
         }
+
         /// <summary>
         /// 获取缓存
         /// </summary>
@@ -148,6 +152,7 @@ namespace VOL.Core.CacheManager
         {
            return _cache.StringGet(key).ToString();
         }
+
         /// <summary>
         /// 获取缓存集合
         /// </summary>
@@ -181,6 +186,7 @@ namespace VOL.Core.CacheManager
             return AddObject(key, value);
 
         }
+
         /// <summary>
         /// 修改缓存
         /// </summary>
@@ -205,8 +211,8 @@ namespace VOL.Core.CacheManager
             }
             return AddObject(key, value, expiresSliding);
 
-
         }
+
         /// <summary>
         /// 修改缓存
         /// </summary>

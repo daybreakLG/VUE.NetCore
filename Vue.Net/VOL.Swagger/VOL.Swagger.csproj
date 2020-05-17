@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>VOL.Swagger</AssemblyName>
+    <RootNamespace>VOL.Swagger</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Filters\**" />
+    <Compile Remove="Interface\**" />
+    <Compile Remove="Models\**" />
+    <EmbeddedResource Remove="Filters\**" />
+    <EmbeddedResource Remove="Interface\**" />
+    <EmbeddedResource Remove="Models\**" />
+    <None Remove="Filters\**" />
+    <None Remove="Interface\**" />
+    <None Remove="Models\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="index - 复制.html" />
+    <None Remove="index.html" />
+    <None Remove="login.html" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Filters\AssignOperationVendorExtensions.cs" />
+    <Compile Include="Filters\SwaggerDefaultValueFilter.cs" />
+    <Compile Include="Models\CustomSwaggerGlobalConfig.cs" />
+    <Compile Include="Models\CustsomSwaggerOptions.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.StaticFiles" Version="2.2.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="5.4.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="5.4.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="5.4.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="index.html">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="login.html" />
+  </ItemGroup>
+</Project>

@@ -37,28 +37,28 @@ axios.interceptors.request.use((config) => {
 
 //返回状态判断(添加响应拦截器)
 axios.interceptors.response.use((res) => {
-  _showLoading && loading.close();
-  //对响应数据做些事
-  if (res.data.success) {
-    return res;
-  }
-  return Promise.resolve(res);
-}, (error) => {
-  _showLoading && loading.close();
-  let httpMessage = '';
-  if (error.response) {
-    if (error.response.data && error.response.data.message) {
-      httpMessage = error.response.data.message;
-    } else if (error.response.status == '404') {
-      httpMessage = "没有找到请求的地址";
+    _showLoading && loading.close();
+    //对响应数据做些事
+    if (res.data.success) {
+        return res;
     }
-  }
-  else {
-    httpMessage = '网络好像出了点问题~'
-  }
+    return Promise.resolve(res);
+}, (error) => {
+    _showLoading && loading.close();
+    let httpMessage = '';
+    if (error.response) {
+        if (error.response.data && error.response.data.message) {
+            httpMessage = error.response.data.message;
+        } else if (error.response.status == '404') {
+            httpMessage = "没有找到请求的地址";
+        }
+    }
+    else {
+        httpMessage = '网络好像出了点问题~'
+    }
 
-  redirect(error.response||{}, httpMessage);
-  return Promise.reject(error.response);
+    redirect(error.response || {}, httpMessage);
+    return Promise.reject(error.response);
 });
 
 let $httpVue = null, currentToken = '';
@@ -234,7 +234,7 @@ function ajax(param) {
     httpParam.url = axios.defaults.baseURL + httpParam.url.replace(/\/?/, '');
     httpParam.headers[_Authorization] = getToken();
     var xhr = createXHR();
-   // console.log(xhr.readyState);
+    // console.log(xhr.readyState);
     xhr.onreadystatechange = function () {
         if (xhr.status == 403 || xhr.status == 401) {
             redirect(xhr.responseText);
@@ -272,7 +272,7 @@ function ajax(param) {
         xhr.send(dataStr);
     } catch (error) {
         toLogin();
-      //  console.log(error)
+        //  console.log(error)
     }
 }
 

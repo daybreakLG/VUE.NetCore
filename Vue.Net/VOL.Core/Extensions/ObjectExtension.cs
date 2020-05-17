@@ -138,7 +138,6 @@ namespace VOL.Core.Extensions
             return objectList;
         }
 
-
         public static object ChangeType(this object convertibleValue, Type type)
         {
             if (null == convertibleValue) return null;
@@ -524,8 +523,6 @@ namespace VOL.Core.Extensions
             return info;
         }
 
-
-
         /// <summary>
         /// 将object转换为byte类型信息。
         /// </summary>
@@ -825,8 +822,6 @@ namespace VOL.Core.Extensions
 
         private static Regex IntRegex = new Regex("(?<info>-?\\d+)", RegexOptions.IgnoreCase | RegexOptions.Singleline);
 
-
-
         private static Regex DecimalRegex = new Regex("(?<info>-?\\d+(\\.\\d+)?)", RegexOptions.IgnoreCase | RegexOptions.Singleline);
 
         /// <summary>
@@ -843,8 +838,6 @@ namespace VOL.Core.Extensions
             }
             return info;
         }
-
-
 
         /// <summary>
         /// 从object中获取正数信息。

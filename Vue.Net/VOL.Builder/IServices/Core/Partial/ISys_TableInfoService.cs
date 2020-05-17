@@ -20,8 +20,10 @@ namespace DairyStar.Builder.IServices
 
         string CreateVuePage(Sys_TableInfo sysTableInfo, string vuePath);
 
-        object LoadTable(int parentId, string tableName, string columnCNName, string nameSpace, string foldername, int table_Id, bool isTreeLoad);
-        Task<WebResponseContent> SyncTable(string tableName);
+        object LoadTable(int parentId, string tableSchema, string tableName, string columnCNName, string nameSpace, string foldername, int table_Id, bool isTreeLoad);
+
+        Task<WebResponseContent> SyncTable(string tableSchema,string tableName);
+
         Task<WebResponseContent> DelTree(int table_Id);
     }
 }

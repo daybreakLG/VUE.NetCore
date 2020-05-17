@@ -14,8 +14,6 @@ namespace VOL.Core.CacheManager
         /// <returns></returns>
         bool Exists(string key);
 
-
-
         /// <summary>
         /// List写入head
         /// </summary>
@@ -72,17 +70,12 @@ namespace VOL.Core.CacheManager
         /// <returns></returns>
         void RemoveAll(IEnumerable<string> keys);
 
-
-
-
         /// <summary>
         /// 获取缓存
         /// </summary>
         /// <param name="key">缓存Key</param>
         /// <returns></returns>
         T Get<T>(string key) where T : class;
-
-
 
         /// <summary>
         /// 获取缓存
@@ -91,14 +84,12 @@ namespace VOL.Core.CacheManager
         /// <returns></returns>
         string Get(string key);
 
-
         /// <summary>
         /// 获取缓存集合
         /// </summary>
         /// <param name="keys">缓存Key集合</param>
         /// <returns></returns>
         IDictionary<string, object> GetAll(IEnumerable<string> keys);
-
 
         /// <summary>
         /// 修改缓存

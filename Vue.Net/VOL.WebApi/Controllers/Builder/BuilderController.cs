@@ -16,9 +16,13 @@ namespace VOL.WebApi.Controllers.Builder
         {
             Service = service;
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         [HttpPost]
         [Route("GetTableTree")]
-        //[ApiActionPermission(ActionRolePermission.SuperAdmin)]
+        [ApiActionPermission(ActionRolePermission.SuperAdmin)]
         public async Task<ActionResult> GetTableTree()
         {
             try
@@ -69,10 +73,11 @@ namespace VOL.WebApi.Controllers.Builder
             return Content(await Task.Run(() => Service.CreateServices(tableName, nameSpace, foldername, false, true)));
         }
         [Route("LoadTableInfo")]
+        [ResponseCache(Duration =60)]
         [HttpPost]
-        public async Task<ActionResult> LoadTable(int parentId, string tableName, string columnCNName, string nameSpace, string foldername, int table_Id, bool isTreeLoad)
+        public async Task<ActionResult> LoadTable(int parentId, string tableSchema, string tableName, string columnCNName, string nameSpace, string foldername, int table_Id, bool isTreeLoad)
         {
-            return Json(await Task.Run(() => Service.LoadTable(parentId, tableName, columnCNName, nameSpace, foldername, table_Id, isTreeLoad)));
+            return Json(await Task.Run(() => Service.LoadTable(parentId, tableSchema, tableName, columnCNName, nameSpace, foldername, table_Id, isTreeLoad)));
 
         }
         [Route("delTree")]
@@ -85,9 +90,9 @@ namespace VOL.WebApi.Controllers.Builder
         [Route("syncTable")]
         [ApiActionPermission(ActionRolePermission.SuperAdmin)]
         [HttpPost]
-        public async Task<ActionResult> SyncTable(string tableName)
+        public async Task<ActionResult> SyncTable(string tableSchema,string tableName)
         {
-            return Json(await Service.SyncTable(tableName));
+            return Json(await Service.SyncTable(tableSchema, tableName));
         }
     }
 }

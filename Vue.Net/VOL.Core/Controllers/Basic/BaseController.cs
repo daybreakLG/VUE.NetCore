@@ -51,6 +51,7 @@ namespace VOL.Core.Controllers.Basic
             string pageData = await Task.FromResult(InvokeService("GetPageData", new object[] { loadData }).Serialize());
             return Content(pageData);
         }
+
         [ApiExplorerSettings(IgnoreApi = true)]
         public virtual async Task<ActionResult> GetDetailPage(PageDataOptions loadData)
         {

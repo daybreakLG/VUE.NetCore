@@ -17,11 +17,12 @@ let permission = {
     },
     getMenu() {
         return http.get("/api/getTreeMenu");
-    }, getButtons(path, extra, table) {//extra自定额外按钮
+    },
+    getButtons(path, extra, table) {//extra自定额外按钮
         //  console.log('grid');
         //table获取指定表的权限
         if (table) {
-            table='/'+table;
+            table = '/' + table;
         }
         let permission = $vue.$store.getters.getPermission(table || path);
         if (!permission) {
@@ -40,7 +41,8 @@ let permission = {
             gridButtons.push(...extra)
         }
         return gridButtons;
-    }, to401() {
+    },
+    to401() {
         $vue.$router.push({
             path: '/401'
         });

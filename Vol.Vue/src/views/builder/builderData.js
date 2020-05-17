@@ -38,27 +38,25 @@ let data = {
     form: {
         fields: {
             table_Id: '', parentId: 0, namespace: '',
-            columnCNName: '', tableName: '', tableTrueName: '',
+            columnCNName: '', tableSchema:"",tableName: '', tableTrueName: '',
             folderName: '', detailCnName: '', detailName: '',
             expressField: '', sortName: '', richtitle: '',
             uploadField: '', uploadMaxCount: '', enable: 0, vuePath: '',
             userPermissionDesc: '开启后当前用户只能操作自己(与下级角色)创建的数据,如:查询、删除、修改等操作'
         },
         addOptions: [[{ "title": "父级ID", min: 0, "field": "parentId", "required": true, type: 'number' }],
-        [{
-            "title": "项目命名空间", "field": "namespace", "placeholder": "项目命令空间(类库名)", "type": "select", "required": true, data: []
-        }],
-        [{ "title": "表中文名", "field": "columnCNName", "required": true }],
+        [{ "title": "项目命名空间", "field": "namespace", "placeholder": "项目命令空间(类库名)", "type": "select", "required": true, data: [] }],
+        [{ "title": "数据库名", "field": "tableSchema", "required": true }],   
+        [{ "title": "表中文名", "field": "columnCNName", "required": true }], 
         [{ "title": "实际表名", "field": "tableName", "required": true }],
         [{ "title": "项目文件夹", placeholder: "生成文件所在类库中的文件夹名(文件夹可以不存在)", "field": "folderName", "required": true }]]
         ,
         options: [
             [
-                { "title": "ID", "field": "table_Id", "dataSource": [], readonly: true, disabled: true, columnType: 'int' },
+                // { "title": "ID", "field": "table_Id", "dataSource": [], readonly: true, disabled: true, columnType: 'int' },
                 { "title": "父级ID", "field": "parentId", min: 0, "required": true, type: 'number' },
-                {
-                    "title": "项目命名空间", "placeholder": "项目命令空间(类库名)", "field": "namespace", "type": "select", "required": true, data: []
-                }
+                { "title": "项目命名空间", "placeholder": "项目命令空间(类库名)", "field": "namespace", "type": "select", "required": true, data: [] },
+                { "title": "数据库类库名", "placeholder": "数据库类库名", "field": "tableSchema", "required": true } 
             ],
             [
                 { "title": "表中文名", "field": "columnCNName", "dataSource": [], "required": true },
