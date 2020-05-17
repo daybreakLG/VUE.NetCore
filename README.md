@@ -27,26 +27,18 @@
 
 ## 框架2.0已更新(部分新增功能截图)
 增加切换皮肤功能
-![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/home_them.png)  
+![Home](/imgs/home_them.png)  
 增加可复用的后台请求参数校验
-![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/validator.png)  
+![Home](/imgs/validator.png)  
 增加树形菜单与代码生成页面使用
-![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/x7tree.png)  
+![Home](/imgs/x7tree.png)  
 增加文本编辑器直接发布静态页面功能
-![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/editor.png)  
+![Home](/imgs/editor.png)  
 增加真实可用的一对多从表(不限从表数量)扩展
-![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/multi.png)  
+![Home](/imgs/multi.png)  
 图表
-![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/charts.png)  
-## 已上线项目部份截图(H5)
-![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/x1.png)  
+![Home](/imgs/charts.png)  
 
-## 已上线项目部份截图(电商交易)
-![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/x3.png)  
-![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/x4.png)  
-![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/x5.png)  
-![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/x6.png)  
-其他功能。。。。。
 
 
  - 1、使用cmd命令切换至前端Vue项目.../VOL.Vue路径下,执行npm install命令(只有从来没执行过此命令的才执行npm install)
