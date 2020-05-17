@@ -71,10 +71,10 @@ namespace VOL.WebApi
                 options.Filters.Add(typeof(ApiAuthorizeFilter));
                 options.Filters.Add(typeof(ActionExecuteFilter));
                 //options.SuppressAsyncSuffixInActionNames = false;
-            });//.SetCompatibilityVersion(CompatibilityVersion.Latest);
+            }).SetCompatibilityVersion(CompatibilityVersion.Latest);
 
 
-            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
+            //services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
 
             //services.AddMiniProfiler(options => options.RouteBasePath = "/profiler").AddEntityFramework();
             // 首先添加一个配置选项，用于访问分析结果：
