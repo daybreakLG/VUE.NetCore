@@ -1,18 +1,21 @@
 {
   "format": 1,
   "restore": {
-    "F:\\Git gitee\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\VOL.Swagger.csproj": {}
+    "E:\\dvlp\\GitHub\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\VOL.Swagger.csproj": {}
   },
   "projects": {
-    "F:\\Git gitee\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\VOL.Swagger.csproj": {
+    "E:\\dvlp\\GitHub\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\VOL.Swagger.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\Git gitee\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\VOL.Swagger.csproj",
+        "projectUniqueName": "E:\\dvlp\\GitHub\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\VOL.Swagger.csproj",
         "projectName": "VOL.Swagger",
-        "projectPath": "F:\\Git gitee\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\VOL.Swagger.csproj",
+        "projectPath": "E:\\dvlp\\GitHub\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\VOL.Swagger.csproj",
         "packagesPath": "C:\\Users\\Jerry\\.nuget\\packages\\",
-        "outputPath": "F:\\Git gitee\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\obj\\",
+        "outputPath": "E:\\dvlp\\GitHub\\Vue.NetCore\\Vue.Net\\VOL.Swagger\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
         "configFilePaths": [
           "C:\\Users\\Jerry\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
@@ -51,6 +54,14 @@
               "version": "[2.2.0, )"
             },
             "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[5.4.1, )"
+            },
+            "Swashbuckle.AspNetCore.SwaggerGen": {
+              "target": "Package",
+              "version": "[5.4.1, )"
+            },
+            "Swashbuckle.AspNetCore.SwaggerUI": {
               "target": "Package",
               "version": "[5.4.1, )"
             }

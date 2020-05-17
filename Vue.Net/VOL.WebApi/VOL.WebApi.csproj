@@ -23,7 +23,6 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="swagger_lang.js" />
     <EmbeddedResource Include="wwwroot\swagger\swagger_lang.js" />
   </ItemGroup>
 
@@ -45,13 +44,10 @@
     <ProjectReference Include="..\VOL.System\VOL.System.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Update="MiniProfilerSample.xml">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
-
-  <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>
-
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties appsettings_1json__JsonSchema="" />
+    </VisualStudio>
+  </ProjectExtensions>
 
 </Project>

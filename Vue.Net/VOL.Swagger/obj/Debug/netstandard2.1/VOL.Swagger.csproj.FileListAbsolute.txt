@@ -1,0 +1,9 @@
+E:\dvlp\GitHub\Vue.NetCore\Vue.Net\VOL.Swagger\bin\Debug\netstandard2.1\VOL.Swagger.deps.json
+E:\dvlp\GitHub\Vue.NetCore\Vue.Net\VOL.Swagger\bin\Debug\netstandard2.1\VOL.Swagger.dll
+E:\dvlp\GitHub\Vue.NetCore\Vue.Net\VOL.Swagger\bin\Debug\netstandard2.1\VOL.Swagger.pdb
+E:\dvlp\GitHub\Vue.NetCore\Vue.Net\VOL.Swagger\obj\Debug\netstandard2.1\VOL.Swagger.csprojAssemblyReference.cache
+E:\dvlp\GitHub\Vue.NetCore\Vue.Net\VOL.Swagger\obj\Debug\netstandard2.1\VOL.Swagger.csproj.CoreCompileInputs.cache
+E:\dvlp\GitHub\Vue.NetCore\Vue.Net\VOL.Swagger\obj\Debug\netstandard2.1\VOL.Swagger.AssemblyInfoInputs.cache
+E:\dvlp\GitHub\Vue.NetCore\Vue.Net\VOL.Swagger\obj\Debug\netstandard2.1\VOL.Swagger.AssemblyInfo.cs
+E:\dvlp\GitHub\Vue.NetCore\Vue.Net\VOL.Swagger\obj\Debug\netstandard2.1\VOL.Swagger.dll
+E:\dvlp\GitHub\Vue.NetCore\Vue.Net\VOL.Swagger\obj\Debug\netstandard2.1\VOL.Swagger.pdb
