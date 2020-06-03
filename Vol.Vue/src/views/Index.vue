@@ -41,32 +41,35 @@
         </div>
       </div>
       <div class="vol-path">
-        <ul class="header-navigation">
-          <li
+        <!-- 2020.05.31增加顶部导tabs超出后滚动 -->
+        <Tabs
+          @on-click="selectNav"
+          :before-remove="removeNav"
+          v-model="selectId"
+          type="card"
+          :animated="false"
+          class="header-navigation"
+        >
+          <TabPane
             :class="{active:item.id==selectId}"
+            :name="item.id+''"
+            :closable="navIndex!=0"
             v-for="(item,navIndex) in navigation"
             :key="navIndex"
-            @click="selectNav(item.id)"
-          >
-            {{item.name}}
-            <Icon
-              @click="removeNav(item.id)"
-              v-if="navIndex!=0"
-              class="icon-romve"
-              type="md-close-circle"
-              @click.stop
-            />
-          </li>
-        </ul>
+            :label="item.name"
+          ></TabPane>
+        </Tabs>
       </div>
       <div class="vol-main" id="vol-main">
         <el-scrollbar style="height:100%;">
+           <!-- 2020.06.03增加路由切换时加载提示 -->
+          <loading v-show="$store.getters.isLoading()"></loading>
           <!-- <transition name="fade" mode="in-out">  -->
-          <transition enter-active-class="animated fadeInLeftBig">
-            <keep-alive>
-              <router-view></router-view>
-            </keep-alive>
-          </transition>
+          <!-- <transition enter-active-class="animated fadeInLeftBig"> -->
+          <keep-alive>
+            <router-view></router-view>
+          </keep-alive>
+          <!-- </transition> -->
         </el-scrollbar>
       </div>
     </div>
@@ -83,6 +86,7 @@
   </div>
 </template>
 <script>
+import loading from "@/components/basic/RouterLoading";
 import VolMenu from "@/components/basic/VolMenu.vue";
 let imgUrl = require("@/assets/imgs/log.png");
 var $vueIndex;
@@ -116,7 +120,8 @@ export default {
     };
   },
   components: {
-    VolMenu
+    VolMenu,
+    loading
   },
   created() {
     let theme = localStorage.getItem("vol_theme");
@@ -200,27 +205,20 @@ export default {
       });
     },
     selectNav(id) {
-      this.selectId = id;
+      this.selectId = id + "";
       this.$router.push({
         path: this.getNavigation(id).path
       });
     },
-    removeNav(id) {
-      var _index = -1;
-      this.navigation.forEach((item, index) => {
-        if (item.id == id) {
-          _index = index;
-          return;
-        }
-      });
-      if (_index == -1) {
-        return this.$message("菜单关闭发生错误");
-      }
-      var navItem = this.navigation[_index - 1];
-      this.selectId = navItem.id;
-      this.navigation.splice(_index, 1);
-      this.$router.push({
-        path: navItem.path
+    removeNav(_index) {
+      //2020.06.02修复关闭tabs时，可能关闭两个tabs的问题
+      return new Promise(() => {
+        var navItem = this.navigation[_index - 1];
+        this.selectId = navItem.id + "";
+        this.navigation.splice(_index, 1);
+        this.$router.push({
+          path: navItem.path
+        });
       });
     },
     getNavigation(id) {
@@ -250,7 +248,7 @@ export default {
           path: item.path
         });
       }
-      $vueIndex.selectId = treeId;
+      $vueIndex.selectId = treeId + "";
     },
     showTime() {
       var week = new Array(
@@ -291,20 +289,6 @@ export default {
     handleClose(key, keyPath) {
       console.log(key, keyPath);
     }
-  },
-  watch: {
-    "$route.path": function(newVal, oldVal) {
-      var navItem = this.getNavigation(this.selectId);
-      console.log(navItem.name);
-      // if (item.path != newVal) {
-      //   //根据newVal获取当前路径的selectid
-      // }
-      console.log(newVal + "," + oldVal);
-    }
-    // ,
-    // $route(to, from) {
-
-    // }
   }
 };
 </script>
@@ -904,5 +888,25 @@ img:not([src]) {
     margin-bottom: 17px;
     border: 1px solid #d4d2d2;
   }
+}
+</style>
+
+<style scoped>
+/* 2020.05.31增加顶部导tabs超出后滚动 */
+.header-navigation >>> .ivu-tabs-nav-prev {
+  z-index: 999;
+  border-radius: 3px;
+  text-align: center;
+  width: 30px;
+  background: #f8f8f9;
+  border-right: 1px solid #d8d7d7;
+}
+.header-navigation >>> .ivu-tabs-nav-next {
+  z-index: 999;
+  border-radius: 3px;
+  text-align: center;
+  width: 30px;
+  background: #f8f8f9;
+  border-left: 1px solid #d8d7d7;
 }
 </style>
