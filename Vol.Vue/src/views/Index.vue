@@ -521,7 +521,7 @@ img:not([src]) {
 </style>
 
 <style lang="less" scoped>
-//黑色
+/*黑色*/
 .vol-theme-dark {
   .header-text {
     color: #dcdfe6;
@@ -583,7 +583,7 @@ img:not([src]) {
 
 
 <style lang="less" scoped>
-//红色
+/*红色*/
 .vol-theme-red {
   .header-text {
     color: #dcdfe6;
@@ -624,7 +624,7 @@ img:not([src]) {
 
 
 <style lang="less" scoped>
-//橙色
+/*橙色*/
 .vol-theme-orange {
   .header-text {
     color: #dcdfe6;
@@ -664,7 +664,7 @@ img:not([src]) {
 
 
 <style lang="less" scoped>
-//绝色
+/*绝色*/
 .vol-theme-green {
   .header-text {
     color: #dcdfe6;
@@ -704,7 +704,7 @@ img:not([src]) {
 
 
 <style lang="less" scoped>
-//蓝色
+/*蓝色*/
 .vol-theme-blue {
   .header-text {
     color: #dcdfe6;
