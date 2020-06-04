@@ -53,11 +53,14 @@ namespace VOL.Core.Utilities
                 smtp.Credentials = new System.Net.NetworkCredential(username, password);
                 //超时时间  
                 smtp.EnableSsl = false;
+
                 smtp.Timeout = 10000;
+
                 smtp.Send(mail);
+
                 return true;
             }
-            catch (Exception)
+            catch (Exception e)
             {
                 return false;
             }
@@ -108,7 +111,7 @@ namespace VOL.Core.Utilities
             MailContent.Append("　　　为了安全起见，请用户点击以下链接重设个人密码：<br/><br/>");
             string url = "http://www.×××.×××/SignIn/Rest?u=" + f_username + "&s=" + f_pass + "&t=" + f_times;
             MailContent.Append("<a href='" + url + "'>" + url + "</a><br/><br/>");
-            MailContent.Append(" (如果无法点击该URL链接地址，请将它复制并粘帖到浏览器的地址输入框，然后单击回车即可。)");
+            MailContent.Append(" (5分钟后地址失效,如果无法点击该URL链接地址，请将它复制并粘帖到浏览器的地址输入框，然后单击回车即可。)");
             //return SendHtml(.AppSettings["EmailName"].ToString(),
             //    "会员管理中心", ToEmail, "×××找回密码", MailContent.ToString(), ConfigurationManager.AppSettings["EmailService"].ToString(),
             //                   ConfigurationManager.AppSettings["EmailName"].ToString(), ConfigurationManager.AppSettings["EmailPass"].ToString());

@@ -302,6 +302,22 @@ namespace VOL.Entity.DomainModels
        [Editable(true)]
        public string ReverseOfIDCard { get; set; }
 
+       /// <summary>
+       ///账号
+       /// </summary>
+       [Display(Name ="账号")]
+       [MaxLength(20)]
+       [Column(TypeName="nvarchar(20)")]
+       public string BankAccount { get; set; }
+
+       /// <summary>
+       ///开户行
+       /// </summary>
+       [Display(Name ="开户行")]
+       [MaxLength(100)]
+       [Column(TypeName="nvarchar(100)")]
+       public string OpeningBank { get; set; }
+
        
     }
 }

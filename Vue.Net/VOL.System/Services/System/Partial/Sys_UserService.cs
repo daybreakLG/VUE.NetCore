@@ -166,6 +166,7 @@ namespace VOL.System.Services
             }
             return webResponse;
         }
+
         /// <summary>
         /// 个人中心获取当前用户信息
         /// </summary>
@@ -190,6 +191,34 @@ namespace VOL.System.Services
                 .FirstOrDefaultAsync();
             return new WebResponseContent().OK(null, data);
         }
+
+        /// <summary>
+        /// 个人中心获取当前用户信息
+        /// </summary>
+        /// <returns></returns>
+        public async Task<WebResponseContent> GetUserInfoBy(string id,string Email)
+        {
+            var data = await base.repository
+                .FindAsIQueryable(x => x.Email == Email)
+                .Select(s => new
+                {
+                    s.UserName,
+                    s.UserTrueName,
+                    s.Address,
+                    s.PhoneNo,
+                    s.Email,
+                    s.Remark,
+                    s.Gender,
+                    s.RoleName,
+                   // s.BankAccount
+                    s.FrontOfIDCard,
+                    s.ReverseOfIDCard,
+                    s.CreateDate
+                })
+                .FirstOrDefaultAsync();
+            return new WebResponseContent().OK(null, data);
+        }
+
 
         /// <summary>
         /// 设置固定排序方式及显示用户过滤
@@ -403,6 +432,10 @@ namespace VOL.System.Services
             };
             return base.Export(pageData);
         }
+
+
+
+
     }
 }
 

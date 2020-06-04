@@ -72,15 +72,16 @@ namespace VOL.Core.Configuration
 
             //设置修改或删除时需要设置为默认用户信息的字段
             CreateMember = provider.GetRequiredService<IOptions<CreateMember>>().Value ?? new CreateMember();
+
             ModifyMember = provider.GetRequiredService<IOptions<ModifyMember>>().Value ?? new ModifyMember();
 
             GlobalFilter = provider.GetRequiredService<IOptions<GlobalFilter>>().Value ?? new GlobalFilter();
 
+            Emailsmtp = provider.GetRequiredService<IOptions<Emailsmtp>>().Value ?? new Emailsmtp();
+
             GlobalFilter.Actions = GlobalFilter.Actions ?? new string[0];
 
             _connection = provider.GetRequiredService<IOptions<Connection>>().Value;
-
-    
 
             ExpMinutes = (configuration["ExpMinutes"] ?? "120").GetInt();
 

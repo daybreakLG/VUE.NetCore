@@ -16,7 +16,7 @@ namespace VOL.Entity.DomainModels
     [Entity(TableCnName = "合同管理",TableName = "App_Contract")]
     public class App_Contract:BaseEntity
     {
-        /// <summary>
+       /// <summary>
        ///序号
        /// </summary>
        [Key]

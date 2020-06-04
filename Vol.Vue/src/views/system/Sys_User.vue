@@ -87,7 +87,10 @@
                     //    {field:'Remark',title:'备注',type:'string',width:180,align:'left'},
                     //    {field:'OrderNo',title:'排序号',type:'int',width:90,align:'left'},
                        {field:'FrontOfIDCard',title:'身份证正面',type:'img',width:120,align:'left'},
-                       {field:'ReverseOfIDCard',title:'身份证反面',type:'img',width:120,align:'left'}],
+                       {field:'ReverseOfIDCard',title:'身份证反面',type:'img',width:120,align:'left'},
+                    //    {field:'BankAccount',title:'账号',type:'string',width:120,align:'left'},
+                    //    {field:'OpeningBank',title:'开户行',type:'string',width:120,align:'left'}]
+                       ],
                 detail: {
                     cnName:"#detailCnName",
                     columns: [],

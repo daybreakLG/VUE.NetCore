@@ -102,12 +102,5 @@
             </summary>
             <returns></returns>
         </member>
-        <member name="M:VOL.System.Controllers.Sys_UserController.CreatePage(VOL.Entity.DomainModels.Sys_User)">
-            <summary>
-            模拟添加
-            </summary>
-            <param name="news"></param>
-            <returns></returns>
-        </member>
     </members>
 </doc>
