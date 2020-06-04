@@ -20,6 +20,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using Newtonsoft.Json;
+using Swashbuckle.AspNetCore.SwaggerUI;
 using VOL.Core.Configuration;
 using VOL.Core.Extensions;
 using VOL.Core.Filters;
@@ -191,7 +192,7 @@ namespace VOL.WebApi
             app.UseSwaggerUI(c =>
             {
                 c.SwaggerEndpoint("/swagger/v1/swagger.json", "VOL.Core后台Api");
-               
+                c.DocExpansion(DocExpansion.None);
             });
             app.UseRouting();
             //UseCors,UseAuthenticationg两个位置的顺序很重要 
