@@ -1,8 +1,25 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>netcoreapp3.1</TargetFramework>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Controllers\AppManager\App_ExpertController.cs" />
+    <Compile Remove="Controllers\AppManager\App_NewsController.cs" />
+    <Compile Remove="Controllers\AppManager\App_ReportPriceController.cs" />
+    <Compile Remove="Controllers\AppManager\App_TransactionAvgPriceController.cs" />
+    <Compile Remove="Controllers\AppManager\App_TransactionController.cs" />
+    <Compile Remove="Controllers\AppManager\Partial\App_ExpertController.cs" />
+    <Compile Remove="Controllers\AppManager\Partial\App_NewsController.cs" />
+    <Compile Remove="Controllers\AppManager\Partial\App_ReportPriceController.cs" />
+    <Compile Remove="Controllers\AppManager\Partial\App_TransactionAvgPriceController.cs" />
+    <Compile Remove="Controllers\AppManager\Partial\App_TransactionController.cs" />
+    <Compile Remove="Controllers\AppManager\Partial\test2019Controller.cs" />
+    <Compile Remove="Controllers\AppManager\Partial\vProvinceCityController.cs" />
+    <Compile Remove="Controllers\AppManager\test2019Controller.cs" />
+    <Compile Remove="Controllers\AppManager\vProvinceCityController.cs" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="5.0.1" />
@@ -19,7 +36,7 @@
     <ProjectReference Include="..\VOL.System\VOL.System.csproj" />
   </ItemGroup>
 
-  <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>
+  <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="" properties_4launchsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>
 
 
 </Project>
