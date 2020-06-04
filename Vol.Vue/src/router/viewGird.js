@@ -58,5 +58,9 @@ let viewgird = [
         path: '/App_Contract',
         name: 'App_Contract',
         component: () => import('@/views/appmanager/App_Contract.vue')
+    } ,{
+        path: '/App_Contract_Made',
+        name: 'App_Contract_Made',
+        component: () => import('@/views/appmanager/App_Contract_Made.vue')
     }]
 export default viewgird

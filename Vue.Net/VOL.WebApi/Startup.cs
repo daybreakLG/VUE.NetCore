@@ -191,6 +191,7 @@ namespace VOL.WebApi
             app.UseSwaggerUI(c =>
             {
                 c.SwaggerEndpoint("/swagger/v1/swagger.json", "VOL.Core后台Api");
+                c.()
             });
             app.UseRouting();
             //UseCors,UseAuthenticationg两个位置的顺序很重要 

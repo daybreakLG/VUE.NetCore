@@ -13,10 +13,10 @@ using VOL.Entity.SystemModels;
 
 namespace VOL.Entity.DomainModels
 {
-    [Entity(TableCnName = "合同管理",TableName = "App_Contract")]
+    [Entity(TableCnName = "合同范文管理",TableName = "App_Contract")]
     public class App_Contract:BaseEntity
     {
-       /// <summary>
+        /// <summary>
        ///序号
        /// </summary>
        [Key]
@@ -114,55 +114,42 @@ namespace VOL.Entity.DomainModels
        public sbyte? Enable { get; set; }
 
        /// <summary>
-       ///签订时间
+       ///合同静态页
        /// </summary>
-       [Display(Name ="签订时间")]
+       [Display(Name ="合同静态页")]
+       [MaxLength(255)]
+       [Column(TypeName="nvarchar(255)")]
+       public string DetailUrl { get; set; }
+
+       /// <summary>
+       ///审核时间
+       /// </summary>
+       [Display(Name ="审核时间")]
        [Column(TypeName="datetime")]
-       [Editable(true)]
        public DateTime? AuditDate { get; set; }
 
        /// <summary>
-       ///签订人ID
+       ///审核人ID
        /// </summary>
-       [Display(Name ="签订人ID")]
+       [Display(Name ="审核人ID")]
        [Column(TypeName="int")]
        public int? AuditId { get; set; }
 
        /// <summary>
-       ///签订状态
+       ///审核状态
        /// </summary>
-       [Display(Name ="签订状态")]
+       [Display(Name ="审核状态")]
        [Column(TypeName="int")]
-       [Editable(true)]
        [Required(AllowEmptyStrings=false)]
        public int AuditStatus { get; set; }
 
        /// <summary>
-       ///乙方(签订人)
+       ///审核人
        /// </summary>
-       [Display(Name ="乙方(签订人)")]
+       [Display(Name ="审核人")]
        [MaxLength(20)]
        [Column(TypeName="nvarchar(20)")]
-       [Editable(true)]
        public string Auditor { get; set; }
-
-       /// <summary>
-       ///金额
-       /// </summary>
-       [Display(Name ="金额")]
-       [DisplayFormat(DataFormatString="10,2")]
-       [Column(TypeName="decimal")]
-       [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
-       public decimal Money { get; set; }
-
-       /// <summary>
-       ///
-       /// </summary>
-       [Display(Name ="DetailUrl")]
-       [MaxLength(200)]
-       [Column(TypeName="nvarchar(200)")]
-       public string DetailUrl { get; set; }
 
        
     }
