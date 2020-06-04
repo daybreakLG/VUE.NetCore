@@ -12,6 +12,6 @@ namespace VOL.AppManager.IServices
     public partial interface IApp_ContractService
     {
 
-        Task<WebResponseContent> CreatePage(App_News news);
+        Task<WebResponseContent> CreatePage(App_Contract news);
     }
  }

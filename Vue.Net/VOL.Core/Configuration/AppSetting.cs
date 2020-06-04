@@ -32,6 +32,9 @@ namespace VOL.Core.Configuration
 
         public static ModifyMember ModifyMember { get; private set; }
 
+        public static Emailsmtp Emailsmtp { get; private set; }
+
+
         private static Connection _connection;
 
         public static string TokenHeaderName = "Authorization";
@@ -57,6 +60,8 @@ namespace VOL.Core.Configuration
             services.Configure<CreateMember>(configuration.GetSection("CreateMember"));
             services.Configure<ModifyMember>(configuration.GetSection("ModifyMember"));
             services.Configure<GlobalFilter>(configuration.GetSection("GlobalFilter"));
+
+            services.Configure<Emailsmtp>(configuration.GetSection("Emailsmtp"));
 
 
             var provider = services.BuildServiceProvider();
@@ -138,4 +143,13 @@ namespace VOL.Core.Configuration
         public bool Enable { get; set; }
         public string[] Actions { get; set; }
     }
+
+    public class Emailsmtp
+    {
+        public string EmailService { get; set; }
+        public string EmailPort { get; set; }
+        public string EmailName { get; set; }
+        public string EmailPass { get; set; }
+    }
+    
 }

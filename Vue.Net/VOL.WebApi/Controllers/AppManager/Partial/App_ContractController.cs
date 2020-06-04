@@ -16,16 +16,16 @@ namespace VOL.AppManager.Controllers
     public partial class App_ContractController
     {
 
-        /// <summary>
-        /// 生成静态页面
-        /// </summary>
-        /// <param name="news"></param>
-        /// <returns></returns>
-        [HttpPost, Route("createPage")]
-        [ApiActionPermission("App_Contract", ActionPermissionOptions.Add)]
-        public async Task<IActionResult> CreatePage([FromBody]App_News news)
-        {
-            return Json(await Service.CreatePage(news));
-        }
+        ///// <summary>
+        ///// 生成静态页面
+        ///// </summary>
+        ///// <param name="news"></param>
+        ///// <returns></returns>
+        //[HttpPost, Route("createPage")]
+        //[ApiActionPermission("App_Contract", ActionPermissionOptions.Add)]
+        //public async Task<IActionResult> CreatePage([FromBody]App_Contract contracts)
+        //{
+        //    return Json(await Service.CreatePage(contracts));
+        //}
     }
 }

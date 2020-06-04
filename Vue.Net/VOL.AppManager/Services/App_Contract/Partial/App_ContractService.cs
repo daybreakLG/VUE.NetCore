@@ -21,14 +21,14 @@ namespace VOL.AppManager.Services
 {
     public partial class App_ContractService
     {
-        public async Task<WebResponseContent> CreatePage(App_News news)
+        public async Task<WebResponseContent> CreatePage(App_Contract contracts)
         {
             WebResponseContent webResponseContent = WebResponseContent.Instance;
-            if (news == null)
+            if (contracts == null)
             {
                 return webResponseContent.Error("未获取到数据");
             }
-            if (!await repository.ExistsAsync(x => x.Id == news.Id))
+            if (!await repository.ExistsAsync(x => x.Id == contracts.Id))
             {
                 return webResponseContent.Error("请求的数据已发生变化,请刷新页面重新提交");
             }
@@ -40,11 +40,11 @@ namespace VOL.AppManager.Services
             string filePath;
             string fileName;
             string urlPath;
-            if (!string.IsNullOrEmpty(news.DetailUrl) && news.DetailUrl.IndexOf("/") != -1 && news.DetailUrl.Split(".").Length == 2)
+            if (!string.IsNullOrEmpty(contracts.DetailUrl) && contracts.DetailUrl.IndexOf("/") != -1 && contracts.DetailUrl.Split(".").Length == 2)
             {
-                var file = news.DetailUrl.Split("/");
+                var file = contracts.DetailUrl.Split("/");
                 fileName = file[file.Length - 1];
-                filePath = news.DetailUrl.Replace(fileName, "");
+                filePath = contracts.DetailUrl.Replace(fileName, "");
                 urlPath = filePath;
             }
             else
@@ -54,12 +54,12 @@ namespace VOL.AppManager.Services
                 urlPath = $"static/contract/{day}/";
                 filePath = urlPath.MapPath(true);
             }
-            string content = template.Replace("{title}", news.Title).Replace("{date}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")).Replace("{content}", news.Content);
+            string content = template.Replace("{title}", contracts.Name).Replace("{date}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")).Replace("{content}", contracts.Content);
             FileHelper.WriteFile((filePath.IndexOf("wwwroot") == -1 ? "wwwroot/" : "") + filePath, fileName, content);
             //更新数据库的url
-            news.DetailUrl = $"{urlPath}{fileName}";
-            repository.Update(news, x => new { news.DetailUrl, news.Content }, true);
-            return webResponseContent.OK("合同生成成功,可预览看效果", new { url = news.DetailUrl });
+            contracts.DetailUrl = $"{urlPath}{fileName}";
+            repository.Update(contracts, x => new { contracts.DetailUrl, contracts.Content }, true);
+            return webResponseContent.OK("合同生成成功,可预览看效果", new { url = contracts.DetailUrl });
         }
     }
 }

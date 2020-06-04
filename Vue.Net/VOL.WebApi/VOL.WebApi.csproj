@@ -4,6 +4,17 @@
     <TargetFramework>netcoreapp3.1</TargetFramework>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <DocumentationFile>F:\Git gitee\Vue.NetCore\Vue.Net\VOL.WebApi\VOL.WebApi.xml</DocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Controllers\Order\**" />
+    <Content Remove="Controllers\Order\**" />
+    <EmbeddedResource Remove="Controllers\Order\**" />
+    <None Remove="Controllers\Order\**" />
+  </ItemGroup>
+
   <ItemGroup>
     <Compile Remove="Controllers\AppManager\App_ExpertController.cs" />
     <Compile Remove="Controllers\AppManager\App_NewsController.cs" />
