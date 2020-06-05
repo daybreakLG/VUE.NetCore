@@ -56,7 +56,7 @@ const devWebpackConfig = merge(baseWebpackConfig, {
       filename: 'index.html',
       template: 'index.html',
       inject: true,
-      favicon:'src/assets/imgs/favicon.png'
+      favicon:'src/assets/imgs/favicon.ico'
     }),
     // copy custom static assets
     new CopyWebpackPlugin([
