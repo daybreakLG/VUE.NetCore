@@ -121,6 +121,7 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="密码")]
        [MaxLength(200)]
        [JsonIgnore]
+       [Editable(true)]
        [Column(TypeName="nvarchar(200)")]
        public string UserPwd { get; set; }
 

@@ -2,7 +2,9 @@
   <div class="home-contianer">
     <el-scrollbar style="height:100%;">
       <div style>
-        <div data-v-542f4644 class="ivu-row" style="padding:15px;background: white;">
+        <h1 class="ivu-row" style="padding:15px;background: white;text-align: center;">欢迎光临电子合同系统</h1>
+        
+        <!-- <div data-v-542f4644 class="ivu-row" style="padding:15px;background: white;">
           <div
             v-for="item in topColor"
             :key="item.name"
@@ -19,8 +21,10 @@
               </div>
             </div>
           </div>
-        </div>
-        <div style="background:#fff;">
+        </div> -->
+
+
+        <!-- <div style="background:#fff;">
           <div class="h5-desc">
             <Divider>移动H5页面(此处是H5页面,可点击--功能未实现)</Divider>
           </div>
@@ -56,6 +60,7 @@
             </div>
           </div>
         </div>
+         -->
       </div>
     </el-scrollbar>
   </div>
@@ -79,65 +84,33 @@ export default {
           number: "342,766",
           desc: "趁着年轻你需要多受一些苦。不然....",
           slider: 90
-        },
-        {
-          name: "梦醒时分",
-          // img: require("@/assets/imgs/h5/02.jpg"),
-          img:
-            "https://imgs-1256993465.cos.ap-chengdu.myqcloud.com/u%3D2546115535%2C3321343280%26fm%3D26%26gp%3D0.jpg",
-          number: "438,12",
-          desc: "人没钱不如鬼,汤没盐不如水,你会慢慢发现...",
-          slider: 70
-        },
-        {
-          name: "生末净旦你",
-          img: require("@/assets/imgs/h5/03.jpg"),
-          number: "12,764",
-          desc: "我不能给你幸福，但可以给你舒服！",
-          slider: 45
-        },
-        {
-          name: "大爷",
-          img:
-            "https://imgs-1256993465.cos.ap-chengdu.myqcloud.com/u%3D2030158350%2C58383224%26fm%3D26%26gp%3D0.jpg",
-          number: "89,44",
-          desc: "师太！你就从了老衲吧！",
-          slider: 20
-        },
-        {
-          name: "哈哈....",
-          img:
-            "https://imgs-1256993465.cos.ap-chengdu.myqcloud.com/u%3D538930594%2C714478555%26fm%3D26%26gp%3D0.jpg",
-          number: "12,03",
-          desc: "我以为我颓废，原来我报废了！",
-          slider: 5
-        }
+        }, 
       ],
       topColor: [
-        {
-          name: "订单数",
-          desc: "#205",
-          background: "rgb(25, 190, 107)",
-          icon: "ios-home"
-        },
-        {
-          name: "支付数",
-          desc: "#412",
-          background: "rgb(45, 183, 245)",
-          icon: "ios-help-buoy"
-        },
-        {
-          name: "已取消",
-          desc: "#200",
-          background: "rgb(255, 153, 0)",
-          icon: "md-ionic"
-        },
-        {
-          name: "退货",
-          desc: "#12",
-          background: "rgb(237, 64, 20)",
-          icon: "ios-navigate"
-        }
+        // {
+        //   name: "订单数",
+        //   desc: "#205",
+        //   background: "rgb(25, 190, 107)",
+        //   icon: "ios-home"
+        // },
+        // {
+        //   name: "支付数",
+        //   desc: "#412",
+        //   background: "rgb(45, 183, 245)",
+        //   icon: "ios-help-buoy"
+        // },
+        // {
+        //   name: "已取消",
+        //   desc: "#200",
+        //   background: "rgb(255, 153, 0)",
+        //   icon: "md-ionic"
+        // },
+        // {
+        //   name: "退货",
+        //   desc: "#12",
+        //   background: "rgb(237, 64, 20)",
+        //   icon: "ios-navigate"
+        // }
       ],
       value1: "1"
     };
@@ -172,6 +145,7 @@ export default {
   background: #efefef;
   width: 100%;
   height: 100%;
+  
   /* padding: 20px; */
 }
 .home-app {

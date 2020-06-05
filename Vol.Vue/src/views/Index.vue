@@ -12,7 +12,7 @@
     </div>
     <div class="vol-container">
       <div class="vol-header">
-        <span class="header-text">支持前端、后台业务代码扩展的快速开发框架</span>
+        <span class="header-text">电子合同系统</span>
         <div class="header-info">
           <div class="h-link">
             <ul>

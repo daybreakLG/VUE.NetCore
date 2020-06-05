@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using VOL.Core.Configuration;
 using VOL.Core.Enums;
@@ -168,6 +169,61 @@ namespace VOL.System.Services
         }
 
         /// <summary>
+        /// 直接修改密码
+        /// </summary>
+        /// <param name="newPwd"></param>
+        /// <returns></returns>
+        public async Task<WebResponseContent> ModifyEmailPwd(string newPwd, string  verifyPwd , int userId, string vcode = "")
+        {
+            newPwd = newPwd?.Trim();
+            string message = "";
+            WebResponseContent webResponse = new WebResponseContent();
+            try
+            {
+                if (string.IsNullOrEmpty(verifyPwd)) return webResponse.Error("新密码不能为空");
+                if (verifyPwd.Length < 6) return webResponse.Error("密码不能少于6位");
+
+                var current = await base.repository.FindAsIQueryable(x => x.User_Id == userId).Select(s => new { s.User_Id, s.UserName, }).FirstOrDefaultAsync();
+
+                var keyValue = CacheContext.Get(current.User_Id.ToString() + "_" + current.UserName);
+
+                if (vcode != keyValue)
+                    return webResponse.Error("验证码已经失效");
+
+                string _newPwd = verifyPwd.EncryptDES(AppSetting.Secret.User);
+
+                await Task.Run(() =>
+                {
+                    base.repository.Update(new Sys_User
+                    {
+                        User_Id = userId,
+                        UserPwd = _newPwd,
+                        LastModifyPwdDate = DateTime.Now
+                    }, x => new { x.UserPwd, x.LastModifyPwdDate }, true);
+                });
+                webResponse.OK("密码修改成功");
+            }
+            catch (Exception ex)
+            {
+                message = ex.Message;
+                webResponse.Error("服务器了点问题,请稍后再试");
+            }
+            finally
+            {
+                if (message == "")
+                {
+                    Logger.OK(LoggerType.ApiModifyPwd, "密码修改成功");
+                }
+                else
+                {
+                    Logger.Error(LoggerType.ApiModifyPwd, message);
+                }
+            }
+            return webResponse;
+        }
+
+
+        /// <summary>
         /// 个人中心获取当前用户信息
         /// </summary>
         /// <returns></returns>
@@ -192,31 +248,173 @@ namespace VOL.System.Services
             return new WebResponseContent().OK(null, data);
         }
 
-        /// <summary>
-        /// 个人中心获取当前用户信息
-        /// </summary>
-        /// <returns></returns>
-        public async Task<WebResponseContent> GetUserInfoBy(string id,string Email)
+        //Task<WebResponseContent> SendEmailDefault(string email = "");
+
+        //Task<WebResponseContent> SendRegisterEmailCodeDefault(string email = "");
+
+
+
+
+
+        public async Task<WebResponseContent> SendEmailDefault(string email = "")
         {
-            var data = await base.repository
-                .FindAsIQueryable(x => x.Email == Email)
-                .Select(s => new
+            string msg = string.Empty;
+            WebResponseContent responseContent = new WebResponseContent();
+            try
+            {
+                var current = await base.repository.FindAsIQueryable(x => x.Email == email)
+                   .Select(s => new
+                  {
+                      s.User_Id,
+                      s.UserName,
+                      s.UserTrueName,
+                      s.Address,
+                      s.UserPwd,
+                      s.Email,
+                      s.Remark,
+                      s.Gender,
+                      s.RoleName,
+                      s.HeadImageUrl,
+                      s.CreateDate
+                  })
+                  .FirstOrDefaultAsync();
+                if (current != null)
                 {
-                    s.UserName,
-                    s.UserTrueName,
-                    s.Address,
-                    s.PhoneNo,
-                    s.Email,
-                    s.Remark,
-                    s.Gender,
-                    s.RoleName,
-                   // s.BankAccount
-                    s.FrontOfIDCard,
-                    s.ReverseOfIDCard,
-                    s.CreateDate
-                })
-                .FirstOrDefaultAsync();
-            return new WebResponseContent().OK(null, data);
+                    string code = 6.GenerateRandomNumber();
+                    //设置过期
+                    TimeSpan expiresIn = new TimeSpan(0, AppSetting.RegisterMinutes, 0);
+
+                    var keyValue = CacheContext.Add(current.User_Id.ToString() + "_" + current.UserName, code, expiresIn);
+
+                    MailService.SendEmailDefault(current.Email, current.User_Id.ToString(), code, DateTime.Now.ToString());
+
+                    return WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收");
+                }
+                return WebResponseContent.Instance.OK(null, "未找到邮件帐号");
+            }
+            catch (Exception ex)
+            {
+                msg = ex.Message + ex.StackTrace;
+                return WebResponseContent.Instance.OK(null, "未找到邮件帐号");
+            }
+            finally
+            {
+                Logger.Info(LoggerType.Email, "邮件发送失败" + email, msg);
+            }
+
+        }
+
+        /// <summary>
+        /// 邮箱,注册验证码
+        /// </summary> 
+        /// <param name="Email"></param>
+        /// <returns></returns>
+
+        public async Task<WebResponseContent> SendRegisterEmailCodeDefault(string email = "")
+        {
+            string msg = string.Empty;
+            WebResponseContent responseContent = new WebResponseContent();
+            try
+            {
+                var current = await base.repository.FindAsIQueryable(x => x.Email == email)
+                  .Select(s => new
+                  {
+                      s.UserName,
+                      s.UserTrueName,
+                      s.Address,
+                      s.UserPwd,
+                      s.Email,
+                      s.Remark,
+                      s.Gender,
+                      s.RoleName,
+                      s.HeadImageUrl,
+                      s.CreateDate
+                  })
+                  .FirstOrDefaultAsync();
+                if (current != null)
+                {
+                    string code = 6.GenerateRandomNumber();
+                    //设置过期
+                    TimeSpan expiresIn = new TimeSpan(0, AppSetting.RegisterMinutes, 0);
+
+                    var keyValue = CacheContext.Add(current.Email, code, expiresIn);
+
+                    MailService.SendRegisterEmailDefault(current.Email, current.UserName, code, DateTime.Now.ToString());
+
+                    return WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收");
+                }
+                return responseContent.OK(null, "邮件已发送，请注意查收");
+            }
+            catch (Exception ex)
+            {
+                msg = ex.Message + ex.StackTrace;
+                return WebResponseContent.Instance.OK(null, "未找到邮件帐号");
+            }
+            finally
+            {
+                Logger.Info(LoggerType.Email, "邮件发送失败" + email, msg);
+            }
+
+        }
+
+
+        // <summary>
+        // 注册用户，根据实际情况自行处理
+        /// </summary>
+        // <param name = "saveModel" ></ param >
+        // < returns ></ returns >
+        public async Task<WebResponseContent> Register(SaveModel saveModel)
+        {
+            WebResponseContent responseData = new WebResponseContent();
+            base.AddOnExecute = (SaveModel userModel) =>
+            {
+
+                if (saveModel == null || saveModel.Extra == null)
+                    return responseData.Error("请提交验证码参数");
+
+                VerificationCodeExtra tableExtra = saveModel.Extra.ToString().DeserializeObject<VerificationCodeExtra>();
+                string Email = userModel?.MainData?["Email"].ToString();
+                var keyValue = CacheContext.Get(Email);
+                if (tableExtra.VerificationCode != keyValue)
+                    return responseData.Error("验证码已经失效");
+
+                //标识缓存已更新
+
+                //if (roleId > 0)
+                //{
+                //    string roleName = GetChildrenName(roleId);
+                //    if ((!UserContext.Current.IsSuperAdmin && roleId == 1) || string.IsNullOrEmpty(roleName))
+                //        return responseData.Error("不能选择此角色");
+                //    //选择新建的角色ID，手动添加角色ID的名称
+                //    userModel.MainData["RoleName"] = roleName;
+                //}
+                int roleId = userModel?.MainData?["Role_Id"].GetInt() ?? 0;
+                // userModel.MainData["RoleName"]
+                userModel.MainData["RoleName"] = "普通人员";
+                return responseData.OK();
+            };
+
+            ///生成6位数随机密码
+            string pwd = 6.GenerateRandomNumber();
+            //在AddOnExecuting之前已经对提交的数据做过验证是否为空
+            base.AddOnExecuting = (Sys_User user, object obj) =>
+            {
+                user.UserName = user.UserName.Trim();
+                //var password = userModel?.MainData?["Role_Id"];
+
+                if (repository.Exists(x => x.UserName == user.UserName))
+                    return responseData.Error("用户名已经被注册");
+                pwd = user.UserPwd;
+                user.UserPwd = user.UserPwd?.EncryptDES(AppSetting.Secret.User) ?? pwd.EncryptDES(AppSetting.Secret.User);
+                //设置默认头像
+                return responseData.OK();
+            };
+
+            base.AddOnExecuted = (Sys_User user, object list) =>
+            {
+                return responseData.OK($"用户新建成功.帐号{user.UserName}密码{pwd}");
+            };
+            return base.Add(saveModel); ;
         }
 
 
@@ -288,6 +486,7 @@ namespace VOL.System.Services
             //在AddOnExecuting之前已经对提交的数据做过验证是否为空
             base.AddOnExecuting = (Sys_User user, object obj) =>
             {
+
                 user.UserName = user.UserName.Trim();
                 if (repository.Exists(x => x.UserName == user.UserName))
                     return responseData.Error("用户名已经被注册");
@@ -364,13 +563,13 @@ namespace VOL.System.Services
             base.UpdateOnExecute = (SaveModel saveInfo) =>
             {
                 int roleId = saveModel.MainData["Role_Id"].GetInt();
-                string roleName =  GetChildrenName(roleId);
+                string roleName = GetChildrenName(roleId);
                 saveInfo.MainData.TryAdd("RoleName", roleName);
                 if (UserContext.IsRoleIdSuperAdmin(userInfo.Role_Id))
                 {
                     if (userInfo.Role_Id == roleId)
                     {
-                        saveInfo.MainData["RoleName"]=userInfo.RoleName;
+                        saveInfo.MainData["RoleName"] = userInfo.RoleName;
                     }
                     return responseContent.OK();
                 }
@@ -433,9 +632,16 @@ namespace VOL.System.Services
             return base.Export(pageData);
         }
 
+    }
 
-
+    public class VerificationCodeExtra
+    {
+        /// <summary>
+        /// 验证码
+        /// </summary>
+        public string VerificationCode { get; set; }
 
     }
+
 }
 

@@ -19,4 +19,25 @@ namespace VOL.Entity.DomainModels
         [Required(ErrorMessage = "验证码不能为空")]
         public string VerificationCode { get; set; }
     }
+
+    public class ModifyEmailPwd
+    {
+
+        [Display(Name = "新密码")]
+        [MaxLength(50)]
+        [Required(ErrorMessage = "密码不能为空")]
+        public string newpassword { get; set; }
+        [MaxLength(50)]
+        [Display(Name = "确认密码")]
+        [Required(ErrorMessage = "密码不能为空")]
+        public string password { get; set; }
+        [MaxLength(6)]
+        [Display(Name = "帐号")]
+        [Required(ErrorMessage = "帐号不能为空")]
+        public int u { get; set; }
+        [MaxLength(6)]
+        [Display(Name = "验证码")]
+        [Required(ErrorMessage = "验证码不能为空")]
+        public string v { get; set; }
+    }
 }

@@ -14,8 +14,6 @@ namespace VOL.Core.CacheManager
         /// <returns></returns>
         bool Exists(string key);
 
-
-
         /// <summary>
         /// List写入head
         /// </summary>

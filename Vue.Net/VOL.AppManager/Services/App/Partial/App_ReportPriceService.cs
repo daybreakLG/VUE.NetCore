@@ -210,6 +210,8 @@ namespace VOL.AppManager.Services
         /// </summary>
         public List<Table2> Table2List { get; set; }
     }
+
+
     /// <summary>
     /// 从表1
     /// </summary>

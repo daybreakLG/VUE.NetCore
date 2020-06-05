@@ -3,17 +3,17 @@
     <!-- <div class="log-bg"></div> -->
     <div class="login-contianer">
       <div class="login-project">
-        <span class="project-name large">vol.vue</span>
-        <span class="desc">前端、后台可扩展的快速开发框架</span>
+        <span class="project-name large">电子合同系统</span>
+        <span class="desc"></span>
       </div>
       <div class="login-form">
         <Menu mode="horizontal" style="margin-bottom: 30px;" active-name="1">
           <MenuItem name="1">
             <Icon type="md-contacts" />帐号登陆
           </MenuItem>
-          <MenuItem name="2">
+          <!-- <MenuItem name="2">
             <Icon type="ios-mail" />短信登陆
-          </MenuItem>
+          </MenuItem> -->
         </Menu>
         <div class="form-user">
           <div class="item">
@@ -47,20 +47,20 @@
           <Button size="large" type="info" @click="login" long>登陆</Button>
         </div>
         <div style="padding-top: 10px;text-align: right;">登陆帐号admin666,密码123456(本地帐号admin,密码123456)</div>
-        <div class="action">
+        <!-- <div class="action">
           <a @click="()=>{}">注册</a>
           <a @click="()=>{}">忘记密码</a>
-        </div>
+        </div> -->
       </div>
     </div>
-    <div class="login-footer">
+    <!-- <div class="login-footer">
       <a @click="toGitHub">
         <Icon type="logo-github" />GitHub
       </a>
       <a @click="()=>{this.$Message.info('还没写好')}">博客园介绍</a>
       <a>QQ群：还没想好</a>
       <a href="http://www.beian.miit.gov.cn/" target="_blank">京ICP备19056538号-1</a>
-    </div>
+    </div> -->
   </div>
 </template>
 <script>
@@ -71,9 +71,9 @@ export default {
     };
   },
   methods: {
-    toGitHub() {
-      window.open("https://github.com/cq-panda/Vue.NetCore");
-    },
+    // toGitHub() {
+    //   window.open("https://github.com/cq-panda/Vue.NetCore");
+    // },
     login() {
       if (this.userInfo.userName == "" || this.userInfo.userName.trim() == "")
         return this.$Message.error("请输入用户名");

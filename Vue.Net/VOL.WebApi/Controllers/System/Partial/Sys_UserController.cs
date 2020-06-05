@@ -1,16 +1,21 @@
 ﻿
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using System.Net;
 using System.Net.Mail;
 using System.Text;
 using System.Threading.Tasks;
+using VOL.Core.Configuration;
 using VOL.Core.Controllers.Basic;
 using VOL.Core.DBManager;
 using VOL.Core.EFDbContext;
 using VOL.Core.Enums;
+using VOL.Core.Extensions;
 using VOL.Core.Filters;
 using VOL.Core.Infrastructure;
 using VOL.Core.ObjectActionValidator;
@@ -52,40 +57,63 @@ namespace VOL.System.Controllers
             return Json(await Service.GetCurrentUserInfo());
         }
 
-
-        //[ApiActionPermission(ActionPermissionOptions.Search)]
+        /// <summary>
+        /// 忘记密码,发送邮件找回密码
+        /// </summary>
+        /// <param name="email"></param>
+        /// <returns></returns>
         [HttpPost, Route("sendMail"), AllowAnonymous]
-        public new async Task<ActionResult> SendEmail([FromBody]PageDataOptions loadData)
-        { 
-            var d = base.GetPageData(loadData);
-
-            //string pageData = await Task.FromResult(InvokeService("GetPageData", new object[] { loadData }).Serialize());
-            //d = Content(pageData);
-
-            return await base.GetPageData(loadData);
+        public async Task<IActionResult> SendEmail(string email)
+        {
+            //var current = Service.GetUserInfoByAsync(email);
+            //if (current != null)
+            //{
+            //    MailService.SendEmailDefault(current.Email, current.UserName, (current.UserPwd ?? "").DecryptDES(AppSetting.Secret.User), DateTime.Now.ToString());
+            //    return Json(WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收"));
+            //}
+            //return Json(WebResponseContent.Instance.OK(null, "未找到邮件帐号")); 
+            return Json(await Service.SendEmailDefault(email));
         }
 
-        ///// <summary>
-        ///// 忘记密码,发送邮件找回密码
-        ///// </summary>
-        ///// <param name="email"></param>
-        ///// <returns></returns>
-        //[HttpPost, Route("sendMail"), AllowAnonymous]
-        //public async Task<IActionResult> SendEmail([FromBody]PageDataOptions loadData)
-        //{
-        //    //order: "desc"
-        //    //page: 1
-        //    //rows: 30
-        //    //sort: "User_Id"
-        //    //"
-        //    //PageDataOptions pageDataOptions = {
-        //    //}
-        //    //email.Wheres
-        //    //var current = Service.GetDetailPage(pageDataOptions);
-        //    var d = base.GetPageData(loadData);
 
-        //     MailService.SendEmailDefault(current, "jerry", "s", DateTime.Now.ToString());
-        //    return Json(WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收"));
+        /// <summary>
+        /// 注册发送邮件验证码
+        /// </summary>
+        /// <param name="email"></param>
+        /// <returns></returns>
+        [HttpPost, Route("SendEmailVerificationCode"), AllowAnonymous]
+        public async Task<IActionResult> SendEmailVerificationCode(string email)
+        {
+            return Json(await Service.SendRegisterEmailCodeDefault(email));
+        }
+
+
+        [HttpPost, Route("register"), AllowAnonymous]
+        public async Task<IActionResult> Register([FromBody]SaveModel saveModel)
+        {
+            return Json(await Service.Register(saveModel));
+        }
+
+        [HttpPost, Route("registerUpload"), AllowAnonymous]
+        public async Task<IActionResult> RegisterUpload(IEnumerable<IFormFile> fileInput)
+        {
+            return Json(await base.Upload(fileInput.ToList()));
+        }
+     
+        /// <summary>
+        /// 忘记密码,发送邮件找回密码
+        /// </summary>
+        // <param name = "email" ></ param >
+        /// < returns ></ returns >
+        [HttpPost, Route("ModifRest"), AllowAnonymous]
+        [ObjectModelValidatorFilter(ValidatorModel.Login)]
+        public async Task<IActionResult> Rest([FromBody]ModifyEmailPwd modify)
+        {
+            return Json(await Service.ModifyEmailPwd(modify.newpassword, modify.password, modify.u, modify.v));
+        }
+        //public async Task<IActionResult> Rest(string newpassword, string passWord, int u, string v)
+        //{
+        //    return Json(await Service.ModifyEmailPwd(newpassword, passWord, u, v));
         //}
 
     }

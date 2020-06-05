@@ -68,7 +68,15 @@ const router = new Router({
       meta: {
         anonymous: true
       }
-    }
+    },
+    {
+      path: '/Rest',
+      name: 'Rest',
+      component: () => import('@/views/Rest.vue'),
+      meta: {
+        anonymous: true
+      }
+    }, 
 
   ]
 })

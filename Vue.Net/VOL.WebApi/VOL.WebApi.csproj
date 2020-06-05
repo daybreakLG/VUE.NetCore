@@ -10,9 +10,13 @@
 
   <ItemGroup>
     <Compile Remove="Controllers\Order\**" />
+    <Compile Remove="Download\**" />
     <Content Remove="Controllers\Order\**" />
+    <Content Remove="Download\**" />
     <EmbeddedResource Remove="Controllers\Order\**" />
+    <EmbeddedResource Remove="Download\**" />
     <None Remove="Controllers\Order\**" />
+    <None Remove="Download\**" />
   </ItemGroup>
 
   <ItemGroup>

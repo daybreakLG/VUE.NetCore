@@ -9,9 +9,28 @@ namespace VOL.System.IServices
     {
 
         Task<WebResponseContent> Login(LoginInfo loginInfo, bool verificationCode = true);
+
         Task<WebResponseContent> ReplaceToken();
+
         Task<WebResponseContent> ModifyPwd(string oldPwd, string newPwd);
+
+        Task<WebResponseContent> ModifyEmailPwd(string newPwd, string verifyPwd, int userId, string v = "");
+
         Task<WebResponseContent> GetCurrentUserInfo();
+
+        Task<WebResponseContent> Register(SaveModel saveModel);
+
+       // Sys_User GetUserInfoByAsync(string email);
+
+        Task<WebResponseContent> SendEmailDefault(string email = "");
+
+        Task<WebResponseContent> SendRegisterEmailCodeDefault(string email = "");
+
+      
+       // bool SendEmailDefault(string ToEmail, string f_username, string f_pass, string f_times);
+
+       // bool SendEmailDefault(string ToEmail, string f_username, string f_pass, string f_times);
+
     }
 }
 

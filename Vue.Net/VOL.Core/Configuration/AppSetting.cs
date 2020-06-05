@@ -50,6 +50,11 @@ namespace VOL.Core.Configuration
         /// </summary>
         public static int ExpMinutes { get; private set; } = 120;
 
+        /// <summary>
+        /// 注册验证码
+        /// </summary>
+        public static int RegisterMinutes { get; private set; } = 5;
+        
         public static string CurrentPath { get; private set; } = null;
         public static string DownLoadPath { get { return CurrentPath + "\\Download\\"; } }
         public static void Init(IServiceCollection services, IConfiguration configuration)

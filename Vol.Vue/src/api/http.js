@@ -10,10 +10,10 @@ axios.defaults.headers.post['Content-Type'] = 'application/x-www-form-urlencoded
 
 //'application/json;charset=utf-8';//
 if (process.env.NODE_ENV == 'development') {
-  axios.defaults.baseURL = 'http://192.168.1.2:9991/';
+  axios.defaults.baseURL = 'http://127.0.0.1:9991/';
 }
 else if (process.env.NODE_ENV == 'debug') {
-  axios.defaults.baseURL = 'http://192.168.1.2:9991/';
+  axios.defaults.baseURL = 'http://127.0.0.1:9991/';
 }
 else if (process.env.NODE_ENV == 'production') {
   axios.defaults.baseURL = 'http://132.232.2.109:9991/';
