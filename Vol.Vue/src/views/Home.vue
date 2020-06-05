@@ -4,7 +4,7 @@
       <div style>
         <h1 class="ivu-row" style="padding:15px;background: white;text-align: center;">欢迎光临电子合同系统</h1>
         
-        <!-- <div data-v-542f4644 class="ivu-row" style="padding:15px;background: white;">
+        <div data-v-542f4644 class="ivu-row" style="padding:15px;background: white;">
           <div
             v-for="item in topColor"
             :key="item.name"
@@ -21,10 +21,10 @@
               </div>
             </div>
           </div>
-        </div> -->
+        </div>
 
 
-        <!-- <div style="background:#fff;">
+        <div style="background:#fff;">
           <div class="h5-desc">
             <Divider>移动H5页面(此处是H5页面,可点击--功能未实现)</Divider>
           </div>
@@ -60,7 +60,7 @@
             </div>
           </div>
         </div>
-         -->
+        
       </div>
     </el-scrollbar>
   </div>
@@ -72,7 +72,11 @@ import Question from "@/../src/components/Community/question.vue";
 var echarts = require("echarts");
 
 export default {
-  components: { Community: Community, Cow: Cow, Question: Question },
+  components: { 
+    Community: Community,
+    Cow: Cow, 
+    Question: Question
+  },
   data() {
     return {
       n: 90,

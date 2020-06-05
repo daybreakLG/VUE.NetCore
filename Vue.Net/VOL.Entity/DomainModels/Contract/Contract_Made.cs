@@ -1,0 +1,75 @@
+/*
+ *代码由框架生成,任何更改都可能导致被代码生成器覆盖
+ *如果数据库字段发生变化，请在代码生器重新生成此Model
+ */
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using VOL.Entity.SystemModels;
+
+namespace VOL.Entity.DomainModels
+{
+    [Entity(TableCnName = "签订合同管理",TableName = "Contract_Made",DetailTable =  new Type[] { typeof(Contract_SignedDetails)},DetailTableCnName = "合同明细")]
+    public class Contract_Made:BaseEntity
+    {
+        /// <summary>
+       ///签订合同编号
+       /// </summary>
+       [Display(Name ="签订合同编号")]
+       [MaxLength(20)]
+       [Column(TypeName="nvarchar(20)")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public string MadeNo { get; set; }
+
+       /// <summary>
+       ///合同名称
+       /// </summary>
+       [Display(Name ="合同名称")]
+       [MaxLength(100)]
+       [Column(TypeName="nvarchar(100)")]
+       [Editable(true)]
+       public string Name { get; set; }
+
+       /// <summary>
+       ///合同类别
+       /// </summary>
+       [Display(Name ="合同类别")]
+       [Column(TypeName="int")]
+       [Editable(true)]
+       public int? Type { get; set; }
+
+       /// <summary>
+       ///是否有效
+       /// </summary>
+       [Display(Name ="是否有效")]
+       [Column(TypeName="sbyte")]
+       [Editable(true)]
+       public sbyte? Enable { get; set; }
+
+       /// <summary>
+       ///合同内容
+       /// </summary>
+       [Display(Name ="合同内容")]
+       [Column(TypeName="nvarchar(max)")]
+       public string Content { get; set; }
+
+       /// <summary>
+       ///
+       /// </summary>
+       [Key]
+       [Display(Name ="Contract_Id")]
+       [Column(TypeName="int")]
+       [Required(AllowEmptyStrings=false)]
+       public int Contract_Id { get; set; }
+
+       [Display(Name ="合同明细")]
+       [ForeignKey("Contract_Id")]
+       public List<Contract_SignedDetails> Contract_SignedDetails { get; set; }
+
+    }
+}

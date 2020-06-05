@@ -301,7 +301,7 @@ namespace VOL.Core.BaseProvider
                     {
                         files[i].CopyTo(stream);
                     }
-                    filePath += fileName;
+                    //filePath += fileName;
                 }
             }
             catch (Exception ex)
