@@ -10,7 +10,8 @@ using VOL.System.IServices;
 
 namespace VOL.System.Controllers
 {
-    [Route("api/Sys_User")]
+    //[Route("api/Sys_User")]
+    [Route("api/user")]
     [PermissionTable(Name = "Sys_User")]
     public partial class Sys_UserController : ApiBaseController<ISys_UserService>
     {

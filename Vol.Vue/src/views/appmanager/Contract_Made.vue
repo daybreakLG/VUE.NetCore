@@ -67,7 +67,7 @@
                        {field:'Enable',title:'是否有效',type:'sbyte',bind:{ key:'enable',data:[]},width:120,edit:{type:'switch'},align:'left'},
                        {field:'SignatureStatus',title:'签订状态',type:'int',bind:{ key:'signed',data:[]},width:120,align:'left'},
                        {field:'Made_Id',title:'Made_Id',type:'int',width:120,hidden:true,readonly:true,require:true,align:'left'},
-                       {field:'Contract_Id',title:'Contract_Id',type:'int',width:120,require:true,align:'left'}],
+                       {field:'Contract_Id',title:'Contract_Id',type:'int',width:120,hidden:true,require:true,align:'left'}],
                     sortName: "CreateDate",
                     key:"Made_Id"
                 }

@@ -7,6 +7,7 @@ using VOL.System.IServices;
 
 namespace VOL.System.Controllers
 {
+    //[Route("api/Sys_Dictionary")]
     [Route("api/Sys_Dictionary")]
     public partial class Sys_DictionaryController : ApiBaseController<ISys_DictionaryService>
     {

@@ -17,7 +17,7 @@ using VOL.System.Services;
 
 namespace VOL.System.Controllers
 {
-    [Route("api/role")]
+    //[Route("api/role")]
     public partial class Sys_RoleController
     {
         [HttpPost, Route("getCurrentTreePermission")]

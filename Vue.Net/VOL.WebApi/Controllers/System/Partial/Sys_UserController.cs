@@ -26,7 +26,7 @@ using VOL.System.IServices;
 
 namespace VOL.System.Controllers
 {
-    [Route("api/User")]
+   // [Route("api/User")]
     public partial class Sys_UserController
     {
         [HttpPost, HttpGet, Route("login"), AllowAnonymous]

@@ -20,11 +20,15 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Controllers\AppManager\App_ContractController.cs" />
+    <Compile Remove="Controllers\AppManager\App_Contract_MadeController.cs" />
     <Compile Remove="Controllers\AppManager\App_ExpertController.cs" />
     <Compile Remove="Controllers\AppManager\App_NewsController.cs" />
     <Compile Remove="Controllers\AppManager\App_ReportPriceController.cs" />
     <Compile Remove="Controllers\AppManager\App_TransactionAvgPriceController.cs" />
     <Compile Remove="Controllers\AppManager\App_TransactionController.cs" />
+    <Compile Remove="Controllers\AppManager\Partial\App_ContractController.cs" />
+    <Compile Remove="Controllers\AppManager\Partial\App_Contract_MadeController.cs" />
     <Compile Remove="Controllers\AppManager\Partial\App_ExpertController.cs" />
     <Compile Remove="Controllers\AppManager\Partial\App_NewsController.cs" />
     <Compile Remove="Controllers\AppManager\Partial\App_ReportPriceController.cs" />
@@ -49,6 +53,12 @@
     <ProjectReference Include="..\VOL.Entity\VOL.Entity.csproj" />
     <ProjectReference Include="..\VOL.Order\VOL.Order.csproj" />
     <ProjectReference Include="..\VOL.System\VOL.System.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Dockerfile">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
   <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="" properties_4launchsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>

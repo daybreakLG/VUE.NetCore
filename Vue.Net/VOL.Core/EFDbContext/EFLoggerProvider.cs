@@ -26,7 +26,11 @@ namespace VOL.Core.EFDbContext
                     && logLevel == LogLevel.Information)
             {
                 var logContent = formatter(state, exception);
+                Console.WriteLine("*******************start*************");
+                Console.WriteLine("");
                 Console.WriteLine(logContent);
+                Console.WriteLine("");
+                Console.WriteLine("*******************end*************");
             }
         }
         public IDisposable BeginScope<TState>(TState state) => null;
