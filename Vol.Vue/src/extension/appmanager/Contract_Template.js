@@ -50,7 +50,8 @@ let extension = {
             //设置保存成功后，不关闭弹出框
             this.boxOptions.saveClose = false;
             //设置查询表格只能单选
-            this.single = true;
+            //this.single = true;
+
             //手动设置弹出框高与宽度
             this.boxOptions.height = document.documentElement.clientHeight * 0.8
             this.boxOptions.width = document.documentElement.clientWidth * 0.8;

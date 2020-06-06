@@ -74,9 +74,9 @@ namespace DairyStar.Builder.Services
         /// 获取生成配置的树开菜单
         /// </summary>
         /// <returns></returns>
-        public async Task<(string, string)> GetTableTree()
+        public async Task<(string, string)> GetTableTree(int Enable = 1)
         {
-            var treeData = await repository.FindAsIQueryable(x => x.Enable==1)
+            var treeData = await repository.FindAsIQueryable(x => x.Enable == Enable)
                 .Select(c => new
                 {
                     id = c.Table_Id,
@@ -95,8 +95,6 @@ namespace DairyStar.Builder.Services
             });
             string startsWith = WebProject.Substring(0, WebProject.IndexOf('.'));
             return (treeList.Count() == 0 ? "[]" : treeList.Serialize() ?? "", ProjectPath.GetProjectFileName(startsWith));
-            ;
-
         }
 
         /// <summary>

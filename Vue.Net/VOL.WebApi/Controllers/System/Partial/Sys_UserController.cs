@@ -65,13 +65,6 @@ namespace VOL.System.Controllers
         [HttpPost, Route("sendMail"), AllowAnonymous]
         public async Task<IActionResult> SendEmail(string email)
         {
-            //var current = Service.GetUserInfoByAsync(email);
-            //if (current != null)
-            //{
-            //    MailService.SendEmailDefault(current.Email, current.UserName, (current.UserPwd ?? "").DecryptDES(AppSetting.Secret.User), DateTime.Now.ToString());
-            //    return Json(WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收"));
-            //}
-            //return Json(WebResponseContent.Instance.OK(null, "未找到邮件帐号")); 
             return Json(await Service.SendEmailDefault(email));
         }
 
@@ -87,13 +80,22 @@ namespace VOL.System.Controllers
             return Json(await Service.SendRegisterEmailCodeDefault(email));
         }
 
-
+        /// <summary>
+        /// 用户注册
+        /// </summary>
+        /// <param name="saveModel"></param>
+        /// <returns></returns>
         [HttpPost, Route("register"), AllowAnonymous]
         public async Task<IActionResult> Register([FromBody]SaveModel saveModel)
         {
             return Json(await Service.Register(saveModel));
         }
 
+        /// <summary>
+        /// 用户注册上传文件
+        /// </summary>
+        /// <param name="fileInput"></param>
+        /// <returns></returns>
         [HttpPost, Route("registerUpload"), AllowAnonymous]
         public async Task<IActionResult> RegisterUpload(IEnumerable<IFormFile> fileInput)
         {

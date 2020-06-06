@@ -202,6 +202,7 @@
         <vol-table
           ref="table"
           :single="single"
+          :selected="selected"
           @loadBefore="loadTableBefore"
           @loadAfter="loadTableAfter"
           @rowChange="rowOnChange"

@@ -8,7 +8,12 @@ namespace DairyStar.Builder.IServices
 {
     public partial interface ISys_TableInfoService
     {
-        Task<(string, string)> GetTableTree();
+        /// <summary>
+        /// 查询构建默认查询启用状态数据
+        /// </summary>
+        /// <param name="Enable"></param>
+        /// <returns></returns>
+        Task<(string, string)> GetTableTree(int Enable = 1);
 
         string CreateEntityModel(Sys_TableInfo tableInfo);
 
@@ -21,7 +26,9 @@ namespace DairyStar.Builder.IServices
         string CreateVuePage(Sys_TableInfo sysTableInfo, string vuePath);
 
         object LoadTable(int parentId, string tableName, string columnCNName, string nameSpace, string foldername, int table_Id, bool isTreeLoad);
+
         Task<WebResponseContent> SyncTable(string tableName);
+
         Task<WebResponseContent> DelTree(int table_Id);
     }
 }

@@ -7,6 +7,7 @@
         :show-summary="summary"
         :summary-method="(columns,row)=>{return this.summaryData;}"
         @selection-change="selectionChange"
+        @select="select"
         @row-click="rowClick"
         @cell-mouse-leave="rowEndEdit"
         ref="table"
@@ -240,6 +241,10 @@ export default {
     },
     single: {
       type: Boolean, //是否单选
+      default: false
+    },
+    selected: {
+      type: Boolean, //多选取最后选中的数据
       default: false
     },
     doubleEdit: {
@@ -859,6 +864,20 @@ export default {
       this.paginations.rows = 30;
       this.paginations.page = 1;
     },
+    select(selection, row) {
+      //多选想查数据
+      //取最后获取行查询想数据
+      if(this.selected==true){
+            this.$emit("rowChange", row);  
+      }
+      // this.rowChange(row)
+      // 清除 所有勾选项 
+      //this.$refs.multipleTable.clearSelection()
+      // 当表格数据都没有被勾选的时候 就返回
+      // 主要用于将当前勾选的表格状态清除
+      //if(selection.length == 0) return 
+      //this.$refs.multipleTable.toggleRowSelection(row, true);
+    },
     selectionChange(selection) {
       // console.log(selection);
       //选择行事件,只有单选才触发
@@ -868,7 +887,6 @@ export default {
       if (this.single && selection.length > 1) {
         this.$refs.table.toggleRowSelection(selection[0]);
       }
-      // this.rowChange(selection[0]);
     },
     getColor(row, column) {
       let val = row[column.field];
