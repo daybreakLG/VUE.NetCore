@@ -57,6 +57,7 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="合同内容")]
        [Column(TypeName="nvarchar(max)")]
+       [Editable(true)]
        public string Content { get; set; }
 
        /// <summary>

@@ -5,33 +5,25 @@
     </div>
     <div class="m-tabs">
       <Tabs>
-        <TabPane label="配置要求" icon="md-apps">
-          <div style="margin-bottom:10px;text-align: right;">
+        <TabPane label="合同明细" icon="md-apps">
+          <!-- <div style="margin-bottom:10px;text-align: right;">
             <Button type="info" ghost @click="clear">清空表</Button>
             <Button type="info" ghost @click="del">删除行</Button>
             <Button type="info" ghost @click="add">添加行</Button>
             <Button type="info" ghost @click="getRows">获取选中的行</Button>
-          </div>
+          </div> -->
           <vol-table
             ref="table"
             :linkView="_linkView"
             :columns="columns"
             :height="400"
             :index="true"
-            url="/api/App_Appointment/getPageData"
+            url="/api/Contract_SignedDetails/getPageData"
             @loadBefore="loadBefore"
             :defaultLoadPage="false"
             :pagination-hide="false"
           ></vol-table>
         </TabPane>
-        <TabPane label="订单明细" icon="md-apps">
-          <VolForm ref="myform" :loadKey="loadKey" :formFileds="formFileds" :formRules="formRules"></VolForm>
-          <div class="m-btn">
-            <Button type="info" @click="()=>{}">保存</Button>
-          </div>
-        </TabPane>
-        <TabPane label="回款计划" icon="md-apps">2</TabPane>
-        <TabPane label="回款情况" icon="md-apps">2</TabPane>
       </Tabs>
     </div>
     <br />
@@ -110,25 +102,24 @@ export default {
           }
         ]
       ],
-      columns: [
-        {
-          field: "Name",
-          title: "姓名",
-          type: "string",
-          width: 100,
-          sortable: true
-        },
-        { field: "Describe", title: "描述", type: "string", width: 180 },
-        { field: "PhoneNo", title: "电话", type: "string", width: 130 },
-        {
-          field: "CreateID",
-          title: "CreateID",
-          type: "int",
-          width: 80,
-          hidden: true
-        },
-        { field: "Creator", title: "创建人", type: "string", width: 130 }
-      ]
+       searchFormOptions: [[{"dataKey":"signedtype","title":"签订方","field":"Signedbyd","type":"select"},{"title":"签署人","field":"Creator","type":"text"},{"title":"联系人","field":"LiaisonMain","type":"text"}]],
+       columns: [{field:'Signedbyd',title:'签订方',type:'int',bind:{ key:'signedtype',data:[]},width:120,align:'left',sortable:true},
+                       {field:'Payment',title:'付款方',type:'int',bind:{ key:'enable',data:[]},width:120,align:'left'},
+                       {field:'Creator',title:'签署人',type:'string',width:120,align:'left'},
+                       {field:'CreateDate',title:'签署时间',type:'datetime',width:120,align:'left',sortable:true},
+                       {field:'CreateID',title:'甲方ID',type:'int',width:120,hidden:true,align:'left'},
+                       {field:'LiaisonMain',title:'联系人',type:'string',width:120,align:'left'},
+                       {field:'Mobile',title:'联系电话',type:'string',width:120,align:'left'},
+                       {field:'Address',title:'地址',type:'string',width:120,align:'left'},
+                       {field:'BankAccount',title:'账户',type:'bigint',width:120,align:'left'},
+                       {field:'OpeningBank',title:'开户行',type:'string',width:120,align:'left'},
+                       {field:'SignatureUrl',title:'签名图片',type:'img',width:120,align:'left'},
+                       {field:'PayerId',title:'付款人ID',type:'int',width:120,align:'left'},
+                       {field:'Payer',title:'付款人',type:'string',width:120,align:'left'},
+                       {field:'Enable',title:'是否有效',type:'sbyte',bind:{ key:'enable',data:[]},width:120,align:'left'},
+                       {field:'SignatureStatus',title:'签订状态',type:'int',bind:{ key:'signed',data:[]},width:120,align:'left'},
+                       {field:'Made_Id',title:'Made_Id',type:'int',width:120,hidden:true,readonly:true,require:true,align:'left'},
+                       {field:'Contract_Id',title:'Contract_Id',type:'int',width:120,hidden:true,require:true,align:'left'}]
     };
   },
   methods: {
@@ -147,7 +138,7 @@ export default {
       //单选时触发查询前方法
       //查询前设置查询条件及分页信息
       //根据当前字段查询
-      param.wheres = [{ name: "Name", value: this.row.Name }];
+      param.wheres = [{ name: "Contract_Id", value: this.row.Contract_Id }];
       callBack(true);
     },
     _linkView(row, column) {

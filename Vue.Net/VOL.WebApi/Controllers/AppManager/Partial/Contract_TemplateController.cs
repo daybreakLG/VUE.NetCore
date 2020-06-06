@@ -7,11 +7,25 @@ using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using VOL.Core.Enums;
+using VOL.Core.Filters;
 using VOL.Entity.DomainModels;
 
 namespace VOL.AppManager.Controllers
 {
     public partial class Contract_TemplateController
     {
+
+        /// <summary>
+        /// 生成静态页面
+        /// </summary>
+        /// <param name="news"></param>
+        /// <returns></returns>
+        [HttpPost, Route("createPage")]
+        [ApiActionPermission("Contract_Template", ActionPermissionOptions.Add)]
+        public async Task<IActionResult> CreatePage([FromBody]Contract_Template news)
+        {
+            return Json(await Service.CreatePage(news));
+        }
     }
 }
