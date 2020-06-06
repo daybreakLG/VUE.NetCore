@@ -79,7 +79,7 @@ let extension = {
         },
         validContent(formData) {
             if (!this.currentRow.Content) {
-                this.$Message.error("请编辑内容");
+                this.$Message.error("请编辑要发布的内容");
                 return false;
             }
             formData.mainData.Content = this.currentRow.Content;

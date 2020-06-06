@@ -71,9 +71,6 @@ export default {
     };
   },
   methods: {
-    // toGitHub() {
-    //   window.open("https://github.com/cq-panda/Vue.NetCore");
-    // },
     login() {
       if (this.userInfo.userName == "" || this.userInfo.userName.trim() == "")
         return this.$Message.error("请输入用户名");
@@ -83,7 +80,7 @@ export default {
 
       this.http
         .post(
-          "/api/user/login",
+          "/api/Sys_User/login",
           {
             userName: this.userInfo.userName,
             passWord: this.userInfo.passWord

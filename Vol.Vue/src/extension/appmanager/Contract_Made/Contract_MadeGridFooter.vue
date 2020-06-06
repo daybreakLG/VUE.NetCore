@@ -1,8 +1,8 @@
 <template>
   <div class="m-detail">
-    <div class="m-title">
-      <h2>订单详情</h2>
-    </div>
+    <!-- <div class="m-title">
+      <h2>合同详情</h2>
+    </div> -->
     <div class="m-tabs">
       <Tabs>
         <TabPane label="合同明细" icon="md-apps">
@@ -15,20 +15,18 @@
           <vol-table
             ref="table"
             :linkView="_linkView"
-            :columns="columns"
-            :height="400"
+            :columns="columns" 
+            :height="200"
             :index="true"
             url="/api/Contract_SignedDetails/getPageData"
             @loadBefore="loadBefore"
             :defaultLoadPage="false"
-            :pagination-hide="false"
+            :pagination-hide="true"
+            :loadKey="true"
           ></vol-table>
         </TabPane>
       </Tabs>
-    </div>
-    <br />
-    <br />
-    <br />
+    </div> 
   </div>
 </template>
 <script>
@@ -52,59 +50,9 @@ export default {
         City: "",
         AvgPrice: 8.88,
         Date: ""
-      },
-      formRules: [
-        [
-          {
-            dataKey: "age", //后台下拉框对应的数据字典编号
-            data: [], //loadKey设置为true,会根据dataKey从后台的下拉框数据源中自动加载数据
-            title: "月龄",
-            filter: true,
-            required: true, //设置为必选项
-            field: "AgeRange",
-            type: "select"
-          },
-          {
-            title: "品种",
-            dataKey: "pz",
-            //如果这里绑定了data数据，后台不会加载此数据源
-            data: [
-              { key: "1", value: "1" },
-              { key: "2", value: "2" }
-            ],
-            required: false,
-            field: "Variety",
-            type: "select"
-          },
-          {
-            dataKey: "city",
-            title: "城市",
-            required: true,
-            data: [],
-            field: "City",
-            type: "select"
-          }
-        ],
-        [
-          {
-            type: "decimal",
-            title: "成交均价",
-            required: true,
-            field: "AvgPrice"
-          },
-          {
-            title: "日期",
-            required: true,
-            field: "Date",
-            placeholder: "你可以设置colSize属性决定标签的长度，可选值12/8/6/4",
-            colSize: 8, //设置宽度为2/3
-            type: "date"
-          }
-        ]
-      ],
-       searchFormOptions: [[{"dataKey":"signedtype","title":"签订方","field":"Signedbyd","type":"select"},{"title":"签署人","field":"Creator","type":"text"},{"title":"联系人","field":"LiaisonMain","type":"text"}]],
-       columns: [{field:'Signedbyd',title:'签订方',type:'int',bind:{ key:'signedtype',data:[]},width:120,align:'left',sortable:true},
-                       {field:'Payment',title:'付款方',type:'int',bind:{ key:'enable',data:[]},width:120,align:'left'},
+      },  
+     columns: [{field:'Signedbyd',title:'签订方',type:'int',bind:{ key:'signedtype',data:[]},width:120,align:'left',sortable:true},
+                       {field:'Payment',title:'付款方',type:'sbyte',bind:{ key:'enable',data:[]},width:120,align:'left'},
                        {field:'Creator',title:'签署人',type:'string',width:120,align:'left'},
                        {field:'CreateDate',title:'签署时间',type:'datetime',width:120,align:'left',sortable:true},
                        {field:'CreateID',title:'甲方ID',type:'int',width:120,hidden:true,align:'left'},

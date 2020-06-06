@@ -196,7 +196,7 @@ function toLogin() {
 //当前token快要过期时，用现有的token换成一个新的token
 function getNewToken(callBack) {
   ajax({
-    url: "/api/User/replaceToken",
+    url: "/api/Sys_User/replaceToken",
     param: {},
     json: true,
     success: function (x) {

@@ -64,7 +64,7 @@ export default {
 
       this.http
         .post(
-          "/api/user/ModifRest",
+          "/api/Sys_User/ModifRest",
           {
             newpassword: this.userInfo.newpassword,
             password: this.userInfo.passWord,

@@ -52,7 +52,7 @@
                 detail: {
                     cnName:"合同明细",
                     columns: [{field:'Signedbyd',title:'签订方',type:'int',bind:{ key:'signedtype',data:[]},width:120,edit:{type:'select'},align:'left',sortable:true},
-                       {field:'Payment',title:'付款方',type:'int',bind:{ key:'enable',data:[]},width:120,edit:{type:'switch'},align:'left'},
+                       {field:'Payment',title:'付款方',type:'sbyte',bind:{ key:'enable',data:[]},width:120,edit:{type:'switch'},align:'left'},
                        {field:'Creator',title:'签署人',type:'string',width:120,edit:{type:'text'},align:'left'},
                        {field:'CreateDate',title:'签署时间',type:'datetime',width:120,align:'left',sortable:true},
                        {field:'CreateID',title:'甲方ID',type:'int',width:120,hidden:true,align:'left'},

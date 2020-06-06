@@ -24,7 +24,7 @@
         </div>
 
 
-        <div style="background:#fff;">
+        <!-- <div style="background:#fff;">
           <div class="h5-desc">
             <Divider>移动H5页面(此处是H5页面,可点击--功能未实现)</Divider>
           </div>
@@ -40,12 +40,11 @@
               <Question></Question>
             </div>
           </div>
-        </div>
-        <div class="charts">
+        </div> -->
+        <!-- <div class="charts">
           <div id="charts" style="height:360px;padding-bottom:0;" class="left"></div>
           <div class="right">
-            <div class="title">活跃用户榜</div>
-
+            <div class="title">活跃用户榜</div> 
             <div class="user-item">
               <div v-for="(item,index) in cell" :key="index" class="cell">
                 <div class="primary">
@@ -53,13 +52,12 @@
                   <Avatar :src="item.img" />
                   <span class="name">{{item.name}}</span>
                   <span class="desc">{{item.desc}}</span>
-                </div>
-
+                </div> 
                 <div>{{item.number}}</div>
               </div>
             </div>
           </div>
-        </div>
+        </div> -->
         
       </div>
     </el-scrollbar>
@@ -69,7 +67,7 @@
 import Community from "@/../src/components/Community/index.vue";
 import Cow from "@/../src/components/Community/cow.vue";
 import Question from "@/../src/components/Community/question.vue";
-var echarts = require("echarts");
+// var echarts = require("echarts");
 
 export default {
   components: { 
@@ -120,27 +118,7 @@ export default {
     };
   },
   mounted() {
-    var myChart = echarts.init(document.getElementById("charts"));
-    // 绘制图表
-    myChart.setOption({
-      color: ["#3398DB"],
-      title: {
-        left: "center",
-        text: "QQ交流群：还没想好..."
-      },
-      tooltip: {},
-      xAxis: {
-        data: ["商品", "数据", "订单", "消息", "标签", "异常", "审批", "取消"]
-      },
-      yAxis: {},
-      series: [
-        {
-          name: "数量",
-          type: "bar",
-          data: [5, 20, 36, 10, 10, 20, 15, 22]
-        }
-      ]
-    });
+    
   }
 };
 </script>

@@ -115,7 +115,7 @@ export default {
         return this.$message.error("两次密码不一致");
       }
       let url =
-        "/api/user/modifyPwd?oldPwd=" +
+        "/api/Sys_User/modifyPwd?oldPwd=" +
         this.modifyOptions.fileds.oldPwd +
         "&newPwd=" +
         this.modifyOptions.fileds.newPwd;
@@ -133,7 +133,7 @@ export default {
     }
   },
   created() {
-    this.http.post("/api/user/getCurrentUserInfo", {}, true).then(x => {
+    this.http.post("/api/Sys_User/getCurrentUserInfo", {}, true).then(x => {
       if (!x.status) {
         return this.$message(x.message);
       }

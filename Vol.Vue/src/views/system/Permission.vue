@@ -60,7 +60,7 @@ export default {
   methods: {
     load() {
       this.http
-        .post("/api/role/getCurrentTreePermission", {}, true)
+        .post("/api/Sys_Role/getCurrentTreePermission", {}, true)
         .then(result => {
           if (!result.status) return this.$message.error(result.message);
           this.data.splice(0);
@@ -85,7 +85,7 @@ export default {
         });
       });
       this.http
-        .post("/api/role/getUserTreePermission?roleId=" + item.id, {}, true)
+        .post("/api/Sys_Role/getUserTreePermission?roleId=" + item.id, {}, true)
         .then(result => {
           if (!result.status) return this.$message.error(result.message);
           result.data.forEach(item => {
@@ -124,7 +124,7 @@ export default {
       //  let roleId = this.roles[this.selectIndex].id;
       this.http
         .post(
-          "/api/role/SavePermission?roleId=" + this.selectIndex, //roleId,
+          "/api/Sys_Role/SavePermission?roleId=" + this.selectIndex, //roleId,
           userPermissions,
           true
         )

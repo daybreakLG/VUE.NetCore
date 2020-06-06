@@ -76,7 +76,7 @@ namespace DairyStar.Builder.Services
         /// <returns></returns>
         public async Task<(string, string)> GetTableTree()
         {
-            var treeData = await repository.FindAsIQueryable(x => 1 == 1)
+            var treeData = await repository.FindAsIQueryable(x => x.Enable==1)
                 .Select(c => new
                 {
                     id = c.Table_Id,

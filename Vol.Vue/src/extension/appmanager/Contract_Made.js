@@ -17,7 +17,7 @@ let extension = {
         onInit() {
             this.single = true;//设置只能单选
             //设置表的最大高度
-            this.tableMaxHeight = 300;
+            this.tableMaxHeight = 420;
           },
           rowChange(row) {//选中行事件
             console.log('选中行：' + JSON.stringify(row));

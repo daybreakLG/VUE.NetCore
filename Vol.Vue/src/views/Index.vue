@@ -111,9 +111,9 @@ export default {
       date: "",
       theme: "blue",
       links: [
-        { text: "框架文档", path: "/document", id: -2 },
-        { text: "GitHub", path: "#", id: -3 },
-        { text: "个人中心", path: "/UserInfo", id: -1 },
+        // { text: "框架文档", path: "/document", id: -2 },
+        // { text: "GitHub", path: "#", id: -3 },
+        // { text: "个人中心", path: "/UserInfo", id: -1 },
         { text: "安全退出", path: "/login", id: -4 }
       ],
       menuOptions: []

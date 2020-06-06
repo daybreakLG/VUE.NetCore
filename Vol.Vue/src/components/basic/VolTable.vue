@@ -926,7 +926,13 @@ export default {
         return this.getSelectFormatter(column, val);
       }
       let source = column.bind.data.filter(x => {
-        return x.key != "" && x.key == val;
+        if(x.key==0){ 
+            let d= x.key;
+        }
+        // if(x.key==val){ 
+        //   return x;
+        // }
+        return x.key != "" && x.key.toString() == val.toString();
       });
       if (source && source.length > 0) val = source[0].value;
       return val;

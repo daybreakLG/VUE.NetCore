@@ -50,7 +50,7 @@ export default {
   },
   methods: {
     load() {
-      this.http.post("/api/role/getUserChildRoles", {}, true).then(result => {
+      this.http.post("/api/Sys_Role/getUserChildRoles", {}, true).then(result => {
         if (!result.status) return this.$message.error(result.message);
         this.data.splice(0);
         this.data = result.data;

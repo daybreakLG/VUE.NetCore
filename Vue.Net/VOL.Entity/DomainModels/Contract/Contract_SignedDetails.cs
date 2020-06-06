@@ -28,9 +28,9 @@ namespace VOL.Entity.DomainModels
        ///付款方
        /// </summary>
        [Display(Name ="付款方")]
-       [Column(TypeName="int")]
+       [Column(TypeName="sbyte")]
        [Editable(true)]
-       public int? Payment { get; set; }
+       public sbyte? Payment { get; set; }
 
        /// <summary>
        ///签署人

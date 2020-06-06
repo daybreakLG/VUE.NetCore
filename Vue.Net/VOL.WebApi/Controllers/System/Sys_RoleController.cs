@@ -11,7 +11,7 @@ using VOL.System.IServices;
 
 namespace VOL.System.Controllers
 {
-    [Route("api/role")]
+    [Route("api/Sys_Role")]
     [PermissionTable(Name = "Sys_Role")]
     public partial class Sys_RoleController : ApiBaseController<ISys_RoleService>
     {
