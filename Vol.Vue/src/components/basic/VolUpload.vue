@@ -19,7 +19,7 @@
               </div>
               <div class="mask"></div>
             </div>
-            <img :src="getImgSrc(file)" :onerror="errorImg" />
+            <!-- <img :src="getImgSrc(file)" :onerror="errorImg" /> -->
           </div>
           <div
             v-show="!autoUpload||(autoUpload&&files.length<maxFile&&fileInfo.length<maxFile)"
@@ -34,6 +34,7 @@
             </div>
           </div>
         </div>
+        
         <Button v-else @click="handleClick" icon="ios-cloud-upload-outline">选择{{img?'图片':'文件'}}</Button>
 
         <Button

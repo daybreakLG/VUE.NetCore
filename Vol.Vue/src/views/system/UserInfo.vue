@@ -2,22 +2,32 @@
   <div class="user-info">
     <div class="left">
       <div>
-        <img class="header-img" :src="userInfo.img" :onerror="errorImg" />
+        <img class="header-img" :src="userInfo.HeadImageUrl" :onerror="errorImg" />
         <div class="text">
           <p class="name">
-            <span>{{userInfo.userName}}</span>
+            <span>{{userInfo.UserName}}</span>
           </p>
           <p class="date">
-            <span>注册日期：{{userInfo.createDate}}</span>
+            <span>注册日期：{{userInfo.CreateDate}}</span>
           </p>
           <p>
-            <Button
+            <!-- <Button
               style="padding: 3px 16px;"
               @click="modifyImg"
               type="info"
               size="small"
               ghost
-            >修改头像</Button>
+            >修改头像</Button>-->
+            <VolUpload
+              :fileList="false"
+              :img="true"
+              :maxFile="1"
+              :maxSize="3"
+              :url="url"
+              :upload-before="uploadBefore"
+              :upload-after="uploadAfter"
+              :on-change="onChange"
+            ></VolUpload>
           </p>
         </div>
       </div>
@@ -26,7 +36,7 @@
       </Divider>
       <Card class="binding-group" shadow>
         <CellGroup>
-          <Cell :title="'手机：'+(userInfo.phoneNo||'未绑定')">
+          <!-- <Cell :title="'手机：'+(userInfo.phoneNo||'未绑定')">
             <Button
               type="success"
               size="small"
@@ -34,8 +44,8 @@
               icon="md-phone-portrait"
               slot="extra"
             >修改手机</Button>
-          </Cell>
-          <Cell :title="'邮箱：'+(userInfo.email||'未绑定')">
+          </Cell>-->
+          <Cell :title="'邮箱：'+(userInfo.Email||'未绑定')">
             <Button
               type="info"
               size="small"
@@ -88,17 +98,54 @@
 </template>
 <script>
 import VolForm from "@/components/basic/VolForm.vue";
+import VolUpload from "@/components/basic/VolUpload.vue";
 export default {
   components: {
     VolForm: VolForm,
+    VolUpload: VolUpload,
     VolBox: () => import("@/components/basic/VolBox.vue")
   },
   methods: {
-    modifyImg() {
-      this.$message.info("修改头像");
+    uploadBefore(files) {
+      console.log("上传前的文件:" + this.getFileNames(files));
+      return true;
+    },
+    uploadAfter(result, files) {
+      console.log(
+        "上传结果" +
+          JSON.stringify(result) +
+          "上传前的文件:" +
+          this.getFileNames(files)
+      );
+      let img = result.data + this.getFileNames(files);
+      this.userInfo.img = this.base.getImgSrc(img, this.http.ipAddress);
+      return true;
+    },
+    onChange(files) {
+      console.log("选择的文件:" + +this.getFileNames(files));
+      return true;
+    },
+    getFileNames(files) {
+      let arr = [];
+      for (let index = 0; index < files.length; index++) {
+        const element = files[index];
+        arr.push(element.name);
+      }
+      return arr.join(",");
     },
     modifyEmail() {
-      this.$message.info("修改邮箱");
+      // this.$message.info("修改邮箱");
+      // if (!this.$refs.Email.validate()) return;
+      // let url =  "/api/Sys_User/modifyPwd?Email=" +
+      // this.modifyOptions.fileds.Email;
+      // this.http.post(url, {}, true).then(x => {
+      //   if (!x.status) {
+      //     return this.$message.error(x.message);
+      //   }
+      //   this.modifyOptions.model = false;
+      //   this.$Message.success(x.message);
+      //   this.$refs.pwd.reset();
+      // });
     },
     modifyPhone() {
       this.$message.info("修改电话");
@@ -129,7 +176,64 @@ export default {
       });
     },
     modifyInfo() {
-      this.$message.info("修改个人信息");
+       
+        // this.editFormFileds.UserName = this.editFormOptions.userName;
+        // this.editFormFileds.PhoneNo = this.editFormOptions.PhoneNo ; 
+        // this.editFormFileds.Email = this.editFormOptions.Email;
+        // this.editFormFileds.Gender = this.editFormOptions.Gender  ;
+
+        let formData = {
+          mainData: this.userInfo,
+          detailData: null,
+          delKeys: null
+        };
+ 
+        this.http.post("/api/Sys_User/update", formData, true).then(x => {
+          if (!x.status) {
+            this.$Message.error(x.message);
+            return;
+          }
+        });
+      // this.$refs.form.validate(() => {
+      //   // let editFormFileds = {}; 
+      //   //  this.editFormOptions
+      //   // for (const key in this.editFormFileds) {
+      //   //   if (
+      //   //     this.uploadfiled &&
+      //   //     this.uploadfiled.length > 0 &&
+      //   //     this.uploadfiled.indexOf(key) != -1 &&
+      //   //     this.editFormFileds[key] instanceof Array
+      //   //   ) {
+      //   //     let allPath = this.editFormFileds[key].map(x => {
+      //   //       return x.path;
+      //   //     });
+      //   //     editFormFileds[key] = allPath.join(",");
+      //   //   } else {
+      //   //     editFormFileds[key] = this.editFormFileds[key];
+      //   //   }
+      //   // }
+      //   // for (const key in editFormFileds) {
+      //   //   if (editFormFileds[key] instanceof Array) {
+      //   //     editFormFileds[key] = this.editFormFileds[key].join(",");
+      //   //   }
+      //   // }
+      //   this.editFormFileds.UserName = this.editFormOptions.userName;
+      //   this.editFormFileds.PhoneNo = this.editFormOptions.PhoneNo ; 
+      //   this.editFormFileds.Email = this.editFormOptions.Email;
+      //   this.editFormFileds.Gender = this.editFormOptions.Gender  ;
+
+      //   let formData = {
+      //     mainData: editFormFileds,
+      //     detailData: null,
+      //     delKeys: null
+      //   };
+      //   // this.http.post("/api/Sys_User/update", formData, true).then(x => {
+      //   //   if (!x.status) {
+      //   //     this.$Message.error(x.message);
+      //   //     return;
+      //   //   }
+      //   // });
+      // });
     }
   },
   created() {
@@ -144,61 +248,53 @@ export default {
         x.data.headImageUrl,
         this.http.ipAddress
       );
-      this.userInfo.createDate = x.data.createDate;
-      this.userInfo.userName = x.data.userTrueName;
-      this.userInfo.phoneNo = x.data.phoneNo;
-      this.userInfo.email = x.data.email;
+      this.userInfo.CreateDate = x.data.createDate;
+      this.userInfo.UserName = x.data.userTrueName;
+      this.userInfo.PhoneNo = x.data.phoneNo;
+      this.userInfo.Email = x.data.email;
+      this.userInfo.Gender = x.data.gender;
+      this.userInfo.RoleName = x.data.roleName;
+      this.userInfo.UserTrueName=x.data.userTrueName;
       //   this.editFormFileds = x.data;
     });
   },
   data() {
     return {
+      url: "/api/Sys_User/Upload",
       errorImg: 'this.src="' + require("@/assets/imgs/error-img.png") + '"',
       modifyOptions: {
         model: false,
         fileds: { oldPwd: "", newPwd: "", newPwd1: "" },
         data: [
           [
-            {
-              columnType: "string",
-              required: true,
-              title: "旧密码",
-              field: "oldPwd"
-            }
+            { columnType: "string",  required: true,  title: "旧密码", field: "oldPwd" }
           ],
           [
-            {
-              type: "password",
-              required: true,
-              title: "新密码",
-              field: "newPwd"
-            }
+            { type: "password",  required: true, title: "新密码", field: "newPwd" }
           ],
           [
-            {
-              type: "password",
-              required: true,
-              title: "确认密码",
-              field: "newPwd1"
-            }
+            {  type: "password",  required: true, title: "确认密码", field: "newPwd1"  }
           ]
         ]
       },
       binging: [{}],
       userInfo: {
-        img: "",
-        createDate: "--",
-        userName: "--",
-        email: "",
-        phoneNo: ""
+        HeadImageUrl: "",
+        CreateDate: "--",
+        UserName: "--",
+        Email: "",
+        PhoneNo: "",
+        Gender: "",
+        Remark: ""
       },
       editFormFileds: {
-        roleName: "",
-        userName: "",
-        userTrueName: "",
-        address: "",
-        gender: "",
-        remark: ""
+        RoleName: "",
+        UserName: "",
+        UserTrueName: "",
+        Address: "",
+        Gender: "",
+        Remark: "",
+        HeadImageUrl: ""
       },
       editFormOptions: [
         [
@@ -243,7 +339,10 @@ export default {
             field: "gender",
             data: {
               dicNo: "gender",
-              data: [{ key: "1", value: "男" }, { key: "0", value: "女" }]
+              data: [
+                { key: "1", value: "男" },
+                { key: "0", value: "女" }
+              ]
             },
             type: "drop"
           }
@@ -280,6 +379,12 @@ export default {
 </style>
 
 <style lang="less" scoped>
+.upload-img {
+  .img-item {
+    width: 70px;
+    height: 28px;
+  }
+}
 img[src=""],
 img:not([src]) {
   opacity: 0;

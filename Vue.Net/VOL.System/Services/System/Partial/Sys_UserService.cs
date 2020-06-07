@@ -173,7 +173,7 @@ namespace VOL.System.Services
         /// </summary>
         /// <param name="newPwd"></param>
         /// <returns></returns>
-        public async Task<WebResponseContent> ModifyEmailPwd(string newPwd, string  verifyPwd , int userId, string vcode = "")
+        public async Task<WebResponseContent> ModifyEmailPwd(string newPwd, string verifyPwd, int userId, string vcode = "")
         {
             newPwd = newPwd?.Trim();
             string message = "";
@@ -264,19 +264,19 @@ namespace VOL.System.Services
             {
                 var current = await base.repository.FindAsIQueryable(x => x.Email == email)
                    .Select(s => new
-                  {
-                      s.User_Id,
-                      s.UserName,
-                      s.UserTrueName,
-                      s.Address,
-                      s.UserPwd,
-                      s.Email,
-                      s.Remark,
-                      s.Gender,
-                      s.RoleName,
-                      s.HeadImageUrl,
-                      s.CreateDate
-                  })
+                   {
+                       s.User_Id,
+                       s.UserName,
+                       s.UserTrueName,
+                       s.Address,
+                       s.UserPwd,
+                       s.Email,
+                       s.Remark,
+                       s.Gender,
+                       s.RoleName,
+                       s.HeadImageUrl,
+                       s.CreateDate
+                   })
                   .FirstOrDefaultAsync();
                 if (current != null)
                 {
@@ -331,17 +331,21 @@ namespace VOL.System.Services
                       s.CreateDate
                   })
                   .FirstOrDefaultAsync();
-                if (current != null)
+                if (current == null)
                 {
                     string code = 6.GenerateRandomNumber();
                     //设置过期
                     TimeSpan expiresIn = new TimeSpan(0, AppSetting.RegisterMinutes, 0);
 
-                    var keyValue = CacheContext.Add(current.Email, code, expiresIn);
+                    var keyValue = CacheContext.Add(email, code, expiresIn);
 
-                    MailService.SendRegisterEmailDefault(current.Email, current.UserName, code, DateTime.Now.ToString());
+                    MailService.SendRegisterEmailDefault(email, "用户", code, DateTime.Now.ToString());
 
                     return WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收");
+                }
+                if (current != null)
+                {
+                    return WebResponseContent.Instance.OK(null, "邮箱已经注册过,请找点击找回密码!");
                 }
                 return responseContent.OK(null, "邮件已发送，请注意查收");
             }
@@ -562,19 +566,21 @@ namespace VOL.System.Services
             //禁止修改用户名
             base.UpdateOnExecute = (SaveModel saveInfo) =>
             {
-                int roleId = saveModel.MainData["Role_Id"].GetInt();
-                string roleName = GetChildrenName(roleId);
-                saveInfo.MainData.TryAdd("RoleName", roleName);
-                if (UserContext.IsRoleIdSuperAdmin(userInfo.Role_Id))
+                if (saveModel.MainData.ContainsKey("Role_Id"))
                 {
-                    if (userInfo.Role_Id == roleId)
+                    int roleId =  saveModel.MainData["Role_Id"].GetInt(); 
+                    string roleName = GetChildrenName(roleId);
+                    saveInfo.MainData.TryAdd("RoleName", roleName);
+                    if (UserContext.IsRoleIdSuperAdmin(userInfo.Role_Id))
                     {
-                        saveInfo.MainData["RoleName"] = userInfo.RoleName;
+                        if (userInfo.Role_Id == roleId)
+                        {
+                            saveInfo.MainData["RoleName"] = userInfo.RoleName;
+                        }
+                        return responseContent.OK();
                     }
-                    return responseContent.OK();
+                    if (string.IsNullOrEmpty(roleName)) return responseContent.Error("不能选择此角色");
                 }
-                if (string.IsNullOrEmpty(roleName)) return responseContent.Error("不能选择此角色");
-
                 return responseContent.OK();
             };
             base.UpdateOnExecuting = (Sys_User user, object obj1, object obj2, List<object> list) =>

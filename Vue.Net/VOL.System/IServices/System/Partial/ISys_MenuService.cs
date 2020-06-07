@@ -7,7 +7,7 @@ namespace VOL.System.IServices
 {
     public partial interface ISys_MenuService
     {
-        Task<object> GetMenu();
+        Task<object> GetMenu(int Enable = 1);
         List<Sys_Menu> GetCurrentMenuList();
 
         List<Sys_Menu> GetUserMenuList(int roleId);

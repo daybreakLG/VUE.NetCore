@@ -152,7 +152,9 @@ namespace VOL.WebApi
                 options.ClientErrorMapping[404].Link =
                     "https://*/404";
             });
-            //ApiBehaviorOptions
+
+         
+
         }
         public void ConfigureContainer(ContainerBuilder builder)
         {
@@ -166,10 +168,12 @@ namespace VOL.WebApi
                 app.UseDeveloperExceptionPage();
             }
             app.UseMiddleware<ExceptionHandlerMiddleWare>();
+
             app.UseStaticFiles().UseStaticFiles(new StaticFileOptions
             {  
                 ServeUnknownFileTypes = true
             });
+
             app.UseDefaultFiles();
             app.Use(HttpRequestMiddleware.Context);
             app.UseStaticFiles(new StaticFileOptions()
@@ -187,7 +191,11 @@ namespace VOL.WebApi
             });
             //配置HttpContext
             app.UseStaticHttpContext();
-              
+
+            app.UseDefaultFiles();
+
+         
+             
             app.UseSwagger();
             app.UseSwaggerUI(c =>
             {
@@ -205,6 +213,23 @@ namespace VOL.WebApi
                 name: "default",
                 pattern: "{controller=ApiHome}/{action=Index}/{id?}");
             });
+
+            //这个是.net core webapi 访问wwwroot文件夹的配置，开启静态文件
+            app.UseStaticFiles();
+
+            DefaultFilesOptions defaultFilesOptions = new DefaultFilesOptions();
+            defaultFilesOptions.DefaultFileNames.Clear();
+            defaultFilesOptions.DefaultFileNames.Add("index.html");
+
+            app.UseDefaultFiles(defaultFilesOptions);
+            
+            //vue 项目部署刷新找不到页码问题
+            app.Run(async (context) =>
+            {
+                context.Response.ContentType = "text/html";
+                await context.Response.SendFileAsync(Path.Combine(env.WebRootPath, "index.html"));
+            });
+
         }
     }
 }

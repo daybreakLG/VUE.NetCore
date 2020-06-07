@@ -34,10 +34,10 @@ namespace VOL.System.Services
         /// 编辑修改菜单时,获取所有菜单
         /// </summary>
         /// <returns></returns>
-        public async Task<object> GetMenu()
+        public async Task<object> GetMenu(int Enable = 1)
         {
             //  DBServerProvider.SqlDapper.q
-            return (await repository.FindAsync(x => 1 == 1, a =>
+            return (await repository.FindAsync(x => x.Enable == Enable, a =>
              new
              {
                  id = a.Menu_Id,

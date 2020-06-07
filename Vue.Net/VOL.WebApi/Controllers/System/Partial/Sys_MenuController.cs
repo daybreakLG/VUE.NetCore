@@ -20,6 +20,7 @@ namespace VOL.System.Controllers
         {
             return Json(await _service.GetCurrentMenuActionList());
         }
+
         [HttpPost, Route("getMenu")]
         [ApiActionPermission("Sys_Menu", ActionPermissionOptions.Search)]
         public async Task<IActionResult> GetMenu()
@@ -34,7 +35,7 @@ namespace VOL.System.Controllers
             return Json(await _service.GetTreeItem(menuId));
         }
 
-        //[ActionPermission("Sys_Menu", "1", ActionPermissionOptions.Add)]
+        [ActionPermission("Sys_Menu", "1", ActionPermissionOptions.Add)]
         //只有角色ID为1的才能进行保存操作
         [HttpPost, Route("save"), ApiActionPermission(1)]
         public async Task<ActionResult> Save([FromBody]Sys_Menu menu)

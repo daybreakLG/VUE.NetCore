@@ -7,7 +7,7 @@
         :show-summary="summary"
         :summary-method="(columns,row)=>{return this.summaryData;}"
         @selection-change="selectionChange"
-        @select="select"
+        @select="selectedlastChange"
         @row-click="rowClick"
         @cell-mouse-leave="rowEndEdit"
         ref="table"
@@ -243,7 +243,7 @@ export default {
       type: Boolean, //是否单选
       default: false
     },
-    selected: {
+    selectedlast: {
       type: Boolean, //多选取最后选中的数据
       default: false
     },
@@ -864,10 +864,10 @@ export default {
       this.paginations.rows = 30;
       this.paginations.page = 1;
     },
-    select(selection, row) {
+    selectedlastChange(selection, row) {
       //多选想查数据
       //取最后获取行查询想数据
-      if(this.selected==true){
+      if(this.selectedlast==true){
             this.$emit("rowChange", row);  
       }
       // this.rowChange(row)

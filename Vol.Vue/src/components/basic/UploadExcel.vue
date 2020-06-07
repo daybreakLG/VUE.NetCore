@@ -3,7 +3,7 @@
     <a :href="template.url" ref="template"></a>
     <div class="button-group">
       <Upload ref="uploadFile" :max-size="maxSize" :before-upload="beforeUpload" :action="url">
-        <Button icon="ios-cloud-upload-outline">选择文件</Button>
+        <Button icon="ios-cloud-upload-outline">选择1111文件</Button>
       </Upload>
       <Button
         v-if="template.url"

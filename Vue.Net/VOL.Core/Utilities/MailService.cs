@@ -49,7 +49,7 @@ namespace VOL.Core.Utilities
                 //指定发送方式  
                 smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
                 //发件人身份验证,否则163   发不了  
-                smtp.UseDefaultCredentials = true;
+                smtp.UseDefaultCredentials = false;
                 //指定登录名和密码  
                 smtp.Credentials = new System.Net.NetworkCredential(username, password);
                 //超时时间  

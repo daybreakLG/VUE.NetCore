@@ -15,12 +15,37 @@ let extension = {
   buttons: { view: [], box: [], detail: [] },//扩展的按钮
   methods: {//事件扩展
     onInit() {
-      //this.single = true;//设置只能单选
-      this.selected = true;//多选,取最后选中行数据
-      this.selected = true
+      //this.single = true;//设置只能单选 
+      this.selectedlast = true//多选,取最后选中行数据
       //设置表的最大高度
       this.tableMaxHeight = 420;
-      //this.singleSearch={}
+
+      this.editFormOptions.forEach(x => {
+        x.forEach(item => {
+          if (item.field == 'Type') {
+            item.onChange = (arr) => {
+              let date = new Date();
+              var outTradeNo = date.getFullYear().toString() + (date.getMonth() + 1).toString() +  date.getDate().toString();//
+              this.editFormFileds.MadeNo =(arr ? arr:"" )+ outTradeNo;
+            }
+          }
+        })
+      })
+
+    },
+    setValue(val){ 
+      //field: "MadeNo"
+     // alert(val) 
+     
+      this.editFormFiled.Name=val;
+      // this.editFormOptions.forEach(x => {
+      //   x.forEach(item => {
+      //     if (item.field == 'Name') {
+      //      // item.
+        
+      //     }
+      //   })
+      // });
     },
     rowChange(row) {//选中行事件
       console.log('选中行：' + JSON.stringify(row));

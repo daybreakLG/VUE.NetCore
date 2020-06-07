@@ -14,10 +14,61 @@ using VOL.Core.Utilities;
 using System.Linq.Expressions;
 using VOL.Core.Extensions;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
+using VOL.AppManager.Repositories;
+using System;
+using VOL.Core.Infrastructure;
 
 namespace VOL.AppManager.Services
 {
     public partial class Contract_MadeService
     {
+
+        /// 获取当前用户所有菜单与权限
+        /// </summary>
+        /// <returns></returns>
+        public string GetMadeNo(string type)
+        {
+            string value = type;
+            //获取查询到的总和数
+            int total = Contract_MadeRepository.Instance.FindAsIQueryable(x => 1 == 1).Count();
+
+            int no =  Contract_TemplateRepository.Instance.FindAsIQueryable(x => x.Type == type).FirstOrDefault().No;
+
+            var date = DateTime.Now.ToString("yyyyMMdd"); 
+
+            string str = total.ToString().PadLeft(no, '0');
+            return value + date + str;
+        }
+
+        /// <summary>
+        /// 自定义保存从表数据逻辑
+        /// </summary>
+        /// <param name="saveDataModel"></param>
+        /// <returns></returns>
+        public override WebResponseContent Add(SaveModel saveDataModel)
+        {
+            WebResponseContent responseData = new WebResponseContent();
+            base.AddOnExecute = (SaveModel userModel) =>
+            {
+                string type = userModel?.MainData?["Type"].ToString();
+
+                userModel.MainData["MadeNo"] = this.GetMadeNo(type);
+
+                return responseData.OK();
+            }; 
+            return base.Add(saveDataModel);
+        }
+
+        /// <summary>
+        /// 修改用户拦截过滤
+        /// 
+        /// </summary>
+        /// <param name="saveModel"></param>
+        /// <returns></returns>
+        //public override WebResponseContent Update(SaveModel saveModel)
+        //{ 
+        //    return base.Update(saveModel);
+        //}
     }
 }

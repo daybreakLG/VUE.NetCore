@@ -24,6 +24,7 @@ let methods = {
       }
     }
   },
+ 
   getButtons() {//生成ViewGrid界面的操作按钮及更多选项
     let searchIndex = this.buttons.findIndex(x => { return x.value == 'Search'; });
     //添加高级查询

@@ -26,14 +26,13 @@ namespace VOL.Entity.DomainModels
        public int Id { get; set; }
 
        /// <summary>
-       ///合同编号
+       ///编号位数
        /// </summary>
-       [Display(Name ="合同编号")]
-       [MaxLength(20)]
-       [Column(TypeName="nvarchar(20)")]
+       [Display(Name ="编号位数")]
+       [Column(TypeName="int")]
        [Editable(true)]
        [Required(AllowEmptyStrings=false)]
-       public string No { get; set; }
+       public int No { get; set; }
 
        /// <summary>
        ///合同名称
@@ -48,9 +47,10 @@ namespace VOL.Entity.DomainModels
        ///合同类型
        /// </summary>
        [Display(Name ="合同类型")]
-       [Column(TypeName="int")]
+       [MaxLength(5)]
+       [Column(TypeName="nvarchar(5)")]
        [Editable(true)]
-       public int? Type { get; set; }
+       public string Type { get; set; }
 
        /// <summary>
        ///合同内容

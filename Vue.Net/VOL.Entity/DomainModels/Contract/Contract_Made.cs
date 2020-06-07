@@ -17,9 +17,9 @@ namespace VOL.Entity.DomainModels
     public class Contract_Made:BaseEntity
     {
         /// <summary>
-       ///签订合同编号
+       ///签订编号
        /// </summary>
-       [Display(Name ="签订合同编号")]
+       [Display(Name ="签订编号")]
        [MaxLength(20)]
        [Column(TypeName="nvarchar(20)")]
        [Editable(true)]
@@ -39,9 +39,10 @@ namespace VOL.Entity.DomainModels
        ///合同类别
        /// </summary>
        [Display(Name ="合同类别")]
-       [Column(TypeName="int")]
+       [MaxLength(5)]
+       [Column(TypeName="nvarchar(5)")]
        [Editable(true)]
-       public int? Type { get; set; }
+       public string Type { get; set; }
 
        /// <summary>
        ///是否有效

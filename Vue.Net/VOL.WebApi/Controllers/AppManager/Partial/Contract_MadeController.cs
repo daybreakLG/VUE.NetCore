@@ -13,5 +13,18 @@ namespace VOL.AppManager.Controllers
 {
     public partial class Contract_MadeController
     {
+
+        /// <summary>
+        /// 获取编号
+        /// </summary>
+        /// <returns></returns>
+        //[HttpGet, HttpPost, Route("getMadeNo")]
+        ////2019.10.24屏蔽用户查询自己权限菜单
+        //// [ApiActionPermission("Sys_Menu", ActionPermissionOptions.Search)]
+        //public async Task<IActionResult> GetMadeNo(string type)
+        //{
+        //    return Json(await Service.GetMadeNo(type));
+        //}
+
     }
 }
