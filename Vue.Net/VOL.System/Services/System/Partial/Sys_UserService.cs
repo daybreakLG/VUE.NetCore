@@ -335,10 +335,7 @@ namespace VOL.System.Services
                   .FirstOrDefaultAsync();
                 if (current == null)
                 {
-                    try
-                    {
 
-                  
                     string code = 6.GenerateRandomNumber();
                     //设置过期
                     TimeSpan expiresIn = new TimeSpan(0, AppSetting.RegisterMinutes, 0);
@@ -348,11 +345,6 @@ namespace VOL.System.Services
                     MailService.SendRegisterEmailDefault(email, "用户", code, DateTime.Now.ToString());
 
                     return WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收");
-                    }
-                    catch (Exception e)
-                    {
-                        Logger.Info(LoggerType.Email, "邮件发送失败" + email, msg);
-                    }
                 }
                 if (current != null)
                 {
@@ -571,7 +563,7 @@ namespace VOL.System.Services
             {
                 if (saveModel.MainData.ContainsKey("Role_Id"))
                 {
-                    int roleId =  saveModel.MainData["Role_Id"].GetInt(); 
+                    int roleId = saveModel.MainData["Role_Id"].GetInt();
                     string roleName = GetChildrenName(roleId);
                     saveInfo.MainData.TryAdd("RoleName", roleName);
                     if (UserContext.IsRoleIdSuperAdmin(userInfo.Role_Id))
