@@ -11,12 +11,16 @@
   <ItemGroup>
     <Compile Remove="Controllers\Order\**" />
     <Compile Remove="Download\**" />
+    <Compile Remove="wwwroot\Upload\Tables\**" />
     <Content Remove="Controllers\Order\**" />
     <Content Remove="Download\**" />
+    <Content Remove="wwwroot\Upload\Tables\**" />
     <EmbeddedResource Remove="Controllers\Order\**" />
     <EmbeddedResource Remove="Download\**" />
+    <EmbeddedResource Remove="wwwroot\Upload\Tables\**" />
     <None Remove="Controllers\Order\**" />
     <None Remove="Download\**" />
+    <None Remove="wwwroot\Upload\Tables\**" />
   </ItemGroup>
 
   <ItemGroup>

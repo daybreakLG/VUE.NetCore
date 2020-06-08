@@ -68,6 +68,28 @@ namespace VOL.Entity.DomainModels
        [Required(AllowEmptyStrings=false)]
        public int Contract_Id { get; set; }
 
+       /// <summary>
+       ///创建人时间
+       /// </summary>
+       [Display(Name ="创建人时间")]
+       [Column(TypeName="datetime")]
+       public DateTime? CreateDate { get; set; }
+
+       /// <summary>
+       ///创建人
+       /// </summary>
+       [Display(Name ="创建人")]
+       [Column(TypeName="int")]
+       public int? CreateID { get; set; }
+
+       /// <summary>
+       ///创建者
+       /// </summary>
+       [Display(Name ="创建者")]
+       [MaxLength(30)]
+       [Column(TypeName="nvarchar(30)")]
+       public string Creator { get; set; }
+
        [Display(Name ="合同明细")]
        [ForeignKey("Contract_Id")]
        public List<Contract_SignedDetails> Contract_SignedDetails { get; set; }

@@ -70,75 +70,53 @@
 <li>地址:  <a href="http://129.204.95.7:9991/api/Contract_Made/add">http://129.204.95.7:9991/api/Contract_Made/add</a></li>
 <li>参数说明 </li>
 <li>mainData :{} 合同主题内容</li>
-<li><p>detailData :{} 合同明细</p>
-<pre><code>{
+<li>detailData :{} 合同明细<pre><code>{
 &quot;mainData&quot;: {
-  &quot;MadeNo&quot;:合同编号
-  &quot;Name&quot;: 合同名称
-  &quot;Type&quot;: 合同类别
-  &quot;Enable&quot;: 是否默认
-  &quot;Content&quot;:  //合同内容
+  &quot;MadeNo&quot;: &quot;xxx11&quot;, //合同编号
+  &quot;Name&quot;: &quot;111&quot;, //合同名称
+  &quot;Type&quot;: &quot;2&quot;, //合同类别
+  &quot;Enable&quot;: &quot;1&quot;, //是否默认1
+  &quot;Content&quot;: &quot;23123123123&quot;, //合同内容 
+  &quot;Creator&quot;: &quot;22&quot;,//创建人姓名
+  &quot;CreateID&quot;: 1 //创建人Id
 },
 &quot;detailData&quot;: [
   {
-    &quot;Signedbyd&quot;: 对象(1甲方 2乙方)
-    &quot;Payment&quot;:   付款方(1是 0 否)
-    &quot;Enable&quot;:是否有效
-    &quot;elementIdex&quot;: 序号 
-    &quot;Creator&quot;: 创建人姓名
-    &quot;CreateID&quot;: 创建人Id
-    &quot;LiaisonMain&quot;: 联系人
-    &quot;Mobile&quot;: 联系电话
-    &quot;Address&quot;: 联系地址
-    &quot;BankAccount&quot;: 账户
-    &quot;OpeningBank&quot;: 开户行
-
+    &quot;Signedbyd&quot;: &quot;1&quot;, //对象(1甲方 2乙方)
+    &quot;Payment&quot;: 1, //  付款方(1是 0 否)
+    &quot;Enable&quot;: 0, //是否有效
+    &quot;elementIdex&quot;: &quot;0&quot;, //序号 
+    &quot;Creator&quot;: &quot;22&quot;,//创建人姓名
+    &quot;CreateID&quot;: 1, //创建人Id
+    &quot;LiaisonMain&quot;: &quot;222&quot;,
+    &quot;Mobile&quot;: &quot;22222&quot;,
+    &quot;Address&quot;: &quot;aaa&quot;,
+    &quot;BankAccount&quot;: &quot;111&quot;,
+    &quot;OpeningBank&quot;: &quot;zgyx&quot;,
+    &quot;SignatureUrl&quot;:&quot;&quot;, //签名图片
+    &quot;SignatureStatus&quot;:&quot;&quot;
+  },
+  {
+    &quot;Signedbyd&quot;: &quot;2&quot;,//对象(2乙方)
+    &quot;Payment&quot;: &quot;0&quot;,//付款方(1是 0 否)
+    &quot;Enable&quot;: 0,
+    &quot;elementIdex&quot;: 1, 
+    &quot;Creator&quot;: &quot;22&quot;,//创建人姓名
+    &quot;CreateID&quot;: 1, //创建人Id
+    &quot;LiaisonMain&quot;: &quot;111&quot;,
+    &quot;Mobile&quot;: &quot;22&quot;,
+    &quot;Address&quot;: &quot;bvv&quot;,
+    &quot;BankAccount&quot;: &quot;111&quot;,
+    &quot;OpeningBank&quot;: &quot;xgty&quot;,
+    &quot;SignatureUrl&quot;:&quot;&quot;, //签名图片
+    &quot;SignatureStatus&quot;:&quot;&quot;
   }
 ],
 &quot;delKeys&quot;: null
 }
 </code></pre></li>
 </ul>
-<pre><code>{
-  &quot;mainData&quot;: {
-    &quot;MadeNo&quot;: &quot;xxx11&quot;, //合同编号
-    &quot;Name&quot;: &quot;111&quot;, //合同名称
-    &quot;Type&quot;: &quot;2&quot;, //合同类别
-    &quot;Enable&quot;: &quot;1&quot;, //是否默认1
-    &quot;Content&quot;: &quot;23123123123&quot; //合同内容
-  },
-  &quot;detailData&quot;: [
-    {
-      &quot;Signedbyd&quot;: &quot;1&quot;, //对象(1甲方 2乙方)
-      &quot;Payment&quot;: 1, //  付款方(1是 0 否)
-      &quot;Enable&quot;: 0, //是否有效
-      &quot;elementIdex&quot;: &quot;0&quot;, //序号 
-      &quot;Creator&quot;: &quot;22&quot;,//创建人姓名
-      &quot;CreateID&quot;: 1, //创建人Id
-      &quot;LiaisonMain&quot;: &quot;222&quot;,
-      &quot;Mobile&quot;: &quot;22222&quot;,
-      &quot;Address&quot;: &quot;aaa&quot;,
-      &quot;BankAccount&quot;: &quot;111&quot;,
-      &quot;OpeningBank&quot;: &quot;zgyx&quot;
-
-    },
-    {
-      &quot;Signedbyd&quot;: &quot;2&quot;,//对象(2乙方)
-      &quot;Payment&quot;: &quot;0&quot;,//付款方(1是 0 否)
-      &quot;Enable&quot;: 0,
-      &quot;elementIdex&quot;: 1, 
-      &quot;Creator&quot;: &quot;22&quot;,//创建人姓名
-      &quot;CreateID&quot;: 1, //创建人Id
-      &quot;LiaisonMain&quot;: &quot;111&quot;,
-      &quot;Mobile&quot;: &quot;22&quot;,
-      &quot;Address&quot;: &quot;bvv&quot;,
-      &quot;BankAccount&quot;: &quot;111&quot;,
-      &quot;OpeningBank&quot;: &quot;xgty&quot;
-    }
-  ],
-  &quot;delKeys&quot;: null
-}
-</code></pre><h1 id="-">更新签订合同</h1>
+<h1 id="-">更新签订合同</h1>
 <ul>
 <li>地址:  <a href="http://129.204.95.7:9991/api/Contract_Made/update">http://129.204.95.7:9991/api/Contract_Made/update</a></li>
 <li>参数说明 </li>
@@ -267,7 +245,7 @@
   &quot;UserTrueName&quot;: &quot;1&quot;, //真实姓名
   &quot;CreateDate&quot;: &quot;2020-05-18 22:23:42&quot;,
   &quot;IsRegregisterPhone&quot;: 0, //必填 
-  &quot;PhoneNo&quot;: null, //是否启用1
+  &quot;PhoneNo&quot;: null, // 联系电话
   &quot;Tel&quot;: null,
   &quot;CreateID&quot;: 1,
   &quot;Creator&quot;: &quot;超级管理员&quot;,
@@ -343,11 +321,30 @@
   &quot;detailData&quot;: [],
   &quot;delKeys&quot;: null
 }
-</code></pre><h1 id="-">查询签订合同明细已完成</h1>
+</code></pre><h1 id="-">查询签订合同(及内容)</h1>
+<ul>
+<li>地址:  api/Contract_Made/GetPageData 所有获取   明细   字段,查询合同</li>
+<li>参数说明</li>
+<li>wheres 可以根据动态添加  </li>
+<li>{\&quot;name\&quot;:\&quot;CreateID\&quot;,\&quot;value\&quot;:\&quot;1\&quot;}  CreateID  创建人者</li>
+<li>{\&quot;name\&quot;:\&quot;Enable\&quot;,\&quot;value\&quot;:\&quot;1\&quot;}  Enable  1 &quot;有效合同 2 外键 合同明细外键</li>
+<li>{\&quot;name\&quot;:\&quot;Contract_Id\&quot;,\&quot;value\&quot;:\&quot;1\&quot;}  Contract_Id  合同主外 查询合同内容 <pre><code>{
+&quot;page&quot;: 1,
+&quot;rows&quot;: 30,
+&quot;sort&quot;: &quot;Contract_Id&quot;,
+&quot;order&quot;: &quot;desc&quot;,
+&quot;wheres&quot;: &quot;[{\&quot;name\&quot;:\&quot;Enable\&quot;,\&quot;value\&quot;:\&quot;1\&quot;},{\&quot;name\&quot;:\&quot;Contract_Id\&quot;,\&quot;value\&quot;:\&quot;1\&quot;}]&quot; 
+}
+</code></pre></li>
+</ul>
+<h1 id="-">查询签订合同明细 已完成</h1>
 <ul>
 <li>地址:  api/Contract_SignedDetails/GetPageData   查询所有签订合同明细  </li>
 <li>参数说明</li>
-<li>wheres 可以根据动态添加  </li>
+<li><p>wheres 可以根据动态添加  </p>
+</li>
+<li><p>{\&quot;name\&quot;:\&quot;Contract_Id\&quot;,\&quot;value\&quot;:\&quot;1\&quot;} CreateID 是否有效</p>
+</li>
 <li>{\&quot;name\&quot;:\&quot;Enable\&quot;,\&quot;value\&quot;:\&quot;1\&quot;} CreateID 是否有效</li>
 <li>{\&quot;name\&quot;:\&quot;SignatureStatus\&quot;,\&quot;value\&quot;:\&quot;1\&quot;} 签订状态  SignatureStatus 1表示 我发起 我已经签订已完成  SignatureStatus 0表示 我需要签订 我未已完成(代签定)</li>
 <li>{\&quot;name\&quot;:\&quot;CreateID\&quot;,\&quot;value\&quot;:\&quot;1\&quot;} CreateID 创建者(签订者)查询合同 </li>
@@ -361,22 +358,7 @@
   &quot;order&quot;: &quot;desc&quot;,
   &quot;wheres&quot;: &quot;[{\&quot;name\&quot;:\&quot;SignatureStatus\&quot;,\&quot;value\&quot;:\&quot;0\&quot;},{\&quot;name\&quot;:\&quot;CreateID\&quot;,\&quot;value\&quot;:\&quot;1\&quot;}]&quot; // &quot;[{\&quot;name\&quot;:\&quot;CreateID\&quot;,\&quot;value\&quot;:\&quot;1\&quot;},{\&quot;name\&quot;:\&quot;Enable\&quot;,\&quot;value\&quot;:\&quot;1\&quot;}]&quot;  创建者(签订者)id
 }
-</code></pre><h1 id="-">查询签订合同内容  根据</h1>
-<ul>
-<li>地址:  api/Contract_Made/GetPageData 所有获取   明细 Contract_Id  字段,查询合同</li>
-<li>参数说明</li>
-<li>wheres 可以根据动态添加  </li>
-<li>{\&quot;name\&quot;:\&quot;Enable\&quot;,\&quot;value\&quot;:\&quot;1\&quot;}  Enable  1 &quot;有效合同 2 外键 合同明细外键</li>
-<li>{\&quot;name\&quot;:\&quot;Contract_Id\&quot;,\&quot;value\&quot;:\&quot;1\&quot;}  Contract_Id  合同主外 查询合同内容 <pre><code>{
-&quot;page&quot;: 1,
-&quot;rows&quot;: 30,
-&quot;sort&quot;: &quot;Contract_Id&quot;,
-&quot;order&quot;: &quot;desc&quot;,
-&quot;wheres&quot;: &quot;[{\&quot;name\&quot;:\&quot;Enable\&quot;,\&quot;value\&quot;:\&quot;1\&quot;},{\&quot;name\&quot;:\&quot;Contract_Id\&quot;,\&quot;value\&quot;:\&quot;1\&quot;}]&quot; 
-}
-</code></pre></li>
-</ul>
-<h1 id="-">查询所有 合同 模版</h1>
+</code></pre><h1 id="-">查询所有 合同 模版</h1>
 <ul>
 <li>地址: api/Contract_Template/GetPageData   查询所有合同范文    </li>
 <li>参数同上 </li>
@@ -390,7 +372,7 @@
 }
 </code></pre></li>
 </ul>
-<h1 id="-">查询所有 合同 模版</h1>
+<h1 id="-">查询所有 合同类别</h1>
 <ul>
 <li>地址:  api/Sys_Dictionary/GetVueDictionary </li>
 <li>参数说明</li>
