@@ -8,4 +8,405 @@
     <TimeStampOfAssociatedLegacyPublishXmlFile />
     <_PublishTargetUrl>E:\Release\netcore\publish</_PublishTargetUrl>
   </PropertyGroup>
+  <ItemGroup>
+    <File Include="appsettings.Development.json">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="appsettings.json">
+      <publishTime>06/09/2020 23:31:33</publishTime>
+    </File>
+    <File Include="Autofac.dll">
+      <publishTime>08/15/2019 13:05:16</publishTime>
+    </File>
+    <File Include="Autofac.Extensions.DependencyInjection.dll">
+      <publishTime>10/07/2019 15:25:04</publishTime>
+    </File>
+    <File Include="AutoMapper.dll">
+      <publishTime>12/06/2017 15:08:08</publishTime>
+    </File>
+    <File Include="Castle.Core.dll">
+      <publishTime>10/10/2017 08:13:52</publishTime>
+    </File>
+    <File Include="Dapper.dll">
+      <publishTime>05/16/2018 18:40:32</publishTime>
+    </File>
+    <File Include="Dockerfile">
+      <publishTime>06/09/2020 22:03:57</publishTime>
+    </File>
+    <File Include="EFCore.BulkExtensions.dll">
+      <publishTime>11/08/2018 21:53:12</publishTime>
+    </File>
+    <File Include="EPPlus.Core.dll">
+      <publishTime>11/30/2017 09:51:26</publishTime>
+    </File>
+    <File Include="FastMember.Signed.dll">
+      <publishTime>03/06/2018 05:28:04</publishTime>
+    </File>
+    <File Include="Microsoft.AspNetCore.Authentication.JwtBearer.dll">
+      <publishTime>11/16/2019 11:23:50</publishTime>
+    </File>
+    <File Include="Microsoft.AspNetCore.JsonPatch.dll">
+      <publishTime>11/16/2019 11:17:28</publishTime>
+    </File>
+    <File Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson.dll">
+      <publishTime>11/16/2019 11:25:44</publishTime>
+    </File>
+    <File Include="Microsoft.Bcl.AsyncInterfaces.dll">
+      <publishTime>11/15/2019 08:38:02</publishTime>
+    </File>
+    <File Include="Microsoft.Bcl.HashCode.dll">
+      <publishTime>11/15/2019 08:38:50</publishTime>
+    </File>
+    <File Include="Microsoft.Data.SqlClient.dll">
+      <publishTime>09/26/2019 20:43:26</publishTime>
+    </File>
+    <File Include="Microsoft.EntityFrameworkCore.Abstractions.dll">
+      <publishTime>01/01/1980 00:00:00</publishTime>
+    </File>
+    <File Include="Microsoft.EntityFrameworkCore.dll">
+      <publishTime>01/01/1980 00:00:00</publishTime>
+    </File>
+    <File Include="Microsoft.EntityFrameworkCore.Proxies.dll">
+      <publishTime>09/20/2018 15:08:24</publishTime>
+    </File>
+    <File Include="Microsoft.EntityFrameworkCore.Relational.dll">
+      <publishTime>01/01/1980 00:00:00</publishTime>
+    </File>
+    <File Include="Microsoft.EntityFrameworkCore.SqlServer.dll">
+      <publishTime>01/01/1980 00:00:00</publishTime>
+    </File>
+    <File Include="Microsoft.Extensions.Caching.Redis.dll">
+      <publishTime>10/09/2016 11:30:24</publishTime>
+    </File>
+    <File Include="Microsoft.Extensions.DependencyModel.dll">
+      <publishTime>11/15/2019 15:50:42</publishTime>
+    </File>
+    <File Include="Microsoft.Identity.Client.dll">
+      <publishTime>04/29/2019 22:04:14</publishTime>
+    </File>
+    <File Include="Microsoft.IdentityModel.JsonWebTokens.dll">
+      <publishTime>10/18/2019 23:39:24</publishTime>
+    </File>
+    <File Include="Microsoft.IdentityModel.Logging.dll">
+      <publishTime>10/18/2019 23:40:20</publishTime>
+    </File>
+    <File Include="Microsoft.IdentityModel.Protocols.dll">
+      <publishTime>06/24/2019 19:54:24</publishTime>
+    </File>
+    <File Include="Microsoft.IdentityModel.Protocols.OpenIdConnect.dll">
+      <publishTime>06/24/2019 19:59:32</publishTime>
+    </File>
+    <File Include="Microsoft.IdentityModel.Tokens.dll">
+      <publishTime>10/18/2019 23:43:40</publishTime>
+    </File>
+    <File Include="Microsoft.OpenApi.dll">
+      <publishTime>09/15/2019 16:25:40</publishTime>
+    </File>
+    <File Include="MySqlConnector.dll">
+      <publishTime>11/05/2019 12:58:26</publishTime>
+    </File>
+    <File Include="Newtonsoft.Json.Bson.dll">
+      <publishTime>11/27/2018 23:10:18</publishTime>
+    </File>
+    <File Include="Newtonsoft.Json.dll">
+      <publishTime>04/22/2019 01:06:16</publishTime>
+    </File>
+    <File Include="Pomelo.EntityFrameworkCore.MySql.dll">
+      <publishTime>12/16/2019 12:54:36</publishTime>
+    </File>
+    <File Include="Pomelo.JsonObject.dll">
+      <publishTime>11/20/2019 11:56:36</publishTime>
+    </File>
+    <File Include="sni.dll">
+      <publishTime>04/13/2020 21:11:25</publishTime>
+    </File>
+    <File Include="StackExchange.Redis.StrongName.dll">
+      <publishTime>10/06/2016 13:42:50</publishTime>
+    </File>
+    <File Include="Swashbuckle.AspNetCore.Swagger.dll">
+      <publishTime>12/12/2019 12:53:30</publishTime>
+    </File>
+    <File Include="Swashbuckle.AspNetCore.SwaggerGen.dll">
+      <publishTime>12/12/2019 12:53:38</publishTime>
+    </File>
+    <File Include="Swashbuckle.AspNetCore.SwaggerUI.dll">
+      <publishTime>12/12/2019 12:53:30</publishTime>
+    </File>
+    <File Include="System.Configuration.ConfigurationManager.dll">
+      <publishTime>05/15/2018 13:29:38</publishTime>
+    </File>
+    <File Include="System.Data.SqlClient.dll">
+      <publishTime>05/15/2018 13:29:48</publishTime>
+    </File>
+    <File Include="System.IdentityModel.Tokens.Jwt.dll">
+      <publishTime>10/18/2019 23:38:18</publishTime>
+    </File>
+    <File Include="System.Runtime.Caching.dll">
+      <publishTime>05/15/2018 13:29:40</publishTime>
+    </File>
+    <File Include="System.Security.Cryptography.ProtectedData.dll">
+      <publishTime>05/15/2018 13:29:44</publishTime>
+    </File>
+    <File Include="System.Xml.XPath.XmlDocument.dll">
+      <publishTime>11/05/2016 04:57:34</publishTime>
+    </File>
+    <File Include="VOL.AppManager.dll">
+      <publishTime>06/10/2020 00:08:37</publishTime>
+    </File>
+    <File Include="VOL.AppManager.pdb">
+      <publishTime>06/10/2020 00:08:37</publishTime>
+    </File>
+    <File Include="VOL.Builder.dll">
+      <publishTime>06/10/2020 00:08:37</publishTime>
+    </File>
+    <File Include="VOL.Builder.pdb">
+      <publishTime>06/10/2020 00:08:37</publishTime>
+    </File>
+    <File Include="VOL.Core.dll">
+      <publishTime>06/10/2020 00:08:35</publishTime>
+    </File>
+    <File Include="VOL.Core.pdb">
+      <publishTime>06/10/2020 00:08:35</publishTime>
+    </File>
+    <File Include="VOL.Entity.dll">
+      <publishTime>06/08/2020 22:56:44</publishTime>
+    </File>
+    <File Include="VOL.Entity.pdb">
+      <publishTime>06/08/2020 22:56:44</publishTime>
+    </File>
+    <File Include="VOL.Order.dll">
+      <publishTime>06/10/2020 00:08:37</publishTime>
+    </File>
+    <File Include="VOL.Order.pdb">
+      <publishTime>06/10/2020 00:08:37</publishTime>
+    </File>
+    <File Include="VOL.System.dll">
+      <publishTime>06/10/2020 00:08:36</publishTime>
+    </File>
+    <File Include="VOL.System.pdb">
+      <publishTime>06/10/2020 00:08:36</publishTime>
+    </File>
+    <File Include="VOL.WebApi.deps.json">
+      <publishTime>06/08/2020 22:56:55</publishTime>
+    </File>
+    <File Include="VOL.WebApi.dll">
+      <publishTime>06/10/2020 00:09:01</publishTime>
+    </File>
+    <File Include="VOL.WebApi.exe">
+      <publishTime>06/10/2020 00:09:01</publishTime>
+    </File>
+    <File Include="VOL.WebApi.pdb">
+      <publishTime>06/10/2020 00:09:01</publishTime>
+    </File>
+    <File Include="VOL.WebApi.runtimeconfig.json">
+      <publishTime>06/07/2020 12:58:19</publishTime>
+    </File>
+    <File Include="web.config">
+      <publishTime>06/10/2020 00:09:02</publishTime>
+    </File>
+    <File Include="wwwroot/api/con-1.md">
+      <publishTime>06/09/2020 00:26:47</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/con-1.html">
+      <publishTime>06/08/2020 22:54:07</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/demo.css">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/diy/1_close.png">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/diy/1_open.png">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/diy/2.png">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/diy/3.png">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/diy/4.png">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/diy/5.png">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/diy/6.png">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/diy/7.png">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/diy/8.png">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/diy/9.png">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/line_conn.gif">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/loading.gif">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/zTreeStandard.gif">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/img/zTreeStandard.png">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/css/zTreeStyle/zTreeStyle.css">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/js/jquery-1.4.4.min.js">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/js/jquery.ztree.all-3.5.min.js">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/js/ztree_toc.js">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/js/ztree_toc.min.js">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/style/Clearness Dark.css">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/style/Clearness.css">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/style/github-bf51422f4bb36427d391e4b75a1daa083c2d840e.css">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/style/GitHub.css">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/style/github2-d731afd4f624c99a4b19ad69f3083cd6d02b81d5.css">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/style/GitHub2.css">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc/style/makedownpad.css">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/api/preview/toc_conf.js">
+      <publishTime>06/06/2020 23:08:45</publishTime>
+    </File>
+    <File Include="wwwroot/css/site.css">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/favicon.ico">
+      <publishTime>06/09/2020 21:41:33</publishTime>
+    </File>
+    <File Include="wwwroot/index.html">
+      <publishTime>06/09/2020 21:41:33</publishTime>
+    </File>
+    <File Include="wwwroot/js/site.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/css/bootstrap-grid.css.map">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/css/bootstrap-grid.min.css.map">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.css.map">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/css/bootstrap-reboot.min.css.map">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/css/bootstrap.css">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/css/bootstrap.css.map">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/css/bootstrap.min.css">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/css/bootstrap.min.css.map">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.js.map">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/js/bootstrap.bundle.min.js.map">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/js/bootstrap.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/js/bootstrap.js.map">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/js/bootstrap.min.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/dist/js/bootstrap.min.js.map">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/bootstrap/LICENSE">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/jquery-validation-unobtrusive/LICENSE.txt">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/jquery-validation/dist/additional-methods.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/jquery-validation/dist/additional-methods.min.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/jquery-validation/dist/jquery.validate.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/jquery-validation/dist/jquery.validate.min.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/jquery-validation/LICENSE.md">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/jquery/dist/jquery.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/jquery/dist/jquery.min.js">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/jquery/dist/jquery.min.map">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="wwwroot/lib/jquery/LICENSE.txt">
+      <publishTime>05/17/2020 15:41:25</publishTime>
+    </File>
+    <File Include="ZKWeb.System.Drawing.dll">
+      <publishTime>12/08/2017 16:36:04</publishTime>
+    </File>
+  </ItemGroup>
 </Project>

@@ -26,43 +26,76 @@ namespace VOL.Core.Utilities
         /// <returns>send ok</returns>  
         public static bool SendMail(string from, string fromname, string to, string subject, string body, string server, string username, string password, bool IsHtml)
         {
-            Console.WriteLine("发送邮件！..............");
 
+            //指定smtp服务地址（根据发件人邮箱指定对应SMTP服务器地址）
+            SmtpClient client = new SmtpClient();//格式：smtp.126.com  smtp.164.com
+            client.Host = AppSetting.Emailsmtp.EmailService;//   "smtp.qq.com";
+            client.UseDefaultCredentials = true;
+            //要用587端口
+            //client.Port = int.Parse(AppSetting.Emailsmtp.EmailPort);//587;//端口 
+            client.EnableSsl = true;  //加密
+            //通过用户名和密码验证发件人身份
+            client.Credentials = new NetworkCredential(AppSetting.Emailsmtp.EmailName, AppSetting.Emailsmtp.EmailPass); // 
 
-            //发件人smtp服务配制
-            SmtpClient client = new SmtpClient(server);
-            client.EnableSsl = true;
-            //client.UseDefaultCredentials = false;
-            client.Credentials = new System.Net.NetworkCredential(username, password);
-
-
-           // Console.WriteLine(client.SendMailAsync);
 
             MailMessage mailMsg = new MailMessage();//实例化对象
-            mailMsg.From = new MailAddress(from, fromname); //new MailAddress("183702011@qq.com", "季某人");//源邮件地址和发件人
+            mailMsg.From = new MailAddress(AppSetting.Emailsmtp.EmailName, fromname);//源邮件地址和发件人
             mailMsg.To.Add(new MailAddress(to));//收件人地址
-            mailMsg.Subject = subject;//发送邮件的标题
-                                      //指定smtp服务地址（根据发件人邮箱指定对应SMTP服务器地址）
+            mailMsg.Subject = subject;//发送邮件的标题;//发送邮件的标题
+
             mailMsg.Body = body;
             //是否HTML形式发送  
             mailMsg.IsBodyHtml = IsHtml;
+
             try
             {
+                Console.WriteLine("发送..............");
                 client.Send(mailMsg);
-
-                Console.WriteLine("邮件已发送，请注意查收！.............."); 
-
-                return true;
+                Console.WriteLine("邮件已发送，请注意查收！..............");
             }
             catch (SmtpException ex)
             {
                 Console.WriteLine("邮件已失败！" + ex.Message);
-                return false;
             }
-            finally
-            {
-                mailMsg.Dispose();
-            }
+            return true;
+
+            // Console.WriteLine("发送邮件！..............");
+
+
+            //发件人smtp服务配制
+           // SmtpClient client = new SmtpClient(server);
+           // client.EnableSsl = true;
+           // //client.UseDefaultCredentials = false;
+           // client.Credentials = new System.Net.NetworkCredential(username, password);
+
+
+           //// Console.WriteLine(client.SendMailAsync);
+
+           // MailMessage mailMsg = new MailMessage();//实例化对象
+           // mailMsg.From = new MailAddress(from, fromname); //new MailAddress("183702011@qq.com", "季某人");//源邮件地址和发件人
+           // mailMsg.To.Add(new MailAddress(to));//收件人地址
+           // mailMsg.Subject = subject;//发送邮件的标题
+           //                           //指定smtp服务地址（根据发件人邮箱指定对应SMTP服务器地址）
+           // mailMsg.Body = body;
+           // //是否HTML形式发送  
+           // mailMsg.IsBodyHtml = IsHtml;
+           // try
+           // {
+           //     client.Send(mailMsg);
+
+           //     Console.WriteLine("邮件已发送，请注意查收！.............."); 
+
+           //     return true;
+           // }
+           // catch (SmtpException ex)
+           // {
+           //     Console.WriteLine("邮件已失败！" + ex.Message);
+           //     return false;
+           // }
+           // finally
+           // {
+           //     mailMsg.Dispose();
+           // }
 
             ////邮件发送类  
             //MailMessage mail = new MailMessage();
@@ -177,7 +210,8 @@ namespace VOL.Core.Utilities
             return SendHtml(
                 AppSetting.Emailsmtp.EmailName,
                "会员管理中心", 
-                ToEmail, f_username + "注册验证码!", 
+                ToEmail,
+                f_username + "注册验证码!", 
                 MailContent.ToString(),
                 AppSetting.Emailsmtp.EmailService,
                 AppSetting.Emailsmtp.EmailName,

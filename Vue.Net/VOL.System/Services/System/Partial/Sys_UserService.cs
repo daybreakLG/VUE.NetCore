@@ -357,10 +357,10 @@ namespace VOL.System.Services
                 msg = ex.Message + ex.StackTrace;
                 return WebResponseContent.Instance.OK(null, "未找到邮件帐号");
             }
-            finally
-            {
-                Logger.Info(LoggerType.Email, "邮件发送失败" + email, msg);
-            }
+            //finally
+            //{
+            //    Logger.Info(LoggerType.Email, "邮件发送失败" + email, msg);
+            //}
 
         }
 

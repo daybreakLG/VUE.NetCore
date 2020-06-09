@@ -23,9 +23,10 @@ namespace VOL.AppManager.Services
 {
     public partial class Contract_MadeService
     {
-
-        /// 获取当前用户所有菜单与权限
+        /// <summary>
+        /// 生成合同编号
         /// </summary>
+        /// <param name="type">合同类别</param>
         /// <returns></returns>
         public string GetMadeNo(string type)
         {
@@ -33,12 +34,14 @@ namespace VOL.AppManager.Services
             //获取查询到的总和数
             int total = Contract_MadeRepository.Instance.FindAsIQueryable(x => 1 == 1).Count();
 
-            int no =  Contract_TemplateRepository.Instance.FindAsIQueryable(x => x.Type == type).FirstOrDefault().No;
+            var no_rule = Contract_TemplateRepository.Instance.FindAsIQueryable(x => x.Type == type).FirstOrDefault();
 
-            var date = DateTime.Now.ToString("yyyyMMdd"); 
+            var date = DateTime.Now.ToString("yyyyMMdd");
 
-            string str = total.ToString().PadLeft(no, '0');
+            string str = total.ToString().PadLeft(no_rule != null ? no_rule.No : 1, '0');
+
             return value + date + str;
+
         }
 
         /// <summary>
