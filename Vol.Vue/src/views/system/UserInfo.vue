@@ -2,7 +2,7 @@
   <div class="user-info">
     <div class="left">
       <div>
-        <img class="header-img" :src="userInfo.HeadImageUrl" :onerror="errorImg" />
+        <img class="header-img" :src="userInfo.img" :onerror="errorImg" />
         <div class="text">
           <p class="name">
             <span>{{userInfo.UserName}}</span>
@@ -118,6 +118,7 @@ export default {
           this.getFileNames(files)
       );
       let img = result.data + this.getFileNames(files);
+      //this.userInfo.HeadImageUrl=img;
       this.userInfo.img = this.base.getImgSrc(img, this.http.ipAddress);
       return true;
     },
@@ -176,12 +177,13 @@ export default {
       });
     },
     modifyInfo() {
-       
-        // this.editFormFileds.UserName = this.editFormOptions.userName;
-        // this.editFormFileds.PhoneNo = this.editFormOptions.PhoneNo ; 
-        // this.editFormFileds.Email = this.editFormOptions.Email;
-        // this.editFormFileds.Gender = this.editFormOptions.Gender  ;
-
+        this.userInfo.UserName=this.editFormFileds.userName; 
+        this.userInfo.UserTrueName = this.editFormFileds.userTrueName;
+        this.userInfo.PhoneNo = this.editFormFileds.phoneNo; 
+        this.userInfo.Gender = this.editFormFileds.gender;
+        this.userInfo.RoleName = this.editFormFileds.roleName;
+        this.userInfo.UserTrueName=this.editFormFileds.userTrueName; 
+        this.userInfo.Enable = 1;
         let formData = {
           mainData: this.userInfo,
           detailData: null,
@@ -194,46 +196,7 @@ export default {
             return;
           }
         });
-      // this.$refs.form.validate(() => {
-      //   // let editFormFileds = {}; 
-      //   //  this.editFormOptions
-      //   // for (const key in this.editFormFileds) {
-      //   //   if (
-      //   //     this.uploadfiled &&
-      //   //     this.uploadfiled.length > 0 &&
-      //   //     this.uploadfiled.indexOf(key) != -1 &&
-      //   //     this.editFormFileds[key] instanceof Array
-      //   //   ) {
-      //   //     let allPath = this.editFormFileds[key].map(x => {
-      //   //       return x.path;
-      //   //     });
-      //   //     editFormFileds[key] = allPath.join(",");
-      //   //   } else {
-      //   //     editFormFileds[key] = this.editFormFileds[key];
-      //   //   }
-      //   // }
-      //   // for (const key in editFormFileds) {
-      //   //   if (editFormFileds[key] instanceof Array) {
-      //   //     editFormFileds[key] = this.editFormFileds[key].join(",");
-      //   //   }
-      //   // }
-      //   this.editFormFileds.UserName = this.editFormOptions.userName;
-      //   this.editFormFileds.PhoneNo = this.editFormOptions.PhoneNo ; 
-      //   this.editFormFileds.Email = this.editFormOptions.Email;
-      //   this.editFormFileds.Gender = this.editFormOptions.Gender  ;
-
-      //   let formData = {
-      //     mainData: editFormFileds,
-      //     detailData: null,
-      //     delKeys: null
-      //   };
-      //   // this.http.post("/api/Sys_User/update", formData, true).then(x => {
-      //   //   if (!x.status) {
-      //   //     this.$Message.error(x.message);
-      //   //     return;
-      //   //   }
-      //   // });
-      // });
+     
     }
   },
   created() {
@@ -242,20 +205,23 @@ export default {
         return this.$message(x.message);
       }
       x.data.createDate = (x.data.createDate || "").replace("T", " ");
-      x.data.gender = x.data.gender + "";
+      //x.data.gender = x.data.gender + "";
       this.$refs.form.reset(x.data);
-      this.userInfo.img = this.base.getImgSrc(
-        x.data.headImageUrl,
-        this.http.ipAddress
-      );
+      this.userInfo.img = this.base.getImgSrc(x.data.headImageUrl,this.http.ipAddress);
+      let d = this.base.getImgSrc(x.data.headImageUrl, this.http.ipAddress);
+     // this.userImg = this.base.getImgSrc(userInfo.img, this.http.ipAddress);
+
       this.userInfo.CreateDate = x.data.createDate;
       this.userInfo.UserName = x.data.userTrueName;
       this.userInfo.PhoneNo = x.data.phoneNo;
       this.userInfo.Email = x.data.email;
       this.userInfo.Gender = x.data.gender;
       this.userInfo.RoleName = x.data.roleName;
-      this.userInfo.UserTrueName=x.data.userTrueName;
-      //   this.editFormFileds = x.data;
+      this.userInfo.UserTrueName=x.data.userTrueName; 
+      this.userInfo.Enable=x.data.Enable;
+      this.userInfo.User_Id= x.data.user_Id;
+      this.userInfo.Role_Id= x.data.role_Id;
+      this.userInfo.img= x.data.headImageUrl; 
     });
   },
   data() {
@@ -279,12 +245,13 @@ export default {
       },
       binging: [{}],
       userInfo: {
+        UserId:"",
         HeadImageUrl: "",
         CreateDate: "--",
         UserName: "--",
         Email: "",
         PhoneNo: "",
-        Gender: "",
+       // Gender: "",
         Remark: ""
       },
       editFormFileds: {
@@ -292,11 +259,19 @@ export default {
         UserName: "",
         UserTrueName: "",
         Address: "",
-        Gender: "",
+        //Gender: "",
         Remark: "",
         HeadImageUrl: ""
       },
       editFormOptions: [
+         [
+          {
+            columnType: "string",
+            title: "用户ID",
+            field: "userId",
+            disabled: true
+          }
+        ],
         [
           {
             columnType: "string",
@@ -305,6 +280,7 @@ export default {
             disabled: true
           }
         ],
+       
         [
           {
             columnType: "string",
@@ -336,7 +312,7 @@ export default {
             columnType: "bool",
             dataKey: "gender",
             title: "性别",
-            field: "gender",
+            field: "Gender",
             data: {
               dicNo: "gender",
               data: [

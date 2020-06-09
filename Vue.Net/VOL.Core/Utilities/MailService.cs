@@ -49,7 +49,7 @@ namespace VOL.Core.Utilities
                 //指定发送方式  
                 smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
                 //发件人身份验证,否则163   发不了  
-                smtp.UseDefaultCredentials = false;
+                smtp.UseDefaultCredentials = true;
                 //指定登录名和密码  
                 smtp.Credentials = new System.Net.NetworkCredential(username, password);
                 //超时时间  
@@ -136,7 +136,7 @@ namespace VOL.Core.Utilities
             MailContent.Append("(5分钟后验证码失效。)");
             return SendHtml(
                 AppSetting.Emailsmtp.EmailName,
-               "会员管理中心", ToEmail, f_username + "找回密码", MailContent.ToString(),
+               "会员管理中心", ToEmail, f_username + "注册验证码!", MailContent.ToString(),
                 AppSetting.Emailsmtp.EmailService,
                 AppSetting.Emailsmtp.EmailName,
                 AppSetting.Emailsmtp.EmailPass);

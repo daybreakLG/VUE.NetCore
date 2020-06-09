@@ -233,6 +233,8 @@ namespace VOL.System.Services
                 .FindAsIQueryable(x => x.User_Id == UserContext.Current.UserId)
                 .Select(s => new
                 {
+                    s.User_Id,
+                    s.Role_Id,
                     s.UserName,
                     s.UserTrueName,
                     s.Address,
@@ -333,6 +335,7 @@ namespace VOL.System.Services
                   .FirstOrDefaultAsync();
                 if (current == null)
                 {
+
                     string code = 6.GenerateRandomNumber();
                     //设置过期
                     TimeSpan expiresIn = new TimeSpan(0, AppSetting.RegisterMinutes, 0);
@@ -373,25 +376,17 @@ namespace VOL.System.Services
             base.AddOnExecute = (SaveModel userModel) =>
             {
 
-                if (saveModel == null || saveModel.Extra == null)
-                    return responseData.Error("请提交验证码参数");
+                //先取消注册验证码  邮箱问题
+                //if (saveModel == null || saveModel.Extra == null)
+                //    return responseData.Error("请提交验证码参数");
 
-                VerificationCodeExtra tableExtra = saveModel.Extra.ToString().DeserializeObject<VerificationCodeExtra>();
-                string Email = userModel?.MainData?["Email"].ToString();
-                var keyValue = CacheContext.Get(Email);
-                if (tableExtra.VerificationCode != keyValue)
-                    return responseData.Error("验证码已经失效");
+                //VerificationCodeExtra tableExtra = saveModel.Extra.ToString().DeserializeObject<VerificationCodeExtra>();
+                //string Email = userModel?.MainData?["Email"].ToString();
+                //var keyValue = CacheContext.Get(Email);
+                //if (tableExtra.VerificationCode != keyValue)
+                //    return responseData.Error("验证码已经失效");
 
                 //标识缓存已更新
-
-                //if (roleId > 0)
-                //{
-                //    string roleName = GetChildrenName(roleId);
-                //    if ((!UserContext.Current.IsSuperAdmin && roleId == 1) || string.IsNullOrEmpty(roleName))
-                //        return responseData.Error("不能选择此角色");
-                //    //选择新建的角色ID，手动添加角色ID的名称
-                //    userModel.MainData["RoleName"] = roleName;
-                //}
                 int roleId = userModel?.MainData?["Role_Id"].GetInt() ?? 0;
                 // userModel.MainData["RoleName"]
                 userModel.MainData["RoleName"] = "普通人员";
@@ -568,7 +563,7 @@ namespace VOL.System.Services
             {
                 if (saveModel.MainData.ContainsKey("Role_Id"))
                 {
-                    int roleId =  saveModel.MainData["Role_Id"].GetInt(); 
+                    int roleId = saveModel.MainData["Role_Id"].GetInt();
                     string roleName = GetChildrenName(roleId);
                     saveInfo.MainData.TryAdd("RoleName", roleName);
                     if (UserContext.IsRoleIdSuperAdmin(userInfo.Role_Id))

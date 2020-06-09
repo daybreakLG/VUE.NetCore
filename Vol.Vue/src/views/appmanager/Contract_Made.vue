@@ -48,7 +48,10 @@
                        {field:'Type',title:'合同类别',type:'string',bind:{ key:'contract',data:[]},width:120,align:'left'},
                        {field:'Enable',title:'是否有效',type:'sbyte',bind:{ key:'enable',data:[]},width:120,align:'left'},
                        {field:'Content',title:'合同内容',type:'string',width:120,hidden:true,align:'left'},
-                       {field:'Contract_Id',title:'Contract_Id',type:'int',width:120,hidden:true,readonly:true,require:true,align:'left'}],
+                       {field:'Contract_Id',title:'Contract_Id',type:'int',width:120,hidden:true,readonly:true,require:true,align:'left'},
+                       {field:'CreateDate',title:'创建人时间',type:'datetime',width:120,align:'left',sortable:true},
+                       {field:'CreateID',title:'创建人',type:'int',width:120,hidden:true,align:'left'},
+                       {field:'Creator',title:'创建者',type:'string',width:120,align:'left'}],
                 detail: {
                     cnName:"合同明细",
                     columns: [{field:'Signedbyd',title:'签订方',type:'int',bind:{ key:'signedtype',data:[]},width:120,edit:{type:'select'},align:'left',sortable:true},
