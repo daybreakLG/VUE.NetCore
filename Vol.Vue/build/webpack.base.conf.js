@@ -20,6 +20,7 @@ const createLintingRule = () => ({
 })
 
 module.exports = {
+  
   context: path.resolve(__dirname, '../'),
   // entry: {
   //   app: './src/main.js'
@@ -90,5 +91,6 @@ module.exports = {
     net: 'empty',
     tls: 'empty',
     child_process: 'empty'
-  }
+  },
+  externals: utils.externalModules,
 }

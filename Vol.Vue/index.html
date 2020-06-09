@@ -3,9 +3,24 @@
 
 <head>
   <meta charset="utf-8">
-  <!-- <meta id="viewport" name="viewport"
-   content="width=device-width,initial-scale=1,minimum-scale=1,
-   maximum-scale=1,user-scalable=no,viewport-fit=cover"> -->
+  <script src="https://cdn.bootcss.com/vue/2.5.2/vue.min.js"></script>
+  <!-- <script src="https://cdn.bootcss.com/vue-router/3.0.1/vue-router.min.js"></script> -->
+  <!-- <script src="https://cdn.bootcss.com/jquery/3.3.1/jquery.min.js"></script> -->
+  
+  <!-- <script src="https://cdn.bootcss.com/vue-router/3.0.1/vue-router.min.js"></script> -->
+  <script src="https://cdn.bootcss.com/element-ui/2.6.1/index.js"></script>
+
+  <script src="https://cdn.bootcss.com/axios/0.18.0/axios.min.js"></script>
+
+       <!-- ============以下是新增的============= -->
+        <!-- cnd 加载css start-->
+        <% htmlWebpackPlugin.options.cdnConfig.forEach(function(item){
+          if(item.css){ %>
+          <link href="<%= item.css %>" rel="stylesheet" />
+          <% }}) %>
+          <!-- cnd 加载css end-->
+          <!-- ============以上是新增的============= -->
+
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>vol-vue</title>
   <style type="text/css">
@@ -32,6 +47,16 @@
   <div id="app"></div>
   <!-- built files will be auto injected -->
   <div id="loading-container" style="position: unset !important;"></div>
+
+   <!-- ============以下是新增的============= -->
+        <!-- cnd 加载js start-->
+        <% if(
+        htmlWebpackPlugin.options.isExternalJs){htmlWebpackPlugin.options.cdnConfig.forEach(function(item){
+        if(item.js){ %>
+        <script type="text/javascript" src="<%= item.js %>"></script>
+        <% }})} %>
+        <!-- ============以上是新增的============= -->
+        <!-- cnd 加载js end-->
 </body>
 
 </html>
