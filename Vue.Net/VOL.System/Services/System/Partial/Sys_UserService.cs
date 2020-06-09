@@ -344,7 +344,7 @@ namespace VOL.System.Services
 
                     MailService.SendRegisterEmailDefault(email, "用户", code, DateTime.Now.ToString());
 
-                    return WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收");
+                    return WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收!");
                 }
                 if (current != null)
                 {
@@ -377,14 +377,14 @@ namespace VOL.System.Services
             {
 
                 //先取消注册验证码  邮箱问题
-                //if (saveModel == null || saveModel.Extra == null)
-                //    return responseData.Error("请提交验证码参数");
+                if (saveModel == null || saveModel.Extra == null)
+                    return responseData.Error("请提交验证码参数");
 
-                //VerificationCodeExtra tableExtra = saveModel.Extra.ToString().DeserializeObject<VerificationCodeExtra>();
-                //string Email = userModel?.MainData?["Email"].ToString();
-                //var keyValue = CacheContext.Get(Email);
-                //if (tableExtra.VerificationCode != keyValue)
-                //    return responseData.Error("验证码已经失效");
+                VerificationCodeExtra tableExtra = saveModel.Extra.ToString().DeserializeObject<VerificationCodeExtra>();
+                string Email = userModel?.MainData?["Email"].ToString();
+                var keyValue = CacheContext.Get(Email);
+                if (tableExtra.VerificationCode != keyValue)
+                    return responseData.Error("验证码已经失效");
 
                 //标识缓存已更新
                 int roleId = userModel?.MainData?["Role_Id"].GetInt() ?? 0;

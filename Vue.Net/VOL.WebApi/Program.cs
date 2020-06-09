@@ -19,6 +19,10 @@ namespace VOL.WebApi
 
         public static IHostBuilder CreateHostBuilder(string[] args) =>
                Host.CreateDefaultBuilder(args)
+                    //.ConfigureAppConfiguration(builder =>
+                    //{
+                    //    builder.AddCommandLine(args);//ÉèÖÃÌí¼ÓÃüÁîÐÐ
+                    //})
                    .ConfigureWebHostDefaults(webBuilder =>
                    {
                        webBuilder.ConfigureKestrel(serverOptions =>
@@ -26,8 +30,8 @@ namespace VOL.WebApi
                            serverOptions.Limits.MaxRequestBodySize = 10485760;
                            // Set properties and call methods on options
                        });
-                       webBuilder.UseKestrel().UseUrls("http://*:9991");
-                       webBuilder.UseIIS();
+                       webBuilder.UseKestrel().UseUrls("http://*:8881");
+                       //webBuilder.UseIIS();
                        webBuilder.UseStartup<Startup>();
                    }).UseServiceProviderFactory(new AutofacServiceProviderFactory());
     }
