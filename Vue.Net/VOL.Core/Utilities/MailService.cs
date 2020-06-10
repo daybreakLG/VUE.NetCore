@@ -37,111 +37,31 @@ namespace VOL.Core.Utilities
             //通过用户名和密码验证发件人身份
             client.Credentials = new NetworkCredential(AppSetting.Emailsmtp.EmailName, AppSetting.Emailsmtp.EmailPass); // 
 
-
             MailMessage mailMsg = new MailMessage();//实例化对象
-            mailMsg.From = new MailAddress(AppSetting.Emailsmtp.EmailName, fromname);//源邮件地址和发件人
+            mailMsg.From = new MailAddress(AppSetting.Emailsmtp.EmailAddress, fromname);//源邮件地址和发件人
             mailMsg.To.Add(new MailAddress(to));//收件人地址
             mailMsg.Subject = subject;//发送邮件的标题;//发送邮件的标题
 
             mailMsg.Body = body;
             //是否HTML形式发送  
             mailMsg.IsBodyHtml = IsHtml;
-
             try
             {
-                Console.WriteLine("发送..............");
+                //Console.WriteLine("发送.............2.");
                 client.Send(mailMsg);
-                Console.WriteLine("邮件已发送，请注意查收！..............");
+                //Console.WriteLine("邮件已发送成功，请注意查收！...........3...");
+                return true;
             }
             catch (SmtpException ex)
             {
-                Console.WriteLine("邮件已失败！" + ex.Message);
+               //Console.WriteLine("邮件发送失败！" + ex.Message);
+                return false;
             }
-            return true;
-
-            // Console.WriteLine("发送邮件！..............");
-
-
-            //发件人smtp服务配制
-           // SmtpClient client = new SmtpClient(server);
-           // client.EnableSsl = true;
-           // //client.UseDefaultCredentials = false;
-           // client.Credentials = new System.Net.NetworkCredential(username, password);
-
-
-           //// Console.WriteLine(client.SendMailAsync);
-
-           // MailMessage mailMsg = new MailMessage();//实例化对象
-           // mailMsg.From = new MailAddress(from, fromname); //new MailAddress("183702011@qq.com", "季某人");//源邮件地址和发件人
-           // mailMsg.To.Add(new MailAddress(to));//收件人地址
-           // mailMsg.Subject = subject;//发送邮件的标题
-           //                           //指定smtp服务地址（根据发件人邮箱指定对应SMTP服务器地址）
-           // mailMsg.Body = body;
-           // //是否HTML形式发送  
-           // mailMsg.IsBodyHtml = IsHtml;
-           // try
-           // {
-           //     client.Send(mailMsg);
-
-           //     Console.WriteLine("邮件已发送，请注意查收！.............."); 
-
-           //     return true;
-           // }
-           // catch (SmtpException ex)
-           // {
-           //     Console.WriteLine("邮件已失败！" + ex.Message);
-           //     return false;
-           // }
-           // finally
-           // {
-           //     mailMsg.Dispose();
-           // }
-
-            ////邮件发送类  
-            //MailMessage mail = new MailMessage();
-            //try
-            //{
-            //    //是谁发送的邮件  
-            //    mail.From = new MailAddress(from, fromname);
-            //    //发送给谁  
-            //    mail.To.Add(to);
-            //    //标题  
-            //    mail.Subject = subject;
-            //    //内容编码  
-            //    mail.BodyEncoding = Encoding.Default;
-            //    //发送优先级  
-            //    mail.Priority = MailPriority.High;
-            //    //邮件内容  
-            //    mail.Body = body;
-            //    //是否HTML形式发送  
-            //    mail.IsBodyHtml = IsHtml;
-            //    //邮件服务器和端口  
-            //    SmtpClient smtp = new SmtpClient(server, int.Parse(AppSetting.Emailsmtp.EmailPort));
-            //    //发件人身份验证,否则163   发不了  
-            //    smtp.UseDefaultCredentials = true;
-            //    //指定发送方式  
-            //    smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
-            
-            //    //指定登录名和密码  
-            //    smtp.Credentials = new System.Net.NetworkCredential(username, password);
-            //    //超时时间  
-            //    smtp.EnableSsl = false;
-
-            //    smtp.Timeout = 10000;
-
-            //    smtp.Send(mail);
-
-            //    Console.WriteLine("邮件已发送，请注意查收！..........");
-            //    return true;
-            //}
-            //catch (Exception e)
-            //{
-            //    return false;
-            //}
-            //finally
-            //{
-            //    mail.Dispose();
-            //}
+            finally
+            {
+                client.Dispose();
+                mailMsg.Dispose();
+            } 
         }
 
         //读取指定URL地址的HTML，用来以后发送网页用  
@@ -201,14 +121,14 @@ namespace VOL.Core.Utilities
         public static bool SendRegisterEmailDefault(string ToEmail, string f_username, string code, string f_times)
         {
             StringBuilder MailContent = new StringBuilder();
-            MailContent.Append("亲爱的" + f_username + "会员：<br/>");
+            MailContent.Append("亲爱的"+ f_username + "会员：<br/>");
             MailContent.Append("    您好！你于");
             MailContent.Append(DateTime.Now.ToString("yyyy-MM-dd HH:MM:ss"));
             MailContent.Append("通过注册,获取验证码 。<br/>");
             MailContent.Append("<h2>" + code + "<h2>");
             MailContent.Append("(5分钟后验证码失效。)");
             return SendHtml(
-                AppSetting.Emailsmtp.EmailName,
+                f_username,
                "会员管理中心", 
                 ToEmail,
                 f_username + "注册验证码!", 

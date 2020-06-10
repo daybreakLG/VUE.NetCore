@@ -153,8 +153,13 @@ namespace VOL.Core.Configuration
     public class Emailsmtp
     {
         public string EmailService { get; set; }
+
         public string EmailPort { get; set; }
+
+        public string EmailAddress { get; set; }
+
         public string EmailName { get; set; }
+
         public string EmailPass { get; set; }
     }
     

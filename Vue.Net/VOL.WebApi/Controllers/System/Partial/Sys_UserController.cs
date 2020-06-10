@@ -77,28 +77,32 @@ namespace VOL.System.Controllers
         /// <returns></returns>
         [HttpPost, Route("SendEmailVerificationCode"), AllowAnonymous]
         public async Task<IActionResult> SendEmailVerificationCode(string email)
-        { 
-            // 设置邮件内容
-            var mail = new MailMessage(
-                new MailAddress("dangzhang@163.com", "注册"),
-                new MailAddress(email)
-                );
-            mail.Subject = "11111";// subject;
-            mail.Body = "123456";// message;
-            mail.IsBodyHtml = true;
-            mail.BodyEncoding = Encoding.UTF8;
-            mail.Priority = MailPriority.High;//邮件优先级
-                                              // 设置SMTP服务器
-            var smtp = new SmtpClient("smtp.163.com", 25);
-            smtp.UseDefaultCredentials = false;
-            smtp.Credentials = new NetworkCredential("dangzhang@163.com", "AMWMMQCIOKETNRPO");
-            smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
-            await smtp.SendMailAsync(mail);
+        {
+            return Json(await Service.SendRegisterEmailCodeDefault(email));
 
-            //SmtpClient client = new SmtpClient();
-            //client.Host = "smtp.163.com";//使用163的SMTP服务器发送邮件
+            // 设置邮件内容
+            //var mail = new MailMessage(
+            //    new MailAddress("dangzhang@163.com", "注册"),
+            //    new MailAddress(email)
+            //    );
+            //mail.Subject = "11111";// subject;
+            //mail.Body = "123456";// message;
+            //mail.IsBodyHtml = true;
+            //mail.BodyEncoding = Encoding.UTF8;
+            //mail.Priority = MailPriority.High;//邮件优先级
+            //// 设置SMTP服务器
+            //var smtp = new SmtpClient("smtp.163.com", 25);
+            //smtp.UseDefaultCredentials = false;
+            //smtp.Credentials = new NetworkCredential("dangzhang89@163.com", "AMWMMQCIOKETNRPO");
+            //smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
+            //smtp.Send(mail);
+
+            //SmtpClient client = new SmtpClient("smtp.163.com");
+            ////client.Host = "smtp.163.com",;//使用163的SMTP服务器发送邮件
+            ////client.Port = 25;
             //client.UseDefaultCredentials = true;
             //client.DeliveryMethod = SmtpDeliveryMethod.Network;
+            //client.Credentials = new NetworkCredential("dangzhang89", "AMWMMQCIOKETNRPO");
 
             ////163的SMTP服务器需要用163邮箱的用户名和密码作认证，如果没有需要去163申请个,
             ////这里假定你已经拥有了一个163邮箱的账户，用户名为abc，密码为*******
@@ -115,15 +119,13 @@ namespace VOL.System.Controllers
             //Message.IsBodyHtml = true;
             //try
             //{
-            //    client.Credentials = new NetworkCredential("dangzhang89", "AMWMMQCIOKETNRPO");
-            //    Console.WriteLine("发送..............");
+            //    Console.WriteLine("发送.............2."); 
             //    client.Send(Message);
-            //    Console.WriteLine("发送成功..............");
+            //    Console.WriteLine("发送成功...........2.");
             //}
-            //catch (Exception e)
+            //catch (SmtpException ex)
             //{
-            //    Console.WriteLine(e.InnerException);
-            //    Console.WriteLine(e.m);
+            //    Console.WriteLine(ex.InnerException);
             //}
 
             //MailMessage mailMsg = new MailMessage();//实例化对象
@@ -187,7 +189,7 @@ namespace VOL.System.Controllers
 
             // return Json(null);
 
-            return Json(WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收!"));
+            //return Json(WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收!"));
 
             ////发件人smtp服务配制
             //SmtpClient client = new SmtpClient(AppSetting.Emailsmtp.EmailService);
@@ -227,7 +229,6 @@ namespace VOL.System.Controllers
 
 
 
-            //return Json(await Service.SendRegisterEmailCodeDefault(email));
         }
 
         /// <summary>
