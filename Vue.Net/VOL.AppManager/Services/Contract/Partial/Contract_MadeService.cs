@@ -22,6 +22,8 @@ using VOL.Entity;
 using System.Reflection;
 using System.Collections.Generic;
 using VOL.Core.Enums;
+using Microsoft.EntityFrameworkCore.Internal;
+using VOL.Core.DBManager;
 
 namespace VOL.AppManager.Services
 {
@@ -67,46 +69,87 @@ namespace VOL.AppManager.Services
             return base.Add(saveDataModel);
         }
 
-        //public override PageGridData<Contract_Made> GetPageData(PageDataOptions options)
-        //{
-        //    //查询前可以自已设定查询表达式的条件
-        //    QueryRelativeExpression = (IQueryable<Contract_Made> queryable) =>
-        //    {
-        //        //当前用户只能操作自己(与下级角色)创建的数据,如:查询、删除、修改等操作
-        //       // IQueryable<int> userQuery = RoleContext.GetCurrentAllChildUser();
-        //       // queryable = queryable.Where(x => x.CreateID == UserContext.Current.UserId || userQuery.Contains(x.CreateID ?? 0));
-        //        return queryable;
-        //    };
+        public override PageGridData<Contract_Made> GetPageData(PageDataOptions options)
+        {
+            //查询前可以自已设定查询表达式的条件
+            QueryRelativeExpression = (IQueryable<Contract_Made> queryable) =>
+            {
 
-        //    //此处是从前台提交的原生的查询条件，这里可以自己过滤
-        //    QueryRelativeList = (List<SearchParameters> parameters) =>
-        //    {
-        //    };
-        //    //指定多个字段进行排序
-        //    OrderByExpression = x => new Dictionary<object, QueryOrderBy>() {
-        //        { x.CreateDate,QueryOrderBy.Desc },
-        //        { x.Enable,QueryOrderBy.Desc}
-        //    };
+                return queryable.Include(x => x.Contract_SignedDetails);
+            };
 
-        //    //查询完成后，在返回页面前可对查询的数据进行操作
-        //    GetPageDataOnExecuted = (PageGridData<Contract_Made> grid) =>
-        //    {
-        //        //可对查询的结果的数据操作
-        //        List<Contract_Made> sellOrders = grid.rows;
-        //    };
+            //此处是从前台提交的原生的查询条件，这里可以自己过滤
+            QueryRelativeList = (List<SearchParameters> parameters) =>
+            {
 
-        //    //查询table界面显示求和
-        //    //SummaryExpress = (IQueryable<Contract_Made> queryable) =>
-        //    //{
-        //    //    return queryable.GroupBy(x => 1).Select(x => new
-        //    //    {
-        //    //        //AvgPrice注意大小写和数据库字段大小写一样
-        //    //        Qty = x.Sum(o => o.Qty).ToString("f2")
-        //    //    })
-        //    //    .FirstOrDefault();
-        //    //};
-        //    return base.GetPageData(options);
-        //}
+            };
+            //指定多个字段进行排序
+            OrderByExpression = x => new Dictionary<object, QueryOrderBy>() {
+                { x.CreateDate,QueryOrderBy.Desc },
+                { x.Enable,QueryOrderBy.Desc}
+            };
+
+            //查询完成后，在返回页面前可对查询的数据进行操作
+            GetPageDataOnExecuted = (PageGridData<Contract_Made> grid) =>
+            {
+                //可对查询的结果的数据操作
+                List<Contract_Made> sellOrders = grid.rows;
+            };
+
+            return base.GetPageData(options);
+        }
+
+
+        public PageGridData<Contract_Made> GetData(PageDataOptions options)
+        {
+
+            var sql = "select t1.Contract_Id from  contract_signeddetails t1  LEFT JOIN contract_made t2 on t1.Contract_Id = t2.Contract_Id where t1.CreateID = 1;";
+
+            //var list = DBServerProvider.SqlDapper.QueryList<Contract_Made>(sql, null).Select(s => new Contract_Made
+            //{
+            //    s.Contract_Id
+            //}).ToList();
+
+
+            //DBServerProvider.DbContext
+            //      .Set<Contract_Made>()
+
+            //      .Where(x => x.Contract_Id == list)
+            //      .Include(c => c.Sys_DictionaryList)
+
+            //var blogs = context.Blogs
+            //    .FromSqlRaw("SELECT * FROM dbo.Blogs")
+            //    .ToList();
+            //string[] partnoArr = MPSList.Select(mps => mps.PartNo).ToArray();
+            //var q = DBCtx.KB_BOMTable.Where(ent => partnoArr.Contains(ent.PartNo));
+            //查询前可以自已设定查询表达式的条件
+            QueryRelativeExpression = (IQueryable<Contract_Made> queryable) =>
+            {
+                return queryable.Include(x => x.Contract_SignedDetails.Where(s => s.CreateID == 1));
+            };
+
+
+            //此处是从前台提交的原生的查询条件，这里可以自己过滤
+            QueryRelativeList = (List<SearchParameters> parameters) =>
+            {
+
+            };
+            //指定多个字段进行排序
+            OrderByExpression = x => new Dictionary<object, QueryOrderBy>() {
+                { x.CreateDate,QueryOrderBy.Desc },
+                { x.Enable,QueryOrderBy.Desc}
+            };
+
+            //查询完成后，在返回页面前可对查询的数据进行操作
+            GetPageDataOnExecuted = (PageGridData<Contract_Made> grid) =>
+            {
+                //可对查询的结果的数据操作
+                List<Contract_Made> sellOrders = grid.rows;
+            };
+
+            return base.GetPageData(options);
+        }
+
 
         /// <summary>
         /// 查询业务代码编写

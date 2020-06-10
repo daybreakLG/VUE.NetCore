@@ -2,6 +2,7 @@
  *所有关于SellOrder类的业务代码应在此处编写
 */
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;

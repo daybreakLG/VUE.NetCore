@@ -10,5 +10,7 @@ namespace VOL.AppManager.IServices
     public partial interface IContract_MadeService
     {
         string GetMadeNo(string type);
+
+        PageGridData<Contract_Made> GetData(PageDataOptions options);
     }
  }

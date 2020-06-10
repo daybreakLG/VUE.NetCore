@@ -201,7 +201,7 @@
     "LastModifyPwdDate": null,
     "Address": null, //地址
     "Mobile": null, //手机
-    "Email": null, //邮箱
+    "Email": null, //邮箱 必填 邮件需要
     "Remark": "11",
     "OrderNo": null,
     "FrontOfIDCard": null, //身份证正面
@@ -212,7 +212,7 @@
   "detailData": [],
   "delKeys": null,
   "extra": { 
-     VerificationCode: ""//邮箱注册码
+     "VerificationCode": ""//邮箱验证码
   }
 }
 ```

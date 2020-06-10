@@ -234,6 +234,7 @@
 <li>detailData :{}  <pre><code>{
 &quot;mainData&quot;: { 
   &quot;UserName&quot;: &quot;1&quot;,
+  &quot;UserPwd&quot;:&quot;1qaz23&quot;,
   &quot;Gender&quot;: 0, //性别//必填
   &quot;HeadImageUrl&quot;: &quot;Upload/Tables/Sys_User/202005182223395391/TIM截图20200506214640.png&quot;, //头像
   &quot;Dept_Id&quot;: null,
@@ -260,7 +261,7 @@
   &quot;LastModifyPwdDate&quot;: null,
   &quot;Address&quot;: null, //地址
   &quot;Mobile&quot;: null, //手机
-  &quot;Email&quot;: null, //邮箱
+  &quot;Email&quot;: null, //邮箱 必填 邮件需要
   &quot;Remark&quot;: &quot;11&quot;,
   &quot;OrderNo&quot;: null,
   &quot;FrontOfIDCard&quot;: null, //身份证正面
@@ -269,7 +270,10 @@
   &quot;OpeningBank&quot;: null //开户行
 },
 &quot;detailData&quot;: [],
-&quot;delKeys&quot;: null
+&quot;delKeys&quot;: null,
+&quot;extra&quot;: { 
+   &quot;VerificationCode&quot;: &quot;&quot;//邮箱验证码
+}
 }
 </code></pre></li>
 </ul>
@@ -323,7 +327,7 @@
 }
 </code></pre><h1 id="-">查询签订合同(及内容)</h1>
 <ul>
-<li>地址:  api/Contract_Made/GetPageData 所有获取   明细   字段,查询合同</li>
+<li>地址:  /api/Contract_Made/GetPageData 所有获取   明细   字段,查询合同</li>
 <li>参数说明</li>
 <li>wheres 可以根据动态添加  </li>
 <li>{\&quot;name\&quot;:\&quot;CreateID\&quot;,\&quot;value\&quot;:\&quot;1\&quot;}  CreateID  创建人者</li>
@@ -339,6 +343,21 @@
 </ul>
 <h1 id="-">查询签订合同明细 已完成</h1>
 <ul>
+<li>地址:  /api/Contract_Made/GetDetailPage  查询所有签订合同明细  </li>
+<li>参数说明</li>
+<li>wheres 可以根据动态添加</li>
+<li>value :Contract_Id </li>
+</ul>
+<pre><code>{
+ order: &quot;desc&quot;,
+ page: 1,
+ rows: 30,
+ sort: &quot;CreateDate&quot;,
+ value: 22,
+ wheres: &quot;[]&quot;,
+}
+</code></pre><h1 id="-">查询签订合同明细 已完成</h1>
+<ul>
 <li>地址:  api/Contract_SignedDetails/GetPageData   查询所有签订合同明细  </li>
 <li>参数说明</li>
 <li><p>wheres 可以根据动态添加  </p>
@@ -348,8 +367,7 @@
 <li>{\&quot;name\&quot;:\&quot;Enable\&quot;,\&quot;value\&quot;:\&quot;1\&quot;} CreateID 是否有效</li>
 <li>{\&quot;name\&quot;:\&quot;SignatureStatus\&quot;,\&quot;value\&quot;:\&quot;1\&quot;} 签订状态  SignatureStatus 1表示 我发起 我已经签订已完成  SignatureStatus 0表示 我需要签订 我未已完成(代签定)</li>
 <li>{\&quot;name\&quot;:\&quot;CreateID\&quot;,\&quot;value\&quot;:\&quot;1\&quot;} CreateID 创建者(签订者)查询合同 </li>
-<li>&quot;wheres&quot;: &quot;[{\&quot;name\&quot;:\&quot;SignatureStatus\&quot;,\&quot;value\&quot;:\&quot;1\&quot;},{\&quot;name\&quot;:\&quot;CreateID\&quot;,\&quot;value\&quot;:\&quot;1\&quot;},{\&quot;name\&quot;:\&quot;Enable\&quot;,\&quot;value\&quot;:\&quot;1\&quot;}
-  ]&quot;  </li>
+<li>&quot;wheres&quot;: &quot;[{\&quot;name\&quot;:\&quot;SignatureStatus\&quot;,\&quot;value\&quot;:\&quot;1\&quot;},{\&quot;name\&quot;:\&quot;CreateID\&quot;,\&quot;value\&quot;:\&quot;1\&quot;},{\&quot;name\&quot;:\&quot;Enable\&quot;,\&quot;value\&quot;:\&quot;1\&quot;}]&quot;  </li>
 </ul>
 <pre><code>{
   &quot;page&quot;: 1,

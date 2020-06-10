@@ -373,6 +373,10 @@ namespace VOL.System.Services
                     return responseData.Error("请提交验证码参数");
 
                 VerificationCodeExtra tableExtra = saveModel.Extra.ToString().DeserializeObject<VerificationCodeExtra>();
+                if (!userModel.MainData.ContainsKey("Email"))
+                {
+                    return responseData.Error("请填写注册邮箱!");
+                }
                 string Email = userModel?.MainData?["Email"].ToString();
                 var keyValue = CacheContext.Get(Email);
                 if (tableExtra.VerificationCode != keyValue)

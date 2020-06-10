@@ -3,16 +3,27 @@
 *如果接口需要做Action的权限验证，请在Action上使用属性
 *如: [ApiActionPermission("Contract_Made",Enums.ActionPermissionOptions.Search)]
  */
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using VOL.Core.Enums;
+using VOL.Core.Filters;
 using VOL.Entity.DomainModels;
 
 namespace VOL.AppManager.Controllers
 {
     public partial class Contract_MadeController
     {
+
+        //[ApiActionPermission(ActionPermissionOptions.Search)]
+        [HttpPost, Route("GetData"),AllowAnonymous]
+        public Task<ActionResult> GetData([FromBody] PageDataOptions loadData)
+        {
+            Service.GetData(loadData);
+            return null;
+        }
 
         /// <summary>
         /// 获取编号
