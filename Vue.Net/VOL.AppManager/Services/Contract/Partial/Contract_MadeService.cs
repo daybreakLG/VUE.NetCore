@@ -18,6 +18,10 @@ using System.Threading.Tasks;
 using VOL.AppManager.Repositories;
 using System;
 using VOL.Core.Infrastructure;
+using VOL.Entity;
+using System.Reflection;
+using System.Collections.Generic;
+using VOL.Core.Enums;
 
 namespace VOL.AppManager.Services
 {
@@ -63,6 +67,69 @@ namespace VOL.AppManager.Services
             return base.Add(saveDataModel);
         }
 
+        //public override PageGridData<Contract_Made> GetPageData(PageDataOptions options)
+        //{
+        //    //查询前可以自已设定查询表达式的条件
+        //    QueryRelativeExpression = (IQueryable<Contract_Made> queryable) =>
+        //    {
+        //        //当前用户只能操作自己(与下级角色)创建的数据,如:查询、删除、修改等操作
+        //       // IQueryable<int> userQuery = RoleContext.GetCurrentAllChildUser();
+        //       // queryable = queryable.Where(x => x.CreateID == UserContext.Current.UserId || userQuery.Contains(x.CreateID ?? 0));
+        //        return queryable;
+        //    };
+
+        //    //此处是从前台提交的原生的查询条件，这里可以自己过滤
+        //    QueryRelativeList = (List<SearchParameters> parameters) =>
+        //    {
+        //    };
+        //    //指定多个字段进行排序
+        //    OrderByExpression = x => new Dictionary<object, QueryOrderBy>() {
+        //        { x.CreateDate,QueryOrderBy.Desc },
+        //        { x.Enable,QueryOrderBy.Desc}
+        //    };
+
+        //    //查询完成后，在返回页面前可对查询的数据进行操作
+        //    GetPageDataOnExecuted = (PageGridData<Contract_Made> grid) =>
+        //    {
+        //        //可对查询的结果的数据操作
+        //        List<Contract_Made> sellOrders = grid.rows;
+        //    };
+
+        //    //查询table界面显示求和
+        //    //SummaryExpress = (IQueryable<Contract_Made> queryable) =>
+        //    //{
+        //    //    return queryable.GroupBy(x => 1).Select(x => new
+        //    //    {
+        //    //        //AvgPrice注意大小写和数据库字段大小写一样
+        //    //        Qty = x.Sum(o => o.Qty).ToString("f2")
+        //    //    })
+        //    //    .FirstOrDefault();
+        //    //};
+        //    return base.GetPageData(options);
+        //}
+
+        /// <summary>
+        /// 查询业务代码编写
+        /// </summary>
+        /// <param name="pageData"></param>
+        /// <returns></returns>
+        //public override object GetDetailPage(PageDataOptions pageData)
+        //{
+        //    return base.GetDetailPage(pageData);
+        //}
+
+        //public virtual object GetDetailPage(PageDataOptions pageData)
+        //{
+        //    Type detailType = typeof(T).GetCustomAttribute<EntityAttribute>()?.DetailTable?[0];
+        //    if (detailType == null)
+        //    {
+        //        return null;
+        //    }
+        //    object obj = typeof(ServiceBase<T, TRepository>)
+        //         .GetMethod("GetDetailPage", BindingFlags.Instance | BindingFlags.NonPublic)
+        //         .MakeGenericMethod(new Type[] { detailType }).Invoke(this, new object[] { pageData });
+        //    return obj;
+        //}
         /// <summary>
         /// 修改用户拦截过滤
         /// 

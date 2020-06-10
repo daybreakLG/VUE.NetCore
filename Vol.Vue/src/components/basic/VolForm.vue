@@ -261,7 +261,7 @@ export default {
     };
   },
   methods: {
-    previewImg(url) {
+    previewImg(url) { 
       this.base.previewImg(url, this.http.ipAddress);
     },
     getSrc(path) {

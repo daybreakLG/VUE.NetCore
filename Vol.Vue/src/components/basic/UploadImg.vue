@@ -85,6 +85,7 @@ export default {
         this.$message.error("只能选择jpg/jpeg/png图片");
         return false;
       }
+      alert(window.URL.createObjectURL(this.file) )
       this.imgs.push({ src: window.URL.createObjectURL(this.file) });
       return true;
     },

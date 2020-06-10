@@ -41,7 +41,7 @@ namespace VOL.System.Services
                     Role_Id = user.Role_Id
                 });
                 user.Token = token;
-                responseContent.Data = new { token, userName = user.UserTrueName, img = user.HeadImageUrl };
+                responseContent.Data = new { userId = user.User_Id, token, userName = user.UserTrueName, img = user.HeadImageUrl };
                 repository.Update(user, x => x.Token, true);
                 UserContext.Current.LogOut(user.User_Id);
 
@@ -250,14 +250,6 @@ namespace VOL.System.Services
             return new WebResponseContent().OK(null, data);
         }
 
-        //Task<WebResponseContent> SendEmailDefault(string email = "");
-
-        //Task<WebResponseContent> SendRegisterEmailCodeDefault(string email = "");
-
-
-
-
-
         public async Task<WebResponseContent> SendEmailDefault(string email = "")
         {
             string msg = string.Empty;
@@ -342,7 +334,7 @@ namespace VOL.System.Services
 
                     var keyValue = CacheContext.Add(email, code, expiresIn);
 
-                    MailService.SendRegisterEmailDefault(email, "用户", code, DateTime.Now.ToString());
+                     MailService.SendRegisterEmailDefault(email, "用户", code, DateTime.Now.ToString());
 
                     return WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收!");
                 }
@@ -399,8 +391,7 @@ namespace VOL.System.Services
             base.AddOnExecuting = (Sys_User user, object obj) =>
             {
                 user.UserName = user.UserName.Trim();
-                //var password = userModel?.MainData?["Role_Id"];
-
+                
                 if (repository.Exists(x => x.UserName == user.UserName))
                     return responseData.Error("用户名已经被注册");
                 pwd = user.UserPwd;

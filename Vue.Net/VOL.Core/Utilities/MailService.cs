@@ -4,6 +4,8 @@ using System.IO;
 using System.Net;
 using System.Net.Mail;
 using System.Text;
+using System.Threading.Tasks;
+
 using VOL.Core.Configuration;
 using VOL.Core.Extensions;
 
@@ -11,6 +13,26 @@ namespace VOL.Core.Utilities
 {
     public class MailService
     {
+
+        public async Task SendEmailAsync(string email, string subject, string message)
+        {
+
+            // 设置邮件内容
+            var mail = new MailMessage(new MailAddress(AppSetting.Emailsmtp.EmailAddress), new MailAddress(email));
+            mail.Subject = subject;
+            mail.Body = message;
+            mail.IsBodyHtml = true;
+            mail.BodyEncoding = Encoding.UTF8;
+            mail.Priority = MailPriority.High;//邮件优先级
+                                              // 设置SMTP服务器
+            var smtp = new SmtpClient("smtp.163.com", 25);
+            smtp.UseDefaultCredentials = false;
+            smtp.Credentials = new System.Net.NetworkCredential(AppSetting.Emailsmtp.EmailName, AppSetting.Emailsmtp.EmailPass);
+            smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
+            await smtp.SendMailAsync(mail);
+        }
+
+
         /// <summary>  
         /// 发送邮件程序调用方法 SendMail("abc@126.com", "某某人", "cba@126.com", "你好", "我测试下邮件", "邮箱登录名", "邮箱密码", "smtp.126.com", true,);  
         /// </summary>  

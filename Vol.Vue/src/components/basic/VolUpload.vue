@@ -226,6 +226,7 @@ export default {
       return "submit-selector";
     },
     getImgSrc(file) {
+     
       if (file.hasOwnProperty("path")) {
         if (this.base.isUrl(file.path)) {
           return file.path;
@@ -347,7 +348,7 @@ export default {
               this.fileInfo.splice(0);
             }
             this.files.forEach(file => {
-              this.fileInfo.push({ name: file.name, path: x.data + file.name });
+              this.fileInfo.push({ name: file.name, path: x.data  });//+ file.name
             });
             // if (this.clear) {
             this.clearFiles();

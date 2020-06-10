@@ -268,7 +268,7 @@
 ```
 
 # 查询签订合同(及内容)  
-* 地址:  api/Contract_Made/GetPageData 所有获取   明细   字段,查询合同
+* 地址:  /api/Contract_Made/GetPageData 所有获取   明细   字段,查询合同
 * 参数说明
 * wheres 可以根据动态添加  
 *  {\"name\":\"CreateID\",\"value\":\"1\"}  CreateID  创建人者
@@ -285,6 +285,24 @@
 ```
 
 # 查询签订合同明细 已完成 
+* 地址:  /api/Contract_Made/GetDetailPage  查询所有签订合同明细  
+* 参数说明
+* wheres 可以根据动态添加
+* value :Contract_Id 
+
+```
+{
+ order: "desc",
+ page: 1,
+ rows: 30,
+ sort: "CreateDate",
+ value: 22,
+ wheres: "[]",
+}
+```
+
+
+# 查询签订合同明细 已完成 
 * 地址:  api/Contract_SignedDetails/GetPageData   查询所有签订合同明细  
 * 参数说明
 * wheres 可以根据动态添加  
@@ -293,8 +311,7 @@
 *  {\"name\":\"Enable\",\"value\":\"1\"} CreateID 是否有效
 *  {\"name\":\"SignatureStatus\",\"value\":\"1\"} 签订状态  SignatureStatus 1表示 我发起 我已经签订已完成  SignatureStatus 0表示 我需要签订 我未已完成(代签定)
 *  {\"name\":\"CreateID\",\"value\":\"1\"} CreateID 创建者(签订者)查询合同 
-* "wheres": "[{\"name\":\"SignatureStatus\",\"value\":\"1\"},{\"name\":\"CreateID\",\"value\":\"1\"},{\"name\":\"Enable\",\"value\":\"1\"}
-    ]"  
+* "wheres": "[{\"name\":\"SignatureStatus\",\"value\":\"1\"},{\"name\":\"CreateID\",\"value\":\"1\"},{\"name\":\"Enable\",\"value\":\"1\"}]"  
 
 ```
 {

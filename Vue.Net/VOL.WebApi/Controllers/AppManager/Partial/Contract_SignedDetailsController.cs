@@ -13,5 +13,7 @@ namespace VOL.AppManager.Controllers
 {
     public partial class Contract_SignedDetailsController
     {
+
+
     }
 }

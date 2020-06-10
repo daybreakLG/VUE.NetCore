@@ -288,6 +288,8 @@ namespace VOL.Core.BaseProvider
             //   List<string> fileNames = new List<string>();
             try
             {
+
+                var domain = HttpContext.Current.Request.GetAbsoluteUri();
                 if (!Directory.Exists(fullPath)) Directory.CreateDirectory(fullPath);
                 for (i = 0; i < files.Count; i++)
                 {
@@ -301,7 +303,7 @@ namespace VOL.Core.BaseProvider
                     {
                         files[i].CopyTo(stream);
                     }
-                    //filePath += fileName;
+                    filePath = domain + "/" + filePath + fileName;
                 }
             }
             catch (Exception ex)

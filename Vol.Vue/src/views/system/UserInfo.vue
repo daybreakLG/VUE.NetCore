@@ -117,9 +117,9 @@ export default {
           "上传前的文件:" +
           this.getFileNames(files)
       );
-      let img = result.data + this.getFileNames(files);
-      //this.userInfo.HeadImageUrl=img;
-      this.userInfo.img = this.base.getImgSrc(img, this.http.ipAddress);
+      let img = result.data; // + this.getFileNames(files);
+      this.userInfo.HeadImageUrl = img;
+      this.userInfo.img =img; //this.base.getImgSrc(img, this.http.ipAddress);
       return true;
     },
     onChange(files) {
@@ -184,6 +184,7 @@ export default {
         this.userInfo.RoleName = this.editFormFileds.roleName;
         this.userInfo.UserTrueName=this.editFormFileds.userTrueName; 
         this.userInfo.Enable = 1;
+        //this.userInfo.HeadImageUrl=this.userInfo.img;
         let formData = {
           mainData: this.userInfo,
           detailData: null,
@@ -207,8 +208,8 @@ export default {
       x.data.createDate = (x.data.createDate || "").replace("T", " ");
       //x.data.gender = x.data.gender + "";
       this.$refs.form.reset(x.data);
-      this.userInfo.img = this.base.getImgSrc(x.data.headImageUrl,this.http.ipAddress);
-      let d = this.base.getImgSrc(x.data.headImageUrl, this.http.ipAddress);
+      this.userInfo.img =x.data.headImageUrl;// this.base.getImgSrc(x.data.headImageUrl,this.http.ipAddress);
+      //let d = this.base.getImgSrc(x.data.headImageUrl, this.http.ipAddress);
      // this.userImg = this.base.getImgSrc(userInfo.img, this.http.ipAddress);
 
       this.userInfo.CreateDate = x.data.createDate;
