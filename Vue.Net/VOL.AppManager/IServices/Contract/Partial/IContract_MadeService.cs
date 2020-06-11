@@ -12,5 +12,8 @@ namespace VOL.AppManager.IServices
         string GetMadeNo(string type);
 
         PageGridData<Contract_Made> GetData(PageDataOptions options);
+
+
+        PageGridData<Contract_Made> Get(PageDataOptions CreateID);
     }
  }

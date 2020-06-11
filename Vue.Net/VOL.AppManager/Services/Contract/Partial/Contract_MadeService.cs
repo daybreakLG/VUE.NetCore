@@ -6,23 +6,15 @@
 *用户信息、权限、角色等使用UserContext.Current操作
 *Contract_MadeService对增、删、改查、导入、导出、审核业务代码扩展参照ServiceFunFilter
 */
-using VOL.Core.BaseProvider;
-using VOL.Core.Extensions.AutofacManager;
 using VOL.Entity.DomainModels;
 using System.Linq;
 using VOL.Core.Utilities;
-using System.Linq.Expressions;
 using VOL.Core.Extensions;
 using Microsoft.EntityFrameworkCore;
-using System.Threading.Tasks;
 using VOL.AppManager.Repositories;
 using System;
-using VOL.Core.Infrastructure;
-using VOL.Entity;
-using System.Reflection;
 using System.Collections.Generic;
 using VOL.Core.Enums;
-using Microsoft.EntityFrameworkCore.Internal;
 using VOL.Core.DBManager;
 
 namespace VOL.AppManager.Services
@@ -69,6 +61,58 @@ namespace VOL.AppManager.Services
             return base.Add(saveDataModel);
         }
 
+        public PageGridData<Contract_Made> Get(PageDataOptions options)
+        {
+            List<SearchParameters> searchParametersList = new List<SearchParameters>();
+            if (!string.IsNullOrEmpty(options.Wheres))
+            {
+                try
+                {
+                    searchParametersList = options.Wheres.DeserializeObject<List<SearchParameters>>();
+                }
+                catch { }
+            }
+             
+            WebResponseContent responseData = new WebResponseContent();
+            var sql =$"select DISTINCT t1.Contract_Id from  contract_signeddetails t1  LEFT JOIN contract_made t2 on t1.Contract_Id = t2.Contract_Id where 1=1 ";
+
+            foreach (var item in searchParametersList)
+            {
+                if (item.Name == "CreateID")
+                {
+                    sql += $" and t1.CreateID={item.Value}";
+                }
+                if (item.Name == "SignatureStatus")
+                {
+                    sql += $" and t1.SignatureStatus={item.Value}";
+                }
+            }
+
+            List<Contract_SignedDetails> list = Contract_SignedDetailsRepository.Instance.DapperContext.QueryList<Contract_SignedDetails>(sql, null)
+            .Skip(((options.Page == 0 ? 1 : options.Page) - 1) * (options.Rows ==0?10: options.Rows))
+            .Take((options.Rows == 0 ? 10 : options.Rows)).ToList();
+
+            var sqlContract_Made = $"select * from  contract_made t1 where t1.Contract_Id in ({string.Join(",", list.Select(s => s.Contract_Id))})";
+
+            var ContractMade = Contract_MadeRepository.Instance.DapperContext.QueryList<Contract_Made>(sqlContract_Made, null);
+
+            var sqlSignedDetails = $"select * from  Contract_SignedDetails t1 where t1.Contract_Id in ({string.Join(",", ContractMade.Select(s => s.Contract_Id))})";
+
+            var SignedDetailsdata = Contract_SignedDetailsRepository.Instance.DapperContext.QueryList<Contract_SignedDetails>(sqlSignedDetails, null);
+
+            foreach (var item in ContractMade)
+            {
+                item.Contract_SignedDetails = SignedDetailsdata.Where(w => w.Contract_Id == item.Contract_Id).ToList();
+            }
+
+            return new PageGridData<Contract_Made>()
+            {
+                rows = ContractMade,
+                total = list.Count(),
+            };
+        }
+    
+
         public override PageGridData<Contract_Made> GetPageData(PageDataOptions options)
         {
             //查询前可以自已设定查询表达式的条件
@@ -105,17 +149,19 @@ namespace VOL.AppManager.Services
 
             var sql = "select t1.Contract_Id from  contract_signeddetails t1  LEFT JOIN contract_made t2 on t1.Contract_Id = t2.Contract_Id where t1.CreateID = 1;";
 
-            //var list = DBServerProvider.SqlDapper.QueryList<Contract_Made>(sql, null).Select(s => new Contract_Made
-            //{
-            //    s.Contract_Id
-            //}).ToList();
+            var list = DBServerProvider.SqlDapper.QueryList<Contract_Made>(sql, null).Select(s => new Contract_Made
+            {
+               Contract_Id= s.Contract_Id
+            }) ;
 
+            QueryRelativeExpression = (IQueryable<Contract_Made> queryable) =>
+            {
+                return queryable.Include(x => x.Contract_SignedDetails);
+            };
 
-            //DBServerProvider.DbContext
-            //      .Set<Contract_Made>()
-
-            //      .Where(x => x.Contract_Id == list)
-            //      .Include(c => c.Sys_DictionaryList)
+            var d = DBServerProvider.DbContext
+                  .Set<Contract_Made>()
+                  .Include(c => c.Contract_SignedDetails);
 
             //var blogs = context.Blogs
             //    .FromSqlRaw("SELECT * FROM dbo.Blogs")
@@ -125,7 +171,7 @@ namespace VOL.AppManager.Services
             //查询前可以自已设定查询表达式的条件
             QueryRelativeExpression = (IQueryable<Contract_Made> queryable) =>
             {
-                return queryable.Include(x => x.Contract_SignedDetails.Where(s => s.CreateID == 1));
+                return queryable.Include(x => x.Contract_SignedDetails);
             };
 
 
@@ -148,6 +194,7 @@ namespace VOL.AppManager.Services
             };
 
             return base.GetPageData(options);
+
         }
 
 

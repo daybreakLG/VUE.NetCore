@@ -155,6 +155,5 @@ namespace VOL.Entity.DomainModels
        [Required(AllowEmptyStrings=false)]
        public int Contract_Id { get; set; }
 
-       
     }
 }

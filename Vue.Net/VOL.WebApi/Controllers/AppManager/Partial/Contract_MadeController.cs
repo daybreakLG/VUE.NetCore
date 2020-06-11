@@ -18,11 +18,17 @@ namespace VOL.AppManager.Controllers
     {
 
         //[ApiActionPermission(ActionPermissionOptions.Search)]
-        [HttpPost, Route("GetData"),AllowAnonymous]
-        public Task<ActionResult> GetData([FromBody] PageDataOptions loadData)
+        [HttpPost, Route("GetMatterData"),AllowAnonymous]
+        public IActionResult GetData([FromBody] PageDataOptions loadData)
         {
-            Service.GetData(loadData);
-            return null;
+            //Service.GetData(loadData);
+            return Json(Service.Get(loadData));
+        }
+        [HttpPost, Route("GetDataDD"), AllowAnonymous]
+        public IActionResult GetDataDD([FromBody] PageDataOptions loadData)
+        {
+            //Service.GetData(loadData);
+            return Json(Service.GetData(loadData));
         }
 
         /// <summary>
