@@ -70,6 +70,7 @@ export default {
   },
   methods: {
     viewImg(src) {
+      debugger;
       window.open(src);
     },
     remove(index) {
