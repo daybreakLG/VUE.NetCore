@@ -17,8 +17,7 @@
             :linkView="_linkView"
             :columns="columns" 
             :height="200"
-            :index="true"
-           
+            :index="true"  
             @loadBefore="loadBefore"
             :defaultLoadPage="false"
             :pagination-hide="true"
@@ -51,7 +50,7 @@ export default {
         AvgPrice: 8.88,
         Date: ""
       },  
-     columns: [{field:'Signedbyd',title:'签订方',type:'int',bind:{ key:'signedtype',data:[]},width:120,align:'left',sortable:true},
+      columns: [{field:'Signedbyd',title:'签订方',type:'int',bind:{ key:'signedtype',data:[]},width:120,align:'left',sortable:true},
                        {field:'Payment',title:'付款方',type:'sbyte',bind:{ key:'enable',data:[]},width:120,align:'left'},
                        {field:'Creator',title:'签署人',type:'string',width:120,align:'left'},
                        {field:'CreateDate',title:'签署时间',type:'datetime',width:120,align:'left',sortable:true},
@@ -70,7 +69,7 @@ export default {
                        {field:'Contract_Id',title:'Contract_Id',type:'int',width:120,hidden:true,require:true,align:'left'}]
     };
   },
-  methods: {
+  methods: { 
     rowChangeLoadData(row) {
       //选中行后触发扩展tabs的方法，可以在此处加载tabs里的数据
       // this.http.post("/xxx",{},'正在加载数据').then(x=>{
@@ -79,7 +78,7 @@ export default {
         this.row = row; //保存当前触发的行数据，下面查询时用
         //触发table查询
       //  this.$refs.table.load(null, true);
-        this.$refs.table.rowData=row.Contract_SignedDetails;
+        this.$refs.table.tableData=row.Contract_SignedDetails;
       }
       // url="/api/Contract_SignedDetails/getPageData"
       console.log("选中行触发tabs方法：" + JSON.stringify(row));

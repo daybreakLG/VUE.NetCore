@@ -4,13 +4,14 @@
       <div class="mask" v-show="loading"></div>
       <div class="message" v-show="loading">加载中.....</div>
       <el-table
+        highlight-current-row
         :show-summary="summary"
         :summary-method="(columns,row)=>{return this.summaryData;}"
         @selection-change="selectionChange"
         @select="selectedlastChange"
         @row-click="rowClick"
         @cell-mouse-leave="rowEndEdit"
-        ref="table"
+        ref="table" 
         class="v-table"
         @sort-change="sortChange"
         tooltip-effect="dark"
@@ -400,10 +401,15 @@ export default {
   },
   methods: {
     rowClick(row, column) {
+      debugger;
       if (!this.doubleEdit) {
         return;
       }
       this.rowBeginEdit(row, column);
+
+      //this.$emit("rowDetailed", row); //
+      //this.$refs.table.toggleRowSelection(row)
+
     },
     dowloadFile(file) {
       this.base.dowloadFile(
@@ -882,7 +888,7 @@ export default {
       // console.log(selection);
       //选择行事件,只有单选才触发
       if (this.single && selection.length == 1) {
-        this.$emit("rowChange", selection[0]); //
+         this.$emit("rowChange", selection[0]); //
       }
       if (this.single && selection.length > 1) {
         this.$refs.table.toggleRowSelection(selection[0]);
@@ -989,7 +995,10 @@ export default {
   }
 };
 </script>
+ 
+ 
 <style lang="less" scoped>
+
 .vol-table {
   position: relative;
   .mask {

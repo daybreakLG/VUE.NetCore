@@ -19,7 +19,7 @@ let extension = {
       this.selectedlast = true//多选,取最后选中行数据
       //设置表的最大高度
       this.tableMaxHeight = 420;
-
+      
       this.editFormOptions.forEach(x => {
         x.forEach(item => {
           if (item.field == 'Type') {
@@ -33,6 +33,7 @@ let extension = {
       })
 
     },
+    
     setValue(val){ 
       //field: "MadeNo"
      // alert(val) 
@@ -46,6 +47,9 @@ let extension = {
       //     }
       //   })
       // });
+    }, 
+    rowDetailed(row){
+      alert (row);
     },
     rowChange(row) {//选中行事件
       console.log('选中行：' + JSON.stringify(row));
