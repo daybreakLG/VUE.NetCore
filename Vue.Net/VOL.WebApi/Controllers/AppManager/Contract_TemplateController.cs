@@ -12,7 +12,7 @@ namespace VOL.AppManager.Controllers
     [PermissionTable(Name = "Contract_Template")]
     public partial class Contract_TemplateController : ApiBaseController<IContract_TemplateService>
     {
-        public Contract_TemplateController(IContract_TemplateService service)
+        public Contract_TemplateController(IContract_TemplateService service) 
         : base(service)
         {
         }

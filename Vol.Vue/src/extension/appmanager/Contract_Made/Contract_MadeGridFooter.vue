@@ -18,7 +18,7 @@
             :columns="columns" 
             :height="200"
             :index="true"
-            url="/api/Contract_SignedDetails/getPageData"
+           
             @loadBefore="loadBefore"
             :defaultLoadPage="false"
             :pagination-hide="true"
@@ -78,8 +78,10 @@ export default {
       if (this.$refs.table) {
         this.row = row; //保存当前触发的行数据，下面查询时用
         //触发table查询
-        this.$refs.table.load(null, true);
+      //  this.$refs.table.load(null, true);
+        this.$refs.table.rowData=row.Contract_SignedDetails;
       }
+      // url="/api/Contract_SignedDetails/getPageData"
       console.log("选中行触发tabs方法：" + JSON.stringify(row));
     },
     loadBefore(param, callBack) {

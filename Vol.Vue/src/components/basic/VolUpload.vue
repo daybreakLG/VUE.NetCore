@@ -19,7 +19,7 @@
               </div>
               <div class="mask"></div>
             </div>
-            <!-- <img :src="getImgSrc(file)" :onerror="errorImg" /> -->
+            <img :src="getImgSrc(file)" :onerror="errorImg" />
           </div>
           <div
             v-show="!autoUpload||(autoUpload&&files.length<maxFile&&fileInfo.length<maxFile)"

@@ -46,7 +46,7 @@ let base = {
     if (this.isUrl(src)) {
       return src;
     }
-    if (src.indexOf("http") >= -1 ) {
+    if (src && src.indexOf("http") >= -1 ) {
       if (httpUrl) {
         return httpUrl + src;
       }
