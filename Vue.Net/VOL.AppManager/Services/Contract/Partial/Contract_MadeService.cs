@@ -63,6 +63,8 @@ namespace VOL.AppManager.Services
 
         public PageGridData<Contract_Made> Get(PageDataOptions options)
         {
+           
+
             List<SearchParameters> searchParametersList = new List<SearchParameters>();
             if (!string.IsNullOrEmpty(options.Wheres))
             {
@@ -70,11 +72,12 @@ namespace VOL.AppManager.Services
                 {
                     searchParametersList = options.Wheres.DeserializeObject<List<SearchParameters>>();
                 }
-                catch { }
+                catch {
+                    // return WebResponseContent.Instance.Data = "数据个是不正确";
+                   //.Error("请上传文件");
+                }
             }
-             
-            WebResponseContent responseData = new WebResponseContent();
-            var sql =$"select DISTINCT t1.Contract_Id from  contract_signeddetails t1  LEFT JOIN contract_made t2 on t1.Contract_Id = t2.Contract_Id where 1=1 ";
+            var sql =$"select DISTINCT t1.Contract_Id from  Contract_SignedDetails t1  LEFT JOIN Contract_Made t2 on t1.Contract_Id = t2.Contract_Id where 1=1 ";
 
             foreach (var item in searchParametersList)
             {
@@ -86,13 +89,17 @@ namespace VOL.AppManager.Services
                 {
                     sql += $" and t1.SignatureStatus={item.Value}";
                 }
+                if (item.Name == "Enable")
+                {
+                    sql += $" and t1.Enable={item.Value}";
+                }
             }
 
             List<Contract_SignedDetails> list = Contract_SignedDetailsRepository.Instance.DapperContext.QueryList<Contract_SignedDetails>(sql, null)
             .Skip(((options.Page == 0 ? 1 : options.Page) - 1) * (options.Rows ==0?10: options.Rows))
             .Take((options.Rows == 0 ? 10 : options.Rows)).ToList();
 
-            var sqlContract_Made = $"select * from  contract_made t1 where t1.Contract_Id in ({string.Join(",", list.Select(s => s.Contract_Id))})";
+            var sqlContract_Made = $"select * from  Contract_Made t1 where t1.Contract_Id in ({string.Join(",", list.Select(s => s.Contract_Id))})";
 
             var ContractMade = Contract_MadeRepository.Instance.DapperContext.QueryList<Contract_Made>(sqlContract_Made, null);
 
@@ -105,11 +112,13 @@ namespace VOL.AppManager.Services
                 item.Contract_SignedDetails = SignedDetailsdata.Where(w => w.Contract_Id == item.Contract_Id).ToList();
             }
 
+
             return new PageGridData<Contract_Made>()
             {
                 rows = ContractMade,
                 total = list.Count(),
             };
+
         }
     
 
@@ -147,7 +156,7 @@ namespace VOL.AppManager.Services
         public PageGridData<Contract_Made> GetData(PageDataOptions options)
         {
 
-            var sql = "select t1.Contract_Id from  contract_signeddetails t1  LEFT JOIN contract_made t2 on t1.Contract_Id = t2.Contract_Id where t1.CreateID = 1;";
+            var sql = "select t1.Contract_Id from  Contract_SignedDetails t1  LEFT JOIN Contract_Made t2 on t1.Contract_Id = t2.Contract_Id where t1.CreateID = 1;";
 
             var list = DBServerProvider.SqlDapper.QueryList<Contract_Made>(sql, null).Select(s => new Contract_Made
             {

@@ -24,12 +24,13 @@ namespace VOL.AppManager.Controllers
             //Service.GetData(loadData);
             return Json(Service.Get(loadData));
         }
-        [HttpPost, Route("GetDataDD"), AllowAnonymous]
-        public IActionResult GetDataDD([FromBody] PageDataOptions loadData)
-        {
-            //Service.GetData(loadData);
-            return Json(Service.GetData(loadData));
-        }
+
+        //[HttpPost, Route("GetDataDD"), AllowAnonymous]
+        //public IActionResult GetDataDD([FromBody] PageDataOptions loadData)
+        //{
+        //    //Service.GetData(loadData);
+        //    return Json(Service.GetData(loadData));
+        //}
 
         /// <summary>
         /// 获取编号
