@@ -33,7 +33,7 @@
                     cnName: '合同范文管理',
                     name: 'Contract_Template',
                     url: "/Contract_Template/",
-                    sortName: "AuditDate"
+                    sortName: "CreateDate"
                 },
                 extend: extend,
                 editFormFileds: {"Name":"","Type":"","No":"","CreateDate":"","Creator":"","Enable":""},

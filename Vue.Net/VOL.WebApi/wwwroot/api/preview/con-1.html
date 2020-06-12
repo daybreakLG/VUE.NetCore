@@ -75,6 +75,7 @@
   &quot;MadeNo&quot;: &quot;xxx11&quot;, //合同编号
   &quot;Name&quot;: &quot;111&quot;, //合同名称
   &quot;Type&quot;: &quot;2&quot;, //合同类别
+  &quot;TypeName&quot;:&quot;&quot;,
   &quot;Enable&quot;: &quot;1&quot;, //是否默认1
   &quot;Content&quot;: &quot;23123123123&quot;, //合同内容 
   &quot;Creator&quot;: &quot;22&quot;,//创建人姓名
@@ -82,12 +83,13 @@
 },
 &quot;detailData&quot;: [
   {
-    &quot;Signedbyd&quot;: &quot;1&quot;, //对象(1甲方 2乙方)
+    &quot;SideBy&quot;: &quot;1&quot;, //对象(1甲方 2乙方)
     &quot;Payment&quot;: 1, //  付款方(1是 0 否)
     &quot;Enable&quot;: 0, //是否有效
     &quot;elementIdex&quot;: &quot;0&quot;, //序号 
-    &quot;Creator&quot;: &quot;22&quot;,//创建人姓名
-    &quot;CreateID&quot;: 1, //创建人Id
+    &quot;SignatoryBy&quot;: &quot;22&quot;,//创建人姓名
+    &quot;SignatoryID&quot;: 1, //创建人Id
+    &quot;SignatoryDate:&quot;&quot;, 创建人时间
     &quot;LiaisonMain&quot;: &quot;222&quot;,
     &quot;Mobile&quot;: &quot;22222&quot;,
     &quot;Address&quot;: &quot;aaa&quot;,
@@ -97,12 +99,13 @@
     &quot;SignatureStatus&quot;:&quot;&quot;
   },
   {
-    &quot;Signedbyd&quot;: &quot;2&quot;,//对象(2乙方)
+    &quot;SideBy&quot;: &quot;2&quot;,//对象(2乙方)
     &quot;Payment&quot;: &quot;0&quot;,//付款方(1是 0 否)
     &quot;Enable&quot;: 0,
     &quot;elementIdex&quot;: 1, 
-    &quot;Creator&quot;: &quot;22&quot;,//创建人姓名
-    &quot;CreateID&quot;: 1, //创建人Id
+    &quot;SignatoryBy&quot;: &quot;22&quot;,//创建人姓名
+    &quot;SignatoryID&quot;: 1, //创建人Id
+    &quot;SignatoryDate:&quot;&quot;, 创建人时间
     &quot;LiaisonMain&quot;: &quot;111&quot;,
     &quot;Mobile&quot;: &quot;22&quot;,
     &quot;Address&quot;: &quot;bvv&quot;,
@@ -131,11 +134,11 @@
 }, //签订明细
 &quot;detailData&quot;: [
  {
-   &quot;Signedbyd&quot;: 1,
+   &quot;SideBy&quot;: 1,
    &quot;Payment&quot;: 0,
-   &quot;Creator&quot;: &quot;超级管理员&quot;, //创建人
-   &quot;CreateDate&quot;: &quot;2020-06-06 01:12:52&quot;,
-   &quot;CreateID&quot;: 1, //创建人Id
+   &quot;SignatoryBy&quot;: &quot;22&quot;,//创建人姓名
+   &quot;SignatoryID&quot;: 1, //创建人Id
+   &quot;SignatoryDate:&quot;&quot; 创建人时间
    &quot;LiaisonMain&quot;: &quot;22&quot;, //联系人
    &quot;Mobile&quot;: &quot;123&quot;, //联系电话
    &quot;Address&quot;: &quot;xx1&quot;, //地址
@@ -151,11 +154,11 @@
    &quot;elementIdex&quot;: 0
  },
  {
-   &quot;Signedbyd&quot;: 2,
+   &quot;SideBy&quot;: 2,
    &quot;Payment&quot;: 0,
-   &quot;Creator&quot;: &quot;超级管理员&quot;,
-   &quot;CreateDate&quot;: &quot;2020-06-06 01:12:52&quot;,
-   &quot;CreateID&quot;: 1,
+   &quot;SignatoryBy&quot;: &quot;22&quot;,//创建人姓名
+   &quot;SignatoryID&quot;: 1, //创建人Id
+   &quot;SignatoryDate:&quot;&quot; 创建人时间
    &quot;LiaisonMain&quot;: &quot;333&quot;,
    &quot;Mobile&quot;: &quot;123&quot;,
    &quot;Address&quot;: &quot;xx2&quot;,
@@ -184,10 +187,12 @@
 </ul>
 <pre><code>{
   &quot;mainData&quot;: {
-    &quot;Signedbyd&quot;: &quot;1&quot;,
+    &quot;SideBy&quot;: &quot;1&quot;,
     &quot;Payment&quot;: 1,
     &quot;Enable&quot;: 0,
-    &quot;Creator&quot;: &quot;超级管理员&quot;,
+    &quot;SignatoryBy&quot;: &quot;22&quot;,//创建人姓名
+    &quot;SignatoryID&quot;: 1, //创建人Id
+    &quot;SignatoryDate:&quot;&quot; 创建人时间
     &quot;LiaisonMain&quot;: &quot;222&quot;,
     &quot;Mobile&quot;: &quot;22222&quot;,
     &quot;Address&quot;: &quot;aaa&quot;,
@@ -206,10 +211,12 @@
 <li><p>mainData :{} 合同明细 注意这里 有带主键Made_Id  外键Contract_Id</p>
 <pre><code>{
   &quot;mainData&quot;: {
-      &quot;Signedbyd&quot;: &quot;1&quot;,
+      &quot;SideBy&quot;: &quot;1&quot;,
       &quot;Payment&quot;: 1,
       &quot;Enable&quot;: 0,
-      &quot;Creator&quot;: &quot;超级管理员&quot;,
+      &quot;SignatoryBy&quot;: &quot;22&quot;,//创建人姓名
+      &quot;SignatoryID&quot;: 1, //创建人Id
+      &quot;SignatoryDate:&quot;&quot; 创建人时间
       &quot;LiaisonMain&quot;: &quot;222&quot;,
       &quot;Mobile&quot;: &quot;22222&quot;,
       &quot;Address&quot;: &quot;aaa&quot;,
@@ -217,7 +224,7 @@
       &quot;OpeningBank&quot;: &quot;zgyx&quot;,
       &quot;SignatureUrl&quot;: &quot;&quot;,
       &quot;Made_Id&quot;: &quot;8&quot;, //主键ID
-     &quot;Contract_Id&quot;: &quot;4&quot;//外键合同ID
+      &quot;Contract_Id&quot;: &quot;4&quot;//外键合同ID
   },
   &quot;detailData&quot;: [
 

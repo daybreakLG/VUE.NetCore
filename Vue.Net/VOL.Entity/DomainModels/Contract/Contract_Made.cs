@@ -93,10 +93,10 @@ namespace VOL.Entity.DomainModels
        /// <summary>
        ///
        /// </summary>
-       [Display(Name ="TypeNam")]
-       [MaxLength(100)]
-       [Column(TypeName="nvarchar(100)")]
-       public string TypeNam { get; set; }
+       [Display(Name ="TypeName")]
+       [MaxLength(255)]
+       [Column(TypeName="nvarchar(255)")]
+       public string TypeName { get; set; }
 
        [Display(Name ="合同明细")]
        [ForeignKey("Contract_Id")]
