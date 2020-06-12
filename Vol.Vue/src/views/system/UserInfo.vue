@@ -194,7 +194,8 @@ export default {
         this.http.post("/api/Sys_User/update", formData, true).then(x => {
           if (!x.status) {
             this.$Message.error(x.message);
-            return;
+          }else  {
+            this.$Message.success(x.message);
           }
         });
      
@@ -308,22 +309,22 @@ export default {
             type: "text"
           }
         ],
-        [
-          {
-            columnType: "bool",
-            dataKey: "gender",
-            title: "性别",
-            field: "Gender",
-            data: {
-              dicNo: "gender",
-              data: [
-                { key: "1", value: "男" },
-                { key: "0", value: "女" }
-              ]
-            },
-            type: "drop"
-          }
-        ],
+        // [
+        //   {
+        //     columnType: "bool",
+        //     dataKey: "gender",
+        //     title: "性别",
+        //     field: "Gender",
+        //     data: {
+        //       dicNo: "gender",
+        //       data: [
+        //         { key: "1", value: "男" },
+        //         { key: "0", value: "女" }
+        //       ]
+        //     },
+        //     type: "drop"
+        //   }
+        // ],
         [
           {
             columnType: "string",
