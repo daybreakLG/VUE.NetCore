@@ -90,6 +90,14 @@ namespace VOL.Entity.DomainModels
        [Column(TypeName="nvarchar(30)")]
        public string Creator { get; set; }
 
+       /// <summary>
+       ///
+       /// </summary>
+       [Display(Name ="TypeNam")]
+       [MaxLength(100)]
+       [Column(TypeName="nvarchar(100)")]
+       public string TypeNam { get; set; }
+
        [Display(Name ="合同明细")]
        [ForeignKey("Contract_Id")]
        public List<Contract_SignedDetails> Contract_SignedDetails { get; set; }

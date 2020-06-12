@@ -244,7 +244,11 @@ namespace VOL.System.Services
                     s.Gender,
                     s.RoleName,
                     s.HeadImageUrl,
-                    s.CreateDate
+                    s.CreateDate,
+                    s.BankAccount,
+                    s.OpeningBank,
+                    s.FrontOfIDCard,
+                    s.ReverseOfIDCard
                 })
                 .FirstOrDefaultAsync();
             return new WebResponseContent().OK(null, data);
@@ -269,7 +273,11 @@ namespace VOL.System.Services
                        s.Gender,
                        s.RoleName,
                        s.HeadImageUrl,
-                       s.CreateDate
+                       s.CreateDate,
+                       s.BankAccount,
+                       s.OpeningBank,
+                       s.FrontOfIDCard,
+                       s.ReverseOfIDCard
                    })
                   .FirstOrDefaultAsync();
                 if (current != null)

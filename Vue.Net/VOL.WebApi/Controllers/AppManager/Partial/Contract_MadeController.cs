@@ -21,7 +21,6 @@ namespace VOL.AppManager.Controllers
         [HttpPost, Route("GetMatterData"),AllowAnonymous]
         public IActionResult GetData([FromBody] PageDataOptions loadData)
         {
-            //Service.GetData(loadData);
             return Json(Service.Get(loadData));
         }
 

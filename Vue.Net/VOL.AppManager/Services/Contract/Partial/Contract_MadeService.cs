@@ -99,17 +99,26 @@ namespace VOL.AppManager.Services
             .Skip(((options.Page == 0 ? 1 : options.Page) - 1) * (options.Rows ==0?10: options.Rows))
             .Take((options.Rows == 0 ? 10 : options.Rows)).ToList();
 
-            var sqlContract_Made = $"select * from  Contract_Made t1 where t1.Contract_Id in ({string.Join(",", list.Select(s => s.Contract_Id))})";
+            var sqlContract_Made = $"select * from  Contract_Made t1 where 1=1 ";
+            if (list.Any())
+            {
+                sqlContract_Made = $" t1.Contract_Id in ({ string.Join(",", list.Select(s => s.Contract_Id))})";
+            }
 
             var ContractMade = Contract_MadeRepository.Instance.DapperContext.QueryList<Contract_Made>(sqlContract_Made, null);
 
-            var sqlSignedDetails = $"select * from  Contract_SignedDetails t1 where t1.Contract_Id in ({string.Join(",", ContractMade.Select(s => s.Contract_Id))})";
+            var sqlSignedDetails = $"select * from  Contract_SignedDetails t1 where 1=1";
+
+            if (list.Any())
+            {
+                sqlSignedDetails = $"t1.Contract_Id in ({string.Join(",", ContractMade.Select(s => s.Contract_Id))})";
+            }
 
             var SignedDetailsdata = Contract_SignedDetailsRepository.Instance.DapperContext.QueryList<Contract_SignedDetails>(sqlSignedDetails, null);
 
             foreach (var item in ContractMade)
             {
-                item.Contract_SignedDetails = SignedDetailsdata.Where(w => w.Contract_Id == item.Contract_Id).ToList();
+                item.Contract_SignedDetails = SignedDetailsdata.Where(w => w.Contract_Id == item.Contract_Id).OrderBy(o => o.Signedbyd).ToList();
             }
 
 

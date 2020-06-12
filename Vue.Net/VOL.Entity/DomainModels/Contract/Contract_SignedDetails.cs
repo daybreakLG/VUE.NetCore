@@ -33,29 +33,6 @@ namespace VOL.Entity.DomainModels
        public sbyte? Payment { get; set; }
 
        /// <summary>
-       ///签署人
-       /// </summary>
-       [Display(Name ="签署人")]
-       [MaxLength(30)]
-       [Column(TypeName="nvarchar(30)")]
-       [Editable(true)]
-       public string Creator { get; set; }
-
-       /// <summary>
-       ///签署时间
-       /// </summary>
-       [Display(Name ="签署时间")]
-       [Column(TypeName="datetime")]
-       public DateTime? CreateDate { get; set; }
-
-       /// <summary>
-       ///甲方ID
-       /// </summary>
-       [Display(Name ="甲方ID")]
-       [Column(TypeName="int")]
-       public int? CreateID { get; set; }
-
-       /// <summary>
        ///联系人
        /// </summary>
        [Display(Name ="联系人")]
@@ -155,5 +132,33 @@ namespace VOL.Entity.DomainModels
        [Required(AllowEmptyStrings=false)]
        public int Contract_Id { get; set; }
 
+       /// <summary>
+       ///签署时间
+       /// </summary>
+       [Display(Name ="签署时间")]
+       [Column(TypeName="datetime")]
+       public DateTime? Signatory
+
+Date { get; set; }
+
+       /// <summary>
+       ///甲方ID
+       /// </summary>
+       [Display(Name ="甲方ID")]
+       [Column(TypeName="int")]
+       public int? Signatory
+
+ID { get; set; }
+
+       /// <summary>
+       ///签署方名称
+       /// </summary>
+       [Display(Name ="签署方名称")]
+       [MaxLength(30)]
+       [Column(TypeName="nvarchar(30)")]
+       public string Signatory
+By { get; set; }
+
+       
     }
 }

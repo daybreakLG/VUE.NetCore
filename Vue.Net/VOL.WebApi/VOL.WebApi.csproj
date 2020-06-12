@@ -45,6 +45,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Remove="wwwroot\Upload\1111.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="5.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="3.1.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="5.0.0-rc5" />
@@ -67,11 +71,11 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\static\" />
-    <Folder Include="wwwroot\Upload\" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include="wwwroot\api\con-1.md" />
+    <None Include="wwwroot\Upload\1111.txt" />
   </ItemGroup>
 
   <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="" properties_4launchsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>
