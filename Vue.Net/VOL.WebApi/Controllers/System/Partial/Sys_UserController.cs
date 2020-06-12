@@ -75,7 +75,7 @@ namespace VOL.System.Controllers
         /// </summary>
         /// <param name="email"></param>
         /// <returns></returns>
-        [HttpPost, Route("SendEmailVerificationCode"), AllowAnonymous]
+        [HttpGet, Route("SendEmailVerificationCode"), AllowAnonymous]
         public async Task<IActionResult> SendEmailVerificationCode(string email)
         {
             return Json(await Service.SendRegisterEmailCodeDefault(email));

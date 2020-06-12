@@ -359,7 +359,7 @@ namespace VOL.System.Services
 
         // <summary>
         // 注册用户，根据实际情况自行处理
-        /// </summary>
+        // </summary>
         // <param name = "saveModel" ></ param >
         // < returns ></ returns >
         public async Task<WebResponseContent> Register(SaveModel saveModel)
@@ -379,7 +379,8 @@ namespace VOL.System.Services
                 }
                 string Email = userModel?.MainData?["Email"].ToString();
                 var keyValue = CacheContext.Get(Email);
-                if (tableExtra.VerificationCode != keyValue)
+                //不区分大小写
+                if (tableExtra.VerificationCode.ToLower() != keyValue.ToLower())
                     return responseData.Error("验证码已经失效");
 
                 //标识缓存已更新
