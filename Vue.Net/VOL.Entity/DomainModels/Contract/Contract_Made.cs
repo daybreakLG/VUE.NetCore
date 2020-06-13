@@ -65,15 +65,26 @@ namespace VOL.Entity.DomainModels
        [Key]
        [Display(Name ="Contract_Id")]
        [Column(TypeName="int")]
+       [Editable(true)]
        [Required(AllowEmptyStrings=false)]
        public int Contract_Id { get; set; }
+
+       /// <summary>
+       ///
+       /// </summary>
+       [Display(Name ="TypeName")]
+       [MaxLength(100)]
+       [Column(TypeName="nvarchar(100)")]
+       [Editable(true)]
+       public string TypeName { get; set; }
 
        /// <summary>
        ///创建人时间
        /// </summary>
        [Display(Name ="创建人时间")]
        [Column(TypeName="datetime")]
-       public DateTime? CreateDate { get; set; }
+       [Editable(true)]
+        public DateTime? CreateDate { get; set; }
 
        /// <summary>
        ///创建人
@@ -93,10 +104,10 @@ namespace VOL.Entity.DomainModels
        /// <summary>
        ///
        /// </summary>
-       [Display(Name ="TypeName")]
-       [MaxLength(255)]
-       [Column(TypeName="nvarchar(255)")]
-       public string TypeName { get; set; }
+       [Display(Name ="Money")]
+       [DisplayFormat(DataFormatString="12,2")]
+       [Column(TypeName="decimal")]
+       public decimal? Money { get; set; }
 
        [Display(Name ="合同明细")]
        [ForeignKey("Contract_Id")]
