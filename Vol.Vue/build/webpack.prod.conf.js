@@ -9,7 +9,11 @@ const CopyWebpackPlugin = require('copy-webpack-plugin')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const ExtractTextPlugin = require('extract-text-webpack-plugin')
 const OptimizeCSSPlugin = require('optimize-css-assets-webpack-plugin')
+// 默认情况下 webpack 使用 UglifyJS 插件进行代码压缩，但由于其采用单线程压缩，速度很慢。
 const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
+// 我们可以改用 webpack-parallel-uglify-plugin 插件，它可以并行运行 UglifyJS 插件，从而更加充分、合理的使用 CPU 资源，从而大大减少构建时间
+// const ParallelUglifyPlugin = require('webpack-parallel-uglify-plugin');
+
 const prod_version = new Date().getTime(); 
 const env = process.env.NODE_ENV === 'testing'
   ? require('../config/test.env')
@@ -52,6 +56,21 @@ const webpackConfig = merge(baseWebpackConfig, {
       sourceMap: false,//config.build.productionSourceMap,
       parallel: true
     }),
+    // 增加 webpack-parallel-uglify-plugin来替换
+    // new ParallelUglifyPlugin({
+    //   cacheDir: '.cache/',
+    //   uglifyJS: {
+    //     output: {
+    //       comments: false
+    //     },
+    //     warnings: false,
+    //     compress: {
+    //       drop_debugger: true,
+    //       drop_console: true,
+    //       pure_funcs: ['console.log']
+    //     }
+    //   } 
+    // }),
     // extract css into its own file
     new ExtractTextPlugin({
       filename: utils.assetsPath('css/[name].[contenthash].css'),

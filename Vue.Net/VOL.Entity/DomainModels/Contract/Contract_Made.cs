@@ -45,6 +45,15 @@ namespace VOL.Entity.DomainModels
        public string Type { get; set; }
 
        /// <summary>
+       ///金额
+       /// </summary>
+       [Display(Name ="金额")]
+       [DisplayFormat(DataFormatString="12,2")]
+       [Column(TypeName="decimal")]
+       [Editable(true)]
+       public decimal? Money { get; set; }
+
+       /// <summary>
        ///是否有效
        /// </summary>
        [Display(Name ="是否有效")]
@@ -60,19 +69,19 @@ namespace VOL.Entity.DomainModels
        public string Content { get; set; }
 
        /// <summary>
-       ///
+       ///主键
        /// </summary>
        [Key]
-       [Display(Name ="Contract_Id")]
+       [Display(Name ="主键")]
        [Column(TypeName="int")]
        [Editable(true)]
        [Required(AllowEmptyStrings=false)]
        public int Contract_Id { get; set; }
 
        /// <summary>
-       ///
+       ///合同类别名称
        /// </summary>
-       [Display(Name ="TypeName")]
+       [Display(Name ="合同类别名称")]
        [MaxLength(100)]
        [Column(TypeName="nvarchar(100)")]
        [Editable(true)]
@@ -83,8 +92,7 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="创建人时间")]
        [Column(TypeName="datetime")]
-       [Editable(true)]
-        public DateTime? CreateDate { get; set; }
+       public DateTime? CreateDate { get; set; }
 
        /// <summary>
        ///创建人
@@ -100,14 +108,6 @@ namespace VOL.Entity.DomainModels
        [MaxLength(30)]
        [Column(TypeName="nvarchar(30)")]
        public string Creator { get; set; }
-
-       /// <summary>
-       ///
-       /// </summary>
-       [Display(Name ="Money")]
-       [DisplayFormat(DataFormatString="12,2")]
-       [Column(TypeName="decimal")]
-       public decimal? Money { get; set; }
 
        [Display(Name ="合同明细")]
        [ForeignKey("Contract_Id")]

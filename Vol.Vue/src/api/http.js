@@ -1,12 +1,11 @@
 import axios from 'axios'
 // import Vue from 'vue'
 // npm install qs
-import qs from 'qs'
+// import qs from 'qs'
 
 axios.defaults.timeout = 50000;
 axios.defaults.headers.post['Content-Type'] = 'application/x-www-form-urlencoded;charset=UTF-8';
 //axios.defaults.headers.post['Content-Type'] = 'application/json;charset=UTF-8';
-
 
 //'application/json;charset=utf-8';//
 if (process.env.NODE_ENV == 'development') {
@@ -68,6 +67,7 @@ function init(vue) {
   $httpVue = vue;
 }
 let $loading;
+
 let loading = {
   show(obj) {  //可选值为true,string="当前提示的文本"
     let text = '正在处理中.....';
@@ -146,9 +146,6 @@ function get(url, param, showLoading) {
       })
   })
 }
-
-
-
 
 function createXHR() {
   if (XMLHttpRequest) {

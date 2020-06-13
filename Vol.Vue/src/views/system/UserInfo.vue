@@ -31,9 +31,9 @@
           </p>
         </div>
       </div>
-      <Divider>
+      <!-- <Divider>
         <span icon="ios-settings">信息绑定</span>
-      </Divider>
+      </Divider> -->
       <Card class="binding-group" shadow>
         <CellGroup>
           <!-- <Cell :title="'手机：'+(userInfo.phoneNo||'未绑定')">
@@ -45,7 +45,7 @@
               slot="extra"
             >修改手机</Button>
           </Cell>-->
-          <Cell :title="'邮箱：'+(userInfo.Email||'未绑定')">
+          <!-- <Cell :title="'邮箱：'+(userInfo.Email||'未绑定')">
             <Button
               type="info"
               size="small"
@@ -53,7 +53,7 @@
               icon="ios-mail-outline"
               slot="extra"
             >绑定邮箱</Button>
-          </Cell>
+          </Cell> -->
         </CellGroup>
       </Card>
       <div style="padding: 17px;">
