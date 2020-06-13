@@ -17,14 +17,6 @@ namespace VOL.Entity.DomainModels
     public class Contract_SignedDetails:BaseEntity
     {
         /// <summary>
-       ///签订方
-       /// </summary>
-       [Display(Name ="签订方")]
-       [Column(TypeName="int")]
-       [Editable(true)]
-       public int? Signedbyd { get; set; }
-
-       /// <summary>
        ///付款方
        /// </summary>
        [Display(Name ="付款方")]
@@ -137,18 +129,14 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="签署时间")]
        [Column(TypeName="datetime")]
-       public DateTime? Signatory
-
-Date { get; set; }
+       public DateTime? SignatoryDate { get; set; }
 
        /// <summary>
        ///甲方ID
        /// </summary>
        [Display(Name ="甲方ID")]
        [Column(TypeName="int")]
-       public int? Signatory
-
-ID { get; set; }
+       public int? SignatoryID { get; set; }
 
        /// <summary>
        ///签署方名称
@@ -156,8 +144,14 @@ ID { get; set; }
        [Display(Name ="签署方名称")]
        [MaxLength(30)]
        [Column(TypeName="nvarchar(30)")]
-       public string Signatory
-By { get; set; }
+       public string SignatoryBy { get; set; }
+
+       /// <summary>
+       ///签订方(甲.乙)
+       /// </summary>
+       [Display(Name ="签订方(甲.乙)")]
+       [Column(TypeName="int")]
+       public int? SideBy { get; set; }
 
        
     }

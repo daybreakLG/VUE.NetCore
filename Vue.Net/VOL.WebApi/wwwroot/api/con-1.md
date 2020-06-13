@@ -10,6 +10,7 @@
     "MadeNo": "xxx11", //合同编号
     "Name": "111", //合同名称
     "Type": "2", //合同类别
+    "TypeName":"",
     "Enable": "1", //是否默认1
     "Content": "23123123123", //合同内容 
     "Creator": "22",//创建人姓名
@@ -17,12 +18,13 @@
   },
   "detailData": [
     {
-      "Signedbyd": "1", //对象(1甲方 2乙方)
+      "SideBy": "1", //对象(1甲方 2乙方)
       "Payment": 1, //  付款方(1是 0 否)
       "Enable": 0, //是否有效
       "elementIdex": "0", //序号 
-      "Creator": "22",//创建人姓名
-      "CreateID": 1, //创建人Id
+      "SignatoryBy": "22",//创建人姓名
+      "SignatoryID": 1, //创建人Id
+      "SignatoryDate:"", 创建人时间
       "LiaisonMain": "222",
       "Mobile": "22222",
       "Address": "aaa",
@@ -32,12 +34,13 @@
       "SignatureStatus":""
     },
     {
-      "Signedbyd": "2",//对象(2乙方)
+      "SideBy": "2",//对象(2乙方)
       "Payment": "0",//付款方(1是 0 否)
       "Enable": 0,
       "elementIdex": 1, 
-      "Creator": "22",//创建人姓名
-      "CreateID": 1, //创建人Id
+      "SignatoryBy": "22",//创建人姓名
+      "SignatoryID": 1, //创建人Id
+      "SignatoryDate:"", 创建人时间
       "LiaisonMain": "111",
       "Mobile": "22",
       "Address": "bvv",
@@ -67,11 +70,11 @@
   }, //签订明细
   "detailData": [
     {
-      "Signedbyd": 1,
+      "SideBy": 1,
       "Payment": 0,
-      "Creator": "超级管理员", //创建人
-      "CreateDate": "2020-06-06 01:12:52",
-      "CreateID": 1, //创建人Id
+      "SignatoryBy": "22",//创建人姓名
+      "SignatoryID": 1, //创建人Id
+      "SignatoryDate:"" 创建人时间
       "LiaisonMain": "22", //联系人
       "Mobile": "123", //联系电话
       "Address": "xx1", //地址
@@ -87,11 +90,11 @@
       "elementIdex": 0
     },
     {
-      "Signedbyd": 2,
+      "SideBy": 2,
       "Payment": 0,
-      "Creator": "超级管理员",
-      "CreateDate": "2020-06-06 01:12:52",
-      "CreateID": 1,
+      "SignatoryBy": "22",//创建人姓名
+      "SignatoryID": 1, //创建人Id
+      "SignatoryDate:"" 创建人时间
       "LiaisonMain": "333",
       "Mobile": "123",
       "Address": "xx2",
@@ -120,10 +123,12 @@
 ```
 {
   "mainData": {
-    "Signedbyd": "1",
+    "SideBy": "1",
     "Payment": 1,
     "Enable": 0,
-    "Creator": "超级管理员",
+    "SignatoryBy": "22",//创建人姓名
+    "SignatoryID": 1, //创建人Id
+    "SignatoryDate:"" 创建人时间
     "LiaisonMain": "222",
     "Mobile": "22222",
     "Address": "aaa",
@@ -144,10 +149,12 @@
 ```
 {
     "mainData": {
-        "Signedbyd": "1",
+        "SideBy": "1",
         "Payment": 1,
         "Enable": 0,
-        "Creator": "超级管理员",
+        "SignatoryBy": "22",//创建人姓名
+        "SignatoryID": 1, //创建人Id
+        "SignatoryDate:"" 创建人时间
         "LiaisonMain": "222",
         "Mobile": "22222",
         "Address": "aaa",
@@ -155,7 +162,7 @@
         "OpeningBank": "zgyx",
         "SignatureUrl": "",
         "Made_Id": "8", //主键ID
-       "Contract_Id": "4"//外键合同ID
+        "Contract_Id": "4"//外键合同ID
     },
     "detailData": [
         

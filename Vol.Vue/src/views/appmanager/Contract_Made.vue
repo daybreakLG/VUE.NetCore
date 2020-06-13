@@ -51,14 +51,14 @@
                        {field:'Contract_Id',title:'Contract_Id',type:'int',width:120,hidden:true,readonly:true,require:true,align:'left'},
                        {field:'CreateDate',title:'创建人时间',type:'datetime',width:120,align:'left',sortable:true},
                        {field:'CreateID',title:'创建人',type:'int',width:120,hidden:true,align:'left'},
-                       {field:'Creator',title:'创建者',type:'string',width:120,align:'left'}],
+                       {field:'Creator',title:'创建者',type:'string',width:120,align:'left'},
+                       {field:'TypeName',title:'TypeName',type:'string',width:120,align:'left'}],
                 detail: {
                     cnName:"合同明细",
-                    columns: [{field:'Signedbyd',title:'签订方',type:'int',bind:{ key:'signedtype',data:[]},width:120,edit:{type:'select'},align:'left',sortable:true},
+                    columns: [{field:'SignatoryBy',title:'签署方名称',type:'string',width:120,align:'left',sortable:true},
+                       {field:'SignedBy',title:'签订方',type:'int',width:120,align:'left'},
+                       {field:'SignatoryDate',title:'签署时间',type:'datetime',width:120,align:'left',sortable:true},
                        {field:'Payment',title:'付款方',type:'sbyte',bind:{ key:'enable',data:[]},width:120,edit:{type:'select'},align:'left'},
-                       {field:'Creator',title:'签署人',type:'string',width:120,edit:{type:'text'},align:'left'},
-                       {field:'CreateDate',title:'签署时间',type:'datetime',width:120,align:'left',sortable:true},
-                       {field:'CreateID',title:'甲方ID',type:'int',width:120,hidden:true,align:'left'},
                        {field:'LiaisonMain',title:'联系人',type:'string',width:120,edit:{type:'text'},align:'left'},
                        {field:'Mobile',title:'联系电话',type:'string',width:120,edit:{type:'number'},align:'left'},
                        {field:'Address',title:'地址',type:'string',width:120,edit:{type:'text'},align:'left'},
@@ -70,8 +70,9 @@
                        {field:'Enable',title:'是否有效',type:'sbyte',bind:{ key:'enable',data:[]},width:120,edit:{type:'select'},align:'left'},
                        {field:'SignatureStatus',title:'签订状态',type:'int',bind:{ key:'signed',data:[]},width:120,align:'left'},
                        {field:'Made_Id',title:'Made_Id',type:'int',width:120,hidden:true,readonly:true,require:true,align:'left'},
-                       {field:'Contract_Id',title:'Contract_Id',type:'int',width:120,hidden:true,require:true,align:'left'}],
-                    sortName: "CreateDate",
+                       {field:'Contract_Id',title:'Contract_Id',type:'int',width:120,hidden:true,require:true,align:'left'},
+                       {field:'SignatoryId',title:'签署方ID',type:'int',width:120,align:'left'}],
+                    sortName: "SignatoryDate",
                     key:"Made_Id"
                 }
             };

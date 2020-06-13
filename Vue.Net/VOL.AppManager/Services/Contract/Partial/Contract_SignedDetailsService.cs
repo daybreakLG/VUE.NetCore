@@ -38,11 +38,12 @@ namespace VOL.AppManager.Services
             {
 
             };
+
             //指定多个字段进行排序
-            OrderByExpression = x => new Dictionary<object, QueryOrderBy>() {
-                { x.CreateDate,QueryOrderBy.Desc },
-                { x.Enable,QueryOrderBy.Desc}
-            };
+            //OrderByExpression = x => new Dictionary<object, QueryOrderBy>() {
+            //    { x.CreateDate,QueryOrderBy.Desc },
+            //    { x.Enable,QueryOrderBy.Desc}
+            //};
 
             //查询完成后，在返回页面前可对查询的数据进行操作
             GetPageDataOnExecuted = (PageGridData<Contract_SignedDetails> grid) =>

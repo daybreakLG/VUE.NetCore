@@ -26,15 +26,6 @@ namespace VOL.Entity.DomainModels
        public int Id { get; set; }
 
        /// <summary>
-       ///编号位数
-       /// </summary>
-       [Display(Name ="编号位数")]
-       [Column(TypeName="int")]
-       [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
-       public int No { get; set; }
-
-       /// <summary>
        ///合同名称
        /// </summary>
        [Display(Name ="合同名称")]
@@ -53,12 +44,13 @@ namespace VOL.Entity.DomainModels
        public string Type { get; set; }
 
        /// <summary>
-       ///合同内容
+       ///编号位数
        /// </summary>
-       [Display(Name ="合同内容")]
-       [Column(TypeName="nvarchar(max)")]
+       [Display(Name ="编号位数")]
+       [Column(TypeName="int")]
        [Editable(true)]
-       public string Content { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public int No { get; set; }
 
        /// <summary>
        ///创建时间
@@ -69,13 +61,6 @@ namespace VOL.Entity.DomainModels
        public DateTime? CreateDate { get; set; }
 
        /// <summary>
-       ///创建人ID
-       /// </summary>
-       [Display(Name ="创建人ID")]
-       [Column(TypeName="int")]
-       public int? CreateID { get; set; }
-
-       /// <summary>
        ///甲方(起草人)
        /// </summary>
        [Display(Name ="甲方(起草人)")]
@@ -83,6 +68,45 @@ namespace VOL.Entity.DomainModels
        [Column(TypeName="nvarchar(30)")]
        [Editable(true)]
        public string Creator { get; set; }
+
+       /// <summary>
+       ///是否启用
+       /// </summary>
+       [Display(Name ="是否启用")]
+       [Column(TypeName="sbyte")]
+       [Editable(true)]
+       public sbyte? Enable { get; set; }
+
+       /// <summary>
+       ///审核状态
+       /// </summary>
+       [Display(Name ="审核状态")]
+       [Column(TypeName="int")]
+       [Required(AllowEmptyStrings=false)]
+       public int AuditStatus { get; set; }
+
+       /// <summary>
+       ///审核人
+       /// </summary>
+       [Display(Name ="审核人")]
+       [MaxLength(20)]
+       [Column(TypeName="nvarchar(20)")]
+       public string Auditor { get; set; }
+
+       /// <summary>
+       ///合同内容
+       /// </summary>
+       [Display(Name ="合同内容")]
+       [Column(TypeName="nvarchar(max)")]
+       [Editable(true)]
+       public string Content { get; set; }
+
+       /// <summary>
+       ///创建人ID
+       /// </summary>
+       [Display(Name ="创建人ID")]
+       [Column(TypeName="int")]
+       public int? CreateID { get; set; }
 
        /// <summary>
        ///最后修改人
@@ -107,14 +131,6 @@ namespace VOL.Entity.DomainModels
        public int? ModifyID { get; set; }
 
        /// <summary>
-       ///是否启用
-       /// </summary>
-       [Display(Name ="是否启用")]
-       [Column(TypeName="sbyte")]
-       [Editable(true)]
-       public sbyte? Enable { get; set; }
-
-       /// <summary>
        ///合同静态页
        /// </summary>
        [Display(Name ="合同静态页")]
@@ -135,22 +151,6 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="审核人ID")]
        [Column(TypeName="int")]
        public int? AuditId { get; set; }
-
-       /// <summary>
-       ///审核状态
-       /// </summary>
-       [Display(Name ="审核状态")]
-       [Column(TypeName="int")]
-       [Required(AllowEmptyStrings=false)]
-       public int AuditStatus { get; set; }
-
-       /// <summary>
-       ///审核人
-       /// </summary>
-       [Display(Name ="审核人")]
-       [MaxLength(20)]
-       [Column(TypeName="nvarchar(20)")]
-       public string Auditor { get; set; }
 
        
     }
