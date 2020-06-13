@@ -81,9 +81,9 @@ namespace VOL.AppManager.Services
 
             foreach (var item in searchParametersList)
             {
-                if (item.Name == "CreateID")
+                if (item.Name == "SignatoryID")
                 {
-                    sql += $" and t1.CreateID={item.Value}";
+                    sql += $" and t1.SignatoryID={item.Value}";
                 }
                 if (item.Name == "SignatureStatus")
                 {
