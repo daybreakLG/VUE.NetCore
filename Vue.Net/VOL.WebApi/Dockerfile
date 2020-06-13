@@ -28,6 +28,7 @@ COPY . .
 #COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "VOL.WebApi.dll"]
 
+# docker run -it --rm -p 9991:9991  netcore_vol:latest
 # docker build -t netcore_vol .
 # docker build -t ccr.ccs.tencentyun.com/volcore/vol:v1 .
 # docker run -i -p 8080:80 ccr.ccs.tencentyun.com/volcore/vol:v1        //-i 运行一个镜像退出时创建的容器还在运行 使用：docker stop 容器ID 停止容器 docker rm 容器ID 删除容器
