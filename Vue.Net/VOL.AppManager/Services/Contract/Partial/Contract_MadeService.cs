@@ -83,7 +83,10 @@ namespace VOL.AppManager.Services
             {
                 if (item.Name == "SignatoryID")
                 {
-                    sql += $" and t1.SignatoryID={item.Value}";
+                    if (!string.IsNullOrEmpty(item.Value))
+                    {
+                        sql += $" and t1.SignatoryID={item.Value}";
+                    }
                 }
                 if (item.Name == "SignatureStatus")
                 {

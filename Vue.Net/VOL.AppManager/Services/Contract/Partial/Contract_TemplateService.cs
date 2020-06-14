@@ -58,7 +58,7 @@ namespace VOL.AppManager.Services
             string content = template.Replace("{title}", contract.Name).Replace("{date}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")).Replace("{content}", contract.Content);
             FileHelper.WriteFile((filePath.IndexOf("wwwroot") == -1 ? "wwwroot/" : "") + filePath, fileName, content);
             //更新数据库的url
-            contract.DetailUrl = $"{urlPath}{fileName}";
+            contract.DetailUrl =  $"{urlPath}{fileName}";//HttpContext.Current.Request.GetAbsoluteUri()+
             repository.Update(contract, x => new { contract.DetailUrl, contract.Content }, true);
             return webResponseContent.OK("面发布成功,可预览看效果", new { url = contract.DetailUrl });
         }
