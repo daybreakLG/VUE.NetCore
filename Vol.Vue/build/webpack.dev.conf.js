@@ -56,9 +56,7 @@ const devWebpackConfig = merge(baseWebpackConfig, {
       filename: 'index.html',
       template: 'index.html',
       inject: true,
-      favicon:'src/assets/imgs/favicon.ico',
-      cdnConfig: utils.cdnConfig, // cdn配置
-      isExternalJs: utils.isExternalJs //是否加载js，dev下默认不加载 
+      favicon:'src/assets/imgs/favicon.ico'
     }),
     // copy custom static assets
     new CopyWebpackPlugin([

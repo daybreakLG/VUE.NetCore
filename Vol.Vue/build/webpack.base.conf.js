@@ -20,7 +20,6 @@ const createLintingRule = () => ({
 })
 
 module.exports = {
-  
   context: path.resolve(__dirname, '../'),
   // entry: {
   //   app: './src/main.js'
@@ -35,11 +34,6 @@ module.exports = {
   },
   resolve: {
     extensions: ['.js', '.vue', '.json'],
-    // net find dir
-    modules: [
-      resolve('src'),
-      resolve('node_modules')
-    ],
     alias: {
       'vue$': 'vue/dist/vue.esm.js',
       '@': resolve('src'),
@@ -51,15 +45,12 @@ module.exports = {
       {
         test: /\.vue$/,
         loader: 'vue-loader',
-        options: vueLoaderConfig,
-        include: [resolve('src'), resolve('node_modules/vue-easytable/libs')],
-        exclude: /node_modules\/(?!(autotrack|dom-utils))|vendor\.dll\.js/
+        options: vueLoaderConfig
       },
       {
         test: /\.js$/,
         loader: 'babel-loader',
-        include: [resolve('src'), resolve('test'), resolve('node_modules/webpack-dev-server/client')],
-        exclude: /node_modules/
+        include: [resolve('src'), resolve('test'), resolve('node_modules/webpack-dev-server/client')]
       },
       {
         test: /\.(png|jpe?g|gif|svg)(\?.*)?$/,
@@ -99,6 +90,5 @@ module.exports = {
     net: 'empty',
     tls: 'empty',
     child_process: 'empty'
-  },
-  externals: utils.externalModules,
+  }
 }

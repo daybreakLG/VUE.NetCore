@@ -15,9 +15,6 @@ import base from './utilities/common'
 // import 'nprogress/nprogress.css'
 // import Vuex from 'vuex'
 // Vue.use(Vuex)
-
- 
-
 Vue.use(iView)
 Vue.config.productionTip = false
 Vue.use(ElementUI)
