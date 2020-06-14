@@ -7,8 +7,9 @@ services:
       dockerfile: /home/docker/netcore/publish/Dockerfile
     ports:
       - "9991:9991"
-    #volumes:
-      ##- /home/docker/netcorevol/appsettings.json:/app/appsettings.json
+    volumes:
+       - /home/docker/netcorevol/appsettings.json:/app/appsettings.json
+       - /home/docker/netcorevol/appsettings.json:/app/appsettings.json
       #docker run -p 8001:80 -v c:/temp/coreweb1:/wwwroot -w /wwwroot/ microsoft/aspnetcore dotnet /wwwroot/coreweb1.dll
 #docker run -d -t --rm -p 9991:9991 ccr.ccs.tencentyun.com/volcore/vol:v1  --net mybridge  --name user_api01
 #docker exec -it  3ca5906e8da1 /bin/bash

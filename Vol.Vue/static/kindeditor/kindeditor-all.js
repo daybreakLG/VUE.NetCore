@@ -5897,11 +5897,11 @@ _plugin('core', function(K) {
 				});
 				K('span.Apple-style-span', div).remove(true);
 				K('span.Apple-tab-span', div).remove(true);
-				// K('span[style]', div).each(function() {
-				// 	if (K(this).css('white-space') == 'nowrap') {
-				// 		K(this).remove(true);
-				// 	}
-				// });
+				K('span[style]', div).each(function() {
+					if (K(this).css('white-space') == 'nowrap') {
+						K(this).remove(true);
+					}
+				});
 				K('meta', div).remove();
 			}
 			var html = div[0].innerHTML;
@@ -5956,8 +5956,8 @@ _plugin('core', function(K) {
 				height : '1px',
 				overflow : 'hidden',
 				left : '-1981px',
-				top : K(bookmark.start).pos().y + 'px'
-				// 'white-space' : 'nowrap'
+				top : K(bookmark.start).pos().y + 'px',
+				'white-space' : 'nowrap'
 			});
 			K(doc.body).append(div);
 			if (_IE) {
