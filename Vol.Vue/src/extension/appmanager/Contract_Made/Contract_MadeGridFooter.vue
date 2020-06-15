@@ -50,23 +50,23 @@ export default {
         AvgPrice: 8.88,
         Date: ""
       },  
-      columns: [{field:'Signedbyd',title:'签订方',type:'int',bind:{ key:'signedtype',data:[]},width:120,align:'left',sortable:true},
-                       {field:'Payment',title:'付款方',type:'sbyte',bind:{ key:'enable',data:[]},width:120,align:'left'},
-                       {field:'Creator',title:'签署人',type:'string',width:120,align:'left'},
-                       {field:'CreateDate',title:'签署时间',type:'datetime',width:120,align:'left',sortable:true},
-                       {field:'CreateID',title:'甲方ID',type:'int',width:120,hidden:true,align:'left'},
-                       {field:'LiaisonMain',title:'联系人',type:'string',width:120,align:'left'},
-                       {field:'Mobile',title:'联系电话',type:'string',width:120,align:'left'},
-                       {field:'Address',title:'地址',type:'string',width:120,align:'left'},
-                       {field:'BankAccount',title:'账户',type:'bigint',width:120,align:'left'},
-                       {field:'OpeningBank',title:'开户行',type:'string',width:120,align:'left'},
-                       {field:'SignatureUrl',title:'签名图片',type:'img',width:120,align:'left'},
-                       {field:'PayerId',title:'付款人ID',type:'int',width:120,align:'left'},
-                       {field:'Payer',title:'付款人',type:'string',width:120,align:'left'},
-                       {field:'Enable',title:'是否有效',type:'sbyte',bind:{ key:'enable',data:[]},width:120,align:'left'},
-                       {field:'SignatureStatus',title:'签订状态',type:'int',bind:{ key:'signed',data:[]},width:120,align:'left'},
+      columns: [{field:'SideBy',title:'签订方',type:'int',bind:{ key:'signedtype',data:[]},width:120,edit:{type:'select'},align:'left',sortable:true},
+                       {field:'SignatoryBy',title:'签署方名称',type:'string',width:120,edit:{type:''},align:'left'},
+                       {field:'Payment',title:'付款方',type:'sbyte',bind:{ key:'enable',data:[]},width:120,edit:{type:'select'},align:'left'},
+                       {field:'LiaisonMain',title:'联系人',type:'string',width:120,edit:{type:'text'},align:'left'},
+                       {field:'Mobile',title:'联系电话',type:'string',width:120,edit:{type:'number'},align:'left'},
+                       {field:'Address',title:'地址',type:'string',width:120,edit:{type:'text'},align:'left'},
+                       {field:'BankAccount',title:'账户',type:'bigint',width:120,edit:{type:'text'},align:'left'},
+                       {field:'OpeningBank',title:'开户行',type:'string',width:120,edit:{type:'text'},align:'left'},
+                       {field:'SignatureUrl',title:'签名图片',type:'img',width:120,edit:{type:'img'},align:'left'},
+                       {field:'PayerId',title:'付款人ID',type:'int',width:120,edit:{type:'text'},align:'left'},
+                       {field:'Payer',title:'付款人',type:'string',width:120,edit:{type:'text'},align:'left'},
+                       {field:'Enable',title:'是否有效',type:'sbyte',bind:{ key:'enable',data:[]},width:120,edit:{type:'select'},align:'left'},
+                       {field:'SignatureStatus',title:'签订状态',type:'int',bind:{ key:'signed',data:[]},width:120,edit:{type:'select'},align:'left'},
                        {field:'Made_Id',title:'Made_Id',type:'int',width:120,hidden:true,readonly:true,require:true,align:'left'},
-                       {field:'Contract_Id',title:'Contract_Id',type:'int',width:120,hidden:true,require:true,align:'left'}]
+                       {field:'Contract_Id',title:'Contract_Id',type:'int',width:120,hidden:true,edit:{type:'text'},require:true,align:'left'},
+                       {field:'SignatoryDate',title:'签署时间',type:'datetime',width:120,edit:{type:'date'},align:'left',sortable:true},
+                       {field:'SignatoryID',title:'甲方ID',type:'int',width:120,hidden:true,edit:{type:'text'},align:'left'}]
     };
   },
   methods: { 
@@ -113,7 +113,7 @@ export default {
     getRows() {
       let rows = this.$refs.table.getSelected();
       if (rows.length == 0) {
-        return this.$message.error("请先选中行1");
+        return this.$message.error("请先选中行");
       }
       this.text = "当前选中的行数据：" + JSON.stringify(rows);
       this.viewModel = true;

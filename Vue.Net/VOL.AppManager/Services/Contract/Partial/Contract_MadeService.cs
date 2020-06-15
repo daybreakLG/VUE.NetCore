@@ -107,15 +107,15 @@ namespace VOL.AppManager.Services
             {
                 sqlContract_Made += $" and t1.Contract_Id in ({ string.Join(",", list.Select(s => s.Contract_Id))})";
 
+                var ContractMade = Contract_MadeRepository.Instance.DapperContext.QueryList<Contract_Made>(sqlContract_Made, null).OrderByDescending(s => s.CreateDate).ToList();
 
-                var ContractMade = Contract_MadeRepository.Instance.DapperContext.QueryList<Contract_Made>(sqlContract_Made, null);
-
-                var sqlSignedDetails = $"select * from  Contract_SignedDetails t1 where 1=1 ";
+                var sqlSignedDetails = $"select * from  Contract_SignedDetails t1 where 1=1  ";
 
                 if (list.Any())
                 {
                     sqlSignedDetails += $" and t1.Contract_Id in ({string.Join(",", ContractMade.Select(s => s.Contract_Id))})";
                 }
+                 
 
                 var SignedDetailsdata = Contract_SignedDetailsRepository.Instance.DapperContext.QueryList<Contract_SignedDetails>(sqlSignedDetails, null);
 

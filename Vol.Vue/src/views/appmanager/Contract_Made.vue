@@ -57,7 +57,7 @@
                        {field:'Creator',title:'创建者',type:'string',width:120,align:'left'}],
                 detail: {
                     cnName:"合同明细",
-                    columns: [{field:'SideBy',title:'签订方(甲.乙)',type:'int',bind:{ key:'signedtype',data:[]},width:120,edit:{type:'select'},align:'left',sortable:true},
+                    columns: [{field:'SideBy',title:'签订方',type:'int',bind:{ key:'signedtype',data:[]},width:120,edit:{type:'select'},align:'left',sortable:true},
                        {field:'SignatoryBy',title:'签署方名称',type:'string',width:120,edit:{type:''},align:'left'},
                        {field:'Payment',title:'付款方',type:'sbyte',bind:{ key:'enable',data:[]},width:120,edit:{type:'select'},align:'left'},
                        {field:'LiaisonMain',title:'联系人',type:'string',width:120,edit:{type:'text'},align:'left'},
