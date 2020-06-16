@@ -28,11 +28,13 @@ namespace VOL.System.Services
             WebResponseContent responseContent = new WebResponseContent();
             try
             {
-                Sys_User user = await repository.FindAsIQueryable(x => x.UserName == loginInfo.UserName)
-                    .FirstOrDefaultAsync();
+                Sys_User user = await repository.FindAsIQueryable(x => x.UserName == loginInfo.UserName).FirstOrDefaultAsync();
 
                 if (user == null || loginInfo.PassWord.Trim() != (user.UserPwd ?? "").DecryptDES(AppSetting.Secret.User))
                     return responseContent.Error(ResponseType.LoginError);
+
+                if (user.AuditStatus!=1)
+                    return responseContent.Error("帐号审核未通过,请联系管理员!");
 
                 string token = JwtHelper.IssueJwt(new UserInfo()
                 {
@@ -388,7 +390,7 @@ namespace VOL.System.Services
                 string Email = userModel?.MainData?["Email"].ToString();
                 var keyValue = CacheContext.Get(Email);
                 //不区分大小写
-                if (tableExtra.VerificationCode.ToLower() != keyValue.ToLower())
+                if (tableExtra.VerificationCode?.ToLower() != keyValue?.ToLower())
                     return responseData.Error("验证码已经失效");
 
                 //标识缓存已更新

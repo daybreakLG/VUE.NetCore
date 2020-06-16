@@ -164,6 +164,14 @@ namespace VOL.Core.Extensions
             return reslut;
 
         }
+        public static bool IsInt64(this object obj)
+        {
+            if (obj == null)
+                return false;
+            bool reslut = Int64.TryParse(obj.ToString(), out Int64 _number);
+            return reslut;
+        }
+
         public static bool IsDate(this object str)
         {
             return str.IsDate(out _);

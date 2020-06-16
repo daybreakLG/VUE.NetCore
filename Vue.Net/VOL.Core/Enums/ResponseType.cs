@@ -14,6 +14,7 @@ namespace VOL.Core.Enums
         NoPermissions,
         NoRolePermissions,
         LoginError,
+        AccountAuditStatus,
         AccountLocked,
         LoginSuccess,
         SaveSuccess,
