@@ -63,7 +63,7 @@ namespace VOL.System.Controllers
         /// </summary>
         /// <param name="email"></param>
         /// <returns></returns>
-        [HttpPost, Route("sendMail"), AllowAnonymous]
+        [HttpGet, Route("sendMail"), AllowAnonymous]
         public async Task<IActionResult> SendEmail(string email)
         {
             return Json(await Service.SendEmailDefault(email));
