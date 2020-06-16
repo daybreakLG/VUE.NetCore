@@ -73,10 +73,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\static\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <None Include="wwwroot\api\con-1.md" />
     <None Include="wwwroot\Upload\1111.txt" />
   </ItemGroup>
