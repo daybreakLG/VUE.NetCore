@@ -133,11 +133,8 @@ namespace VOL.System.Services
         }
         private IQueryable<RoleNodes> GetAllRoleQueryable(int roleId)
         {
-            return repository
-                   .FindAsIQueryable(
-                   x => x.Enable == 1 && x.Role_Id > 1)
-                   .Select(
-                   s => new RoleNodes()
+            return repository.FindAsIQueryable(x => x.Enable == 1 && x.Role_Id >= roleId)
+                   .Select(s => new RoleNodes()
                    {
                        Id = s.Role_Id,
                        ParentId = s.ParentId,
@@ -160,7 +157,11 @@ namespace VOL.System.Services
         {
             if (UserContext.IsRoleIdSuperAdmin(roleId)) return roles;
             rolesChildren = GetChildren(roleId);
-            return rolesChildren;
+            if (rolesChildren.Count() > 0)
+            {
+                return rolesChildren;
+            }
+            return roles;
         }
         /// <summary>
         /// 递归获取所有子节点权限

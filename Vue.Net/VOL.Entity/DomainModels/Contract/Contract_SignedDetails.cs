@@ -31,6 +31,7 @@ namespace VOL.Entity.DomainModels
        [MaxLength(30)]
        [Column(TypeName="nvarchar(30)")]
        [Editable(true)]
+       [Required(AllowEmptyStrings = false)]
        public string SignatoryBy { get; set; }
 
        /// <summary>
@@ -160,6 +161,7 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="甲方ID")]
        [Column(TypeName="int")]
        [Editable(true)]
+       [Required(AllowEmptyStrings = false)]
        public int? SignatoryID { get; set; }
 
        
