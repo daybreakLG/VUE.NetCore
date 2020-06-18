@@ -3,10 +3,12 @@ using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Threading.Tasks;
 using VOL.Core.Filters;
+using VOL.Core.Swagger.Filters;
 using VOL.Entity.DomainModels;
 
 namespace VOL.WebApi.Controllers.Builder
 {
+    [HiddenApi]
     [JWTAuthorize]
     [Route("/api/Builder")]
     public class BuilderController : Controller

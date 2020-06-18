@@ -2,47 +2,71 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+
 using Autofac;
+
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using Newtonsoft.Json;
+
+using StackExchange.Profiling;
+
+using Swashbuckle.AspNetCore.SwaggerUI;
+
 using VOL.Core.Configuration;
 using VOL.Core.Extensions;
 using VOL.Core.Filters;
 using VOL.Core.Middleware;
 using VOL.Core.ObjectActionValidator;
+using VOL.Core.Swagger;
+using VOL.Core.Swagger.Filters;
 
 namespace VOL.WebApi
 {
+    /// <summary>
+    /// 
+    /// </summary>
     public class Startup
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="configuration"></param>
         public Startup(IConfiguration configuration)
         {
             Configuration = configuration;
         }
-
+        /// <summary>
+        /// 
+        /// </summary>
         public IConfiguration Configuration { get; }
+        /// <summary>
+        /// 
+        /// </summary>
         private IServiceCollection Services { get; set; }
-        // This method gets called by the runtime. Use this method to add services to the container.
+
+        /// <summary>
+        ///  This method gets called by the runtime. Use this method to add services to the container.
+        /// </summary>
+        /// <param name="services"></param>
         public void ConfigureServices(IServiceCollection services)
         {
             //初始化模型验证配置
             services.UseMethodsModelParameters().UseMethodsGeneralParameters();
             services.AddSingleton<IObjectModelValidator>(new NullObjectModelValidator());
+
             Services = services;
             // services.Replace( ServiceDescriptor.Transient<IControllerActivator, ServiceBasedControllerActivator>());
             services.AddSession();
@@ -52,8 +76,27 @@ namespace VOL.WebApi
             {
                 options.Filters.Add(typeof(ApiAuthorizeFilter));
                 options.Filters.Add(typeof(ActionExecuteFilter));
-                //  options.SuppressAsyncSuffixInActionNames = false;
-            });
+                //options.SuppressAsyncSuffixInActionNames = false;
+            });//.SetCompatibilityVersion(CompatibilityVersion.Latest);
+
+
+            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
+
+            //services.AddMiniProfiler(options => options.RouteBasePath = "/profiler").AddEntityFramework();
+            // 首先添加一个配置选项，用于访问分析结果：
+            services.AddMiniProfiler(options =>
+            {
+                // 设定弹出窗口的位置是左下角
+                options.PopupRenderPosition = RenderPosition.BottomRight;
+                // 设定在弹出的明细窗口里会显式Time With Children这列
+                options.PopupShowTimeWithChildren = true;
+                // 设定访问分析结果URL的路由基地址
+                options.RouteBasePath = "/profiler";
+            })
+            // 然后在之前的配置后边加上AddEntityFramework()：
+            .AddEntityFramework();
+
+
             services.AddControllers()
               .AddNewtonsoftJson(op =>
               {
@@ -111,62 +154,104 @@ namespace VOL.WebApi
                     });
             });
             services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
-            services.AddControllers();
-            services.AddSwaggerGen(c =>
-            {
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "VOL.Core后台Api", Version = "v1" });
-                var security = new Dictionary<string, IEnumerable<string>>
-                { { AppSetting.Secret.Issuer, new string[] { } }};
-                c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme()
-                {
-                    Description = "JWT授权token前面需要加上字段Bearer与一个空格,如Bearer token",
-                    Name = "Authorization",
-                    In = ParameterLocation.Header,
-                    Type = SecuritySchemeType.ApiKey,
-                    BearerFormat = "JWT",
-                    Scheme = "Bearer"
-                });
 
-                c.AddSecurityRequirement(new OpenApiSecurityRequirement
-                {
-                    {
-                        new OpenApiSecurityScheme
-                        {
-                            Reference = new OpenApiReference {
-                                Type = ReferenceType.SecurityScheme,
-                                Id = "Bearer"
-                            }
-                        },
-                        new string[] { }
-                    }
-                });
-            })
-             .AddControllers()
-            .ConfigureApiBehaviorOptions(options =>
-            {
-                options.SuppressConsumesConstraintForFormFileParameters = true;
-                options.SuppressInferBindingSourcesForParameters = true;
-                options.SuppressModelStateInvalidFilter = true;
-                options.SuppressMapClientErrors = true;
-                options.ClientErrorMapping[404].Link =
-                    "https://*/404";
-            });
+            services.AddControllers();
+
+
+            #region
+
+            //services.AddSwaggerGen(c =>
+            //{
+            //    c.SwaggerDoc("v1", new OpenApiInfo { Title = "VOL.Core后台Api", Version = "v1" });
+
+            //    // var basePath = PlatformServices.Default.Application.ApplicationBasePath;
+            //    //Set the comments path for the swagger json and ui.  
+            //    //var xmlPath = Path.Combine(basePath, "VOL.WebApi.xml");
+            //    //c.IncludeXmlComments(xmlPath);
+
+            //    //方法自动加载注释
+            //    //var baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            //    //var xmlFile = AppDomain.CurrentDomain.FriendlyName + ".xml";
+            //    //var xmlPath = Path.Combine(baseDirectory, xmlFile);
+            //    //c.IncludeXmlComments(xmlPath);
+
+            //    //加载相关类文件注释
+            //    foreach (var name in Directory.GetFiles(AppContext.BaseDirectory, "*.*", SearchOption.AllDirectories).Where(f => Path.GetExtension(f).ToLower() == ".xml"))
+            //    {
+            //        c.IncludeXmlComments(name, includeControllerXmlComments: true);
+            //        // logger.LogInformation($"find api file{name}");
+            //    }
+
+            //    var security = new Dictionary<string, IEnumerable<string>>
+            //    { { AppSetting.Secret.Issuer, new string[] { } }};
+            //    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme()
+            //    {
+
+            //        Description = "JWT授权token前面需要加上字段Bearer与一个空格,如Bearer token",
+            //        Name = "Authorization",
+            //        In = ParameterLocation.Header,
+            //        Type = SecuritySchemeType.ApiKey,
+            //        BearerFormat = "JWT",
+            //        Scheme = "Bearer"
+            //    });
+
+            //    c.AddSecurityRequirement(new OpenApiSecurityRequirement
+            //    {
+            //        {
+            //            new OpenApiSecurityScheme
+            //            {
+            //                Reference = new OpenApiReference {
+            //                    Type = ReferenceType.SecurityScheme,
+            //                    Id = "Bearer"
+            //                }
+            //            },
+            //            new string[] { }
+            //        }
+            //    });
+            //})
+            // .AddControllers()
+            //.ConfigureApiBehaviorOptions(options =>
+            //{
+            //    options.SuppressConsumesConstraintForFormFileParameters = true;
+            //    options.SuppressInferBindingSourcesForParameters = true;
+            //    options.SuppressModelStateInvalidFilter = true;
+            //    options.SuppressMapClientErrors = true;
+            //    options.ClientErrorMapping[404].Link =
+            //        "https://*/404";
+            //});
             //ApiBehaviorOptions
+            #endregion
+
+            //加载文档相关
+            services.AddSwaggerCustom(CURRENT_SWAGGER_OPTIONS);
+
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="builder"></param>
         public void ConfigureContainer(ContainerBuilder builder)
         {
             Services.AddModule(builder, Configuration);
         }
-        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        /// <summary>
+        /// This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        /// </summary>
+        /// <param name="app"></param>
+        /// <param name="env"></param>
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
             }
+
+            app.UseMiniProfiler();
+
+
             app.UseMiddleware<ExceptionHandlerMiddleWare>();
             app.UseStaticFiles().UseStaticFiles(new StaticFileOptions
-            {  
+            {
                 ServeUnknownFileTypes = true
             });
             app.UseDefaultFiles();
@@ -186,23 +271,78 @@ namespace VOL.WebApi
             });
             //配置HttpContext
             app.UseStaticHttpContext();
-              
-            app.UseSwagger();
-            app.UseSwaggerUI(c =>
-            {
-                c.SwaggerEndpoint("/swagger/v1/swagger.json", "VOL.Core后台Api");
-            });
+
+            CURRENT_SWAGGER_OPTIONS.SwaggerAuthList = Configuration.GetSection("SwaggerCustomAuth")
+                     .GetChildren()
+                     .Select(s => s.Get<CustomSwaggerAuth>()).ToList();
+            app.UseSwaggerCustom(CURRENT_SWAGGER_OPTIONS);
+
+            //app.UseSwagger();
+            //app.UseSwaggerUI(c =>
+            //{
+            //    //注入汉化文件
+            //    //  c.InjectJavascript($"/swaggerui/jquery-1.10.2.min.js");
+            //    // c.InjectJavascript($"/swaggerui/swagger_lang.js");
+            //    //c.SwaggerEndpoint("/swagger/v1/swagger.json", "VOL.Core后台Api");
+
+            //    // c.IndexStream = () => GetType().GetTypeInfo().Assembly.GetManifestResourceStream("VOL.WebApi.index.html");
+            //   // c.DocExpansion(DocExpansion.None);
+
+            //});
+
             app.UseRouting();
             //UseCors,UseAuthenticationg两个位置的顺序很重要 
             app.UseCors();
             app.UseAuthentication();
             app.UseAuthorization();
+
+
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=ApiHome}/{action=Index}/{id?}");
             });
+
+
+            //
+            DefaultFilesOptions defaultFilesOptions = new DefaultFilesOptions();
+            defaultFilesOptions.DefaultFileNames.Clear();
+            defaultFilesOptions.DefaultFileNames.Add("index.html");
+
+            app.UseDefaultFiles(defaultFilesOptions);
         }
+
+
+
+        /// <summary>
+        /// 项目接口文档配置
+        /// </summary>
+        private CustsomSwaggerOptions CURRENT_SWAGGER_OPTIONS = new CustsomSwaggerOptions()
+        {
+            ProjectName = "接口",
+            UseCustomIndex = true,
+            RoutePrefix = "swagger",
+            AddSwaggerGenAction = c =>
+            {
+                 
+                // c.SwaggerDoc("v1", new OpenApiInfo { Title = "P.Core后台Api", Version = "v1" });
+                //  c.OperationFilter<HttpHeaderOperationFilter>();
+                // c.OperationFilter<AssignOperationVendorFilter>();
+                //var filePath = Path.Combine(AppContext.BaseDirectory, typeof(Program).GetTypeInfo().Assembly.GetName().Name + ".xml");
+                //////controller及action注释
+                //c.IncludeXmlComments(filePath, true);
+
+            },
+            UseSwaggerAction = c =>
+            {
+
+            },
+            UseSwaggerUIAction = c =>
+            {
+
+                c.DocExpansion(DocExpansion.None);
+            }
+        };
     }
 }
