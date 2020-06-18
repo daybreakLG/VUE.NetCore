@@ -48,6 +48,7 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="编号位数")]
        [Column(TypeName="int")]
+       [MaxLength(2)]
        [Editable(true)]
        [Required(AllowEmptyStrings=false)]
        public int No { get; set; }

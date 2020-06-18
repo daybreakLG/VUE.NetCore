@@ -307,8 +307,9 @@ namespace VOL.Entity.DomainModels
         /// <summary>
         /// 账号
         /// </summary>
-        [Display(Name = "账号")]
+        [Display(Name = "银行账号")]
         [Column(TypeName = "bigint")]
+        [MaxLength(20)]
         [Editable(true)]
         public long? BankAccount { get; set; }
 
