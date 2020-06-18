@@ -17,9 +17,9 @@ namespace VOL.Entity.DomainModels
     public class Contract_SignedDetails:BaseEntity
     {
         /// <summary>
-       ///签订方(甲.乙)
+       ///签订方
        /// </summary>
-       [Display(Name ="签订方(甲.乙)")]
+       [Display(Name ="签订方")]
        [Column(TypeName="int")]
        [Editable(true)]
        public int? SideBy { get; set; }
@@ -31,6 +31,7 @@ namespace VOL.Entity.DomainModels
        [MaxLength(30)]
        [Column(TypeName="nvarchar(30)")]
        [Editable(true)]
+       [Required(AllowEmptyStrings = false)]
        public string SignatoryBy { get; set; }
 
        /// <summary>
@@ -69,10 +70,11 @@ namespace VOL.Entity.DomainModels
        public string Address { get; set; }
 
        /// <summary>
-       ///账户
+       ///银行账户
        /// </summary>
-       [Display(Name ="账户")]
+       [Display(Name ="银行账户")]
        [Column(TypeName="bigint")]
+       [MaxLength(20)]
        [Editable(true)]
        public long? BankAccount { get; set; }
 
@@ -159,6 +161,7 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="甲方ID")]
        [Column(TypeName="int")]
        [Editable(true)]
+       [Required(AllowEmptyStrings = false)]
        public int? SignatoryID { get; set; }
 
        

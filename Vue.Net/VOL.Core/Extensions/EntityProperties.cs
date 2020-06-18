@@ -811,10 +811,14 @@ namespace VOL.Core.Extensions
             string val = value?.ToString();
             //验证长度
             string reslutMsg = string.Empty;
-            if (dbType == SqlDbTypeName.Int || dbType == SqlDbTypeName.BigInt)
+            if (dbType == SqlDbTypeName.Int)
             {
                 if (!value.IsInt())
                     reslutMsg = "只能为有效整数";
+            }
+            if (dbType == SqlDbTypeName.BigInt) {
+                if (!value.IsInt64())
+                    reslutMsg = "只能为有效长度整数";
             }
             else if (dbType == SqlDbTypeName.DateTime
                 || dbType == SqlDbTypeName.Date

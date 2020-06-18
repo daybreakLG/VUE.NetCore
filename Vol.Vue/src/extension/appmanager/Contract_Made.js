@@ -15,7 +15,7 @@ let extension = {
   buttons: { view: [], box: [], detail: [] },//扩展的按钮
   methods: {//事件扩展
     onInit() {
-      //this.single = true;//设置只能单选 
+      this.single = true;//设置只能单选 
       this.selectedlast = true//多选,取最后选中行数据
       //设置表的最大高度
       this.tableMaxHeight = 420;
@@ -33,20 +33,8 @@ let extension = {
       })
 
     },
-    
     setValue(val){ 
-      //field: "MadeNo"
-     // alert(val) 
-     
       this.editFormFiled.Name=val;
-      // this.editFormOptions.forEach(x => {
-      //   x.forEach(item => {
-      //     if (item.field == 'Name') {
-      //      // item.
-        
-      //     }
-      //   })
-      // });
     }, 
     rowDetailed(row){
       alert (row);

@@ -4,9 +4,9 @@ FROM mcr.microsoft.com/dotnet/core/aspnet:3.1-buster-slim AS base
 ENV TZ Asia/Shanghai
 WORKDIR /app
 
-VOLUME /app/log
+COPY . /app
 #EXPOSE 80
-#EXPOSE 8881
+EXPOSE 8881
 #
 #FROM mcr.microsoft.com/dotnet/core/sdk:3.1-buster AS build
 #WORKDIR /src
@@ -19,7 +19,7 @@ VOLUME /app/log
 #COPY ["VOL.AppManager/VOL.AppManager.csproj", "VOL.AppManager/"]
 #COPY ["VOL.Builder/VOL.Builder.csproj", "VOL.Builder/"]
 #RUN dotnet restore "VOL.WebApi/VOL.WebApi.csproj"
-COPY . .
+# COPY . .
 #WORKDIR "/src/VOL.WebApi"
 #RUN dotnet build "VOL.WebApi.csproj" -c Release -o /app/build
 #
@@ -42,3 +42,6 @@ ENTRYPOINT ["dotnet", "VOL.WebApi.dll"]
 # docker run -i -p 8080:80 netcore        //-i 运行一个镜像退出时创建的容器还在运行 使用：docker stop 容器ID 停止容器 docker rm 容器ID 删除容器
 # docker run -it --rm -p 8080:80 netcore  //-it --rm运行一个镜像当退出时自动删除运行时创建的容器
 # docker run -t --rm -p 8080:80 netcore  //退出时不删除容器，但使用：docker stop 容器ID 停止容器后，容器自动删除
+
+
+#docker run -it  --name=netcorevol  -p  9991:9991 -v /home/docker/netcore/publish:/app/  netcore_vol:latest

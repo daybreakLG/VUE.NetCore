@@ -37,6 +37,8 @@ namespace VOL.Core.Enums
 
         public const string AccountLocked = "帐号已被锁定!";
 
+        public const string AccountAuditStatus = "帐号审核未通过!";
+
         public const string PhoneNoInvalid = "输入的不是手机号";
 
 

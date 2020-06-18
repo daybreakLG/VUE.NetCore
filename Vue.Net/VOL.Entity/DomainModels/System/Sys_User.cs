@@ -305,9 +305,9 @@ namespace VOL.Entity.DomainModels
         public string ReverseOfIDCard { get; set; }
 
         /// <summary>
-        /// 账号
+        /// 银行账户
         /// </summary>
-        [Display(Name = "银行账号")]
+        [Display(Name = "银行账户")]
         [Column(TypeName = "bigint")]
         [MaxLength(20)]
         [Editable(true)]

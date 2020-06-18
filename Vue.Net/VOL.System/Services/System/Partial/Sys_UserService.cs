@@ -28,11 +28,13 @@ namespace VOL.System.Services
             WebResponseContent responseContent = new WebResponseContent();
             try
             {
-                Sys_User user = await repository.FindAsIQueryable(x => x.UserName == loginInfo.UserName)
-                    .FirstOrDefaultAsync();
+                Sys_User user = await repository.FindAsIQueryable(x => x.UserName == loginInfo.UserName).FirstOrDefaultAsync();
 
                 if (user == null || loginInfo.PassWord.Trim() != (user.UserPwd ?? "").DecryptDES(AppSetting.Secret.User))
                     return responseContent.Error(ResponseType.LoginError);
+
+                if (user.AuditStatus!=1)
+                    return responseContent.Error("帐号审核未通过,请联系管理员!");
 
                 string token = JwtHelper.IssueJwt(new UserInfo()
                 {
@@ -389,7 +391,7 @@ namespace VOL.System.Services
                 string Email = userModel?.MainData?["Email"].ToString();
                 var keyValue = CacheContext.Get(Email);
                 //不区分大小写
-                if (tableExtra.VerificationCode.ToLower() != keyValue.ToLower())
+                if (tableExtra.VerificationCode?.ToLower() != keyValue?.ToLower())
                     return responseData.Error("验证码已经失效");
 
                 //标识缓存已更新
@@ -546,9 +548,7 @@ namespace VOL.System.Services
         private string GetChildrenName(int roleId)
         {
             //只能修改当前角色能看到的用户
-            string roleName = Sys_RoleService
-                .Instance
-                .GetAllChildren(UserContext.Current.UserInfo.Role_Id).Where(x => x.Id == roleId)
+            string roleName = Sys_RoleService.Instance.GetAllChildren(UserContext.Current.UserInfo.Role_Id).Where(x => x.Id == roleId)
                 .Select(s => s.RoleName).FirstOrDefault();
             return roleName;
         }
@@ -568,9 +568,11 @@ namespace VOL.System.Services
             {
                 if (saveModel.MainData.ContainsKey("Role_Id"))
                 {
-                    int roleId = saveModel.MainData["Role_Id"].GetInt();
+                    int roleId = saveModel.MainData["Role_Id"].GetInt(); 
                     string roleName = GetChildrenName(roleId);
-                    saveInfo.MainData.TryAdd("RoleName", roleName);
+                    if (!string.IsNullOrEmpty(roleName)) {
+                        saveInfo.MainData.TryAdd("RoleName", roleName);
+                    }
                     if (UserContext.IsRoleIdSuperAdmin(userInfo.Role_Id))
                     {
                         if (userInfo.Role_Id == roleId)
@@ -579,7 +581,8 @@ namespace VOL.System.Services
                         }
                         return responseContent.OK();
                     }
-                    if (string.IsNullOrEmpty(roleName)) return responseContent.Error("不能选择此角色");
+                    if (string.IsNullOrEmpty(roleName))
+                        return responseContent.Error("不能选择此角色");
                 }
                 return responseContent.OK();
             };
