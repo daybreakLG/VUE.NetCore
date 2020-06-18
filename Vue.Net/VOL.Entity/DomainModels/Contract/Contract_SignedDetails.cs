@@ -22,7 +22,8 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="签订方")]
        [Column(TypeName="int")]
        [Editable(true)]
-       public int? SideBy { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public int SideBy { get; set; }
 
        /// <summary>
        ///签署方名称
@@ -31,7 +32,7 @@ namespace VOL.Entity.DomainModels
        [MaxLength(30)]
        [Column(TypeName="nvarchar(30)")]
        [Editable(true)]
-       [Required(AllowEmptyStrings = false)]
+       [Required(AllowEmptyStrings=false)]
        public string SignatoryBy { get; set; }
 
        /// <summary>
@@ -40,7 +41,8 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="付款方")]
        [Column(TypeName="sbyte")]
        [Editable(true)]
-       public sbyte? Payment { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public sbyte Payment { get; set; }
 
        /// <summary>
        ///联系人
@@ -49,6 +51,7 @@ namespace VOL.Entity.DomainModels
        [MaxLength(200)]
        [Column(TypeName="nvarchar(200)")]
        [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
        public string LiaisonMain { get; set; }
 
        /// <summary>
@@ -58,6 +61,7 @@ namespace VOL.Entity.DomainModels
        [MaxLength(100)]
        [Column(TypeName="nvarchar(100)")]
        [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
        public string Mobile { get; set; }
 
        /// <summary>
@@ -67,6 +71,7 @@ namespace VOL.Entity.DomainModels
        [MaxLength(200)]
        [Column(TypeName="nvarchar(200)")]
        [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
        public string Address { get; set; }
 
        /// <summary>
@@ -74,9 +79,9 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="银行账户")]
        [Column(TypeName="bigint")]
-       [MaxLength(20)]
        [Editable(true)]
-       public long? BankAccount { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public long BankAccount { get; set; }
 
        /// <summary>
        ///开户行
@@ -85,15 +90,16 @@ namespace VOL.Entity.DomainModels
        [MaxLength(100)]
        [Column(TypeName="nvarchar(100)")]
        [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
        public string OpeningBank { get; set; }
 
        /// <summary>
-       ///签名图片
+       ///签名
        /// </summary>
-       [Display(Name ="签名图片")]
-       [MaxLength(200)]
-       [Column(TypeName="nvarchar(200)")]
+       [Display(Name ="签名")]
+       [Column(TypeName="nvarchar(max)")]
        [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
        public string SignatureUrl { get; set; }
 
        /// <summary>
@@ -127,7 +133,8 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="签订状态")]
        [Column(TypeName="int")]
        [Editable(true)]
-       public int? SignatureStatus { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public int SignatureStatus { get; set; }
 
        /// <summary>
        ///
@@ -161,8 +168,26 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="甲方ID")]
        [Column(TypeName="int")]
        [Editable(true)]
-       [Required(AllowEmptyStrings = false)]
-       public int? SignatoryID { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public int SignatoryID { get; set; }
+
+       /// <summary>
+       ///人脸
+       /// </summary>
+       [Display(Name ="人脸")]
+       [Column(TypeName="nvarchar(max)")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public string FaceUrl { get; set; }
+
+       /// <summary>
+       ///指纹
+       /// </summary>
+       [Display(Name ="指纹")]
+       [Column(TypeName="nvarchar(max)")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public string FingerprintUrl { get; set; }
 
        
     }
