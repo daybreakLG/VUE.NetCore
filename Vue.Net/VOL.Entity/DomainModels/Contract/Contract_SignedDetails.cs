@@ -51,7 +51,6 @@ namespace VOL.Entity.DomainModels
        [MaxLength(200)]
        [Column(TypeName="nvarchar(200)")]
        [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
        public string LiaisonMain { get; set; }
 
        /// <summary>
@@ -61,7 +60,6 @@ namespace VOL.Entity.DomainModels
        [MaxLength(100)]
        [Column(TypeName="nvarchar(100)")]
        [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
        public string Mobile { get; set; }
 
        /// <summary>
@@ -71,7 +69,6 @@ namespace VOL.Entity.DomainModels
        [MaxLength(200)]
        [Column(TypeName="nvarchar(200)")]
        [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
        public string Address { get; set; }
 
        /// <summary>
@@ -80,8 +77,7 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="银行账户")]
        [Column(TypeName="bigint")]
        [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
-       public long BankAccount { get; set; }
+       public long? BankAccount { get; set; }
 
        /// <summary>
        ///开户行
@@ -90,7 +86,6 @@ namespace VOL.Entity.DomainModels
        [MaxLength(100)]
        [Column(TypeName="nvarchar(100)")]
        [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
        public string OpeningBank { get; set; }
 
        /// <summary>
@@ -99,7 +94,6 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="签名")]
        [Column(TypeName="nvarchar(max)")]
        [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
        public string SignatureUrl { get; set; }
 
        /// <summary>
@@ -133,8 +127,7 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="签订状态")]
        [Column(TypeName="int")]
        [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
-       public int SignatureStatus { get; set; }
+       public int? SignatureStatus { get; set; }
 
        /// <summary>
        ///
@@ -177,7 +170,6 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="人脸")]
        [Column(TypeName="nvarchar(max)")]
        [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
        public string FaceUrl { get; set; }
 
        /// <summary>
@@ -186,7 +178,6 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="指纹")]
        [Column(TypeName="nvarchar(max)")]
        [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
        public string FingerprintUrl { get; set; }
 
        
