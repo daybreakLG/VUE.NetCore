@@ -404,7 +404,7 @@ namespace VOL.System.Services
             ///生成6位数随机密码
             string pwd = 6.GenerateRandomNumber();
             //在AddOnExecuting之前已经对提交的数据做过验证是否为空
-            base.AddOnExecuting = (Sys_User user, object obj) =>
+             base.AddOnExecuting = (Sys_User user, object obj) =>
             {
                 user.UserName = user.UserName.Trim();
                 
@@ -420,7 +420,7 @@ namespace VOL.System.Services
             {
                 return responseData.OK($"用户新建成功.帐号{user.UserName}密码{pwd}");
             };
-            return base.Add(saveModel); ;
+            return  base.Add(saveModel); ;
         }
 
 
