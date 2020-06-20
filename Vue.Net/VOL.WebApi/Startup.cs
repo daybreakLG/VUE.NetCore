@@ -1,13 +1,9 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Text;
-using System.Threading.Tasks;
-
-using Autofac;
-
+using System.Threading.Tasks; 
+using Autofac; 
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -18,20 +14,15 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
-using Microsoft.IdentityModel.Tokens;
-using Microsoft.OpenApi.Models;
-
-using StackExchange.Profiling;
-
-using Swashbuckle.AspNetCore.SwaggerUI;
-
+using Microsoft.IdentityModel.Tokens; 
+using StackExchange.Profiling; 
+using Swashbuckle.AspNetCore.SwaggerUI; 
 using VOL.Core.Configuration;
 using VOL.Core.Extensions;
 using VOL.Core.Filters;
 using VOL.Core.Middleware;
 using VOL.Core.ObjectActionValidator;
 using VOL.Core.Swagger;
-using VOL.Core.Swagger.Filters;
 
 namespace VOL.WebApi
 {

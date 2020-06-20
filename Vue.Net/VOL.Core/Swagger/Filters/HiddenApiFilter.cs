@@ -9,7 +9,7 @@ using Microsoft.OpenApi.Models;
 
 using Swashbuckle.AspNetCore.SwaggerGen;
 
-namespace VOL.Core.Swagger.Filters
+namespace VOL.Core.Swagger
 {
     /// <summary>
     /// 隐藏接口，不生成到swagger文档展示（Swashbuckle.AspNetCore 5.0.0）

@@ -1,15 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using Swashbuckle.AspNetCore.Swagger;
-using Swashbuckle.AspNetCore.SwaggerUI;
 using System;
-using System.Collections.Generic;
-using System.Text;
-using Microsoft.OpenApi.Models; 
+using Microsoft.OpenApi.Models;
 using System.Linq;
 using System.IO;
-using VOL.Core.Swagger.Filters;
 
 namespace VOL.Core.Swagger
 {
