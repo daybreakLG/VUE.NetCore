@@ -33,17 +33,6 @@
     <None Remove="Services\API\**" />
     <None Remove="Services\Base\**" />
   </ItemGroup>
-  <ItemGroup>
-    <None Remove="Swagger\index.html" />
-    <None Remove="Swagger\login.html" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Swagger\index.html" />
-    <EmbeddedResource Include="Swagger\login.html" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="..\.editorconfig" Link=".editorconfig" />
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Autofac" Version="4.9.4" />
