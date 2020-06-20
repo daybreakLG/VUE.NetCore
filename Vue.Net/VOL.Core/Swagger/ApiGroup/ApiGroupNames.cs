@@ -12,7 +12,7 @@ namespace VOL.Core.Swagger
     {
         [GroupInfo(Title = "基础数据", Description = "基础数据相关接口", Version = "v1")]
         Sys,
-        [GroupInfo(Title = "Builder代码生成", Description = "VOL.Builder 代码业务相关接口", Version = "v1")]
+        [GroupInfo(Title = "Builder代码生成", Description = "Builder代码生成", Version = "v1")]
         Builder,
         [GroupInfo(Title = "订单管理", Description = "订单管理相关接口", Version = "v1")]
         Order,
