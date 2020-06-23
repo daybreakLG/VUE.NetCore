@@ -10,11 +10,11 @@ namespace VOL.Core.Swagger
     /// </summary>
     public enum ApiGroupNames
     {
-        //[GroupInfo(Title = "登录认证", Description = "登录认证相关接口", Version = "v1")]
-        //Org,
-        [GroupInfo(Title = "BridgeMaking 业务", Description = "BridgeMaking 业务相关接口", Version = "v1")]
-        BridgeMaking,
         [GroupInfo(Title = "基础数据", Description = "基础数据相关接口", Version = "v1")]
         Sys,
+        [GroupInfo(Title = "Builder代码生成", Description = "Builder代码生成", Version = "v1")]
+        Builder,
+        [GroupInfo(Title = "订单管理", Description = "订单管理相关接口", Version = "v1")]
+        Order,
     }
 }

@@ -1,13 +1,13 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
+
 using VOL.Core.Controllers.Basic;
-using VOL.Core.Extensions;
-using VOL.Core.Filters;
+using VOL.Core.Swagger;
 using VOL.System.IServices;
 
 namespace VOL.System.Controllers
 {
     [Route("api/Sys_Dictionary")]
+    [ApiGroup(ApiGroupNames.Sys)] //接口分组
     public partial class Sys_DictionaryController : ApiBaseController<ISys_DictionaryService>
     {
         public Sys_DictionaryController(ISys_DictionaryService service)
