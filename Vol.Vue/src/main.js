@@ -7,8 +7,8 @@ import 'element-ui/lib/theme-chalk/index.css'
 import iView from 'iview'
 import 'iview/dist/styles/iview.css'
 import router from './router'
-// import http from './api/http'
-// import permission from './api/permission'
+import http from './api/http'
+import permission from './api/permission'
 import store from './store/index'
 import base from './utilities/common'
 // import NProgress from 'nprogress'
@@ -35,11 +35,13 @@ var vue = new Vue({
   components: { App },
   template: '<App/>'
 })
-// Vue.use(permission);
-// Vue.prototype.http = http;
-// Vue.prototype.http.init(vue);
-// Vue.prototype.permission = permission;
-// Vue.prototype.permission.init(vue);
+
+//Vue.use(permission);
+
+Vue.prototype.http = http;
+Vue.prototype.http.init(vue);
+Vue.prototype.permission = permission;
+Vue.prototype.permission.init(vue);
 Vue.prototype.base = base;
 
 router.beforeEach((to, from, next) => {

@@ -90,4 +90,4 @@ var buttons = [{
     }
 }]
 
-export default  buttonsBuild;
+export default buttons;

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -14,7 +15,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
-using Microsoft.IdentityModel.Tokens; 
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using StackExchange.Profiling; 
 using Swashbuckle.AspNetCore.SwaggerUI; 
 using VOL.Core.Configuration;
@@ -68,10 +70,10 @@ namespace VOL.WebApi
                 options.Filters.Add(typeof(ApiAuthorizeFilter));
                 options.Filters.Add(typeof(ActionExecuteFilter));
                 //options.SuppressAsyncSuffixInActionNames = false;
-            });//.SetCompatibilityVersion(CompatibilityVersion.Latest);
+            }).SetCompatibilityVersion(CompatibilityVersion.Latest);
 
 
-            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
+           // services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
 
             //services.AddMiniProfiler(options => options.RouteBasePath = "/profiler").AddEntityFramework();
             // 首先添加一个配置选项，用于访问分析结果：

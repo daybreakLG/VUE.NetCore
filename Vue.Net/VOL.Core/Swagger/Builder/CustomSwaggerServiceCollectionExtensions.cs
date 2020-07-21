@@ -3,6 +3,8 @@ using System;
 using Microsoft.OpenApi.Models;
 using System.Linq;
 using System.IO;
+using VOL.Core.Configuration;
+using System.Collections.Generic;
 
 namespace VOL.Core.Swagger
 {
@@ -45,7 +47,7 @@ namespace VOL.Core.Swagger
                         return apiDescription.GroupName == docName;
                     }
                 });
-               // c.SchemaFilter
+                // c.SchemaFilter
 
                 c.DocumentFilter<HiddenApiFilter>();//过滤的核心filter
 
@@ -93,7 +95,18 @@ namespace VOL.Core.Swagger
                         new string[] { }
                     }
                 });
-            });
+            })
+           .AddControllers()
+           .ConfigureApiBehaviorOptions(options =>
+           {
+               options.SuppressConsumesConstraintForFormFileParameters = true;
+               options.SuppressInferBindingSourcesForParameters = true;
+               options.SuppressModelStateInvalidFilter = true;
+               options.SuppressMapClientErrors = true;
+               options.ClientErrorMapping[404].Link =
+                   "https://*/404";
+           });
+
             #endregion
             return services;
         }
