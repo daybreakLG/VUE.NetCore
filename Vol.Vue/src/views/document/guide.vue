@@ -7,26 +7,27 @@
     border-radius: 5px;
     margin-bottom: 20px;"
     >
-      <a
-        target="_blank"
-        style="border-bottom: 1px solid;margin: 0 10px"
-        href="http://donate.volcore.xyz"
-      >项目赞助</a>
+   
       <a
         target="_blank"
         style="border-bottom: 1px solid;margin: 0 10px"
         href="https://github.com/cq-panda/Vue.NetCore"
       >GitHub</a>
+           <a
+        target="_blank"
+        style="border-bottom: 1px solid;margin: 0 10px"
+        href="https://gitee.com/x_discoverer/Vue.NetCore"
+      >Gitee</a>
+                <a
+        target="_blank"
+        style="border-bottom: 1px solid;margin: 0 10px"
+        href="https://github.com/cq-panda/Quartz.NetUI"
+      >Quartz.Net</a>
       <a
         target="_blank"
         style="border-bottom: 1px solid;margin: 0 10px"
         href="http://132.232.2.109"
       >演示环境</a>
-      <a
-        target="_blank"
-        style="border-bottom: 1px solid;margin: 0 10px"
-        href="http://132.232.2.109/app/guide"
-      >H5开发</a>
       <a
         target="_blank"
         style="border-bottom: 1px solid;margin: 0 10px"
@@ -39,12 +40,21 @@
       >组件Api</a>
       <a
         target="_blank"
-        style="margin: 0 10px"
+        style="border-bottom: 1px solid;margin: 0 10px"
         @click="()=>{ this.$router.push({ path: '/document/issue' });}"
       >常见问题</a>
-      <a style="border-bottom: 1px solid;margin: 0 10px">QQ群:45221949</a>
-    </div>
 
+    </div>
+   <a
+        target="_blank"
+        style="    border-bottom: 1px solid;
+    margin: 0px 26px;
+    font-size: 26px;"
+        href="http://donate.volcore.xyz"
+      >项目赞助</a>
+            <a         style="    border-bottom: 1px solid;
+    margin: 0px 26px;
+    font-size: 26px;">QQ群:45221949</a>
     <h2
       style="box-sizing:border-box;-webkit-tap-highlight-color:transparent;padding:2px 20px;border-radius:6px;color:#EBEBEB;font-family:&quot;background:#00BCD4;font-size:20px;line-height:37px;white-space:normal;margin:18px 0px !important;"
     >
@@ -72,7 +82,7 @@
       <li>
         <span
           style="line-height:3;font-size:16px;"
-        >后台：VS2019、.NetCore3.1 、EFCore3.1、JWT、Dapper、Autofac、SqlServer/MySql、Redis(可选)</span>
+        >后台：VS2019、.NetCore3.1 、EFCore3.1、JWT、Dapper、Autofac、SqlServer/MySql/PGSql、Redis(可选)</span>
       </li>
       <li>
         <span
@@ -106,7 +116,11 @@
           <span style="font-size:16px;">默认端口是9991。</span>
         </span>
       </li>
-      <li>
+    <li >
+        <span style="color: #03A9F4;">(dev_run.bat如果闪退，请使用cmd切换至 ../VOL.WebApi目录下执行dotnet run看异常信息)</span>
+      </li>
+ 
+      <li style=" margin-top: 20px;">
         <span
           style="color:#E56600;"
         >如从没执行过npm install命令，使用cmd命令切换至前端Vue项目../VOL.Vue路径下,执行npm install命令</span>
@@ -124,6 +138,9 @@
           </span>。
         </span>
       </li>
+       <li >
+        <span style="color: #03A9F4;">(run.bat如果闪退,说明环境没配置好，请使用cmd切换至 ../VOL.Vue目录下执行npm run dev看异常信息)</span>
+      </li>
       <li
         style="box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0px;padding:0px;"
       >
@@ -131,6 +148,36 @@
           <span style="font-size:16px;">输入http://localhost:8080访问（本地超级管理员帐号：admin 密码:123456）</span>
         </span>
       </li>
+        <li
+        style="box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0px;padding:0px;"
+      >
+        <span style="line-height:3;font-size:14px;color:red;">
+          <span style="font-size:16px;">项目启动报错1、.netcore.xxx表不存在(手动将数据库表改成大写开头,与代码的Model大小写一致即可)</span>
+        </span>
+      </li>
+         <li
+        style="box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0px;padding:0px;"
+      >
+        <span style="line-height:3;font-size:14px;color:red;">
+          <span style="font-size:16px;">项目启动报错2、点击登陆提示网络出错(如果是mysql数据库，请确认appsettings.json配置中DBType是否改为了MySql)</span>
+        </span>
+      </li>
+           <li
+        style="box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0px;padding:0px;"
+      >
+        <span style="line-height:3;font-size:14px;color:red;">
+          <span style="font-size:16px;">项目启动报错3、后台控制台提示不支持allowPublicKeyRetrieval(见上面appsettings.json配置中DBType是否改为了MySql，数据库字符串配置去掉此属性)</span>
+        </span>
+      </li>
+       <li
+        style="box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0px;padding:0px;"
+      >
+        <span style="line-height:3;font-size:14px;color:red;">
+          <span style="font-size:16px;"> EntityFramework Core3.1不再支持 Sqlserver2008，请使用2008以上的数据库或使用mysql</span>
+        </span>
+      </li>
+     
+
     </ul>
     <br />
 
@@ -639,6 +686,22 @@
           >
             <span style="color:#666666;font-size:14px;white-space:normal;">√</span>
             <br />
+          </td>
+        </tr>
+            <tr>
+          <td
+            style="box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0px;padding:7px;color:rgba(111, 93, 93, 0.87);font-size:13px;border-collapse:collapse;min-width:60px;border:1px solid #D4D1D1;"
+          >
+            <span style="color:#666666;font-size:14px;">多租户</span>
+          </td>
+          <td
+            style="box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0px;padding:7px;color:rgba(111, 93, 93, 0.87);font-size:13px;border-collapse:collapse;min-width:60px;border:1px solid #D4D1D1;"
+          ></td>
+          <td
+            style="box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0px;padding:7px;color:rgba(111, 93, 93, 0.87);font-size:13px;border-collapse:collapse;min-width:60px;border:1px solid #D4D1D1;"
+          >
+            <span style="color:#666666;font-size:14px;">√</span>
+            <span style="display:none;"></span>
           </td>
         </tr>
         <tr>

@@ -359,7 +359,7 @@ export default {
         "可实现功能",
         "常见问题",
         "准备工作",
-        "主从(明细)表生成代码",
+        "主从(明细)生成代码",
         "1.开始生成代码",
         "2.填写表或视图信息",
         "3.配置表结构信息",
@@ -447,7 +447,7 @@ export default {
     margin-right: 5px;
   }
   .coder-group {
-    background: #e0fffb;
+    // background: #e0fffb;
     border-radius: 5px;
     width: 100%;
     display: inline-block;
