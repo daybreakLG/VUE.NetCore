@@ -30,8 +30,27 @@ let extension = {
             }
           }
         })
+      }) 
+    },
+    onInited() {
+      var columnIndex = this.detailOptions.columns.findIndex(x => {
+              return x.field == 'Enable'
+          })
+          //在指定的Enable列后面手动增加一列
+      this.detailOptions.columns.splice(columnIndex + 1, 0, {
+          field: 'oper',
+          title: '操作',
+          type: 'text',
+          width: 100,
+          //返回一个标签
+          formatter: (row) => {
+              return '<a>选择数据</a>'
+          },
+          //触发事件,可以在此事件再打开一个弹出框等操作
+          click: (row, column, event) => {
+              this.$refs.modelBody.open(row);
+          }
       })
-
     },
     setValue(val){ 
       this.editFormFiled.Name=val;

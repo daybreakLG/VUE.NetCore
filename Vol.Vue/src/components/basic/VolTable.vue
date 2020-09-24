@@ -22,6 +22,7 @@
         :row-class-name="initIndex"
         style="width: 100%"
       >
+      
         <el-table-column v-if="ck" type="selection" width="55"></el-table-column>
         <el-table-column
           v-for="(column,cindex) in filterColumns()"
@@ -108,8 +109,8 @@
                 v-if="column.link"
                 v-text="scope.row[column.field]"
               ></a>
-              <img
-                v-else-if="column.type=='img'"
+               <img
+              v-else-if="column.type=='img'"
                 v-for="(file,vIndex ) in  getFilePath(scope.row[column.field])"
                 :key="vIndex"
                 :onerror="defaultImg"
