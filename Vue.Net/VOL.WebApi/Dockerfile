@@ -5,7 +5,7 @@ ENV TZ Asia/Shanghai
 WORKDIR /app
 
 COPY . /app
-#EXPOSE 80
+# EXPOSE 80
 EXPOSE 8881
 #
 #FROM mcr.microsoft.com/dotnet/core/sdk:3.1-buster AS build
@@ -45,3 +45,6 @@ ENTRYPOINT ["dotnet", "VOL.WebApi.dll"]
 
 
 #docker run -it  --name=netcorevol  -p  9991:9991 -v /home/docker/netcore/publish:/app/  netcore_vol:latest
+
+# 有效使用
+# docker run -i -p 9991:9991 netcore
