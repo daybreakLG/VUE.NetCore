@@ -1,0 +1,4 @@
+identity.jks
+
+key0
+shenzhen123

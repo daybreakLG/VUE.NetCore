@@ -69,14 +69,14 @@ namespace VOL.Core.Utilities
             mailMsg.IsBodyHtml = IsHtml;
             try
             {
-                //Console.WriteLine("发送.............2.");
+                Console.WriteLine("发送.............2.");
                 client.Send(mailMsg);
-                //Console.WriteLine("邮件已发送成功，请注意查收！...........3...");
+                Console.WriteLine("邮件已发送成功，请注意查收！...........3...");
                 return true;
             }
             catch (SmtpException ex)
             {
-               //Console.WriteLine("邮件发送失败！" + ex.Message);
+               Console.WriteLine("邮件发送失败！" + ex.Message);
                 return false;
             }
             finally
