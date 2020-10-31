@@ -1,179 +1,237 @@
 <template>
   <div>
     <div class="vol-table">
-      <div class="mask" v-show="loading"></div>
-      <div class="message" v-show="loading">加载中.....</div>
-      <el-table
-        :show-summary="summary"
-        :summary-method="(columns,row)=>{return this.summaryData;}"
-        @selection-change="selectionChange"
-        @row-click="rowClick"
-        @cell-mouse-leave="rowEndEdit"
-        ref="table"
-        class="v-table"
-        @sort-change="sortChange"
-        tooltip-effect="dark"
-        :height="realHeight"
-        :max-height="realMaxHeight"
-        :data="url?rowData:tableData"
-        border
-        :row-class-name="initIndex"
-        style="width: 100%"
-      >
-        <el-table-column v-if="ck" type="selection" width="55"></el-table-column>
-        <el-table-column
-          v-for="(column,cindex) in filterColumns()"
-          :key="cindex"
-          :prop="column.field"
-          :label="column.title"
-          :min-width="column.width"
-          :formatter="formatter"
-          :fixed="column.fixed"
-          :align="column.align"
-          :sortable="column.sort||cindex==0?'custom':false"
-        >
+      <div class="mask"
+           v-show="loading"></div>
+      <div class="message"
+           v-show="loading">加载中.....</div>
+      <el-table :show-summary="summary"
+                :summary-method="
+          (columns, row) => {
+            return this.summaryData;
+          }
+        "
+                @selection-change="selectionChange"
+                @row-click="rowClick"
+                @header-click="headerClick"
+                @cell-mouse-leave="
+          (row, column, cell) => {
+            !this.clickEdit && this.rowEndEdit(row, column, cell);
+          }
+        "
+                ref="table"
+                class="v-table"
+                @sort-change="sortChange"
+                tooltip-effect="dark"
+                :height="realHeight"
+                :max-height="realMaxHeight"
+                :data="url ? rowData : tableData"
+                border
+                :row-class-name="initIndex"
+                style="width: 100%">
+        <el-table-column v-if="ck"
+                         type="selection"
+                         width="55"></el-table-column>
+        <!-- 2020.10.10移除table第一行强制排序 -->
+        <el-table-column v-for="(column, cindex) in filterColumns()"
+                         :key="cindex"
+                         :prop="column.field"
+                         :label="column.title"
+                         :min-width="column.width"
+                         :formatter="formatter"
+                         :fixed="column.fixed"
+                         :align="column.align"
+                         :sortable="column.sort ? 'custom' : false">
           <template slot-scope="scope">
             <!-- 2020.06.18增加render渲染自定义内容 -->
-            <table-render
-              v-if="column.render&&typeof column.render=='function'"
-              :row="scope.row"
-              :index="scope.$index"
-              :column="column"
-              :render="column.render"
-            ></table-render>
+            <table-render v-if="column.render && typeof column.render == 'function'"
+                          :row="scope.row"
+                          :index="scope.$index"
+                          :column="column"
+                          :render="column.render"></table-render>
             <!-- 启用双击编辑功能，带编辑功能的不会渲染下拉框文本背景颜色 -->
             <!-- @click="rowBeginEdit(scope.$index,cindex)" -->
-            <div v-else-if="column.edit" class="edit-el">
-              <div v-if="column.edit.keep|| edit.rowIndex==scope.$index" class="e-item">
+            <div v-else-if="column.edit"
+                 class="edit-el">
+              <div v-if="column.edit.keep || edit.rowIndex == scope.$index"
+                   class="e-item">
                 <div>
                   <!-- 2020.07.24增加日期onChange事件 -->
-                  <DatePicker
-                    :transfer="true"
-                    v-if="column.edit.type=='date'||column.edit.type=='datetime'"
-                    :type="column.edit.type"
-                    :format="column.edit.type=='date'? 'yyyy-MM-dd':'yyyy-MM-dd HH:mm:ss'"
-                    :placeholder="column.title"
-                    :value="scope.row[column.field]"
-                    @on-change="(time)=>{scope.row[column.field]=time; column.onChange&&column.onChange(time,column); return time}"
-                  ></DatePicker>
-                  <i-switch
-                    v-else-if="column.edit.type=='switch'"
-                    :true-value="typeof scope.row[column.field]=='boolean' ? true:1"
-                    :false-value="typeof scope.row[column.field]=='boolean' ? false:0"
-                    v-model="scope.row[column.field]"
-                    @on-change="(value)=>{column.onChange&&column.onChange(column,scope.row,url?rowData:tableData,value);}"
-                  >
+                  <DatePicker :transfer="true"
+                              v-if="
+                      column.edit.type == 'date' ||
+                      column.edit.type == 'datetime'
+                    "
+                              :type="column.edit.type"
+                              :format="
+                      column.edit.type == 'date'
+                        ? 'yyyy-MM-dd'
+                        : 'yyyy-MM-dd HH:mm:ss'
+                    "
+                              :placeholder="column.title"
+                              :value="scope.row[column.field]"
+                              @on-change="
+                      (time) => {
+                        scope.row[column.field] = time;
+                        column.onChange && column.onChange(time, column);
+                        return time;
+                      }
+                    "></DatePicker>
+                  <i-switch v-else-if="column.edit.type == 'switch'"
+                            :true-value="
+                      typeof scope.row[column.field] == 'boolean' ? true : 1
+                    "
+                            :false-value="
+                      typeof scope.row[column.field] == 'boolean' ? false : 0
+                    "
+                            v-model="scope.row[column.field]"
+                            @on-change="
+                      (value) => {
+                        column.onChange &&
+                          column.onChange(
+                            column,
+                            scope.row,
+                            url ? rowData : tableData,
+                            value
+                          );
+                      }
+                    ">
                     <span slot="open">是</span>
                     <span slot="close">否</span>
                   </i-switch>
                   <!--如果是1或0请加上属性 true-value="1" false-value="0"
                如果value是字符串数字则使用 :true-value="1" :false-value="0"
                   -->
-                  <Select
-                    :transfer="true"
-                    v-else-if="column.edit.type=='select'"
-                    v-model="scope.row[column.field]"
-                    :filterable="(column.filter||getSelectedOptions(column).length>10)?true:false"
-                    :placeholder="'请选择'+column.title"
-                    @on-change="column.onChange&&column.onChange(column,scope.row,url?rowData:tableData)"
-                    clearable
-                  >
-                    <Option
-                      v-for="(kv,kvIndex) in getSelectedOptions(column)"
-                      :key="kvIndex"
-                      :value="kv.key===undefined?'':kv.key"
-                    >{{kv.value}}</Option>
+                  <Select :transfer="true"
+                          v-else-if="column.edit.type == 'select'"
+                          v-model="scope.row[column.field]"
+                          :filterable="
+                      column.filter || getSelectedOptions(column).length > 10
+                        ? true
+                        : false
+                    "
+                          :placeholder="'请选择' + column.title"
+                          @on-change="
+                      column.onChange &&
+                        column.onChange(
+                          column,
+                          scope.row,
+                          url ? rowData : tableData
+                        )
+                    "
+                          clearable>
+                    <Option v-for="(kv, kvIndex) in getSelectedOptions(column)"
+                            :key="kvIndex"
+                            :value="kv.key === undefined ? '' : kv.key">{{ kv.value }}</Option>
                   </Select>
-                  <Input
-                    v-else
-                    clearable
-                    @on-change="(event)=>{onChange	(scope,scope.row[column.field],event,column);}"
-                    v-model="scope.row[column.field]"
-                    :placeholder="'请输入'+column.title"
-                  ></Input>
+                  <!-- 2020.10.18增加iview input组件on-keypress事件 -->
+                  <Input v-else
+                         clearable
+                         :ref="column.field+scope.$index"
+                         @on-change="
+                      (event) => {
+                        onChange(scope, scope.row[column.field], event, column);
+                      }
+                    "
+                         @on-keypress="
+                      ($event) => {
+                        column.onKeyPress && column.onKeyPress($event,scope,column);
+                      }"
+                         v-model="scope.row[column.field]"
+                         :placeholder="'请输入' + column.title"></Input>
                 </div>
-                <div class="extra" v-if="column.extra&&edit.rowIndex==scope.$index">
-                  <a
-                    :style="column.extra.style"
-                    @click="()=>{column.extra.click&&column.extra.click(column,scope.row,url?rowData:tableData)}"
-                  >
-                    <Icon v-if="column.extra.icon" :type="column.extra.icon" />
-                    {{column.extra.text}}
+                <div class="extra"
+                     v-if="column.extra && edit.rowIndex == scope.$index">
+                  <a :style="column.extra.style"
+                     @click="
+                      () => {
+                        column.extra.click &&
+                          column.extra.click(
+                            column,
+                            scope.row,
+                            url ? rowData : tableData
+                          );
+                      }
+                    ">
+                    <Icon v-if="column.extra.icon"
+                          :type="column.extra.icon" />
+                    {{ column.extra.text }}
                   </a>
                 </div>
               </div>
               <template v-else>
-                <div v-if="column.formatter" v-html="column.formatter(scope.row,column)"></div>
-                <div v-else>{{formatter(scope.row,column,true)}}</div>
+                <div v-if="column.formatter"
+                     v-html="column.formatter(scope.row, column)"></div>
+                <div v-else>{{ formatter(scope.row, column, true) }}</div>
               </template>
             </div>
             <!--没有编辑功能的直接渲染标签-->
             <div v-else>
-              <a
-                href="javascript:void(0)"
-                @click="link(scope.row,column)"
-                v-if="column.link"
-                v-text="scope.row[column.field]"
-              ></a>
-              <img
-                v-else-if="column.type=='img'"
-                v-for="(file,vIndex ) in  getFilePath(scope.row[column.field])"
-                :key="vIndex"
-                :onerror="defaultImg"
-                @click="viewImg(scope.row,column,file.path)"
-                class="table-img"
-                :src="file.path"
-              />
-              <a
-                style="margin-right: 15px;"
-                v-else-if="column.type=='file'||column.type=='excel'"
-                class="t-file"
-                v-for="(file,vIndex ) in  getFilePath(scope.row[column.field])"
-                :key="vIndex"
-                @click="dowloadFile(file)"
-              >{{file.name}}</a>
-              <Tag v-else-if="column.type=='date'">{{formatterDate(scope.row,column)}}</Tag>
-              <div
-                v-else-if="column.formatter"
-                @click="formatterClick(scope.row,column)"
-                v-html="column.formatter(scope.row,column)"
-              ></div>
-               <!--2020.09.06增加table有数据源的列，可以移除或自定义显示背景颜色及点击事件-->
-              <div
-                v-else-if="(column.bind&&column.normal)"
-                @click="formatterClick(scope.row,column)"
-                :style="column.getStyle&&column.getStyle(scope.row,column)"
-              >{{formatter(scope.row,column,true)}}</div>
-              <div
-                v-else-if="column.click"
-                @click="formatterClick(scope.row,column)"
-              >{{scope.row[column.field]}}</div>
-              <Tag
-                v-else-if="(column.bind)"
-                :color="getColor(scope.row,column)"
-              >{{formatter(scope.row,column,true)}}</Tag>
-              <div v-else>{{formatter(scope.row,column,true)}}</div>
+              <a href="javascript:void(0)"
+                 @click="link(scope.row, column)"
+                 v-if="column.link"
+                 v-text="scope.row[column.field]"></a>
+              <img v-else-if="column.type == 'img'"
+                   v-for="(file, vIndex) in getFilePath(scope.row[column.field])"
+                   :key="vIndex"
+                   :onerror="defaultImg"
+                   @click="viewImg(scope.row, column, file.path)"
+                   class="table-img"
+                   :src="file.path" />
+              <a style="margin-right: 15px"
+                 v-else-if="column.type == 'file' || column.type == 'excel'"
+                 class="t-file"
+                 v-for="(file, vIndex) in getFilePath(scope.row[column.field])"
+                 :key="vIndex"
+                 @click="dowloadFile(file)">{{ file.name }}</a>
+              <Tag v-else-if="column.type == 'date'">{{
+                formatterDate(scope.row, column)
+              }}</Tag>
+              <div v-else-if="column.formatter"
+                   @click="formatterClick(scope.row, column)"
+                   v-html="column.formatter(scope.row, column)"></div>
+              <!--2020.09.06增加table有数据源的列，可以移除或自定义显示背景颜色及点击事件-->
+              <div v-else-if="column.bind && column.normal"
+                   @click="formatterClick(scope.row, column)"
+                   :style="column.getStyle && column.getStyle(scope.row, column)">
+                {{ formatter(scope.row, column, true) }}
+              </div>
+              <div v-else-if="column.click"
+                   @click="formatterClick(scope.row, column)">
+                {{ scope.row[column.field] }}
+              </div>
+              <Tag v-else-if="column.bind"
+                   :color="getColor(scope.row, column)">{{ formatter(scope.row, column, true) }}</Tag>
+              <div v-else>{{ formatter(scope.row, column, true) }}</div>
             </div>
           </template>
         </el-table-column>
-        <el-table-column v-if="!doubleEdit" :min-width="100" label="操作" fixed="right">
+        <el-table-column v-if="!doubleEdit"
+                         :min-width="100"
+                         label="操作"
+                         fixed="right">
           <template slot-scope="scope">
-            <Button type="info" size="small" @click="beginWithButtonEdit(scope)" ghost>编辑</Button>
-            <Button type="info" size="small" @click="endWithButtonEdit(scope)" ghost>完成</Button>
+            <Button type="info"
+                    size="small"
+                    @click="beginWithButtonEdit(scope)"
+                    ghost>编辑</Button>
+            <Button type="info"
+                    size="small"
+                    @click="endWithButtonEdit(scope)"
+                    ghost>完成</Button>
           </template>
         </el-table-column>
       </el-table>
     </div>
-    <div class="block pagination" v-if="!paginationHide">
-      <el-pagination
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-        :current-page="paginations.page"
-        :page-sizes="paginations.sizes"
-        :page-size="paginations.size"
-        layout="total, sizes, prev, pager, next, jumper"
-        :total="paginations.total"
-      ></el-pagination>
+    <div class="block pagination"
+         v-if="!paginationHide">
+      <el-pagination @size-change="handleSizeChange"
+                     @current-change="handleCurrentChange"
+                     :current-page="paginations.page"
+                     :page-sizes="paginations.sizes"
+                     :page-size="paginations.size"
+                     layout="total, sizes, prev, pager, next, jumper"
+                     :total="paginations.total"></el-pagination>
     </div>
   </div>
 </template>
@@ -262,6 +320,10 @@ export default {
       type: Boolean, //是否双击启用编辑功能
       default: true,
     },
+    clickEdit: {
+      type: Boolean, //是否点击行编辑，再次点击行时结束编辑(默认点击行编辑，鼠标离开结束编辑)
+      default: false,
+    },
     beginEdit: {
       //编辑开始
       type: Function,
@@ -289,7 +351,7 @@ export default {
       default: true,
     },
   },
-  data() {
+  data () {
     return {
       visiblyColumns: [],
       key: "",
@@ -344,7 +406,7 @@ export default {
       remoteColumns: [], //需要每次刷新或分页后从后台加载字典数据源的列配置
     };
   },
-  created() {
+  created () {
     this.realHeight = this.getHeight();
     this.realMaxHeight = this.getMaxHeight();
 
@@ -354,8 +416,10 @@ export default {
     this.summaryData.push("合计");
     this.columns.forEach((x, _index) => {
       if (!x.hidden) {
-        this.summaryIndex[x.field] = _index;
+        //this.summaryIndex[x.field] = _index;
+        //2020.10.11修复求和列错位的问题
         this.summaryData.push("");
+        this.summaryIndex[x.field] = this.summaryData.length;
       }
       //求和
       if (x.summary && !this.summary) {
@@ -417,13 +481,44 @@ export default {
     this.defaultLoadPage && this.load();
   },
   methods: {
-    rowClick(row, column) {
+    headerClick (column, event) {
+      if (this.clickEdit && this.edit.rowIndex != -1) {
+        if (
+          this.rowEndEdit(
+            this.url
+              ? this.rowData[this.edit.rowIndex]
+              : this.tableData[this.edit.rowIndex],
+            column
+          )
+        ) {
+          this.edit.rowIndex = -1;
+        }
+      }
+      // this.edit.rowIndex = -1;
+    },
+    rowClick (row, column, event) {
       if (!this.doubleEdit) {
         return;
       }
+      //点击其他行时，如果点击的行与正在编辑的行相同，保持编辑状态
+      if (this.clickEdit && this.edit.rowIndex != -1) {
+        if (row.elementIdex == this.edit.rowIndex) {
+          //点击的单元格如果不可以编辑，直接结束编辑
+          //2020.10.12修复结束编辑时，element table高版本属性获取不到的问题
+          if (!this.columns.some((x) => x.field == (event.property || column.property) && x.edit)) {
+            if (this.rowEndEdit(row, event)) {
+              this.edit.rowIndex = -1;
+            }
+          }
+          return;
+        }
+        if (this.rowEndEdit(row, event.propert ? event : column)) {
+          this.edit.rowIndex = -1;
+        }
+      }
       this.rowBeginEdit(row, column);
     },
-    dowloadFile(file) {
+    dowloadFile (file) {
       this.base.dowloadFile(
         file.path,
         file.name,
@@ -433,7 +528,7 @@ export default {
         this.http.ipAddress
       );
     },
-    getFilePath(pathSring) {
+    getFilePath (pathSring) {
       //获取表的图片与文件显示
       if (!pathSring) return "";
       let filePath = pathSring.replace(/\\/g, "/").split(",");
@@ -453,7 +548,7 @@ export default {
       return fileInfo;
     },
     //重置table
-    reset() {
+    reset () {
       if (this.tableData && this.tableData.length > 0) {
         this.tableData.splice(0);
       }
@@ -471,7 +566,7 @@ export default {
       this.edit.columnIndex = -1;
       this.edit.rowIndex = -1;
     },
-    getHeight() {
+    getHeight () {
       //没有定义高度与最大高度，使用table默认值
       if (!this.height && !this.maxHeight) {
         return null;
@@ -483,7 +578,7 @@ export default {
       //使用当前定义的高度
       return this.height;
     },
-    getMaxHeight() {
+    getMaxHeight () {
       //没有定义高度与最大高度，使用table默认值
       if (!this.height && !this.maxHeight) {
         return null;
@@ -495,23 +590,23 @@ export default {
       //不使用最大高度
       return null;
     },
-    getSelectedOptions(column) {
+    getSelectedOptions (column) {
       if (column.bind && column.bind.data && column.bind.data.length > 0) {
         return column.bind.data;
       }
       return [];
     },
-    formatterClick(row, column, event) {
+    formatterClick (row, column, event) {
       column.click && column.click(row, column, event);
     },
-    initIndex(obj) {
+    initIndex (obj) {
       if (this.index) {
         obj.row.elementIdex = obj.rowIndex;
       }
       return "";
     },
-    toggleEdit(event) {},
-    setEditStatus(status) {
+    toggleEdit (event) { },
+    setEditStatus (status) {
       this.columns.forEach((x) => {
         if (x.hasOwnProperty("edit")) {
           this.$set(x.edit, "status", status);
@@ -519,12 +614,12 @@ export default {
       });
     },
     //通过button按钮启用编辑
-    beginWithButtonEdit(scope) {
+    beginWithButtonEdit (scope) {
       //url?rowData:tableData
       this.rowBeginEdit(scope.row, this.columns[scope.$index]);
     },
     //通过button结束编辑
-    endWithButtonEdit(scope) {
+    endWithButtonEdit (scope) {
       if (this.edit.rowIndex == -1) return;
 
       if (
@@ -544,7 +639,7 @@ export default {
       )
         return;
     },
-    rowBeginEdit(row, column) {
+    rowBeginEdit (row, column) {
       if (this.edit.rowIndex != -1) {
         return;
       }
@@ -558,7 +653,7 @@ export default {
         this.edit.rowIndex = row.elementIdex;
       }
     },
-    validateColum(option, data) {
+    validateColum (option, data) {
       if (option.hidden || option.bind) return true;
       let val = data[option.field];
       if (option.require || option.required) {
@@ -599,7 +694,8 @@ export default {
           typeof option.edit.max == "number" &&
           val > option.edit.max
         ) {
-          this.$Message.error(option.title + "不能大于" + option.edit.min);
+          //2020.09.26修复表格验证最大值取值错误的问题
+          this.$Message.error(option.title + "不能大于" + option.edit.max);
           return false;
         }
         return true;
@@ -631,18 +727,21 @@ export default {
       }
       return true;
     },
-    rowEndEdit(row, column, event) {
+    rowEndEdit (row, column, event) {
+      if (this.clickEdit && event) {
+        return true;
+      }
       if (!this.enableEdit) {
         if (!this.errorFiled) {
           this.edit.rowIndex = -1;
         }
-        return;
+        return true;
       }
       if (!this.doubleEdit && event) {
-        return;
+        return true;
       }
       //结束编辑前
-      if (!this.endEditBefore(row, column, this.edit.rowIndex)) return;
+      if (!this.endEditBefore(row, column, this.edit.rowIndex)) return false;
 
       if (
         this.edit.rowIndex != -1 &&
@@ -655,7 +754,7 @@ export default {
           return x.field == column.property;
         });
         if (!option || !option.edit) {
-          return;
+          return true;
         }
         if (
           option.edit.type == "datetime" ||
@@ -663,7 +762,7 @@ export default {
           option.edit.type == "select"
         ) {
           if (this.edit.rowIndex == row.elementIdex) {
-            return;
+            return true;
           }
         }
         if (!this.validateColum(option, data)) {
@@ -674,14 +773,15 @@ export default {
         }
       }
       if (this.errorFiled) {
-        return;
+        return false;
       }
-      if (!this.endEditAfter(row, column, this.edit.rowIndex)) return;
+      if (!this.endEditAfter(row, column, this.edit.rowIndex)) return false;
       //  this.errorFiled = "";
       this.edit.rowIndex = -1;
+      return true;
       //this.edit.columnIndex=-1;
     },
-    delRow() {
+    delRow () {
       let rows = this.getSelected();
       if (rows.length == 0) return this.$Message.error("请选择要删除的行!");
 
@@ -715,7 +815,7 @@ export default {
       this.edit.rowIndex = -1;
       return rows;
     },
-    addRow(row) {
+    addRow (row) {
       if (!row) {
         row = {};
       }
@@ -735,17 +835,17 @@ export default {
       }
       this.rowData.push(row);
     },
-    viewImg(row, column, url) {
+    viewImg (row, column, url) {
       this.base.previewImg(url, this.http.ipAddress);
       // window.open(row[column.field]);
     },
-    link(row, column) {
+    link (row, column) {
       this.$props.linkView(row, column);
     },
-    getSelected() {
+    getSelected () {
       return this.$refs.table.selection;
     },
-    getSelectedIndex() {
+    getSelectedIndex () {
       if (!this.index) {
         //只有设置了属性index才有索引行
         return [];
@@ -755,7 +855,7 @@ export default {
       });
       return indexArr ? indexArr : [];
     },
-    GetTableDictionary(rows) {
+    GetTableDictionary (rows) {
       //分页或刷新或重新绑定数据源
       if (this.remoteColumns.length == 0 || !rows || rows.length == 0) return;
       let remoteInfo = {};
@@ -788,7 +888,7 @@ export default {
           });
         });
     },
-    load(query, isResetPage) {
+    load (query, isResetPage) {
       //isResetPage重置分页数据
       if (!this.url) return;
       if (isResetPage) {
@@ -825,9 +925,10 @@ export default {
         (data) => {
           this.loading = false;
           //查询返回结果后处理
+          //2020.10.30增加查询后返回所有的查询信息
           this.$emit("loadAfter", data.rows || [], (result) => {
             status = result;
-          });
+          }, data);
           if (!status) return;
           this.GetTableDictionary(data.rows);
           this.rowData = data.rows || [];
@@ -841,7 +942,7 @@ export default {
         }
       );
     }, //获取统计
-    getSummaries(data) {
+    getSummaries (data) {
       if (!this.summary || !data.summary) return;
       this.summaryData.splice(0);
       //如果有checkbox，应该算作是第一行
@@ -861,31 +962,31 @@ export default {
         this.summaryData[0] = "合计";
       }
     },
-    getInputChangeSummaries() {},
-    filterColumns() {
+    getInputChangeSummaries () { },
+    filterColumns () {
       return this.columns.filter((x) => {
         return !x.hidden;
       });
     },
-    handleSizeChange(val) {
+    handleSizeChange (val) {
       this.paginations.rows = val;
       this.load();
     },
-    handleCurrentChange(val) {
+    handleCurrentChange (val) {
       this.paginations.page = val;
       this.load();
     },
-    sortChange(sort) {
+    sortChange (sort) {
       this.paginations.sort = sort.prop;
       this.paginations.order = sort.order == "ascending" ? "asc" : "desc";
       this.load();
     },
-    resetPage() {
+    resetPage () {
       //重置查询分页
       // this.paginations.rows = 30;
       this.paginations.page = 1;
     },
-    selectionChange(selection) {
+    selectionChange (selection) {
       // console.log(selection);
       //选择行事件,只有单选才触发
       if (this.single && selection.length == 1) {
@@ -896,7 +997,7 @@ export default {
       }
       // this.rowChange(selection[0]);
     },
-    getColor(row, column) {
+    getColor (row, column) {
       let val = row[column.field];
 
       // if (val == "" || val == null || val == undefined) {
@@ -929,10 +1030,10 @@ export default {
       }
       return this.colors[index];
     },
-    formatterDate(row, column) {
+    formatterDate (row, column) {
       return (row[column.field] || "").substr(0, 10);
     },
-    formatter(row, column, template) {
+    formatter (row, column, template) {
       if (!template) return row[column.property];
       let val = row[column.field];
       //是否值
@@ -959,7 +1060,7 @@ export default {
       if (source && source.length > 0) val = source[0].value;
       return val;
     },
-    getSelectFormatter(column, val) {
+    getSelectFormatter (column, val) {
       //编辑多选table显示
       let valArr = val.split(",");
       for (let index = 0; index < valArr.length; index++) {
@@ -976,7 +1077,7 @@ export default {
       }
       return valArr.join(",");
     },
-    onChange(scope, val, event, column) {
+    onChange (scope, val, event, column) {
       //2020.09.03修复onChange不触发的问题
       let row = scope.row;
       if (column.onChange && !column.onChange(row, val, event)) {
@@ -986,7 +1087,7 @@ export default {
       this.getInputSummaries(scope, val, event, column);
     },
     //input输入实时求和
-    getInputSummaries(scope, val, event, column) {
+    getInputSummaries (scope, val, event, column) {
       //column列设置了summary属性的才计算值
       if (!column.summary) return;
       let sum = 0;
@@ -1053,10 +1154,13 @@ export default {
   border-top: 0px;
 }
 .v-table >>> .el-table__header th {
-  padding: 1.5px !important;
+  padding: 8px 0 !important;
 
   background-color: #f8f8f9 !important;
   font-size: 13px;
+}
+.v-table >>> .el-table__header th.is-sortable {
+  padding: 3px !important;
 }
 .v-table >>> .el-table__body .cell {
   word-break: inherit !important;
