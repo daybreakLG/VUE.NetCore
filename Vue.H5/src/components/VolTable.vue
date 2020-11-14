@@ -1,6 +1,7 @@
 <template>
 
-  <div class="vol-table">
+  <div class="vol-table"
+       :class="[cellOverflowHidden?'vol-cell-overflow-hidden':'']">
     <div class="col-header">
       <div class="col-cell"
            :style="getStyle(column)"
@@ -45,6 +46,10 @@ export default {
     PullRefreshList
   },
   props: {
+    cellOverflowHidden: {//单元格超出是否隐藏
+      type: Boolean,
+      defalut: false
+    },
     height: {
       type: Number,
       default: 0
@@ -76,6 +81,7 @@ export default {
       bodyHeigth: 0,
       fields: [],
       keySource: {},
+
       list: []
     }
   },
@@ -93,10 +99,30 @@ export default {
         return 'width:' + column.width + 'px'
       }
       return 'flex: 1'
+    },
+    isEmpty (val) {
+
+      return val === "" || val === null || val === undefined
+
     }, converDicValue (val, column) {
-      var kv = column.bind.data.find(x => { return x.key === val + "" });
+      if (this.isEmpty(val)) return "";
+      if (column.bind.type == "selectList") {
+        var _values = [];
+        var _array = (val + "").split(",");
+        for (let index = 0; index < _array.length; index++) {
+          if (!this.isEmpty(_array[index])) {
+            _values.push(this.getDicValue(_array[index], column))
+          }
+        }
+        return _values.join(',')
+      }
+      return this.getDicValue(val, column);
+    },
+    getDicValue (val, column) {
+      var kv = column.bind.data.find(x => { return x.key + "" === val + "" });
       return kv ? kv.value : val;
-    }, getUrl () {
+    },
+    getUrl () {
       var params = {};
       params.wheres = this.queryParams();
       return { url: this.url, params: { wheres: JSON.stringify(params.wheres) } }
@@ -165,5 +191,10 @@ export default {
     font-size: 13px;
     background: white;
   }
+}
+.vol-cell-overflow-hidden .col-cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>

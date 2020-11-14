@@ -1,8 +1,9 @@
 import Vue from 'vue'
 import Router from 'vue-router'
 import store from '@/store'
+import doc from './doc'
 const routerPush = Router.prototype.push
-Router.prototype.push = function push(location) {
+Router.prototype.push = function push (location) {
   return routerPush.call(this, location).catch(error => { console.log(error) })
 }
 Vue.use(Router)
@@ -34,6 +35,14 @@ const router = new Router({
           }
         },
         {
+          path: '/community',
+          name: 'community',
+          component: () => import('@/views/Community/community.vue'),
+          meta: {
+            keepAlive: true
+          }
+        },
+        {
           path: '/user',
           name: 'user',
           component: () => import('@/views/user/index.vue'),
@@ -59,10 +68,26 @@ const router = new Router({
       meta: {
       }
     },
+    ...doc,
     {
       path: '/stat',
       name: 'stat',
       component: () => import('@/views/stat/index.vue'),
+      meta: {
+      }
+    },
+    {
+      path: '/app_appointment',
+      name: 'app_appointment',
+      component: () => import('@/views/page/app_appointment.vue'),
+      meta: {
+      }
+    }
+    ,
+    {
+      path: '/app_transactionAvgPrice',
+      name: 'app_transactionAvgPrice',
+      component: () => import('@/views/page/app_transactionAvgPrice.vue'),
       meta: {
       }
     }
