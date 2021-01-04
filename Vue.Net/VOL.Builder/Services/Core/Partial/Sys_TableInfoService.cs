@@ -1,4 +1,4 @@
-﻿using VOL.Builder.Utility;
+using VOL.Builder.Utility;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyModel;
 using Newtonsoft.Json;
@@ -698,9 +698,16 @@ DISTINCT
                 );
             panelHtml = new List<List<PanelHtml>>();
             string formOptions = GetSearchData(panelHtml, sysColumnList, true, true).Serialize() ?? "";
-
-            string[] arr = sysTableInfo.Namespace.Split(".");
-            string spaceFolder = (arr.Length > 1 ? arr[arr.Length - 1] : arr[0]).ToLower();
+            
+            //如果不存在文件夹信息才使用命名空间来填充文件夹名称
+           string spaceFolder = "";
+            if (!string.IsNullOrEmpty(sysTableInfo.FolderName))
+                spaceFolder = sysTableInfo.FolderName;
+            else
+            {
+                string[] arr = sysTableInfo.Namespace.Split(".");
+                spaceFolder = (arr.Length > 1 ? arr[arr.Length - 1] : arr[0]).ToLower();
+            }
 
             pageContent = pageContent.Replace("#columns", columns).
                             Replace("#TableName", sysTableInfo.TableName).
