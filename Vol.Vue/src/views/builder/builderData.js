@@ -41,7 +41,7 @@ let data = {
             columnCNName: '', tableName: '', tableTrueName: '',
             folderName: '', detailCnName: '', detailName: '',
             expressField: '', sortName: '', richtitle: '',
-            uploadField: '', uploadMaxCount: '', enable: 0, vuePath: '',
+            uploadField: '', uploadMaxCount: '', enable: 0, vuePath: 'E:\code\extension',
             userPermissionDesc: '开启后当前用户只能操作自己(与下级角色)创建的数据,如:查询、删除、修改等操作'
         },
         addOptions: [[{ "title": "父级ID", min: 0, "field": "parentId", "required": true, type: 'number' }],

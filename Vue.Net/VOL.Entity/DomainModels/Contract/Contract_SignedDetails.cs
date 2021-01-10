@@ -180,6 +180,23 @@ namespace VOL.Entity.DomainModels
        [Editable(true)]
        public string FingerprintUrl { get; set; }
 
+       /// <summary>
+       ///录音
+       /// </summary>
+       [Display(Name ="录音")]
+       [Column(TypeName="nvarchar(max)")]
+       [Editable(true)]
+       public string SoundRecordingUrl { get; set; }
+
+       /// <summary>
+       ///视频播放时长
+       /// </summary>
+       [Display(Name ="视频播放时长")]
+       [DisplayFormat(DataFormatString="10,2")]
+       [Column(TypeName="decimal")]
+       [Editable(true)]
+       public decimal? Duration { get; set; }
+
        
     }
 }
