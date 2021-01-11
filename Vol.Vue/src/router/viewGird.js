@@ -21,7 +21,7 @@ let viewgird = [
         path: '/Sys_DictionaryList',
         name: 'Sys_DictionaryList',
         component: () => import('@/views/system/Sys_DictionaryList.vue')
-    } 
+    }
     , {
         path: '/App_Contract_Made',
         name: 'App_Contract_Made',
@@ -39,6 +39,24 @@ let viewgird = [
         path: '/Contract_SignedDetails',
         name: 'Contract_SignedDetails',
         component: () => import('@/views/appmanager/Contract_SignedDetails.vue')
+    },
+    {
+        path: '/Game_Launch',
+        name: 'Game_Launch',
+        component: () => import('@/views/appmanager/Game_Launch.vue')
+    }, {
+        path: '/Game_Launch_Settings',
+        name: 'Game_Launch_Settings',
+        component: () => import('@/views/appmanager/Game_Launch_Settings.vue')
+    },
+    {
+        path: '/Game_Purchase',
+        name: 'Game_Purchase',
+        component: () => import('@/views/appmanager/Game_Purchase.vue')
+    }, {
+        path: '/Game_Currency_Record',
+        name: 'Game_Currency_Record',
+        component: () => import('@/views/appmanager/Game_Currency_Record.vue')
     }
 
 ]

@@ -1,0 +1,185 @@
+/*
+ *代码由框架生成,任何更改都可能导致被代码生成器覆盖
+ *如果数据库字段发生变化，请在代码生器重新生成此Model
+ */
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using VOL.Entity.SystemModels;
+
+namespace VOL.Entity.DomainModels
+{
+    [Entity(TableCnName = "预测审核",TableName = "Game_Launch",DetailTable =  new Type[] { typeof(Game_Launch_Settings)})]
+    public class Game_Launch:BaseEntity
+    {
+        /// <summary>
+       ///
+       /// </summary>
+       [Key]
+       [Display(Name ="LaunchId")]
+       [Column(TypeName="bigint")]
+       [Required(AllowEmptyStrings=false)]
+       public long LaunchId { get; set; }
+
+       /// <summary>
+       ///游戏类型
+       /// </summary>
+       [Display(Name ="游戏类型")]
+       [Column(TypeName="int")]
+       [Editable(true)]
+       public int? GameType { get; set; }
+
+       /// <summary>
+       ///种植面积
+       /// </summary>
+       [Display(Name ="种植面积")]
+       [DisplayFormat(DataFormatString="10,2")]
+       [Column(TypeName="decimal")]
+       [Editable(true)]
+       public decimal? Measure { get; set; }
+
+       /// <summary>
+       ///单位面积产量
+       /// </summary>
+       [Display(Name ="单位面积产量")]
+       [DisplayFormat(DataFormatString="10,2")]
+       [Column(TypeName="decimal")]
+       [Editable(true)]
+       public decimal? Yield { get; set; }
+
+       /// <summary>
+       ///地区
+       /// </summary>
+       [Display(Name ="地区")]
+       [MaxLength(10)]
+       [Column(TypeName="nvarchar(10)")]
+       [Editable(true)]
+       public string Area { get; set; }
+
+       /// <summary>
+       ///单价
+       /// </summary>
+       [Display(Name ="单价")]
+       [DisplayFormat(DataFormatString="10,2")]
+       [Column(TypeName="decimal")]
+       [Editable(true)]
+       public decimal? UnitPrice { get; set; }
+
+       /// <summary>
+       ///单元数
+       /// </summary>
+       [Display(Name ="单元数")]
+       [Column(TypeName="int")]
+       [Editable(true)]
+       public int? UnitsNumber { get; set; }
+
+       /// <summary>
+       ///审核人
+       /// </summary>
+       [Display(Name ="审核人")]
+       [MaxLength(20)]
+       [Column(TypeName="nvarchar(20)")]
+       public string Auditor { get; set; }
+
+       /// <summary>
+       ///审核时间
+       /// </summary>
+       [Display(Name ="审核时间")]
+       [Column(TypeName="datetime")]
+       public DateTime? AuditDate { get; set; }
+
+       /// <summary>
+       ///
+       /// </summary>
+       [Display(Name ="Enable")]
+       [Column(TypeName="sbyte")]
+       public sbyte? Enable { get; set; }
+
+       /// <summary>
+       ///修改人
+       /// </summary>
+       [Display(Name ="修改人")]
+       [Column(TypeName="int")]
+       public int? ModifyID { get; set; }
+
+       /// <summary>
+       ///修改时间
+       /// </summary>
+       [Display(Name ="修改时间")]
+       [Column(TypeName="datetime")]
+       public DateTime? ModifyDate { get; set; }
+
+       /// <summary>
+       ///修改人
+       /// </summary>
+       [Display(Name ="修改人")]
+       [MaxLength(30)]
+       [Column(TypeName="nvarchar(30)")]
+       public string Modifier { get; set; }
+
+       /// <summary>
+       ///截止时间
+       /// </summary>
+       [Display(Name ="截止时间")]
+       [Column(TypeName="datetime")]
+       [Editable(true)]
+       public DateTime? EndDate { get; set; }
+
+       /// <summary>
+       ///起始时间
+       /// </summary>
+       [Display(Name ="起始时间")]
+       [Column(TypeName="datetime")]
+       [Editable(true)]
+       public DateTime? StartDate { get; set; }
+
+       /// <summary>
+       ///发起人
+       /// </summary>
+       [Display(Name ="发起人")]
+       [MaxLength(50)]
+       [Column(TypeName="nvarchar(50)")]
+       [Editable(true)]
+       public string Creator { get; set; }
+
+       /// <summary>
+       ///发起时间
+       /// </summary>
+       [Display(Name ="发起时间")]
+       [Column(TypeName="datetime")]
+       [Editable(true)]
+       public DateTime? CreateDate { get; set; }
+
+       /// <summary>
+       ///发起人
+       /// </summary>
+       [Display(Name ="发起人")]
+       [Column(TypeName="int")]
+       [Required(AllowEmptyStrings=false)]
+       public int CreateID { get; set; }
+
+       /// <summary>
+       ///审核人ID
+       /// </summary>
+       [Display(Name ="审核人ID")]
+       [Column(TypeName="int")]
+       public int? AuditID { get; set; }
+
+       /// <summary>
+       ///审核状态
+       /// </summary>
+       [Display(Name ="审核状态")]
+       [Column(TypeName="int")]
+       [Required(AllowEmptyStrings=false)]
+       public int AuditStatus { get; set; }
+
+       [Display(Name ="")]
+       [ForeignKey("LaunchId")]
+       public List<Game_Launch_Settings> Game_Launch_Settings { get; set; }
+
+    }
+}
