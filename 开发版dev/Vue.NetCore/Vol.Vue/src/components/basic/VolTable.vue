@@ -212,19 +212,16 @@
             </div>
           </template>
         </el-table-column>
-        <el-table-column v-if="!doubleEdit"
-                         :min-width="100"
-                         label="操作"
-                         fixed="right">
+        <el-table-column v-if="!doubleEdit" width="120" label="操作" fixed="right">
           <template slot-scope="scope">
-            <Button type="info"
-                    size="small"
-                    @click="beginWithButtonEdit(scope)"
-                    ghost>编辑</Button>
-            <Button type="info"
-                    size="small"
-                    @click="endWithButtonEdit(scope)"
-                    ghost>完成</Button>
+            <template v-if="edit.rowIndex !== scope.$index">
+              <Button type="info" size="small" ghost @click="beginWithButtonEdit(scope)">编辑</Button>
+              <Button type="error" size="small" ghost @click="deleteRowBefore(scope.row,scope.$index)">删除</Button>
+            </template>
+            <template v-else>
+              <Button type="success" size="small" ghost @click="endWithButtonEdit(scope)">完成</Button>
+              <Button type="error" size="small" ghost @click="cancelWithButtonEdit(scope)">取消</Button>
+            </template>
           </template>
         </el-table-column>
       </el-table>
@@ -351,6 +348,13 @@ export default {
         return true;
       },
     },
+    deleteRowBefore: {
+      // 删除之前
+      type: Function,
+      default: (row, index) => {
+        return true
+      }
+    },
     ck: {
       //是否显示checkbox
       type: Boolean,
@@ -395,6 +399,7 @@ export default {
       },
       columnNames: [],
       rowData: [],
+      rowDataItemBak:{},
       paginations: {
         sort: "",
         order: "desc",
@@ -818,6 +823,13 @@ export default {
       this.edit.rowIndex = -1;
       return true;
       //this.edit.columnIndex=-1;
+    },
+    // 通过button取消编辑
+    cancelWithButtonEdit(scope) {
+      this.edit.rowIndex = -1
+      for (const kv in this.rowDataItemBak) {
+        scope.row[kv] = this.rowDataItemBak[kv]
+      }
     },
     delRow () {
       let rows = this.getSelected();
