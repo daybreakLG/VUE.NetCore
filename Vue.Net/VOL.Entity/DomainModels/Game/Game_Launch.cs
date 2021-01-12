@@ -17,10 +17,10 @@ namespace VOL.Entity.DomainModels
     public class Game_Launch:BaseEntity
     {
         /// <summary>
-       ///
+       ///游戏编号
        /// </summary>
        [Key]
-       [Display(Name ="LaunchId")]
+       [Display(Name ="游戏编号")]
        [Column(TypeName="bigint")]
        [Required(AllowEmptyStrings=false)]
        public long LaunchId { get; set; }
@@ -78,6 +78,14 @@ namespace VOL.Entity.DomainModels
        public int? UnitsNumber { get; set; }
 
        /// <summary>
+       ///审核状态
+       /// </summary>
+       [Display(Name ="审核状态")]
+       [Column(TypeName="int")]
+       [Required(AllowEmptyStrings=false)]
+       public int AuditStatus { get; set; }
+
+       /// <summary>
        ///审核人
        /// </summary>
        [Display(Name ="审核人")]
@@ -93,9 +101,9 @@ namespace VOL.Entity.DomainModels
        public DateTime? AuditDate { get; set; }
 
        /// <summary>
-       ///
+       ///是否启用
        /// </summary>
-       [Display(Name ="Enable")]
+       [Display(Name ="是否启用")]
        [Column(TypeName="sbyte")]
        public sbyte? Enable { get; set; }
 
@@ -168,14 +176,6 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="审核人ID")]
        [Column(TypeName="int")]
        public int? AuditID { get; set; }
-
-       /// <summary>
-       ///审核状态
-       /// </summary>
-       [Display(Name ="审核状态")]
-       [Column(TypeName="int")]
-       [Required(AllowEmptyStrings=false)]
-       public int AuditStatus { get; set; }
 
        [Display(Name ="")]
        [ForeignKey("LaunchId")]

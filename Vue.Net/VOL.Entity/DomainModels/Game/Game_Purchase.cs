@@ -26,9 +26,9 @@ namespace VOL.Entity.DomainModels
        public long PurchaseId { get; set; }
 
        /// <summary>
-       ///
+       ///游戏编号
        /// </summary>
-       [Display(Name ="LaunchId")]
+       [Display(Name ="游戏编号")]
        [Column(TypeName="bigint")]
        public long? LaunchId { get; set; }
 
@@ -85,16 +85,16 @@ namespace VOL.Entity.DomainModels
        public string Creator { get; set; }
 
        /// <summary>
-       ///
+       ///修改时间
        /// </summary>
-       [Display(Name ="ModifyDate")]
+       [Display(Name ="修改时间")]
        [Column(TypeName="datetime")]
        public DateTime? ModifyDate { get; set; }
 
        /// <summary>
-       ///
+       ///修改人
        /// </summary>
-       [Display(Name ="Modifier")]
+       [Display(Name ="修改人")]
        [MaxLength(50)]
        [Column(TypeName="nvarchar(50)")]
        public string Modifier { get; set; }
@@ -105,6 +105,43 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="修改时间")]
        [Column(TypeName="datetime")]
        public DateTime? ModifyID { get; set; }
+
+       /// <summary>
+       ///是否有效
+       /// </summary>
+       [Display(Name ="是否有效")]
+       [Column(TypeName="sbyte")]
+       public sbyte? Enable { get; set; }
+
+       /// <summary>
+       ///审核时间
+       /// </summary>
+       [Display(Name ="审核时间")]
+       [Column(TypeName="datetime")]
+       public DateTime? AuditDate { get; set; }
+
+       /// <summary>
+       ///审核人
+       /// </summary>
+       [Display(Name ="审核人")]
+       [MaxLength(20)]
+       [Column(TypeName="nvarchar(20)")]
+       public string Auditor { get; set; }
+
+       /// <summary>
+       ///审核人ID
+       /// </summary>
+       [Display(Name ="审核人ID")]
+       [Column(TypeName="int")]
+       public int? AuditID { get; set; }
+
+       /// <summary>
+       ///审核状态
+       /// </summary>
+       [Display(Name ="审核状态")]
+       [Column(TypeName="int")]
+       [Required(AllowEmptyStrings=false)]
+       public int AuditStatus { get; set; }
 
        
     }

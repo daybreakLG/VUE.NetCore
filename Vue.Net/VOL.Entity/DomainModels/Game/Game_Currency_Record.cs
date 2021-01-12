@@ -34,9 +34,9 @@ namespace VOL.Entity.DomainModels
        public int? Type { get; set; }
 
        /// <summary>
-       ///
+       ///用户名
        /// </summary>
-       [Display(Name ="UserId")]
+       [Display(Name ="用户名")]
        [Column(TypeName="int")]
        [Editable(true)]
        public int? UserId { get; set; }
@@ -51,26 +51,63 @@ namespace VOL.Entity.DomainModels
        public decimal? Currency { get; set; }
 
        /// <summary>
-       ///
+       ///操作时间
        /// </summary>
-       [Display(Name ="ModifyDate")]
+       [Display(Name ="操作时间")]
        [Column(TypeName="datetime")]
        public DateTime? ModifyDate { get; set; }
 
        /// <summary>
-       ///
+       ///操作人
        /// </summary>
-       [Display(Name ="Modifier")]
+       [Display(Name ="操作人")]
        [MaxLength(50)]
        [Column(TypeName="nvarchar(50)")]
        public string Modifier { get; set; }
 
        /// <summary>
-       ///签署时间
+       ///操作人Id
        /// </summary>
-       [Display(Name ="签署时间")]
+       [Display(Name ="操作人Id")]
        [Column(TypeName="datetime")]
        public DateTime? ModifyID { get; set; }
+
+       /// <summary>
+       ///审核时间
+       /// </summary>
+       [Display(Name ="审核时间")]
+       [Column(TypeName="datetime")]
+       public DateTime? AuditDate { get; set; }
+
+       /// <summary>
+       ///审核人
+       /// </summary>
+       [Display(Name ="审核人")]
+       [MaxLength(20)]
+       [Column(TypeName="nvarchar(20)")]
+       public string Auditor { get; set; }
+
+       /// <summary>
+       ///审核人ID
+       /// </summary>
+       [Display(Name ="审核人ID")]
+       [Column(TypeName="int")]
+       public int? AuditID { get; set; }
+
+       /// <summary>
+       ///审核状态
+       /// </summary>
+       [Display(Name ="审核状态")]
+       [Column(TypeName="int")]
+       [Required(AllowEmptyStrings=false)]
+       public int AuditStatus { get; set; }
+
+       /// <summary>
+       ///
+       /// </summary>
+       [Display(Name ="Enable")]
+       [Column(TypeName="sbyte")]
+       public sbyte? Enable { get; set; }
 
        
     }

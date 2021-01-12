@@ -26,9 +26,9 @@ namespace VOL.Entity.DomainModels
        public long SettingId { get; set; }
 
        /// <summary>
-       ///面积
+       ///游戏编号
        /// </summary>
-       [Display(Name ="面积")]
+       [Display(Name ="游戏编号")]
        [Column(TypeName="bigint")]
        [Editable(true)]
        public long? LaunchId { get; set; }
@@ -76,41 +76,49 @@ namespace VOL.Entity.DomainModels
        public int CreateID { get; set; }
 
        /// <summary>
-       ///
+       ///创建时间
        /// </summary>
-       [Display(Name ="CreateDate")]
+       [Display(Name ="创建时间")]
        [Column(TypeName="datetime")]
        public DateTime? CreateDate { get; set; }
 
        /// <summary>
-       ///
+       ///创建人
        /// </summary>
-       [Display(Name ="Creator")]
+       [Display(Name ="创建人")]
        [MaxLength(50)]
        [Column(TypeName="nvarchar(50)")]
        public string Creator { get; set; }
-
-       /// <summary>
-       ///
-       /// </summary>
-       [Display(Name ="ModifyDate")]
-       [Column(TypeName="datetime")]
-       public DateTime? ModifyDate { get; set; }
-
-       /// <summary>
-       ///
-       /// </summary>
-       [Display(Name ="Modifier")]
-       [MaxLength(50)]
-       [Column(TypeName="nvarchar(50)")]
-       public string Modifier { get; set; }
 
        /// <summary>
        ///修改时间
        /// </summary>
        [Display(Name ="修改时间")]
        [Column(TypeName="datetime")]
+       public DateTime? ModifyDate { get; set; }
+
+       /// <summary>
+       ///修改人
+       /// </summary>
+       [Display(Name ="修改人")]
+       [MaxLength(50)]
+       [Column(TypeName="nvarchar(50)")]
+       public string Modifier { get; set; }
+
+       /// <summary>
+       ///修改人Id
+       /// </summary>
+       [Display(Name ="修改人Id")]
+       [Column(TypeName="datetime")]
        public DateTime? ModifyID { get; set; }
+
+       /// <summary>
+       ///是否有效
+       /// </summary>
+       [Display(Name ="是否有效")]
+       [Column(TypeName="sbyte")]
+       [Editable(true)]
+       public sbyte? Enable { get; set; }
 
        
     }
