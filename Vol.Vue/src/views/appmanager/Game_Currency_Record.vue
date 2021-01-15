@@ -52,7 +52,8 @@
                        {field:'AuditDate',title:'审核时间',type:'datetime',width:120,align:'left',sortable:true},
                        {field:'Auditor',title:'审核人',type:'string',width:120,align:'left'},
                        {field:'AuditID',title:'审核人ID',type:'int',width:120,align:'left'},
-                       {field:'AuditStatus',title:'审核状态',type:'int',bind:{ key:'audit',data:[]},width:120,require:true,align:'left'}],
+                       {field:'AuditStatus',title:'审核状态',type:'int',bind:{ key:'audit',data:[]},width:120,require:true,align:'left'},
+                       {field:'Enable',title:'Enable',type:'sbyte',width:120,align:'left'}],
                 detail: {
                     cnName:"#detailCnName",
                     columns: [],
