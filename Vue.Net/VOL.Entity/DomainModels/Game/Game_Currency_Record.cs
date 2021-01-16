@@ -107,7 +107,8 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="Enable")]
        [Column(TypeName="sbyte")]
-       public sbyte? Enable { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public sbyte Enable { get; set; }
 
        
     }

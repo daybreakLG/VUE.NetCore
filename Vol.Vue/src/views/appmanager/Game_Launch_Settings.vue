@@ -30,7 +30,7 @@
                 table: {
                     key: 'SettingId',
                     footer: "Foots",
-                    cnName: '产量设置',
+                    cnName: '游戏设置',
                     name: 'Game_Launch_Settings',
                     url: "/Game_Launch_Settings/",
                     sortName: "Day"
@@ -41,7 +41,7 @@
                               [{"title":"预测信息","field":"Forecast","type":"decimal"}],
                               [{"dataKey":"city","title":"地区","field":"Area","type":"select"}],
                               [{"dataKey":"gametype","title":"游戏类型","field":"GameType","type":"select"}],
-                              [{"dataKey":"enable","title":"是否有效","field":"Enable","type":"switch"}]],
+                              [{"dataKey":"enable","title":"是否有效","required":true,"field":"Enable","type":"switch"}]],
                 searchFormFileds: {},
                 searchFormOptions: [],
                 columns: [{field:'SettingId',title:'SettingId',type:'bigint',width:90,hidden:true,readonly:true,require:true,align:'left'},
@@ -56,7 +56,7 @@
                        {field:'ModifyDate',title:'修改时间',type:'datetime',width:90,align:'left',sortable:true},
                        {field:'Modifier',title:'修改人',type:'string',width:130,align:'left'},
                        {field:'ModifyID',title:'修改人Id',type:'datetime',width:80,hidden:true,align:'left',sortable:true},
-                       {field:'Enable',title:'是否有效',type:'sbyte',bind:{ key:'enable',data:[]},width:120,align:'left'}],
+                       {field:'Enable',title:'是否有效',type:'sbyte',bind:{ key:'enable',data:[]},width:120,require:true,align:'left'}],
                 detail: {
                     cnName:"#detailCnName",
                     columns: [],

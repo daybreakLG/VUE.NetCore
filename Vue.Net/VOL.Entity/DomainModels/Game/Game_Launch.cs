@@ -13,10 +13,28 @@ using VOL.Entity.SystemModels;
 
 namespace VOL.Entity.DomainModels
 {
-    [Entity(TableCnName = "预测审核",TableName = "Game_Launch",DetailTable =  new Type[] { typeof(Game_Launch_Settings)})]
+    [Entity(TableCnName = "审核游戏",TableName = "Game_Launch",DetailTable =  new Type[] { typeof(Game_Launch_Settings)})]
     public class Game_Launch:BaseEntity
     {
         /// <summary>
+       ///农作物
+       /// </summary>
+       [Display(Name ="农作物")]
+       [MaxLength(50)]
+       [Column(TypeName="nvarchar(50)")]
+       [Editable(true)]
+       public string Crops { get; set; }
+
+       /// <summary>
+       ///游戏编号
+       /// </summary>
+       [Display(Name ="游戏编号")]
+       [Column(TypeName="int")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public int No { get; set; }
+
+       /// <summary>
        ///游戏编号
        /// </summary>
        [Key]
@@ -49,7 +67,7 @@ namespace VOL.Entity.DomainModels
        [DisplayFormat(DataFormatString="10,2")]
        [Column(TypeName="decimal")]
        [Editable(true)]
-       public decimal? Yield { get; set; }
+       public decimal? MeasureYield { get; set; }
 
        /// <summary>
        ///地区
@@ -105,7 +123,9 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="是否启用")]
        [Column(TypeName="sbyte")]
-       public sbyte? Enable { get; set; }
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public sbyte Enable { get; set; }
 
        /// <summary>
        ///修改人
@@ -163,19 +183,28 @@ namespace VOL.Entity.DomainModels
        public DateTime? CreateDate { get; set; }
 
        /// <summary>
+       ///审核人ID
+       /// </summary>
+       [Display(Name ="审核人ID")]
+       [Column(TypeName="int")]
+       public int? AuditID { get; set; }
+
+       /// <summary>
+       ///总投资
+       /// </summary>
+       [Display(Name ="总投资")]
+       [DisplayFormat(DataFormatString="10,2")]
+       [Column(TypeName="decimal")]
+       [Editable(true)]
+       public decimal? TotalPrice { get; set; }
+
+       /// <summary>
        ///发起人
        /// </summary>
        [Display(Name ="发起人")]
        [Column(TypeName="int")]
        [Required(AllowEmptyStrings=false)]
        public int CreateID { get; set; }
-
-       /// <summary>
-       ///审核人ID
-       /// </summary>
-       [Display(Name ="审核人ID")]
-       [Column(TypeName="int")]
-       public int? AuditID { get; set; }
 
        [Display(Name ="")]
        [ForeignKey("LaunchId")]

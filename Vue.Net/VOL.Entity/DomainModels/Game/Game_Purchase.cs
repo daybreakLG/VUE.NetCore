@@ -13,7 +13,7 @@ using VOL.Entity.SystemModels;
 
 namespace VOL.Entity.DomainModels
 {
-    [Entity(TableCnName = "购买记录",TableName = "Game_Purchase")]
+    [Entity(TableCnName = "购买记录",TableName = "Game_Purchase",DetailTable =  new Type[] { typeof(Game_Purchase_Settings)})]
     public class Game_Purchase:BaseEntity
     {
         /// <summary>
@@ -30,7 +30,17 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="游戏编号")]
        [Column(TypeName="bigint")]
-       public long? LaunchId { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public long LaunchId { get; set; }
+
+       /// <summary>
+       ///收益金额
+       /// </summary>
+       [Display(Name ="收益金额")]
+       [DisplayFormat(DataFormatString="10,2")]
+       [Column(TypeName="decimal")]
+       [Editable(true)]
+       public decimal? SumOfMoney { get; set; }
 
        /// <summary>
        ///购买单元数
@@ -39,25 +49,8 @@ namespace VOL.Entity.DomainModels
        [DisplayFormat(DataFormatString="10,2")]
        [Column(TypeName="decimal")]
        [Editable(true)]
-       public decimal? PurchasesNumber { get; set; }
-
-       /// <summary>
-       ///单价
-       /// </summary>
-       [Display(Name ="单价")]
-       [DisplayFormat(DataFormatString="10,2")]
-       [Column(TypeName="decimal")]
-       [Editable(true)]
-       public decimal? UnitPrice { get; set; }
-
-       /// <summary>
-       ///地区
-       /// </summary>
-       [Display(Name ="地区")]
-       [MaxLength(10)]
-       [Column(TypeName="nvarchar(10)")]
-       [Editable(true)]
-       public string Area { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public decimal PurchasesNumber { get; set; }
 
        /// <summary>
        ///购买人Id
@@ -111,7 +104,9 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="是否有效")]
        [Column(TypeName="sbyte")]
-       public sbyte? Enable { get; set; }
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public sbyte Enable { get; set; }
 
        /// <summary>
        ///审核时间
@@ -143,6 +138,9 @@ namespace VOL.Entity.DomainModels
        [Required(AllowEmptyStrings=false)]
        public int AuditStatus { get; set; }
 
-       
+       [Display(Name ="")]
+       [ForeignKey("PurchaseId")]
+       public List<Game_Purchase_Settings> Game_Purchase_Settings { get; set; }
+
     }
 }

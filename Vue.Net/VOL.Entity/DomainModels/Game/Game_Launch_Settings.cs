@@ -13,7 +13,7 @@ using VOL.Entity.SystemModels;
 
 namespace VOL.Entity.DomainModels
 {
-    [Entity(TableCnName = "产量设置",TableName = "Game_Launch_Settings")]
+    [Entity(TableCnName = "游戏设置",TableName = "Game_Launch_Settings")]
     public class Game_Launch_Settings:BaseEntity
     {
         /// <summary>
@@ -118,7 +118,8 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="是否有效")]
        [Column(TypeName="sbyte")]
        [Editable(true)]
-       public sbyte? Enable { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public sbyte Enable { get; set; }
 
        
     }
