@@ -20,10 +20,19 @@ namespace VOL.Entity.DomainModels
        ///
        /// </summary>
        [Key]
-       [Display(Name ="Id")]
-       [Column(TypeName="bigint")]
+       [Display(Name ="RecordId")]
+       [Column(TypeName="int")]
        [Required(AllowEmptyStrings=false)]
-       public long Id { get; set; }
+       public int RecordId { get; set; }
+
+       /// <summary>
+       ///
+       /// </summary>
+       [Display(Name ="CurrencyId")]
+       [Column(TypeName="int")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public int CurrencyId { get; set; }
 
        /// <summary>
        ///操作类别
@@ -34,12 +43,13 @@ namespace VOL.Entity.DomainModels
        public int? Type { get; set; }
 
        /// <summary>
-       ///用户名
+       ///是否有效
        /// </summary>
-       [Display(Name ="用户名")]
-       [Column(TypeName="int")]
+       [Display(Name ="是否有效")]
+       [Column(TypeName="sbyte")]
        [Editable(true)]
-       public int? UserId { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public sbyte Enable { get; set; }
 
        /// <summary>
        ///充值金额
@@ -66,9 +76,9 @@ namespace VOL.Entity.DomainModels
        public string Modifier { get; set; }
 
        /// <summary>
-       ///操作人Id
+       ///操作ID
        /// </summary>
-       [Display(Name ="操作人Id")]
+       [Display(Name ="操作ID")]
        [Column(TypeName="datetime")]
        public DateTime? ModifyID { get; set; }
 
@@ -103,12 +113,27 @@ namespace VOL.Entity.DomainModels
        public int AuditStatus { get; set; }
 
        /// <summary>
-       ///
+       ///发起时间
        /// </summary>
-       [Display(Name ="Enable")]
-       [Column(TypeName="sbyte")]
+       [Display(Name ="发起时间")]
+       [Column(TypeName="datetime")]
+       public DateTime? CreateDate { get; set; }
+
+       /// <summary>
+       ///发起人
+       /// </summary>
+       [Display(Name ="发起人")]
+       [MaxLength(50)]
+       [Column(TypeName="nvarchar(50)")]
+       public string Creator { get; set; }
+
+       /// <summary>
+       ///发起人
+       /// </summary>
+       [Display(Name ="发起人")]
+       [Column(TypeName="int")]
        [Required(AllowEmptyStrings=false)]
-       public sbyte Enable { get; set; }
+       public int CreateID { get; set; }
 
        
     }

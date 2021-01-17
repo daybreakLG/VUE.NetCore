@@ -1062,7 +1062,7 @@ namespace VOL.Core.Extensions
             {
                 //忽略与主键的字段不做验证
                 if (property.Name == keyName || (ignoreFields != null && ignoreFields.Contains(property.Name)))
-                    continue;
+                     continue;
 
                 //不在编辑中的列，是否也要必填
                 if (!dic.ContainsKey(property.Name))

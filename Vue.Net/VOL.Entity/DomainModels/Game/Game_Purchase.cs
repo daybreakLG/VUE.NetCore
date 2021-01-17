@@ -30,8 +30,18 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="游戏编号")]
        [Column(TypeName="bigint")]
+       [Editable(true)]
        [Required(AllowEmptyStrings=false)]
        public long LaunchId { get; set; }
+
+       /// <summary>
+       ///游戏编号
+       /// </summary>
+       [Display(Name ="游戏编号")]
+       [MaxLength(255)]
+       [Column(TypeName="nvarchar(255)")]
+       [Editable(true)]
+       public string No { get; set; }
 
        /// <summary>
        ///收益金额
@@ -41,6 +51,14 @@ namespace VOL.Entity.DomainModels
        [Column(TypeName="decimal")]
        [Editable(true)]
        public decimal? SumOfMoney { get; set; }
+
+       /// <summary>
+       ///游戏类型
+       /// </summary>
+       [Display(Name ="游戏类型")]
+       [Column(TypeName="int")]
+       [Editable(true)]
+       public int? GameType { get; set; }
 
        /// <summary>
        ///购买单元数

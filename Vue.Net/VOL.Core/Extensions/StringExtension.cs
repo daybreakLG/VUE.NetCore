@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
+
 using VOL.Core.Const;
 using VOL.Core.Enums;
 using VOL.Core.ManageUser;
@@ -197,6 +198,9 @@ namespace VOL.Core.Extensions
                 return false;
             int precision = 32;
             int scale = 5;
+            ///2021.01.17
+            //把负数转正整数
+            str = Math.Abs(decimal.Parse(str)).ToString();
             try
             {
                 if (string.IsNullOrEmpty(formatString))
@@ -234,6 +238,7 @@ namespace VOL.Core.Extensions
                 pattern += @"\.\d{0," + scale + "}$)|" + pattern;
             }
             pattern += "$)";
+
             return Regex.IsMatch(str, pattern);
         }
 
