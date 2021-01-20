@@ -15,6 +15,8 @@ namespace VOL.AppManager.Controllers
         public Game_PurchaseController(IGame_PurchaseService service)
         : base(service)
         {
+
+
         }
     }
 }
