@@ -402,7 +402,7 @@ export default {
   },
   methods: {
     rowClick(row, column) {
-      debugger;
+      // debugger;
       if (!this.doubleEdit) {
         return;
       }

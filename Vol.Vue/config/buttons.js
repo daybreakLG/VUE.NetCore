@@ -18,15 +18,7 @@ let buttons = [{
 //         this.resetSearch();
 //     }
 // }, 
-{
-    name: "刷 新",
-    icon: 'md-refresh',
-    class: '',
-    type: 'success',
-    onClick: function () {
-        this.refresh();
-    }
-},
+
 {
     name: "新 建",
     icon: 'md-add',
@@ -80,14 +72,25 @@ let buttons = [{
     onClick: function () {
         this.export();
     }
-}, {
-    name: "数据结构",
-    icon: 'ios-cog',
+}, 
+{
+    name: "刷 新",
+    icon: 'md-refresh',
     class: '',
-    value: '',
+    type: 'success',
     onClick: function () {
-        this.openViewColumns();
+        this.refresh();
     }
-}]
+},
+// {
+//     name: "数据结构",
+//     icon: 'ios-cog',
+//     class: '',
+//     value: '',
+//     onClick: function () {
+//         this.openViewColumns();
+//     }
+// }
+]
 
 export default buttons

@@ -29,10 +29,10 @@ namespace VOL.Entity.DomainModels
        ///游戏编号
        /// </summary>
        [Display(Name ="游戏编号")]
-       [Column(TypeName="int")]
+       [Column(TypeName="bigint")]
        [Editable(true)]
        [Required(AllowEmptyStrings=false)]
-       public int No { get; set; }
+       public long No { get; set; }
 
        /// <summary>
        ///游戏编号
@@ -85,7 +85,7 @@ namespace VOL.Entity.DomainModels
        [DisplayFormat(DataFormatString="10,2")]
        [Column(TypeName="decimal")]
        [Editable(true)]
-       public decimal? UnitPrice { get; set; }
+       public decimal UnitPrice { get; set; }
 
        /// <summary>
        ///单元数
@@ -155,7 +155,7 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="截止时间")]
        [Column(TypeName="datetime")]
        [Editable(true)]
-       public DateTime? EndDate { get; set; }
+       public DateTime EndDate { get; set; }
 
        /// <summary>
        ///起始时间
@@ -163,7 +163,7 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="起始时间")]
        [Column(TypeName="datetime")]
        [Editable(true)]
-       public DateTime? StartDate { get; set; }
+       public DateTime StartDate { get; set; }
 
        /// <summary>
        ///发起人
@@ -196,7 +196,8 @@ namespace VOL.Entity.DomainModels
        [DisplayFormat(DataFormatString="10,2")]
        [Column(TypeName="decimal")]
        [Editable(true)]
-       public decimal? TotalPrice { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public decimal TotalPrice { get; set; }
 
        /// <summary>
        ///发起人

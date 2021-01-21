@@ -19,5 +19,35 @@ namespace VOL.AppManager.Services
 {
     public partial class Game_Purchase_SettingsService
     {
+
+        public override WebResponseContent Add(SaveModel saveDataModel)
+        {
+            WebResponseContent responseData = new WebResponseContent();
+            //base.AddOnExecute = (SaveModel userModel) =>
+            //{
+            //    userModel.MainData["No"] = this.GetMadeNo("");
+
+            //    DateTime StartDate = (DateTime)(userModel?.MainData?["StartDate"].ToDateTime());
+
+            //    DateTime EndDate = (DateTime)(userModel?.MainData?["EndDate"].ToDateTime());
+            //    var days = DateDiff(StartDate, EndDate);
+
+            //    var detailData = new List<Dictionary<string, object>>();
+
+            //    for (int i = 0; i < days; i++)
+            //    {
+
+            //    }
+            //    detailData.AddRange(new Dictionary<string, object>());
+
+            //    // var userModel.MainData["StartDate"] = this.GetMadeNo("");
+
+            //    //  userModel.MainData["StartDate"] = this.GetMadeNo("");
+
+            //    return responseData.OK();
+            //};
+
+            return base.Add(saveDataModel);
+        }
     }
 }

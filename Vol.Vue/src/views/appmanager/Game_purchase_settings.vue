@@ -52,7 +52,7 @@
                        {field:'Creator',title:'Creator',type:'string',width:130,align:'left'},
                        {field:'ModifyDate',title:'ModifyDate',type:'datetime',width:90,align:'left',sortable:true},
                        {field:'Modifier',title:'Modifier',type:'string',width:130,align:'left'},
-                       {field:'ModifyID',title:'签署时间',type:'datetime',width:80,hidden:true,align:'left',sortable:true},
+                       {field:'ModifyID',title:'签署时间',type:'int',width:80,hidden:true,align:'left'},
                        {field:'Enable',title:'是否有效',type:'sbyte',bind:{ key:'enable',data:[]},width:90,align:'left'}],
                 detail: {
                     cnName:"#detailCnName",

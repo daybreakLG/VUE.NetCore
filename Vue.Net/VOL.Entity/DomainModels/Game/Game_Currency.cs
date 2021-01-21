@@ -13,7 +13,7 @@ using VOL.Entity.SystemModels;
 
 namespace VOL.Entity.DomainModels
 {
-    [Entity(TableCnName = "个人农币",TableName = "Game_Currency",DetailTable =  new Type[] { typeof(Game_Currency_Record)})]
+    [Entity(TableCnName = "个人农币",TableName = "Game_Currency")]
     public class Game_Currency:BaseEntity
     {
         /// <summary>
@@ -41,9 +41,6 @@ namespace VOL.Entity.DomainModels
        [Column(TypeName="decimal")]
        public decimal? Wallet { get; set; }
 
-       [Display(Name ="")]
-       [ForeignKey("CurrencyId")]
-       public List<Game_Currency_Record> Game_Currency_Record { get; set; }
-
+       
     }
 }

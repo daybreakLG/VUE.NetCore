@@ -38,10 +38,9 @@ namespace VOL.Entity.DomainModels
        ///游戏编号
        /// </summary>
        [Display(Name ="游戏编号")]
-       [MaxLength(255)]
-       [Column(TypeName="nvarchar(255)")]
+       [Column(TypeName="bigint")]
        [Editable(true)]
-       public string No { get; set; }
+       public long? No { get; set; }
 
        /// <summary>
        ///收益金额
@@ -114,8 +113,8 @@ namespace VOL.Entity.DomainModels
        ///修改时间
        /// </summary>
        [Display(Name ="修改时间")]
-       [Column(TypeName="datetime")]
-       public DateTime? ModifyID { get; set; }
+       [Column(TypeName="int")]
+       public int? ModifyID { get; set; }
 
        /// <summary>
        ///是否有效
@@ -155,6 +154,14 @@ namespace VOL.Entity.DomainModels
        [Column(TypeName="int")]
        [Required(AllowEmptyStrings=false)]
        public int AuditStatus { get; set; }
+
+       /// <summary>
+       ///游戏排名
+       /// </summary>
+       [Display(Name ="游戏排名")]
+       [Column(TypeName="int")]
+       [Editable(true)]
+       public int? Ranking { get; set; }
 
        [Display(Name ="")]
        [ForeignKey("PurchaseId")]

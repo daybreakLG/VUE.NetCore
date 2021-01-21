@@ -135,6 +135,14 @@ namespace VOL.Entity.DomainModels
        [Required(AllowEmptyStrings=false)]
        public int CreateID { get; set; }
 
+       /// <summary>
+       ///描述
+       /// </summary>
+       [Display(Name ="描述")]
+       [MaxLength(255)]
+       [Column(TypeName="nvarchar(255)")]
+       public string Description { get; set; }
+
        
     }
 }

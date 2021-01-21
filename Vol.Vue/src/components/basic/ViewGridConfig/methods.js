@@ -1015,7 +1015,7 @@ let methods = {
     this.rowChange(row);
   },
   rowChange(row) {//选中行事件
-    alert("123")
+    //alert("123")
   },
   $error(message) {
     this.$Message.error({

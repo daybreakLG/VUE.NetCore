@@ -103,8 +103,8 @@ namespace VOL.Entity.DomainModels
        ///签署时间
        /// </summary>
        [Display(Name ="签署时间")]
-       [Column(TypeName="datetime")]
-       public DateTime? ModifyID { get; set; }
+       [Column(TypeName="int")]
+       public int? ModifyID { get; set; }
 
        /// <summary>
        ///是否有效

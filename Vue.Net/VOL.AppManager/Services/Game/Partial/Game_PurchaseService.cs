@@ -35,11 +35,13 @@ namespace VOL.AppManager.Services
 
                 //int purchasesNumber = (int)(userModel?.MainData?["PurchasesNumber"].ToInt());
 
+                //int createId = (int)(userModel?.MainData?["CreateID"].ToInt());
+
                 //var launch = Game_LaunchRepository.Instance.FindAsIQueryable(x => x.LaunchId == launchId).FirstOrDefault();
 
-                //var currency = purchase.PurchasesNumber * launch.UnitPrice;
+                //var currency = purchasesNumber * launch.UnitPrice;
 
-                //var UserCurrency = Game_CurrencyRepository.Instance.FindAsIQueryable(x => x.UserId == purchase.CreateID).FirstOrDefault();
+                //var UserCurrency = Game_CurrencyRepository.Instance.FindAsIQueryable(x => x.UserId == createId).FirstOrDefault();
                 //if (UserCurrency != null)
                 //{
                 //    UserCurrency.Wallet -= currency;
@@ -59,6 +61,15 @@ namespace VOL.AppManager.Services
             {
                 var launch = Game_LaunchRepository.Instance.FindAsIQueryable(x => x.LaunchId == purchase.LaunchId).FirstOrDefault();
 
+
+                var launchTotCount = Game_PurchaseRepository.Instance.FindAsIQueryable(x => x.LaunchId == purchase.LaunchId).Sum(s => s.PurchasesNumber);
+
+                if (launchTotCount > launch.UnitsNumber)
+                {
+                    return WebResponseContent.Instance.Error("剩余单元总数不够，联系管理员补充单元数！");
+                }
+
+                // 数量 * 单价
                 var currency = purchase.PurchasesNumber * launch.UnitPrice;
 
                 var UserCurrency = Game_CurrencyRepository.Instance.FindAsIQueryable(x => x.UserId == purchase.CreateID).FirstOrDefault();
@@ -71,9 +82,13 @@ namespace VOL.AppManager.Services
                 {
                     return WebResponseContent.Instance.Error("账户余额不够,请充值！");
                 }
-
-                Game_Currency_RecordRepository.Instance.Add(new Game_Currency_Record { Type = 3, Enable = 1, CurrencyId = -(int)purchase.PurchaseId }, true);
+                Game_Currency_RecordRepository.Instance.Add(new Game_Currency_Record { Type = 3, Enable = 1, CurrencyId = -(int)purchase.PurchaseId, CreateDate = purchase.CreateDate, CreateID = purchase.CreateID, Creator = purchase.Creator,Description="消费购买" }, true);
                 //var d =  1/0;
+                //更新游戏总金额
+                launch.TotalPrice += currency;
+
+                Game_LaunchRepository.Instance.Add(launch, true);
+
                 //在此操作tableExtra从表信息
                 return WebResponseContent.Instance.OK();
 

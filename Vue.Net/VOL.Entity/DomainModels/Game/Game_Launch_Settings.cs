@@ -37,9 +37,9 @@ namespace VOL.Entity.DomainModels
        ///第几天
        /// </summary>
        [Display(Name ="第几天")]
-       [Column(TypeName="int")]
+       [Column(TypeName="datetime")]
        [Editable(true)]
-       public int? Day { get; set; }
+       public DateTime? Day { get; set; }
 
        /// <summary>
        ///预测信息
@@ -72,6 +72,7 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="创建人")]
        [Column(TypeName="int")]
+       [Editable(true)]
        [Required(AllowEmptyStrings=false)]
        public int CreateID { get; set; }
 
@@ -80,6 +81,7 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="创建时间")]
        [Column(TypeName="datetime")]
+       [Editable(true)]
        public DateTime? CreateDate { get; set; }
 
        /// <summary>
@@ -88,6 +90,7 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="创建人")]
        [MaxLength(50)]
        [Column(TypeName="nvarchar(50)")]
+       [Editable(true)]
        public string Creator { get; set; }
 
        /// <summary>
@@ -109,8 +112,8 @@ namespace VOL.Entity.DomainModels
        ///修改人Id
        /// </summary>
        [Display(Name ="修改人Id")]
-       [Column(TypeName="datetime")]
-       public DateTime? ModifyID { get; set; }
+       [Column(TypeName="int")]
+       public int? ModifyID { get; set; }
 
        /// <summary>
        ///是否有效
