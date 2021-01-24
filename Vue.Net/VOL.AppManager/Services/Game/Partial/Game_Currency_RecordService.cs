@@ -14,10 +14,71 @@ using VOL.Core.Utilities;
 using System.Linq.Expressions;
 using VOL.Core.Extensions;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using VOL.AppManager.Repositories;
 
 namespace VOL.AppManager.Services
 {
     public partial class Game_Currency_RecordService
     {
+        public override WebResponseContent Audit(object[] keys, int? auditStatus, string auditReason)
+        {
+            //审核保存前处理
+            AuditOnExecuting = (List<Game_Currency_Record> record) =>
+            {
+                return new WebResponseContent().OK();
+            };
+
+            AuditOnExecuted = (List<Game_Currency_Record> record) =>
+            {
+                var ids = record.Select(s => s.RecordId);
+                var usersRecords = Game_Currency_RecordRepository.Instance.FindAsIQueryable(x => ids.Contains(x.RecordId)).Select(s => new { s.CreateID, s.Currency }).ToList();
+                var userCurrency = Game_CurrencyRepository.Instance.FindAsIQueryable(x => usersRecords.Select(s => s.CreateID).Contains(x.UserId));
+
+                var inserts = new List<Game_Currency>();
+                var updates = new List<Game_Currency>();
+                usersRecords.ForEach(s =>
+                {
+                    //userCurrency.ForEachAsync(f =>
+                    //{
+                    //    if (f.UserId == s.CreateID)
+                    //    {
+                    //        Game_CurrencyRepository.Instance.Add(new Game_Currency { UserId = s.CreateID, Wallet = s.Currency }, true);
+                    //    }
+                    //    else
+                    //    {
+                    //        f.Wallet += s.Currency;
+                    //        Game_CurrencyRepository.Instance.Update(s, true);
+                    //    }
+                    //});
+
+                    var currency = userCurrency.Where(w => w.UserId == s.CreateID);
+                    if (!currency.Any())
+                    {
+                        Game_CurrencyRepository.Instance.Add(new Game_Currency { UserId = s.CreateID, Wallet = s.Currency }, true);
+                    }
+                    else
+                    {
+                        //currency.FirstOrDefault().Wallet = currency.FirstOrDefault().Wallet + s.Currency;
+                        updates.Add(new Game_Currency
+                        {
+                            UserId = s.CreateID,
+                            CurrencyId = currency.FirstOrDefault().CurrencyId,
+                            Wallet = currency.FirstOrDefault().Wallet + s.Currency
+                        });
+                    }
+                });
+
+                if (updates.Count > 0)
+                {
+                    Game_CurrencyRepository.Instance.UpdateRange(updates, true);
+                }
+
+                return new WebResponseContent().OK();
+            };
+            return base.Audit(keys, auditStatus, auditReason);
+        }
+
+
     }
 }

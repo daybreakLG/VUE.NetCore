@@ -31,7 +31,7 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="用户名")]
        [Column(TypeName="int")]
        [Editable(true)]
-       public int? UserId { get; set; }
+       public int UserId { get; set; }
 
        /// <summary>
        ///农币金额

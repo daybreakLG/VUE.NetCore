@@ -52,6 +52,37 @@ namespace VOL.Entity.DomainModels
        public sbyte Enable { get; set; }
 
        /// <summary>
+       ///发起人
+       /// </summary>
+       [Display(Name ="发起人")]
+       [MaxLength(50)]
+       [Column(TypeName="nvarchar(50)")]
+       public string Creator { get; set; }
+
+       /// <summary>
+       ///业务描述
+       /// </summary>
+       [Display(Name ="业务描述")]
+       [MaxLength(255)]
+       [Column(TypeName="nvarchar(255)")]
+       public string Description { get; set; }
+
+       /// <summary>
+       ///发起时间
+       /// </summary>
+       [Display(Name ="发起时间")]
+       [Column(TypeName="datetime")]
+       public DateTime? CreateDate { get; set; }
+
+       /// <summary>
+       ///发起人
+       /// </summary>
+       [Display(Name ="发起人")]
+       [Column(TypeName="int")]
+       [Required(AllowEmptyStrings=false)]
+       public int CreateID { get; set; }
+
+       /// <summary>
        ///充值金额
        /// </summary>
        [Display(Name ="充值金额")]
@@ -79,8 +110,8 @@ namespace VOL.Entity.DomainModels
        ///操作ID
        /// </summary>
        [Display(Name ="操作ID")]
-       [Column(TypeName="datetime")]
-       public DateTime? ModifyID { get; set; }
+       [Column(TypeName="int")]
+       public int? ModifyID { get; set; }
 
        /// <summary>
        ///审核时间
@@ -109,39 +140,9 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="审核状态")]
        [Column(TypeName="int")]
+       [Editable(true)]
        [Required(AllowEmptyStrings=false)]
        public int AuditStatus { get; set; }
-
-       /// <summary>
-       ///发起时间
-       /// </summary>
-       [Display(Name ="发起时间")]
-       [Column(TypeName="datetime")]
-       public DateTime? CreateDate { get; set; }
-
-       /// <summary>
-       ///发起人
-       /// </summary>
-       [Display(Name ="发起人")]
-       [MaxLength(50)]
-       [Column(TypeName="nvarchar(50)")]
-       public string Creator { get; set; }
-
-       /// <summary>
-       ///发起人
-       /// </summary>
-       [Display(Name ="发起人")]
-       [Column(TypeName="int")]
-       [Required(AllowEmptyStrings=false)]
-       public int CreateID { get; set; }
-
-       /// <summary>
-       ///描述
-       /// </summary>
-       [Display(Name ="描述")]
-       [MaxLength(255)]
-       [Column(TypeName="nvarchar(255)")]
-       public string Description { get; set; }
 
        
     }

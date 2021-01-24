@@ -2,7 +2,7 @@
   <div class="home-contianer">
     <el-scrollbar style="height:100%;">
       <div style>
-        <h1 class="ivu-row" style="padding:15px;background: white;text-align: center;">欢迎光临电子合同系统</h1>
+        <h1 class="ivu-row" style="padding:15px;background: white;text-align: center;">欢迎登录系统</h1>
         
         <div data-v-542f4644 class="ivu-row" style="padding:15px;background: white;">
           <div

@@ -17,13 +17,13 @@ namespace VOL.Entity.DomainModels
     public class Game_Launch:BaseEntity
     {
         /// <summary>
-       ///农作物
+       ///游戏编号
        /// </summary>
-       [Display(Name ="农作物")]
-       [MaxLength(50)]
-       [Column(TypeName="nvarchar(50)")]
-       [Editable(true)]
-       public string Crops { get; set; }
+       [Key]
+       [Display(Name ="游戏编号")]
+       [Column(TypeName="bigint")]
+       [Required(AllowEmptyStrings=false)]
+       public long LaunchId { get; set; }
 
        /// <summary>
        ///游戏编号
@@ -35,21 +35,13 @@ namespace VOL.Entity.DomainModels
        public long No { get; set; }
 
        /// <summary>
-       ///游戏编号
+       ///农作物
        /// </summary>
-       [Key]
-       [Display(Name ="游戏编号")]
-       [Column(TypeName="bigint")]
-       [Required(AllowEmptyStrings=false)]
-       public long LaunchId { get; set; }
-
-       /// <summary>
-       ///游戏类型
-       /// </summary>
-       [Display(Name ="游戏类型")]
-       [Column(TypeName="int")]
+       [Display(Name ="农作物")]
+       [MaxLength(50)]
+       [Column(TypeName="nvarchar(50)")]
        [Editable(true)]
-       public int? GameType { get; set; }
+       public string Crops { get; set; }
 
        /// <summary>
        ///种植面积
@@ -76,7 +68,42 @@ namespace VOL.Entity.DomainModels
        [MaxLength(10)]
        [Column(TypeName="nvarchar(10)")]
        [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
        public string Area { get; set; }
+
+       /// <summary>
+       ///起始时间
+       /// </summary>
+       [Display(Name ="起始时间")]
+       [Column(TypeName="datetime")]
+       [Editable(true)]
+       public DateTime? StartDate { get; set; }
+
+       /// <summary>
+       ///截止时间
+       /// </summary>
+       [Display(Name ="截止时间")]
+       [Column(TypeName="datetime")]
+       [Editable(true)]
+       public DateTime? EndDate { get; set; }
+
+       /// <summary>
+       ///游戏类型
+       /// </summary>
+       [Display(Name ="游戏类型")]
+       [Column(TypeName="int")]
+       [Editable(true)]
+       public int? GameType { get; set; }
+
+       /// <summary>
+       ///收益金额
+       /// </summary>
+       [Display(Name ="收益金额")]
+       [DisplayFormat(DataFormatString="10,2")]
+       [Column(TypeName="decimal")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public decimal SumOfMoney { get; set; }
 
        /// <summary>
        ///单价
@@ -85,6 +112,7 @@ namespace VOL.Entity.DomainModels
        [DisplayFormat(DataFormatString="10,2")]
        [Column(TypeName="decimal")]
        [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
        public decimal UnitPrice { get; set; }
 
        /// <summary>
@@ -93,13 +121,24 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="单元数")]
        [Column(TypeName="int")]
        [Editable(true)]
-       public int? UnitsNumber { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public int UnitsNumber { get; set; }
+
+       /// <summary>
+       ///是否启用
+       /// </summary>
+       [Display(Name ="是否启用")]
+       [Column(TypeName="sbyte")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public sbyte Enable { get; set; }
 
        /// <summary>
        ///审核状态
        /// </summary>
        [Display(Name ="审核状态")]
        [Column(TypeName="int")]
+       [Editable(true)]
        [Required(AllowEmptyStrings=false)]
        public int AuditStatus { get; set; }
 
@@ -117,15 +156,6 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="审核时间")]
        [Column(TypeName="datetime")]
        public DateTime? AuditDate { get; set; }
-
-       /// <summary>
-       ///是否启用
-       /// </summary>
-       [Display(Name ="是否启用")]
-       [Column(TypeName="sbyte")]
-       [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
-       public sbyte Enable { get; set; }
 
        /// <summary>
        ///修改人
@@ -148,22 +178,6 @@ namespace VOL.Entity.DomainModels
        [MaxLength(30)]
        [Column(TypeName="nvarchar(30)")]
        public string Modifier { get; set; }
-
-       /// <summary>
-       ///截止时间
-       /// </summary>
-       [Display(Name ="截止时间")]
-       [Column(TypeName="datetime")]
-       [Editable(true)]
-       public DateTime EndDate { get; set; }
-
-       /// <summary>
-       ///起始时间
-       /// </summary>
-       [Display(Name ="起始时间")]
-       [Column(TypeName="datetime")]
-       [Editable(true)]
-       public DateTime StartDate { get; set; }
 
        /// <summary>
        ///发起人
@@ -206,6 +220,25 @@ namespace VOL.Entity.DomainModels
        [Column(TypeName="int")]
        [Required(AllowEmptyStrings=false)]
        public int CreateID { get; set; }
+
+       /// <summary>
+       ///预测均值
+       /// </summary>
+       [Display(Name ="预测均值")]
+       [DisplayFormat(DataFormatString="10,2")]
+       [Column(TypeName="decimal")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public decimal ForecastAverage { get; set; }
+
+       /// <summary>
+       ///是否结算
+       /// </summary>
+       [Display(Name ="是否结算")]
+       [Column(TypeName="int")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public int IsSettlement { get; set; }
 
        [Display(Name ="")]
        [ForeignKey("LaunchId")]

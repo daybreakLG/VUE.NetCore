@@ -12,7 +12,7 @@
     </div>
     <div class="vol-container">
       <div class="vol-header">
-        <span class="header-text">电子合同系统</span>
+        <span class="header-text">管理系统</span>
         <div class="header-info">
           <div class="h-link">
             <ul>

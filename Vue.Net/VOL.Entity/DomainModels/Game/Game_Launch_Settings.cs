@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 /*
  *代码由框架生成,任何更改都可能导致被代码生成器覆盖
  *如果数据库字段发生变化，请在代码生器重新生成此Model
@@ -55,6 +56,7 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="地区")]
        [MaxLength(10)]
+       [JsonIgnore]
        [Column(TypeName="nvarchar(10)")]
        [Editable(true)]
        public string Area { get; set; }
@@ -63,6 +65,7 @@ namespace VOL.Entity.DomainModels
        ///游戏类型
        /// </summary>
        [Display(Name ="游戏类型")]
+       [JsonIgnore]
        [Column(TypeName="int")]
        [Editable(true)]
        public int? GameType { get; set; }

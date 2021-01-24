@@ -49,7 +49,8 @@ namespace VOL.Entity.DomainModels
        [DisplayFormat(DataFormatString="10,2")]
        [Column(TypeName="decimal")]
        [Editable(true)]
-       public decimal? SumOfMoney { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public decimal SumOfMoney { get; set; }
 
        /// <summary>
        ///游戏类型
@@ -57,7 +58,8 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="游戏类型")]
        [Column(TypeName="int")]
        [Editable(true)]
-       public int? GameType { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public int GameType { get; set; }
 
        /// <summary>
        ///购买单元数
@@ -161,7 +163,18 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="游戏排名")]
        [Column(TypeName="int")]
        [Editable(true)]
-       public int? Ranking { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public int Ranking { get; set; }
+
+       /// <summary>
+       ///预测均值
+       /// </summary>
+       [Display(Name ="预测均值")]
+       [DisplayFormat(DataFormatString="10,2")]
+       [Column(TypeName="decimal")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public decimal ForecastAverage { get; set; }
 
        [Display(Name ="")]
        [ForeignKey("PurchaseId")]

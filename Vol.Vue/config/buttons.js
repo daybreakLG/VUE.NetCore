@@ -83,6 +83,15 @@ let buttons = [{
     }
 },
 // {
+//     name: "结算",
+//     icon: 'ios-cog',
+//     class: '',
+//     value: '',
+//     onClick: function () {
+//         this.openViewColumns();
+//     }
+// },
+// {
 //     name: "数据结构",
 //     icon: 'ios-cog',
 //     class: '',

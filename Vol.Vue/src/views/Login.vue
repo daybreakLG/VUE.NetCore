@@ -3,7 +3,7 @@
     <!-- <div class="log-bg"></div> -->
     <div class="login-contianer">
       <div class="login-project">
-        <span class="project-name large">电子合同系统</span>
+        <span class="project-name large">管理系统</span>
         <span class="desc"></span>
       </div>
       <div class="login-form">

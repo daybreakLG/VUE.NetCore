@@ -14,6 +14,12 @@
     <OutputType>Library</OutputType>
     <StartupObject />
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Services\Comment\Partial\**" />
+    <EmbeddedResource Remove="Services\Comment\Partial\**" />
+    <None Remove="Services\Comment\Partial\**" />
+  </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
@@ -33,7 +39,7 @@
     <Folder Include="IRepositories\News\" />
     <Folder Include="IServices\Meeting\Partial\" />
     <Folder Include="IServices\News\" />
-    <Folder Include="Services\Comment\Partial\" />
+    <Folder Include="Services\Comment\" />
     <Folder Include="Services\My\Partial\" />
     <Folder Include="Services\News\Partial\" />
     <Folder Include="Services\Price\Partial\" />

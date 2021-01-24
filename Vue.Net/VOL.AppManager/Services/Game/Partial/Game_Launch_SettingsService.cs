@@ -19,5 +19,7 @@ namespace VOL.AppManager.Services
 {
     public partial class Game_Launch_SettingsService
     {
+
+
     }
 }

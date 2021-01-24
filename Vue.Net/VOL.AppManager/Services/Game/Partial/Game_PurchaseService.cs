@@ -15,6 +15,8 @@ using System.Linq.Expressions;
 using VOL.Core.Extensions;
 using Microsoft.EntityFrameworkCore;
 using VOL.AppManager.Repositories;
+using System.Collections.Generic;
+using System;
 
 namespace VOL.AppManager.Services
 {
@@ -62,6 +64,14 @@ namespace VOL.AppManager.Services
                 var launch = Game_LaunchRepository.Instance.FindAsIQueryable(x => x.LaunchId == purchase.LaunchId).FirstOrDefault();
 
 
+                //新增的明细
+                List<Game_Purchase_Settings> add = obj as List<Game_Purchase_Settings>;
+                //评价预测值
+                var average = (add.Sum(s => s.Forecast)) / (add.Count);
+
+                purchase.ForecastAverage = (decimal)average;
+
+
                 var launchTotCount = Game_PurchaseRepository.Instance.FindAsIQueryable(x => x.LaunchId == purchase.LaunchId).Sum(s => s.PurchasesNumber);
 
                 if (launchTotCount > launch.UnitsNumber)
@@ -82,12 +92,25 @@ namespace VOL.AppManager.Services
                 {
                     return WebResponseContent.Instance.Error("账户余额不够,请充值！");
                 }
-                Game_Currency_RecordRepository.Instance.Add(new Game_Currency_Record { Type = 3, Enable = 1, CurrencyId = -(int)purchase.PurchaseId, CreateDate = purchase.CreateDate, CreateID = purchase.CreateID, Creator = purchase.Creator,Description="消费购买" }, true);
+                Game_Currency_RecordRepository.Instance.Add(new Game_Currency_Record
+                {
+                    Type = 3,
+                    Enable = 1,
+                    AuditStatus = 1,
+                    AuditDate = DateTime.Now,
+                    CurrencyId = (int)launch.LaunchId,
+                    Currency = -currency,
+                    CreateDate = purchase.CreateDate,
+                    CreateID = purchase.CreateID,
+                    Creator = purchase.Creator,
+                    Description = "消费购买"
+                }, true);
                 //var d =  1/0;
                 //更新游戏总金额
                 launch.TotalPrice += currency;
+                // launch.UnitsNumber -= purchase.PurchasesNumber;
 
-                Game_LaunchRepository.Instance.Add(launch, true);
+                Game_LaunchRepository.Instance.Update(launch, true);
 
                 //在此操作tableExtra从表信息
                 return WebResponseContent.Instance.OK();
