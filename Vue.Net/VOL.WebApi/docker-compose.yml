@@ -18,3 +18,5 @@ services:
 # v=/netcore/appsettings_dir/UserAPI/appsettings.json:/app/appsettings.json shitong/user_api:pord
 # scp appsettings.json  root@edu:/home/docker/netcore/appsettings.json                                                                     
 # scp appsettings.json  root@edu:/home/docker/netcore/appsettings.json   
+
+###scp -r  .  root@edu:/home/docker/netcore/publish
