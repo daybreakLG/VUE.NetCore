@@ -417,7 +417,7 @@ namespace VOL.System.Services
                 
                 if (repository.Exists(x => x.UserName == user.UserName))
                     return responseData.Error("用户名已经被注册");
-                pwd = user.UserPwd;
+                pwd = password;
                 user.UserPwd = user.UserPwd?.EncryptDES(AppSetting.Secret.User) ?? pwd.EncryptDES(AppSetting.Secret.User);
                 //设置默认头像
                 return responseData.OK();

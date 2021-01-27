@@ -47,4 +47,5 @@ ENTRYPOINT ["dotnet", "VOL.WebApi.dll"]
 #docker run -it  --name=netcorevol  -p  9991:9991 -v /home/docker/netcore/publish:/app/  netcore_vol:latest
 
 # 有效使用
+# docker build -t netcore_vol .
 # docker run -i -p 9991:9991 netcore
