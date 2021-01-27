@@ -11,16 +11,12 @@
   <ItemGroup>
     <Compile Remove="Controllers\Order\**" />
     <Compile Remove="Download\**" />
-    <Compile Remove="wwwroot\Upload\Tables\**" />
     <Content Remove="Controllers\Order\**" />
     <Content Remove="Download\**" />
-    <Content Remove="wwwroot\Upload\Tables\**" />
     <EmbeddedResource Remove="Controllers\Order\**" />
     <EmbeddedResource Remove="Download\**" />
-    <EmbeddedResource Remove="wwwroot\Upload\Tables\**" />
     <None Remove="Controllers\Order\**" />
     <None Remove="Download\**" />
-    <None Remove="wwwroot\Upload\Tables\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -42,10 +38,6 @@
     <Compile Remove="Controllers\AppManager\Partial\vProvinceCityController.cs" />
     <Compile Remove="Controllers\AppManager\test2019Controller.cs" />
     <Compile Remove="Controllers\AppManager\vProvinceCityController.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Remove="wwwroot\Upload\1111.txt" />
   </ItemGroup>
 
   <ItemGroup>
@@ -74,7 +66,6 @@
 
   <ItemGroup>
     <None Include="wwwroot\api\con-1.md" />
-    <None Include="wwwroot\Upload\1111.txt" />
   </ItemGroup>
 
   <ProjectExtensions><VisualStudio><UserProperties appsettings_1json__JsonSchema="" properties_4launchsettings_1json__JsonSchema="" /></VisualStudio></ProjectExtensions>

@@ -11,6 +11,7 @@ using VOL.Core.ManageUser;
 using VOL.Core.Services;
 using VOL.Core.Utilities;
 using VOL.Entity.DomainModels;
+using VOL.System.Repositories;
 
 namespace VOL.System.Services
 {
@@ -375,7 +376,9 @@ namespace VOL.System.Services
         // < returns ></ returns >
         public async Task<WebResponseContent> Register(SaveModel saveModel)
         {
-            WebResponseContent responseData = new WebResponseContent();
+            var password = "";
+            
+             WebResponseContent responseData = new WebResponseContent();
             base.AddOnExecute = (SaveModel userModel) =>
             {
 
@@ -394,10 +397,14 @@ namespace VOL.System.Services
                 if (tableExtra.VerificationCode?.ToLower() != keyValue?.ToLower())
                     return responseData.Error("验证码已经失效");
 
+                password= userModel?.MainData?["UserPwd"].ToString();
+
                 //标识缓存已更新
-                int roleId = userModel?.MainData?["Role_Id"].GetInt() ?? 0;
-                // userModel.MainData["RoleName"]
-                userModel.MainData["RoleName"] = "普通人员";
+                int roleId  = userModel?.MainData?["Role_Id"].GetInt() ?? 0;
+                roleId = (roleId == 1 ? 4 : 5);
+                var role = Sys_RoleRepository.Instance.FindAsIQueryable(x => x.Role_Id == roleId).FirstOrDefault();
+                userModel.MainData["Role_Id"] = roleId;
+                userModel.MainData["RoleName"] = role.RoleName;
                 return responseData.OK();
             };
 
