@@ -465,6 +465,9 @@ let methods = {
           }
         }
         if (newVal instanceof Array) {
+          if (form[key]) {
+            form[key] = [];
+          }
           form[key].splice(0)
           //  this.$set(form, key, newVal);
           form[key].push(...newVal);
@@ -509,7 +512,7 @@ let methods = {
       }
     });
   },
-  saveExecute () {
+  async saveExecute () {
     let _editFormFields = {};
     //上传文件以逗号隔开
     for (const key in this._editFormFields) {
@@ -556,15 +559,18 @@ let methods = {
       formData.delKeys = this.detailOptions.delKeys;
     }
     //保存前拦截
-    if (this.currentAction == this.const.ADD) {
-      if (!this.addBefore(formData)) return;
+    let _currentIsAdd = this.currentAction == this.const.ADD;
+    if (_currentIsAdd) {
+      //2020.12.06增加新建前异步处理方法
+      if (!this.addBefore(formData) || await !this.addBeforeAsync(formData)) return;
     } else {
-      if (!this.updateBefore(formData)) return;
+      //2020.12.06增加修改前异步处理方法
+      if (!this.updateBefore(formData) || await !this.updateBeforeAsync(formData)) return;
     }
     let url = this.getUrl(this.currentAction);
     this.http.post(url, formData, true).then(x => {
       //保存后
-      if (this.currentAction == this.const.ADD) {
+      if (_currentIsAdd) {
         if (!this.addAfter(x)) return;
       } else {
         if (!this.updateAfter(x)) return;
@@ -574,7 +580,9 @@ let methods = {
       //如果保存成功后需要关闭编辑框，直接返回不处理后面
       if (this.boxOptions.saveClose) {
         this.boxModel = false;
-        this.refresh();
+        //2020.12.27如果是编辑保存后不重置分页页数，刷新页面时还是显示当前页的数据
+        this.$refs.table.load(null, _currentIsAdd);
+        //this.refresh();
         return;
       }
       let resultRow;
@@ -598,7 +606,8 @@ let methods = {
           this.$refs.detail.rowData.push(...resultRow.list);
         }
       }
-      this.refresh();
+      this.$refs.table.load(null, _currentIsAdd);
+      // this.refresh();
     });
   },
   del () {
@@ -635,14 +644,19 @@ let methods = {
       } //, onCancel: () => {}
     });
   },
-  initBox () {
+  async modelOpenBeforeAsync (row) {
+    return true;
+  },
+  async initBox () {
     //初始化新建、编辑的弹出框
+    if (!await this.modelOpenBeforeAsync(this.currentRow)) return false;
     this.modelOpenBefore(this.currentRow);
     if (!this.boxInit) {
       this.boxInit = true;
       this.boxModel = true;
       // this.detailUrl = this.url;
     }
+    return true;
   },
   setEditForm (row) {
     // if (this.remoteColumns.length == 0 || !rows || rows.length == 0) return;
@@ -664,11 +678,11 @@ let methods = {
     this.currentAction = this.const.EDIT;
     this.boxModel = true;
   },
-  linkData (row, column) {
+  async linkData (row, column) {
     //点击table单元格快捷链接显示编辑数据
     this.currentAction = this.const.EDIT;
     this.currentRow = row;
-    this.initBox();
+    if (!await this.initBox()) return;
     this.resetDetailTable(row);
     this.setEditForm(row);
     //设置远程查询表单的默认key/value
@@ -676,11 +690,11 @@ let methods = {
     //点击编辑按钮弹出框后，可以在此处写逻辑，如，从后台获取数据
     this.modelOpenProcess(row);
   },
-  add () {
+  async add () {
     //新建
     this.currentAction = this.const.ADD;
     this.currentRow = {};
-    this.initBox();
+    if (!await this.initBox()) return;
     if (this.hasDetail) {
       this.$refs.detail &&
         //  this.$refs.detail.rowData &&
@@ -702,8 +716,9 @@ let methods = {
     this.modelOpenProcess();
     // this.modelOpenAfter();
   },
-  edit () {
+  async edit () {
     //编辑
+    this.currentAction = this.const.EDIT;
     let rows = this.$refs.table.getSelected();
     if (rows.length == 0) {
       return this.$error("请选择要编辑的行!");
@@ -711,7 +726,7 @@ let methods = {
     //记录当前编辑的行
     this.currentRow = rows[0];
     //初始化弹出框
-    this.initBox();
+    if (!await this.initBox()) return;
     //重置表单
     this.resetDetailTable();
 
@@ -1127,17 +1142,23 @@ let methods = {
     //弹出框高度至少250px
     clientHeight = clientHeight < 250 ? 250 : clientHeight;
     let clientWidth = document.documentElement.clientWidth;
-
-    if (this.boxOptions.height) {
-      //如果高度与宽度超过了获取到的可见高宽度，则设为默认的90%高宽
-      if (this.boxOptions.height > clientHeight * 0.8) {
-        this.boxOptions.height = clientHeight * 0.8;
-      }
+    if (this.editFormOptions.some(x => { return x.some(item => { return item.type == "editor" }) })) {
+      this.editor.uploadImgUrl = this.getUrl("upload");
+      this.boxOptions.height = clientHeight * 0.8;
+      this.boxOptions.width = clientWidth * 0.8;
     }
-    if (this.boxOptions.width) {
-      //如果高度与宽度超过了获取到的可见高宽度，则设为默认的90%高宽
-      if (this.boxOptions.width > clientWidth * 0.8) {
-        this.boxOptions.width = clientWidth * 0.8;
+    else {
+      if (this.boxOptions.height) {
+        //如果高度与宽度超过了获取到的可见高宽度，则设为默认的90%高宽
+        if (this.boxOptions.height > clientHeight * 0.8) {
+          this.boxOptions.height = clientHeight * 0.8;
+        }
+      }
+      if (this.boxOptions.width) {
+        //如果高度与宽度超过了获取到的可见高宽度，则设为默认的90%高宽
+        if (this.boxOptions.width > clientWidth * 0.8) {
+          this.boxOptions.width = clientWidth * 0.8;
+        }
       }
     }
     //计算整个table的宽度，根据宽度决定是否启用第一行显示的列为固定列

@@ -2,19 +2,23 @@
   <div class="layout-container">
     <a :href="exportHref"
        ref="export"></a>
+    <!--开启懒加载2020.12.06 -->
     <vol-box :model.sync="viewModel"
              :height="450"
              :width="width"
+             :lazy="true"
              :title="table.cnName+'数据结构'">
       <div slot="content">
         <Table :columns="viewColumns"
                :data="viewData"></Table>
       </div>
     </vol-box>
+    <!--开启懒加载2020.12.06 -->
     <!--审核(异步点击按钮时才加载待完)-->
     <vol-box :model.sync="auditParam.model"
              :height="300"
              :width="550"
+             :lazy="true"
              :title="table.cnName+'--审核'">
       <div slot="content">
         <Audit :auditParam="auditParam"></Audit>
@@ -28,10 +32,12 @@
 
     <!--导入excel功能-->
     <!--2020.10.31添加导入前的方法-->
+    <!--开启懒加载2020.12.06 -->
     <vol-box v-if="upload.url"
              :model.sync="upload.excel"
              :height="285"
              :width="600"
+             :lazy="true"
              :title="table.cnName+'--导入'">
       <UploadExcel ref="upload_excel"
                    @importExcelAfter="importAfter"
@@ -97,11 +103,13 @@
                          :tiggerPress="quickSearchKeyPress"></QuickSearch>
           </div>
           <!--操作按钮组-->
+          <!-- 2020.11.29增加查询界面hidden属性 -->
           <div class="btn-group">
             <Button v-for="(btn,bIndex) in splitButtons"
                     :key="bIndex"
                     :type="btn.type"
                     :class="btn.class"
+                    v-show="!btn.hidden"
                     @click="onClick(btn.onClick)">
               <Icon :type="btn.icon" />
               {{btn.name}}
@@ -116,6 +124,7 @@
               </Button>
               <DropdownMenu slot="list">
                 <DropdownItem :name="item.name"
+                              v-show="!item.hidden"
                               v-for="(item,dIndex) in buttons.slice(maxBtnLength,buttons.length)"
                               :key="dIndex">
                   <Icon :type="item.icon"></Icon>
@@ -145,6 +154,7 @@
                 </span>
               </div>
               <vol-form ref="form"
+                        :editor="editor"
                         :label-width="boxOptions.labelWidth"
                         :formRules="editFormOptions"
                         :formFields="_editFormFields"></vol-form>
@@ -242,6 +252,7 @@
                    :defaultLoadPage="load"
                    :summary="summary"
                    :column-index="columnIndex"
+                   :text-inline="textInline"
                    :ck="ck"></vol-table>
       </div>
     </div>
@@ -409,6 +420,7 @@ var vueParam = {
       height: 0, //表高度
       tableHeight: 0, //查询页面table的高度
       tableMaxHeight: 0, //查询页面table的最大高度
+      textInline:true,//table内容超出后是否不换行2020.01.16
       pagination: { total: 0, size: 30, sortName: "" }, //从分页配置数据
       boxOptions: {
         saveClose: true,
@@ -417,6 +429,10 @@ var vueParam = {
         width: 0,
         summary: false, //弹出框明细table是否显示合计
       }, //saveClose新建或编辑成功后是否关闭弹出框//弹出框的标签宽度labelWidth
+      editor:{
+        uploadImgUrl:"",//上传路径 
+        upload:null//上传方法
+      }
     };
   },
   methods: {
