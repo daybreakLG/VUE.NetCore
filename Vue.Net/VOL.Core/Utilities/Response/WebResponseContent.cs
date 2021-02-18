@@ -28,7 +28,7 @@ namespace VOL.Core.Utilities
         {
             get { return new WebResponseContent(); }
         }
-        public WebResponseContent OK(string message = null,object data=null)
+        public WebResponseContent OK(string message = null, object data = null)
         {
             this.Status = true;
             this.Message = message;
