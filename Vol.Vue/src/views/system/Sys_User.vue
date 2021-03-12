@@ -88,11 +88,12 @@
                        {field:'Mobile',title:'电话',type:'string',width:140,align:'left'},
                        {field:'Email',title:'Email',type:'string',width:140,align:'left'},
                        {field:'Remark',title:'备注',type:'string',width:180,align:'left'},
-                       {field:'OrderNo',title:'排序号',type:'int',width:90,align:'left'},
-                       {field:'FrontOfIDCard',title:'FrontOfIDCard',type:'string',width:120,align:'left'},
-                       {field:'ReverseOfIDCard',title:'ReverseOfIDCard',type:'string',width:120,align:'left'},
-                       {field:'BankAccount',title:'BankAccount',type:'bigint',width:120,align:'left'},
-                       {field:'OpeningBank',title:'OpeningBank',type:'string',width:120,align:'left'}],
+                    //    {field:'OrderNo',title:'排序号',type:'int',width:90,align:'left'},
+                    //    {field:'FrontOfIDCard',title:'FrontOfIDCard',type:'string',width:120,align:'left'},
+                    //    {field:'ReverseOfIDCard',title:'ReverseOfIDCard',type:'string',width:120,align:'left'},
+                    //    {field:'BankAccount',title:'BankAccount',type:'bigint',width:120,align:'left'},
+                    //    {field:'OpeningBank',title:'OpeningBank',type:'string',width:120,align:'left'}
+                    ],
                 detail: {
                     cnName:"#detailCnName",
                     columns: [],

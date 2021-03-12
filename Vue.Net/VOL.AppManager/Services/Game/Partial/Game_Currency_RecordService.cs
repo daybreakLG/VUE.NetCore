@@ -21,6 +21,15 @@ namespace VOL.AppManager.Services
 {
     public partial class Game_Currency_RecordService
     {
+        protected override void Init(IRepository<Game_Currency_Record> repository)
+        {
+            //2020.08.15
+            //开启多租户功能,开启后会对查询、导出、删除、编辑功能同时生效
+            //如果只需要对某个功能生效，如编辑，则在重写编辑方法中设置 IsMultiTenancy = true;
+            //IsMultiTenancy = true;
+            //如果该属性存在,则表示需要切换数据库
+            base.Init(repository);
+        }
         public override WebResponseContent Audit(object[] keys, int? auditStatus, string auditReason)
         {
             //审核保存前处理

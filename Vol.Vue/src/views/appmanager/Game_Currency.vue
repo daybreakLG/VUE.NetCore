@@ -40,8 +40,8 @@
                 editFormOptions: [[{"title":"用户名","field":"UserId","type":"number"}]],
                 searchFormFileds: {},
                 searchFormOptions: [],
-                columns: [{field:'CurrencyId',title:'CurrencyId',type:'int',width:120,require:true,align:'left',sortable:true},
-                       {field:'UserId',title:'用户名',type:'int',width:120,align:'left'},
+                columns: [{field:'CurrencyId',title:'CurrencyId',type:'int',width:120,hidden:true,require:true,align:'left'},
+                       {field:'UserId',title:'用户名',type:'int',width:120,align:'left',sortable:true},
                        {field:'Wallet',title:'农币金额',type:'decimal',width:120,align:'left'}],
                 detail: {
                     cnName:"#detailCnName",

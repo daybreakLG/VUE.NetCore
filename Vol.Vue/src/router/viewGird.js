@@ -57,6 +57,10 @@ let viewgird = [
         path: '/Game_Currency_Record',
         name: 'Game_Currency_Record',
         component: () => import('@/views/appmanager/Game_Currency_Record.vue')
+    }, {
+        path: '/Game_Currency',
+        name: 'Game_Currency',
+        component: () => import('@/views/appmanager/Game_Currency.vue')
     }
 
 ]
