@@ -1,4 +1,4 @@
-﻿using DairyStar.Builder.Utility;
+﻿using VOL.Builder.Utility;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyModel;
 using Newtonsoft.Json;
@@ -21,7 +21,7 @@ using VOL.Entity.DomainModels;
 using VOL.Entity.DomainModels.Sys;
 using VOL.Entity.SystemModels;
 
-namespace DairyStar.Builder.Services
+namespace VOL.Builder.Services
 {
     public partial class Sys_TableInfoService
     {
@@ -121,6 +121,7 @@ namespace DairyStar.Builder.Services
 
         /// <summary>
         /// 获取Mysql表结构信息
+        /// 2020.06.14增加对mysql数据类型double区分
         /// </summary>
         /// <returns></returns>
         private string GetMySqlModelInfo()
@@ -131,13 +132,16 @@ DISTINCT
         CASE
                  WHEN data_type IN( 'BIT', 'BOOL','bit', 'bool') THEN
                 'bool'
+                 WHEN data_type in('smallint','SMALLINT') THEN 'short'
 				WHEN data_type in('tinyint', 'TINYINT') THEN 'sbyte'
                 WHEN data_type IN('MEDIUMINT','mediumint', 'int','INT','year', 'Year') THEN
                 'int'
                 WHEN data_type in ( 'BIGINT','bigint') THEN
                 'bigint'
-                WHEN data_type IN('FLOAT', 'DOUBLE', 'DECIMAL','float', 'double', 'decimal') THEN
+                WHEN data_type IN('FLOAT',  'DECIMAL','float', 'decimal') THEN
                 'decimal'
+							 WHEN data_type IN( 'DOUBLE', 'double') THEN
+                'double'
                 WHEN data_type IN('CHAR', 'VARCHAR', 'TINY TEXT', 'TEXT', 'MEDIUMTEXT', 'LONGTEXT', 'TINYBLOB', 'BLOB', 'MEDIUMBLOB', 'LONGBLOB', 'Time','char', 'varchar', 'tiny text', 'text', 'mediumtext', 'longtext', 'tinyblob', 'blob', 'mediumblob', 'longblob', 'time') THEN
                 'nvarchar'
                 WHEN data_type IN('Date', 'DateTime', 'TimeStamp','date', 'datetime', 'timestamp') THEN
@@ -176,7 +180,44 @@ DISTINCT
                                                                                   AND epTwo.name = 'MS_Description'
                                       WHERE     obj.name =@tableName) AS t";
         }
+        /// <summary>
+        /// 获取PgSQl表结构信息
+        /// 2020.08.07完善PGSQL
+        /// </summary>
+        /// <param name="tableName"></param>
+        /// <returns></returns>
+        /// </summary>
+        /// <returns></returns>
+        private string GetPgSqlModelInfo()
+        {
+            StringBuilder stringBuilder = new StringBuilder();
 
+            stringBuilder.Append("			SELECT ");
+            stringBuilder.Append("				col.COLUMN_NAME AS \"ColumnName\", ");
+            stringBuilder.Append("			CASE ");
+            stringBuilder.Append("					WHEN col.udt_name = 'uuid' THEN ");
+            stringBuilder.Append("					'guid'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'int2') THEN ");
+            stringBuilder.Append("					'short'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'int4' ) THEN ");
+            stringBuilder.Append("					'int'  ");
+            stringBuilder.Append("					WHEN col.udt_name = 'int8' THEN ");
+            stringBuilder.Append("					'long'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'char', 'varchar', 'text', 'xml', 'bytea' ) THEN ");
+            stringBuilder.Append("					'string'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'bool' ) THEN ");
+            stringBuilder.Append("					'bool'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'date','timestamp' ) THEN ");
+            stringBuilder.Append("					'DateTime'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'decimal', 'money','numeric' ) THEN ");
+            stringBuilder.Append("					'decimal'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'float4', 'float8' ) THEN ");
+            stringBuilder.Append("					'float' ELSE'string '  ");
+            stringBuilder.Append("				END  as ColumnType ");
+            stringBuilder.Append("from 	information_schema.COLUMNS col  ");
+            stringBuilder.Append("WHERE	\"lower\" ( TABLE_NAME ) = \"lower\" (@tableName )  ");
+            return stringBuilder.ToString();
+        }
 
         private WebResponseContent ExistsTable(string tableName, string tableTrueName)
         {
@@ -245,12 +286,21 @@ DISTINCT
                 tableName = sysTableInfo.TableTrueName;
             }
 
+            string sql = "";
+            switch (DBType.Name)
+            {
+                case "MySql":
+                    sql = GetMySqlModelInfo();
+                    break;
+                case "PgSql":
+                    sql = GetPgSqlModelInfo();
+                    break;
+                default:
+                    sql = GetSqlServerModelInfo();
+                    break;
+            }
+            List<TableColumnInfo> tableColumnInfoList = repository.DapperContext.QueryList<TableColumnInfo>(sql, new { tableName });
             List<Sys_TableColumn> list = sysTableInfo.TableColumns;
-            List<TableColumnInfo> tableColumnInfoList = repository.DapperContext.QueryList<TableColumnInfo>(
-                DBType.Name == DbCurrentType.MySql.ToString() ? GetMySqlModelInfo() : GetSqlServerModelInfo(),
-                new { tableName = tableName });
-
-
             string msg = CreateEntityModel(list, sysTableInfo, tableColumnInfoList, 1);
             if (msg != "")
                 return msg;
@@ -298,6 +348,29 @@ DISTINCT
         }
 
         /// <summary>
+        /// 2020.08.07完善PGSQL
+        /// </summary>
+        /// <param name="tableName"></param>
+        /// <returns></returns>
+        private string GetCurrentSql(string tableName)
+        {
+            string sql;
+            if (DBType.Name.ToLower() == DbCurrentType.MySql.ToString().ToLower())
+            {
+                sql = GetMySqlStructure(tableName);
+            }
+            else if (DBType.Name.ToLower() == DbCurrentType.PgSql.ToString().ToLower())
+            {
+                sql = GetPgSqlStructure(tableName);
+            }
+            else
+            {
+                sql = GetSqlServerStructure(tableName);
+            }
+            return sql;
+        }
+
+        /// <summary>
         /// 将表结构重新同步到代码生成配置
         /// </summary>
         /// <param name="tableName"></param>
@@ -316,11 +389,11 @@ DISTINCT
                 tableName = tableInfo.TableTrueName;
             }
 
+            string sql = GetCurrentSql(tableName);
+
             //获取表结构
             List<Sys_TableColumn> columns = repository.DapperContext
-                  .QueryList<Sys_TableColumn>(
-                  IsMysql() ? GetMySqlStructure(tableName) : GetSqlServerStructure(tableName),
-                  new { tableName });
+                  .QueryList<Sys_TableColumn>(sql, new { tableName });
             if (columns == null || columns.Count == 0)
                 return webResponse.Error("未获取到【" + tableName + "】表结构信息，请确认表是否存在");
 
@@ -514,6 +587,8 @@ DISTINCT
                         if (!string.IsNullOrEmpty(s.dataSource) && s.dataSource != "''")
                         {
                             keyValues.Add("dataKey", s.dataSource);
+                            //2020.09.11增加vue页面数据源配置默认空数据源
+                            keyValues.Add("data", new string[] { });
                         }
                         keyValues.Add("title", s.text);
                         if (s.require)
@@ -595,7 +670,7 @@ DISTINCT
             var formFileds = sysColumnList.Where(c => c.EditRowNo != null && c.EditRowNo > 0)
                 .OrderBy(o => o.EditRowNo)
                 .ThenByDescending(t => t.OrderNo)
-                .Select(x => new KeyValuePair<string, object>(x.ColumnName, x.SearchType == "checkbox" ? new string[0] : "" as object))
+                .Select(x => new KeyValuePair<string, object>(x.ColumnName, x.EditType == "checkbox" || x.EditType == "selectList" || x.EditType == "cascader" ? new string[0] : "" as object))
                 .ToList().ToDictionary(x => x.Key, x => x.Value).Serialize();
 
             List<List<PanelHtml>> panelHtml = new List<List<PanelHtml>>();
@@ -611,7 +686,7 @@ DISTINCT
 
             var searchFormFileds = sysColumnList
                 .Where(c => c.SearchRowNo != null && c.SearchRowNo > 0)
-                .Select(x => new KeyValuePair<string, object>(x.ColumnName, x.SearchType == "checkbox" ? new string[0] : "" as object))
+                .Select(x => new KeyValuePair<string, object>(x.ColumnName, x.SearchType == "checkbox" || x.SearchType == "selectList" || x.EditType == "cascader" ? new string[0] : "" as object))
                 .ToList().ToDictionary(x => x.Key, x => x.Value).Serialize();
 
             pageContent = pageContent.Replace("#searchFormFileds", searchFormFileds)
@@ -626,7 +701,6 @@ DISTINCT
             string spaceFolder = (arr.Length > 1 ? arr[arr.Length - 1] : arr[0]).ToLower();
 
             pageContent = pageContent.Replace("#columns", columns).
-                            Replace("#TableName", sysTableInfo.TableName).
                             Replace("#SortName", string.IsNullOrEmpty(sysTableInfo.SortName) ? key : sysTableInfo.SortName).
                             Replace("#key", key).
                             Replace("#Foots", " ").
@@ -670,18 +744,32 @@ DISTINCT
             }
 
 
-
             //生成扩展逻辑页面(只创建一次)
             //获取view的上一级目录
             string srcPath = new DirectoryInfo(vuePath.MapPath()).Parent.FullName;
             string extensionPath = $"{srcPath}\\extension\\{spaceFolder}\\";
             //  sysTableInfo.TableName = sysTableInfo.TableName.ToLower();
             string exFileName = sysTableInfo.TableName + ".js";
+            string tableName = sysTableInfo.TableName;
+
+
+            if (!FileHelper.FileExists(extensionPath + exFileName)
+                || FileHelper.FileExists($"{extensionPath}+\\{ sysTableInfo.FolderName.ToLower()}\\{ exFileName}"))
+            {
+                //2021.03.06增加前端生成文件到指定文件夹(以前生成过的文件不受影响)
+                extensionPath = $"{srcPath}\\extension\\{spaceFolder}\\{ sysTableInfo.FolderName.ToLower()}\\";
+                spaceFolder = spaceFolder + "\\" + sysTableInfo.FolderName.ToLower();
+                tableName = sysTableInfo.FolderName.ToLower() + "/" + tableName;
+            }
+
             if (!FileHelper.FileExists(extensionPath + exFileName))
             {
                 string exContent = FileHelper.ReadFile("Template\\Page\\VueExtension.html");
                 FileHelper.WriteFile(extensionPath, exFileName, exContent);
             }
+
+            pageContent = pageContent.Replace("#TableName", tableName);
+
             //生成vue页面
             FileHelper.WriteFile($"{vuePath}\\{ spaceFolder}\\", sysTableInfo.TableName + ".vue", pageContent);
 
@@ -692,7 +780,7 @@ DISTINCT
             {
                 string routerTemplate = FileHelper.ReadFile("Template\\Page\\router.html")
                  .Replace("#TableName", sysTableInfo.TableName)
-                 .Replace("#folder", spaceFolder);
+                 .Replace("#folder", spaceFolder.Replace("\\", "/"));
                 routerContent = routerContent.Replace("]", routerTemplate);
                 FileHelper.WriteFile($"{srcPath}\\router\\", "viewGird.js", routerContent);
             }
@@ -909,6 +997,7 @@ DISTINCT
                         CASE
                           WHEN data_type IN( 'BIT', 'BOOL', 'bit', 'bool') THEN
                 'bool'
+		             WHEN data_type in('smallint','SMALLINT') THEN 'short'
 								WHEN data_type in('tinyint','TINYINT') THEN 'sbyte'
                         WHEN data_type IN('MEDIUMINT','mediumint', 'int','INT','year', 'Year') THEN
                     'int'
@@ -1044,6 +1133,130 @@ DISTINCT
         }
 
         /// <summary>
+        /// 2020.08.07完善PGSQL
+        /// </summary>
+        /// <param name="tableName"></param>
+        /// <returns></returns>
+        private string GetPgSqlStructure(string tableName)
+        {
+            StringBuilder stringBuilder = new StringBuilder();
+            stringBuilder.Append("SELECT ");
+            stringBuilder.Append("	MM.\"TableName\", ");
+            stringBuilder.Append("	MM.\"ColumnName\", ");
+            stringBuilder.Append(" 	MM.\"ColumnCNName\", ");
+            stringBuilder.Append("	MM.\"ColumnType\", ");
+            stringBuilder.Append("	MM.\"Maxlength\", ");
+            stringBuilder.Append("	MM.\"IsKey\", ");
+            stringBuilder.Append("	MM.\"IsDisplay\", ");
+            stringBuilder.Append("	MM.\"IsColumnData\", ");
+            stringBuilder.Append("CASE ");
+            stringBuilder.Append("		 ");
+            stringBuilder.Append("		WHEN MM.\"ColumnType\" = 'DateTime' THEN ");
+            stringBuilder.Append("		150  ");
+            stringBuilder.Append("		WHEN MM.\"ColumnType\" = 'int' THEN ");
+            stringBuilder.Append("		80  ");
+            stringBuilder.Append("		WHEN MM.\"Maxlength\" < 110  ");
+            stringBuilder.Append("		AND MM.\"Maxlength\" > 60 THEN ");
+            stringBuilder.Append("			120  ");
+            stringBuilder.Append("			WHEN MM.\"Maxlength\" < 200  ");
+            stringBuilder.Append("			AND MM.\"Maxlength\" >= 110 THEN ");
+            stringBuilder.Append("				180  ");
+            stringBuilder.Append("				WHEN MM.\"Maxlength\" > 200 THEN ");
+            stringBuilder.Append("				220 ELSE 90  ");
+            stringBuilder.Append("			END AS \"ColumnWidth\", ");
+            stringBuilder.Append("			MM.\"OrderNo\", ");
+            stringBuilder.Append("		 case WHEN MM.\"IsKey\"=1 or \"lower\"(MM.\"IsNull\")='no' then 0 else 1 end as 	\"IsNull\" , ");
+            stringBuilder.Append("			MM.\"IsReadDataset\", ");
+            stringBuilder.Append("			MM.\"EditColNo\"  ");
+            stringBuilder.Append("		FROM ");
+            stringBuilder.Append("			( ");
+            stringBuilder.Append("			SELECT ");
+            stringBuilder.Append("				col.TABLE_NAME AS \"TableName\", ");
+            stringBuilder.Append("				col.COLUMN_NAME AS \"ColumnName\", ");
+            stringBuilder.Append("				attr.description AS \"ColumnCNName\", ");
+            stringBuilder.Append("			CASE ");
+            stringBuilder.Append("					 ");
+            stringBuilder.Append("					WHEN col.udt_name = 'uuid' THEN ");
+            stringBuilder.Append("					'guid'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'int2') THEN ");
+            stringBuilder.Append("					'short'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'int4' ) THEN ");
+            stringBuilder.Append("					'int'  ");
+            stringBuilder.Append("					WHEN col.udt_name = 'int8' THEN ");
+            stringBuilder.Append("					'long'  ");
+            stringBuilder.Append("					WHEN col.udt_name = 'BIGINT' THEN ");
+            stringBuilder.Append("					'long'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'char', 'varchar', 'text', 'xml', 'bytea' ) THEN ");
+            stringBuilder.Append("					'string'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'bool' ) THEN ");
+            stringBuilder.Append("					'bool'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'date','timestamp' ) THEN ");
+            stringBuilder.Append("					'DateTime'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'decimal', 'money','numeric' ) THEN ");
+            stringBuilder.Append("					'decimal'  ");
+            stringBuilder.Append("					WHEN col.udt_name IN ( 'float4', 'float8' ) THEN ");
+            stringBuilder.Append("					'float' ELSE'string '  ");
+            stringBuilder.Append("				END \"ColumnType\", ");
+            stringBuilder.Append("CASE ");
+            stringBuilder.Append("	 ");
+            stringBuilder.Append("	WHEN col.udt_name = 'varchar' THEN ");
+            stringBuilder.Append("	col.character_maximum_length  ");
+            stringBuilder.Append("	WHEN col.udt_name IN ( 'int2', 'int4', 'int8', 'float4', 'float8' ) THEN ");
+            stringBuilder.Append("	col.numeric_precision ELSE 1024  ");
+            stringBuilder.Append("	END \"Maxlength\", ");
+            stringBuilder.Append("CASE ");
+            stringBuilder.Append("	 ");
+            stringBuilder.Append("	WHEN keyTable.IsKey = 1 THEN ");
+            stringBuilder.Append("	1 ELSE 0  ");
+            stringBuilder.Append("	END \"IsKey\", ");
+            stringBuilder.Append("CASE ");
+            stringBuilder.Append("	 ");
+            stringBuilder.Append("	WHEN keyTable.IsKey = 1 THEN ");
+            stringBuilder.Append("	0 ELSE 1  ");
+            stringBuilder.Append("	END \"IsDisplay\", ");
+            stringBuilder.Append("	1 AS \"IsColumnData\", ");
+            stringBuilder.Append("	0 AS \"OrderNo\", ");
+            stringBuilder.Append("	col.is_nullable AS \"IsNull\", ");
+            stringBuilder.Append("CASE ");
+            stringBuilder.Append("		 ");
+            stringBuilder.Append("		WHEN keyTable.IsKey = 1 THEN ");
+            stringBuilder.Append("		1 ELSE 0  ");
+            stringBuilder.Append("	END \"IsReadDataset\", ");
+            stringBuilder.Append("CASE ");
+            stringBuilder.Append("	 ");
+            stringBuilder.Append("	WHEN keyTable.IsKey IS NULL  ");
+            stringBuilder.Append("	AND col.is_nullable = 'NO' THEN ");
+            stringBuilder.Append("	0 ELSE NULL  ");
+            stringBuilder.Append("	END AS \"EditColNo\"  ");
+            stringBuilder.Append("FROM ");
+            stringBuilder.Append("	information_schema.COLUMNS col  ");
+            stringBuilder.Append("  LEFT JOIN ( ");
+            stringBuilder.Append("	SELECT col_description(a.attrelid,a.attnum) as description,a.attname as name ");
+            stringBuilder.Append("FROM pg_class as c,pg_attribute as a  ");
+            stringBuilder.Append("where \"lower\"(c.relname) = \"lower\"(@tableName) and a.attrelid = c.oid and a.attnum>0 ");
+            stringBuilder.Append("	) as attr on attr.name=col.COLUMN_NAME ");
+            stringBuilder.Append("	LEFT JOIN ( ");
+            stringBuilder.Append("	SELECT ");
+            stringBuilder.Append("		pg_attribute.attname AS colname, ");
+            stringBuilder.Append("		1 AS IsKey  ");
+            stringBuilder.Append("	FROM ");
+            stringBuilder.Append("		pg_constraint ");
+            stringBuilder.Append("		INNER JOIN pg_class ON pg_constraint.conrelid = pg_class.oid ");
+            stringBuilder.Append("		INNER JOIN pg_attribute ON pg_attribute.attrelid = pg_class.oid  ");
+            stringBuilder.Append("		AND pg_attribute.attnum = pg_constraint.conkey [1]  ");
+            stringBuilder.Append("	WHERE ");
+            stringBuilder.Append("		\"lower\" ( pg_class.relname ) = \"lower\" ( @tableName )  ");
+            stringBuilder.Append("		AND pg_constraint.contype = 'p'  ");
+            stringBuilder.Append("	) keyTable ON col.COLUMN_NAME = keyTable.colname  ");
+            stringBuilder.Append("WHERE ");
+            stringBuilder.Append("	\"lower\" ( TABLE_NAME ) = \"lower\" ( @tableName )  ");
+            stringBuilder.Append("ORDER BY ");
+            stringBuilder.Append("	ordinal_position  ");
+            stringBuilder.Append("	) MM; ");
+            return stringBuilder.ToString();
+        }
+
+        /// <summary>
         /// 设置界面table td单元格的宽度
         /// </summary>
         /// <param name="columns"></param>
@@ -1114,9 +1327,7 @@ DISTINCT
                 Enable = 1
             };
             List<Sys_TableColumn> columns = repository.DapperContext
-                .QueryList<Sys_TableColumn>(
-                isMySql ? GetMySqlStructure(tableName) : GetSqlServerStructure(tableName),
-                new { tableName });
+                .QueryList<Sys_TableColumn>(GetCurrentSql(tableName), new { tableName });
 
             int orderNo = (columns.Count + 10) * 50;
             for (int i = 0; i < columns.Count; i++)
@@ -1221,6 +1432,11 @@ DISTINCT
                     if (expressField != null && expressField.ToLower() == item.ColumnName.ToLower())
                     {
                         sb.Append("link:true,");
+                    }
+                    //2021.01.09增加代码生成器设置table排序功能
+                    if (item.Sortable == 1)
+                    {
+                        sb.Append("sort:true,");
                     }
                 }
                 else
@@ -1486,7 +1702,7 @@ DISTINCT
             }
             //获取的是本地开发代码所在目录，不是布后的目录
             string mapPath = ProjectPath.GetProjectDirectoryInfo()?.FullName; //new DirectoryInfo(("~/").MapPath()).Parent.FullName;
-                                                                              //  string folderPath= string.Format("\\DairyStar.Framework.Core.\\DomainModels\\{0}\\", foldername);
+                                                                              //  string folderPath= string.Format("\\VOL.Framework.Core.\\DomainModels\\{0}\\", foldername);
             if (string.IsNullOrEmpty(mapPath))
             {
                 return "未找到生成的目录!";
@@ -1500,6 +1716,8 @@ DISTINCT
             entityAttribute.Add("TableCnName = \"" + tableInfo.ColumnCNName + "\"");
             if (!string.IsNullOrEmpty(tableInfo.TableTrueName))
             {
+                //如果使用的是pgsql数据库，并且数据库表都是小写，请将下面的.ToLower()这段开启.2020.08.07
+                //entityAttribute.Add("TableName = \"" + tableInfo.TableTrueName.ToLower() + "\"");
                 entityAttribute.Add("TableName = \"" + tableInfo.TableTrueName + "\"");
             }
             if (!string.IsNullOrEmpty(tableInfo.DetailName) && createType == 1)
@@ -1543,6 +1761,12 @@ DISTINCT
             //}
             if (!string.IsNullOrEmpty(tableInfo.TableTrueName) && tableInfo.TableName != tableInfo.TableTrueName)
             {
+                string tableTrueName = tableInfo.TableTrueName;
+                //2020.06.14 pgsql数据库，设置表名为小写(数据库创建表的时候也要使用小写)
+                if (DBType.Name == DbCurrentType.PgSql.ToString())
+                {
+                    tableTrueName = tableTrueName.ToLower();
+                }
                 tableAttr = tableAttr + "\r\n[Table(\"" + tableInfo.TableTrueName + "\")]";
             }
             domainContent = domainContent.Replace("{AttributeManager}", tableAttr).Replace("{Namespace}", modelNameSpace);

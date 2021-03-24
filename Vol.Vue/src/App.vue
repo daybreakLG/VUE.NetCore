@@ -8,21 +8,26 @@
 import "./assets/css/common.less";
 export default {
   name: "App",
-  created() {
-    document.getElementById("vue-loading").style.display = "none";
+  created () {
+
+  },
+  mounted () {
+    document.getElementById("v-loading-container").style.display = "none";
   }
 };
-</script>
+</script>  
 
 <style>
 .el-loading {
   z-index: 999999;
 }
- /* 解决element-ui的table表格控件表头与内容列不对齐问题 */
-  /* .el-table th.gutter{
+/* 解决element-ui的table表格控件表头与内容列不对齐问题 */
+/* .el-table th.gutter{
     display: table-cell !important;
   } */
-  .el-table th { display: table-cell!important; }
+.el-table th {
+  display: table-cell !important;
+}
 .el-loading .el-loading-spinner {
   padding: 7px;
   background: #ececec;

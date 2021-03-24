@@ -1,14 +1,14 @@
 ﻿using Microsoft.EntityFrameworkCore;
 
 using Newtonsoft.Json;
-
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Logical;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
-
+using System.Runtime.CompilerServices;
 using VOL.Core.CacheManager;
 using VOL.Core.Configuration;
 using VOL.Core.Const;
@@ -18,6 +18,7 @@ using VOL.Core.Extensions.AutofacManager;
 using VOL.Core.Filters;
 using VOL.Core.ManageUser;
 using VOL.Core.Services;
+using VOL.Core.Tenancy;
 using VOL.Core.Utilities;
 using VOL.Entity;
 using VOL.Entity.DomainModels;
@@ -77,7 +78,70 @@ namespace VOL.Core.BaseProvider
 
         }
 
-        private const string _desc = "desc";
+        /// <summary>
+        ///  2020.08.15添加自定义原生查询sql或多租户(查询、导出)
+        /// </summary>
+        /// <returns></returns>
+        private IQueryable<T> GetSearchQueryable()
+        {
+            //没有自定sql与多租户执行默认查询
+            if ((QuerySql == null && !IsMultiTenancy) || UserContext.Current.IsSuperAdmin)
+            {
+                return repository.DbContext.Set<T>();
+            }
+            //自定sql,没有使用多租户，直接执行自定义sql
+            if ((QuerySql != null && !IsMultiTenancy) || UserContext.Current.IsSuperAdmin)
+            {
+                return repository.DbContext.Set<T>().FromSqlRaw(QuerySql);
+            }
+            string multiTenancyString = TenancyManager<T>.GetSearchQueryable(typeof(T).GetEntityTableName());
+            return repository.DbContext.Set<T>().FromSqlRaw(multiTenancyString);
+        }
+
+        /// <summary>
+        ///  2020.08.15添加获取多租户数据过滤sql（删除、编辑）
+        /// </summary>
+        /// <returns></returns>
+        private string GetMultiTenancySql(string ids, string tableKey)
+        {
+            return TenancyManager<T>.GetMultiTenancySql(typeof(T).GetEntityTableName(), ids, tableKey);
+        }
+
+        /// <summary>
+        ///  2020.08.15添加多租户数据过滤（编辑）
+        /// </summary>
+        private void CheckUpdateMultiTenancy(string ids, string tableKey)
+        {
+            string sql = GetMultiTenancySql(ids, tableKey);
+
+            //请接着过滤条件
+            //例如sql，只能(编辑)自己创建的数据:判断数据是不是当前用户创建的
+            //sql = $" {sql} and createid!={UserContext.Current.UserId}";
+            object obj = repository.DapperContext.ExecuteScalar(sql, null);
+            if (obj == null || obj.GetInt() > 0)
+            {
+                Response.Error("不能编辑此数据");
+            }
+        }
+
+
+        /// <summary>
+        ///  2020.08.15添加多租户数据过滤（删除）
+        /// </summary>
+        private void CheckDelMultiTenancy(string ids, string tableKey)
+        {
+            string sql = GetMultiTenancySql(ids, tableKey);
+
+            //请接着过滤条件
+            //例如sql，只能(删除)自己创建的数据:找出不是自己创建的数据
+            //sql = $" {sql} and createid!={UserContext.Current.UserId}";
+            object obj = repository.DapperContext.ExecuteScalar(sql, null);
+            if (obj == null || obj.GetInt() > 0)
+            {
+                Response.Error("不能删除此数据");
+            }
+        }
+
         private const string _asc = "asc";
         /// <summary>
         /// 生成排序字段
@@ -125,6 +189,7 @@ namespace VOL.Core.BaseProvider
                 } };
         }
 
+
         /// <summary>
         /// 验证排序与查询字段合法性
         /// </summary>
@@ -146,7 +211,10 @@ namespace VOL.Core.BaseProvider
             }
             QueryRelativeList?.Invoke(searchParametersList);
             //  Connection
-            queryable = repository.DbContext.Set<T>();
+            // queryable = repository.DbContext.Set<T>();
+            //2020.08.15添加自定义原生查询sql或多租户
+            queryable = GetSearchQueryable();
+
             //判断列的数据类型数字，日期的需要判断值的格式是否正确
             for (int i = 0; i < searchParametersList.Count; i++)
             {
@@ -154,19 +222,16 @@ namespace VOL.Core.BaseProvider
                 x.DisplayType = x.DisplayType.GetDBCondition();
                 if (string.IsNullOrEmpty(x.Value))
                 {
-                    //  searchParametersList.Remove(x);
                     continue;
                 }
-
                 PropertyInfo property = TProperties.Where(c => c.Name.ToUpper() == x.Name.ToUpper()).FirstOrDefault();
+                //2020.06.25增加字段null处理
+                if (property == null) continue;
                 // property
                 //移除查询的值与数据库类型不匹配的数据
-                // x.Value = string.Join(",", dbType.ValidationVal(x.Value.Split(',')).Where(q => q != ""));
                 object[] values = property.ValidationValueForDbType(x.Value.Split(',')).Where(q => q.Item1).Select(s => s.Item3).ToArray();
-                // if (string.IsNullOrEmpty(x.Value))
                 if (values == null || values.Length == 0)
                 {
-                    //   searchParametersList.Remove(x);
                     continue;
                 }
                 if (x.DisplayType == HtmlElementType.Contains)
@@ -176,7 +241,6 @@ namespace VOL.Core.BaseProvider
                               ? queryable.Where(x.Name.CreateExpression<T>(values, expressionType))
                               : queryable.Where(x.Name.CreateExpression<T>(x.Value, expressionType));
             }
-            //   options.Wheres = searchParametersList.GetEntitySql();
             options.TableName = base.TableName ?? typeof(T).Name;
             return options;
         }
@@ -453,16 +517,16 @@ namespace VOL.Core.BaseProvider
                     if (!Response.Status) return Response;
                 }
                 Response = repository.DbContextBeginTransaction(() =>
-                 {
-                     repository.Add(mainEntity, true);
-                     saveDataModel.MainData[keyPro.Name] = keyPro.GetValue(mainEntity);
-                     Response.OK(ResponseType.SaveSuccess);
-                     if (base.AddOnExecuted != null)
-                     {
-                         Response = base.AddOnExecuted(mainEntity, null);
-                     }
-                     return Response;
-                 });
+                {
+                    repository.Add(mainEntity, true);
+                    saveDataModel.MainData[keyPro.Name] = keyPro.GetValue(mainEntity);
+                    Response.OK(ResponseType.SaveSuccess);
+                    if (base.AddOnExecuted != null)
+                    {
+                        Response = base.AddOnExecuted(mainEntity, null);
+                    }
+                    return Response;
+                });
                 if (Response.Status) Response.Data = new { data = saveDataModel.MainData };
                 return Response;
             }
@@ -670,20 +734,20 @@ namespace VOL.Core.BaseProvider
             }
             //明细修改
             editList.ForEach(x =>
-                {
-                    //获取编辑的字段
-                    string[] updateField = saveModel.DetailData
-                        .Where(c => c[detailKeyInfo.Name].ChangeType(detailKeyInfo.PropertyType)
-                        .Equal(detailKeyInfo.GetValue(x)))
-                        .FirstOrDefault()
-                        .Keys.Where(k => k != detailKeyInfo.Name)
-                        .Where(r => !CreateFields.Contains(r))
-                        .ToArray();
-                    //設置默認值
-                    x.SetModifyDefaultVal();
-                    //添加修改字段
-                    repository.Update<DetailT>(x, updateField);
-                });
+            {
+                //获取编辑的字段
+                string[] updateField = saveModel.DetailData
+                    .Where(c => c[detailKeyInfo.Name].ChangeType(detailKeyInfo.PropertyType)
+                    .Equal(detailKeyInfo.GetValue(x)))
+                    .FirstOrDefault()
+                    .Keys.Where(k => k != detailKeyInfo.Name)
+                    .Where(r => !CreateFields.Contains(r))
+                    .ToArray();
+                //設置默認值
+                x.SetModifyDefaultVal();
+                //添加修改字段
+                repository.Update<DetailT>(x, updateField);
+            });
 
             //明细新增
             addList.ForEach(x =>
@@ -847,7 +911,18 @@ namespace VOL.Core.BaseProvider
                 return Response.Error(ResponseType.KeyError);
 
             if (saveModel.MainData.Count <= 1) return Response.Error("系统没有配置好编辑的数据，请检查model!");
-            //repository.Update(mainEntity, type.GetEditField().Where(c => saveModel.MainData.Keys.Contains(c) && !CreateFields.Contains(c)).ToArray());
+
+            // 2020.08.15添加多租户数据过滤（编辑）
+            if (IsMultiTenancy && !UserContext.Current.IsSuperAdmin)
+            {
+                CheckUpdateMultiTenancy(mainKeyProperty.PropertyType == typeof(Guid) ? "'" + mainKeyVal.ToString() + "'" : mainKeyVal.ToString(), mainKeyProperty.Name);
+                if (!Response.Status)
+                {
+                    return Response;
+                }
+            }
+
+
             Expression<Func<T, bool>> expression = mainKeyProperty.Name.CreateExpression<T>(mainKeyVal.ToString(), LinqExpressionType.Equal);
             if (!repository.Exists(expression)) return Response.Error("保存的数据不存在!");
             //没有明细的直接保存主表数据
@@ -964,27 +1039,54 @@ namespace VOL.Core.BaseProvider
             string joinKeys = (fieldType == FieldType.Int || fieldType == FieldType.BigInt)
                  ? string.Join(",", keys)
                  : $"'{string.Join("','", keys)}'";
+
+            // 2020.08.15添加判断多租户数据（删除）
+            if (IsMultiTenancy && !UserContext.Current.IsSuperAdmin)
+            {
+                CheckDelMultiTenancy(joinKeys, tKey);
+                if (!Response.Status)
+                {
+                    return Response;
+                }
+            }
+
             string sql = $"DELETE FROM {entityType.GetEntityTableName() } where {tKey} in ({joinKeys});";
+            // 2020.08.06增加pgsql删除功能
+            if (DBType.Name == DbCurrentType.PgSql.ToString())
+            {
+                sql = $"DELETE FROM \"public\".\"{entityType.GetEntityTableName() }\" where \"{tKey}\" in ({joinKeys});";
+            }
             if (delList)
             {
                 Type detailType = entityType.GetCustomAttribute<EntityAttribute>()?.DetailTable?[0];
                 if (detailType != null)
-                    sql = sql + $"DELETE FROM {detailType.GetEntityTableName()} where {tKey} in ({joinKeys});";
+                {
+                    if (DBType.Name == DbCurrentType.PgSql.ToString())
+                    {
+                        sql += $"DELETE FROM \"public\".\"{detailType.GetEntityTableName()}\" where \"{tKey}\" in ({joinKeys});";
+                    }
+                    else
+                    {
+                        sql += $"DELETE FROM {detailType.GetEntityTableName()} where {tKey} in ({joinKeys});";
+                    }
+                }
+
             }
+
             //repository.DapperContext.ExcuteNonQuery(sql, CommandType.Text, null, true);
 
             //可能在删除后还要做一些其它数据库新增或删除操作，这样就可能需要与删除保持在同一个事务中处理
             //采用此方法 repository.DbContextBeginTransaction(()=>{//do delete......and other});
             //做的其他操作，在DelOnExecuted中加入委托实现
             Response = repository.DbContextBeginTransaction(() =>
-             {
-                 repository.ExecuteSqlCommand(sql);
-                 if (DelOnExecuted != null)
-                 {
-                     Response = DelOnExecuted(keys);
-                 }
-                 return Response;
-             });
+            {
+                repository.ExecuteSqlCommand(sql);
+                if (DelOnExecuted != null)
+                {
+                    Response = DelOnExecuted(keys);
+                }
+                return Response;
+            });
             if (Response.Status && string.IsNullOrEmpty(Response.Message)) Response.OK(ResponseType.DelSuccess);
             return Response;
         }
@@ -1151,35 +1253,5 @@ namespace VOL.Core.BaseProvider
         {
             source.MapValueToEntity<TSource, TResult>(result, expression);
         }
-
-
-        ////当前用户只能操作自己(与下级角色)创建的数据,如:查询、删除、修改等操作(待完)
-        //private Expression<Func<T, bool>> GetCurrentUserCondition(Type type)
-        //{
-        //    var userContext = UserContext.Current;
-        //    if (userContext.IsSuperAdmin)
-        //    {
-        //        return null;
-        //    }
-        //    //LimitCurrentUserPermission开启用户权限与代码生成器同时开起了用户权限才会生效
-        //    if (!LimitCurrentUserPermission || !type.GetCustomAttribute<EntityAttribute>().CurrentUserPermission) { return null; }
-
-        //    //表的创建人字段必须与配置文件appsettings.json中的创建人字段相同(大小写也必须相同)
-        //    string createId = AppSetting.CreateMember.UserIdField;
-        //    if (type.GetProperty(createId) == null)
-        //    {
-        //        return null;
-        //    }
-
-        //    Expression<Func<T, bool>> whereExpression = createId.CreateExpression<T>(userContext.UserId, LinqExpressionType.Equal);
-        //    List<int> roles = RoleContext.GetAllChildrenIds(userContext.RoleId);
-        //    //没有下级角色的直看当前用户的数据
-        //    if (roles == null || roles.Count == 0)
-        //    {
-        //        return whereExpression;
-        //    }
-        //    //   type.GetProperty();
-        //    return null;
-        //}
     }
 }

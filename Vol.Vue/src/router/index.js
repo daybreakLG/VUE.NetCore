@@ -13,7 +13,7 @@ import formsMulti from './formsMulti'
 import charts from './charts'
 import tables from './tables'
 import documents from './documents'
-
+import workFlow from './workFlow'
 Vue.use(Router)
 
 const router = new Router({
@@ -22,6 +22,11 @@ const router = new Router({
     ...exampleRouter,
     ...h5,
     ...documents,
+    {
+      path: '/bigdata',
+      name: 'bigdata',
+      component: () => import('@/views/charts/bigdata.vue')
+    },
     {
       path: '*',
       component: () => import('@/views/redirect/404.vue')
@@ -38,6 +43,7 @@ const router = new Router({
         ...formsMulti,//Demo一对多表单路由
         ...charts,//Demo图表单路由
         ...tables,
+        ...workFlow,
         {
           path: '/home',
           name: 'home',
@@ -84,7 +90,6 @@ const router = new Router({
 
 
 router.beforeEach((to, from, next) => {
-  store.getters.getUserInfo()
   if (to.matched.length == 0) return next({ path: '/404' });
   //2020.06.03增加路由切换时加载提示
   store.dispatch("onLoading", true);

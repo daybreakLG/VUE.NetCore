@@ -1,31 +1,52 @@
 <template>
   <div>
-    <div class="vol-table">
+    <div class="vol-table" :class="[textInline ? 'text-inline':'']">
       <div class="mask" v-show="loading"></div>
       <div class="message" v-show="loading">加载中.....</div>
       <el-table
         highlight-current-row
         :show-summary="summary"
-        :summary-method="(columns,row)=>{return this.summaryData;}"
+        :summary-method="
+          (columns, row) => {
+            return this.summaryData;
+          }
+        "
         @selection-change="selectionChange"
         @select="selectedlastChange"
         @row-click="rowClick"
-        @cell-mouse-leave="rowEndEdit"
-        ref="table" 
+        @header-click="headerClick"
+        @cell-mouse-leave="
+          (row, column, cell) => {
+            !this.clickEdit && this.rowEndEdit(row, column, cell);
+          }
+        "
+        ref="table"
         class="v-table"
         @sort-change="sortChange"
         tooltip-effect="dark"
         :height="realHeight"
         :max-height="realMaxHeight"
-        :data="url?rowData:tableData"
+        :data="url ? rowData : tableData"
         border
         :row-class-name="initIndex"
+        :cell-style="getCellStyle"
         style="width: 100%"
       >
-      
-        <el-table-column v-if="ck" type="selection" width="55"></el-table-column>
         <el-table-column
-          v-for="(column,cindex) in filterColumns()"
+          v-if="columnIndex"
+          type="index"
+          :fixed="true"
+          width="55"
+        ></el-table-column>
+        <el-table-column
+          v-if="ck"
+          type="selection"
+          :fixed="true"
+          width="55"
+        ></el-table-column>
+        <!-- 2020.10.10移除table第一行强制排序 -->
+        <el-table-column
+          v-for="(column, cindex) in filterColumns"
           :key="cindex"
           :prop="column.field"
           :label="column.title"
@@ -33,29 +54,68 @@
           :formatter="formatter"
           :fixed="column.fixed"
           :align="column.align"
-          :sortable="column.sort||cindex==0?'custom':false"
+          :sortable="column.sort ? 'custom' : false"
         >
           <template slot-scope="scope">
+            <!-- 2020.06.18增加render渲染自定义内容 -->
+            <table-render
+              v-if="column.render && typeof column.render == 'function'"
+              :row="scope.row"
+              :index="scope.$index"
+              :column="column"
+              :render="column.render"
+            ></table-render>
             <!-- 启用双击编辑功能，带编辑功能的不会渲染下拉框文本背景颜色 -->
             <!-- @click="rowBeginEdit(scope.$index,cindex)" -->
-            <div v-if="column.edit" class="edit-el">
-              <div v-if="column.edit.keep|| edit.rowIndex==scope.$index" class="e-item">
+            <div v-else-if="column.edit" class="edit-el">
+              <div
+                v-if="column.edit.keep || edit.rowIndex == scope.$index"
+                class="e-item"
+              >
                 <div>
+                  <!-- 2020.07.24增加日期onChange事件 -->
                   <DatePicker
                     :transfer="true"
-                    v-if="column.edit.type=='date'||column.edit.type=='datetime'"
+                    v-if="
+                      column.edit.type == 'date' ||
+                      column.edit.type == 'datetime'
+                    "
                     :type="column.edit.type"
-                    :format="column.edit.type=='date'? 'yyyy-MM-dd':'yyyy-MM-dd HH:mm:ss'"
+                    :format="
+                      column.edit.type == 'date'
+                        ? 'yyyy-MM-dd'
+                        : 'yyyy-MM-dd HH:mm:ss'
+                    "
                     :placeholder="column.title"
                     :value="scope.row[column.field]"
-                    @on-change="(time)=>{scope.row[column.field]=time; return time}"
+                    @on-change="
+                      (time) => {
+                        scope.row[column.field] = time;
+                        column.onChange && column.onChange(time, column);
+                        return time;
+                      }
+                    "
                   ></DatePicker>
                   <i-switch
-                    v-else-if="column.edit.type=='switch'"
-                    :true-value="typeof scope.row[column.field]=='boolean' ? true:1"
-                    :false-value="typeof scope.row[column.field]=='boolean' ? false:0"
+                    v-else-if="column.edit.type == 'switch'"
+                    :true-value="
+                      typeof scope.row[column.field] == 'boolean' ? true : 1
+                    "
+                    :false-value="
+                      typeof scope.row[column.field] == 'boolean' ? false : 0
+                    "
                     v-model="scope.row[column.field]"
-                    @on-change="(value)=>{column.onChange&&column.onChange(column,scope.row,url?rowData:tableData,value);}"
+                    @on-change="
+                      (value) => {
+                        column.onChange &&
+                          column.onChange(
+                            column,
+                            scope.row,
+                            url ? rowData : tableData,
+                            value
+                          );
+                      }
+                    "
                   >
                     <span slot="open">是</span>
                     <span slot="close">否</span>
@@ -65,89 +125,165 @@
                   -->
                   <Select
                     :transfer="true"
-                    v-else-if="column.edit.type=='select'"
+                    v-else-if="column.edit.type == 'select'"
                     v-model="scope.row[column.field]"
-                    :filterable="(column.filter||getSelectedOptions(column).length>10)?true:false"
-                    :placeholder="'请选择'+column.title"
-                    @on-change="column.onChange&&column.onChange(column,scope.row,url?rowData:tableData)"
+                    :filterable="
+                      column.filter || getSelectedOptions(column).length > 10
+                        ? true
+                        : false
+                    "
+                    :placeholder="'请选择' + column.title"
+                    @on-change="
+                      column.onChange &&
+                        column.onChange(
+                          column,
+                          scope.row,
+                          url ? rowData : tableData
+                        )
+                    "
                     clearable
                   >
                     <Option
-                      v-for="(kv,kvIndex) in getSelectedOptions(column)"
+                      v-for="(kv, kvIndex) in getSelectedOptions(column)"
                       :key="kvIndex"
-                      :value="kv.key===undefined?'':kv.key"
-                    >{{kv.value}}</Option>
+                      :value="kv.key === undefined ? '' : kv.key"
+                      >{{ kv.value }}</Option
+                    >
                   </Select>
+                  <!-- 2020.10.18增加iview input组件on-keypress事件 -->
                   <Input
                     v-else
                     clearable
-                    @on-change="(event)=>{onChange	(scope,scope.row[column.field],event,column);}"
+                    :ref="column.field + scope.$index"
+                    @on-change="
+                      (event) => {
+                        onChange(scope, scope.row[column.field], event, column);
+                      }
+                    "
+                    @on-keypress="
+                      ($event) => {
+                        column.onKeyPress &&
+                          column.onKeyPress($event, scope, column);
+                      }
+                    "
                     v-model="scope.row[column.field]"
-                    :placeholder="'请输入'+column.title"
+                    :placeholder="'请输入' + column.title"
                   ></Input>
                 </div>
-                <div class="extra" v-if="column.extra&&edit.rowIndex==scope.$index">
+                <div
+                  class="extra"
+                  v-if="column.extra && edit.rowIndex == scope.$index"
+                >
                   <a
                     :style="column.extra.style"
-                    @click="()=>{column.extra.click&&column.extra.click(column,scope.row,url?rowData:tableData)}"
+                    @click="
+                      () => {
+                        column.extra.click &&
+                          column.extra.click(
+                            column,
+                            scope.row,
+                            url ? rowData : tableData
+                          );
+                      }
+                    "
                   >
                     <Icon v-if="column.extra.icon" :type="column.extra.icon" />
-                    {{column.extra.text}}
+                    {{ column.extra.text }}
                   </a>
                 </div>
               </div>
               <template v-else>
-                <div v-if="column.formatter" v-html="column.formatter(scope.row,column)"></div>
-                <div v-else>{{formatter(scope.row,column,true)}}</div>
+                <div
+                  v-if="column.formatter"
+                  v-html="column.formatter(scope.row, column)"
+                ></div>
+                <div v-else>{{ formatter(scope.row, column, true) }}</div>
               </template>
             </div>
             <!--没有编辑功能的直接渲染标签-->
             <div v-else>
               <a
                 href="javascript:void(0)"
-                @click="link(scope.row,column)"
+                @click="link(scope.row, column, $event)"
                 v-if="column.link"
                 v-text="scope.row[column.field]"
               ></a>
-               <img
-              v-else-if="column.type=='img'"
-                v-for="(file,vIndex ) in  getFilePath(scope.row[column.field])"
+              <img
+                v-else-if="column.type == 'img'"
+                v-for="(file, vIndex) in getFilePath(
+                  scope.row[column.field],
+                  column
+                )"
                 :key="vIndex"
                 :onerror="defaultImg"
-                @click="viewImg(scope.row,column,file.path)"
+                @click="viewImg(scope.row, column, file.path)"
                 class="table-img"
                 :src="file.path"
               />
               <a
-                style="margin-right: 15px;"
-                v-else-if="column.type=='file'||column.type=='excel'"
+                style="margin-right: 15px"
+                v-else-if="column.type == 'file' || column.type == 'excel'"
                 class="t-file"
-                v-for="(file,vIndex ) in  getFilePath(scope.row[column.field])"
+                v-for="(file, vIndex) in getFilePath(
+                  scope.row[column.field],
+                  column
+                )"
                 :key="vIndex"
                 @click="dowloadFile(file)"
-              >{{file.name}}</a>
-              <Tag v-else-if="column.type=='date'">{{formatterDate(scope.row,column)}}</Tag>
+                >{{ file.name }}</a
+              >
+              <Tag v-else-if="column.type == 'date'">{{
+                formatterDate(scope.row, column)
+              }}</Tag>
               <div
                 v-else-if="column.formatter"
-                @click="formatterClick(scope.row,column)"
-                v-html="column.formatter(scope.row,column)"
+                @click="formatterClick(scope.row, column)"
+                v-html="column.formatter(scope.row, column)"
               ></div>
+              <!--2020.09.06增加table有数据源的列，可以移除或自定义显示背景颜色及点击事件-->
+              <div
+                v-else-if="column.bind && column.normal"
+                @click="formatterClick(scope.row, column)"
+                :style="column.getStyle && column.getStyle(scope.row, column)"
+              >
+                {{ formatter(scope.row, column, true) }}
+              </div>
               <div
                 v-else-if="column.click"
-                @click="formatterClick(scope.row,column)"
-              >{{scope.row[column.field]}}</div>
+                @click="formatterClick(scope.row, column)"
+              >
+                {{ scope.row[column.field] }}
+              </div>
               <Tag
-                v-else-if="(column.bind)"
-                :color="getColor(scope.row,column)"
-              >{{formatter(scope.row,column,true)}}</Tag>
-              <div v-else>{{formatter(scope.row,column,true)}}</div>
+                v-else-if="column.bind"
+                :color="getColor(scope.row, column)"
+                >{{ formatter(scope.row, column, true) }}</Tag
+              >
+              <div v-else>{{ formatter(scope.row, column, true) }}</div>
             </div>
           </template>
         </el-table-column>
-        <el-table-column v-if="!doubleEdit" :min-width="100" label="操作" fixed="right">
+        <el-table-column
+          v-if="!doubleEdit"
+          :min-width="100"
+          label="操作"
+          fixed="right"
+        >
           <template slot-scope="scope">
-            <Button type="info" size="small" @click="beginWithButtonEdit(scope)" ghost>编辑</Button>
-            <Button type="info" size="small" @click="endWithButtonEdit(scope)" ghost>完成</Button>
+            <Button
+              type="info"
+              size="small"
+              @click="beginWithButtonEdit(scope)"
+              ghost
+              >编辑</Button
+            >
+            <Button
+              type="info"
+              size="small"
+              @click="endWithButtonEdit(scope)"
+              ghost
+              >完成</Button
+            >
           </template>
         </el-table-column>
       </el-table>
@@ -157,7 +293,7 @@
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
         :current-page="paginations.page"
-        :page-sizes="[30, 60, 100,300,500]"
+        :page-sizes="paginations.sizes"
         :page-size="paginations.size"
         layout="total, sizes, prev, pager, next, jumper"
         :total="paginations.total"
@@ -167,19 +303,25 @@
 </template>
 <script>
 var $vue;
+import VolTableRender from "./VolTable/VolTableRender";
 export default {
-  components: {},
+  components: { "table-render": VolTableRender },
   props: {
+    textInline: {
+      //表格内容超出后是否换行显示（2020.01.16）
+      type: Boolean,
+      default: true,
+    },
     tableData: {
       //表数据源,配置了url就不用传这个参数了
       type: Array,
       default: () => {
         return [];
-      }
+      },
     },
     columns: {
       type: Array,
-      default: []
+      default: [],
       //[ {
       //   field: "columnType",
       //   title: "数据类型",
@@ -191,59 +333,59 @@ export default {
     },
     height: {
       type: Number,
-      default: 0
+      default: 0,
     },
     maxHeight: {
       type: Number,
-      default: 0
+      default: 0,
     },
     linkView: {
       type: Function,
-      default: function() {
+      default: function () {
         return 1;
-      }
+      },
     },
     pagination: {
       type: Object,
-      default: function() {
+      default: function () {
         return { total: 0, size: 0, sortName: "" };
-      }
+      },
     },
     url: {
       type: String,
-      default: ""
+      default: "",
     },
     paginationHide: {
       type: Boolean,
-      default: true
+      default: true,
     },
     color: {
       type: Boolean,
-      default: true
+      default: true,
     },
     index: {
       //是否创建索引号,如果需要表格编辑功能，这里需要设置为true
       type: Boolean,
-      default: false
+      default: false,
     },
     allowEmpty: {
       //表格数据为空时是否默认为--
       type: Boolean,
-      default: true
+      default: true,
     },
     defaultLoadPage: {
       //传入了url，是否默认加载表格数据
       type: Boolean,
-      default: true
+      default: true,
     },
     loadKey: {
       //是否自动从后台加载数据源,如【审核状态】字段是的值是数字，但要显示对应的文字，1=审核中，2=审核通过
       type: Boolean,
-      default: false
+      default: false,
     },
     single: {
       type: Boolean, //是否单选
-      default: false
+      default: false,
     },
     selectedlast: {
       type: Boolean, //多选取最后选中的数据
@@ -251,34 +393,43 @@ export default {
     },
     doubleEdit: {
       type: Boolean, //是否双击启用编辑功能
-      default: true
+      default: true,
+    },
+    clickEdit: {
+      type: Boolean, //是否点击行编辑，再次点击行时结束编辑(默认点击行编辑，鼠标离开结束编辑)
+      default: false,
     },
     beginEdit: {
       //编辑开始
       type: Function,
-      default: function(row, column, index) {
+      default: function (row, column, index) {
         return true;
-      }
+      },
     },
     endEditBefore: {
       //结束编辑前
       type: Function,
-      default: function(row, column, index) {
+      default: function (row, column, index) {
         return true;
-      }
+      },
     },
     endEditAfter: {
       //结束编辑前
       type: Function,
-      default: function(row, column, index) {
+      default: function (row, column, index) {
         return true;
-      }
+      },
     },
     ck: {
       //是否显示checkbox
       type: Boolean,
-      default: true
-    }
+      default: true,
+    },
+    columnIndex: {
+      //是否显示行号(2020..11.1)
+      type: Boolean,
+      default: true,
+    },
   },
   data() {
     return {
@@ -294,27 +445,22 @@ export default {
       total: 0,
       formatConfig: {},
       defaultColor: "default",
+      //2020.09.06调整table列数据源的背景颜色
       colors: [
-        "success",
-        "primary",
-        "error",
-        "warning",
-        "magenta",
-        "red",
-        "volcano",
-        "orange",
-        "gold",
-        "green",
         "cyan",
+        "red",
         "blue",
+        "green",
+        "magenta",
         "geekblue",
-        "#FFA2D3",
-        "default"
+        "gold",
+        "orange",
+        "default",
       ],
       rule: {
         phone: /^[1][3,4,5,6,7,8,9][0-9]{9}$/,
         decimal: /(^[\-0-9][0-9]*(.[0-9]+)?)$/,
-        number: /(^[\-0-9][0-9]*([0-9]+)?)$/
+        number: /(^[\-0-9][0-9]*([0-9]+)?)$/,
       },
       columnNames: [],
       rowData: [],
@@ -323,10 +469,12 @@ export default {
         order: "desc",
         Foots: "",
         total: 0,
-        size: 0,
+        //2020.08.29增加自定义分页条大小
+        sizes: [30, 60, 100, 120],
+        size: 30, //默认分页大小
         Wheres: [],
         page: 1,
-        rows: 30
+        rows: 30,
       },
       errorFiled: "",
       edit: { columnIndex: -1, rowIndex: -1 }, //当前双击编辑的行与列坐标
@@ -335,7 +483,8 @@ export default {
       //目前只支持从后台返回的summaryData数据
       summaryData: [],
       summaryIndex: {},
-      remoteColumns: [] //需要每次刷新或分页后从后台加载字典数据源的列配置
+      remoteColumns: [], //需要每次刷新或分页后从后台加载字典数据源的列配置
+      cellStyleColumns: {}, //有背景颜色的配置
     };
   },
   created() {
@@ -346,15 +495,21 @@ export default {
     let keys = [];
     let columnBind = [];
     this.summaryData.push("合计");
+    if (this.columnIndex) {
+      this.summaryData.push(" ");
+    }
     this.columns.forEach((x, _index) => {
+      if (x.cellStyle) {
+        this.cellStyleColumns[x.field] = x.cellStyle;
+      }
       if (!x.hidden) {
-        this.summaryIndex[x.field] = _index;
+        //this.summaryIndex[x.field] = _index;
+        //2020.10.11修复求和列错位的问题
         this.summaryData.push("");
+        this.summaryIndex[x.field] = this.summaryData.length - 1;
       }
       //求和
       if (x.summary && !this.summary) {
-        //强制开启选择框
-        this.ck = true;
         this.summary = true;
       }
       if (x.bind && x.bind.key && (!x.bind.data || x.bind.data.length == 0)) {
@@ -370,26 +525,36 @@ export default {
       }
     });
     if (keys.length > 0) {
-      this.http.post("/api/Sys_Dictionary/GetVueDictionary", keys).then(dic => {
-        dic.forEach(x => {
-          columnBind.forEach(c => {
-            //转换数据源的类型与列的类型一致(2020.04.04)
-            if (c.valueTyoe == "int" || c.valueTyoe == "sbyte") {
-              x.data.forEach(d => {
-                d.key = ~~d.key;
-              });
-            }
-            if (c.key == x.dicNo) c.data.push(...x.data);
+      this.http
+        .post("/api/Sys_Dictionary/GetVueDictionary", keys)
+        .then((dic) => {
+          dic.forEach((x) => {
+            columnBind.forEach((c) => {
+              //转换数据源的类型与列的类型一致(2020.04.04)
+              if (c.valueTyoe == "int" || c.valueTyoe == "sbyte") {
+                x.data.forEach((d) => {
+                  //2020.09.01增加对数字类型的二次判断
+                  if (!isNaN(d.key)) {
+                    d.key = ~~d.key;
+                  }
+                });
+              }
+              if (c.key == x.dicNo) c.data.push(...x.data);
+            });
           });
         });
-      });
     }
 
     this.paginations.sort = this.pagination.sortName;
-    this.enableEdit = this.columns.some(x => {
+    //2020.08.29增加自定义分页条大小
+    Object.assign(this.paginations, this.pagination);
+    if (this.pagination.size) {
+      this.paginations.rows = this.pagination.size;
+    }
+    this.enableEdit = this.columns.some((x) => {
       return x.hasOwnProperty("edit");
     });
-    let keyColumn = this.columns.find(x => {
+    let keyColumn = this.columns.find((x) => {
       return x.isKey;
     });
     if (keyColumn) {
@@ -400,11 +565,54 @@ export default {
     // this.$emit
     this.defaultLoadPage && this.load();
   },
+  computed: {
+    filterColumns() {
+      return this.columns.filter((x) => {
+        return !x.hidden;
+      });
+    },
+  },
   methods: {
-    rowClick(row, column) {
-      // debugger;
+    headerClick(column, event) {
+      if (this.clickEdit && this.edit.rowIndex != -1) {
+        if (
+          this.rowEndEdit(
+            this.url
+              ? this.rowData[this.edit.rowIndex]
+              : this.tableData[this.edit.rowIndex],
+            column
+          )
+        ) {
+          this.edit.rowIndex = -1;
+        }
+      }
+      // this.edit.rowIndex = -1;
+    },
+    rowClick(row, column, event) {
+      // 点击行事件(2020.11.07)
+      this.$emit("rowClick", { row, column, event });
       if (!this.doubleEdit) {
         return;
+      }
+      //点击其他行时，如果点击的行与正在编辑的行相同，保持编辑状态
+      if (this.clickEdit && this.edit.rowIndex != -1) {
+        if (row.elementIdex == this.edit.rowIndex) {
+          //点击的单元格如果不可以编辑，直接结束编辑
+          //2020.10.12修复结束编辑时，element table高版本属性获取不到的问题
+          if (
+            !this.columns.some(
+              (x) => x.field == (event.property || column.property) && x.edit
+            )
+          ) {
+            if (this.rowEndEdit(row, event)) {
+              this.edit.rowIndex = -1;
+            }
+          }
+          return;
+        }
+        if (this.rowEndEdit(row, event.propert ? event : column)) {
+          this.edit.rowIndex = -1;
+        }
       }
       this.rowBeginEdit(row, column);
 
@@ -417,24 +625,37 @@ export default {
         file.path,
         file.name,
         {
-          Authorization: this.$store.getters.getToken()
+          Authorization: this.$store.getters.getToken(),
         },
         this.http.ipAddress
       );
     },
-    getFilePath(pathSring) {
+    getFilePath(pathSring, column) {
       //获取表的图片与文件显示
-      if (!pathSring) return "";
+      if (!pathSring) return [];
+      //增加图片自定义操作
+      //返回格式必须是[{name:"文件名",path:"图片全路径或base64格式"}]
+      if (column.formatter) {
+        return column.formatter(pathSring);
+      }
       let filePath = pathSring.replace(/\\/g, "/").split(",");
       let fileInfo = [];
       for (let index = 0; index < filePath.length; index++) {
         let file = filePath[index];
-        if (file.indexOf(".") != -1) {
+        //2020.12.19增加base64图片显示
+        if (column.base64) {
+          fileInfo.push({
+            name: "",
+            path:
+              (file.indexOf("base64,") == -1 ? "data:image/png;base64," : "") +
+              file,
+          });
+        } else if (file.indexOf(".") != -1) {
           let splitFile = file.split("/");
           if (splitFile.length > 0) {
             fileInfo.push({
               name: splitFile[splitFile.length - 1],
-              path: this.base.isUrl(file) ? file : this.http.ipAddress + file
+              path: this.base.isUrl(file) ? file : this.http.ipAddress + file,
             });
           }
         }
@@ -451,7 +672,7 @@ export default {
       }
       if (!this.paginationHide) {
         this.paginations.page = 1;
-        this.paginations.rows = 30;
+        // this.paginations.rows = 30;
         if (this.paginations.wheres && this.paginations.wheres.length > 0) {
           this.paginations.wheres.splice(0);
         }
@@ -501,7 +722,7 @@ export default {
     },
     toggleEdit(event) {},
     setEditStatus(status) {
-      this.columns.forEach(x => {
+      this.columns.forEach((x) => {
         if (x.hasOwnProperty("edit")) {
           this.$set(x.edit, "status", status);
         }
@@ -588,7 +809,8 @@ export default {
           typeof option.edit.max == "number" &&
           val > option.edit.max
         ) {
-          this.$Message.error(option.title + "不能大于" + option.edit.min);
+          //2020.09.26修复表格验证最大值取值错误的问题
+          this.$Message.error(option.title + "不能大于" + option.edit.max);
           return false;
         }
         return true;
@@ -621,17 +843,25 @@ export default {
       return true;
     },
     rowEndEdit(row, column, event) {
+      if (this.clickEdit && event) {
+        return true;
+      }
       if (!this.enableEdit) {
         if (!this.errorFiled) {
+          if (
+            this.edit.rowIndex != -1 &&
+            !this.endEditAfter(row, column, this.edit.rowIndex)
+          )
+            return false;
           this.edit.rowIndex = -1;
         }
-        return;
+        return true;
       }
       if (!this.doubleEdit && event) {
-        return;
+        return true;
       }
       //结束编辑前
-      if (!this.endEditBefore(row, column, this.edit.rowIndex)) return;
+      if (!this.endEditBefore(row, column, this.edit.rowIndex)) return false;
 
       if (
         this.edit.rowIndex != -1 &&
@@ -640,11 +870,11 @@ export default {
         let data = (this.url ? this.rowData : this.tableData)[
           this.edit.rowIndex
         ];
-        let option = this.columns.find(x => {
+        let option = this.columns.find((x) => {
           return x.field == column.property;
         });
         if (!option || !option.edit) {
-          return;
+          return true;
         }
         if (
           option.edit.type == "datetime" ||
@@ -652,7 +882,7 @@ export default {
           option.edit.type == "select"
         ) {
           if (this.edit.rowIndex == row.elementIdex) {
-            return;
+            return true;
           }
         }
         if (!this.validateColum(option, data)) {
@@ -663,11 +893,12 @@ export default {
         }
       }
       if (this.errorFiled) {
-        return;
+        return false;
       }
-      if (!this.endEditAfter(row, column, this.edit.rowIndex)) return;
+      if (!this.endEditAfter(row, column, this.edit.rowIndex)) return false;
       //  this.errorFiled = "";
       this.edit.rowIndex = -1;
+      return true;
       //this.edit.columnIndex=-1;
     },
     delRow() {
@@ -708,10 +939,13 @@ export default {
       if (!row) {
         row = {};
       }
-      this.columns.forEach(x => {
-        if (x.edit && x.edit.type == "switch") {
-          if (!row.hasOwnProperty(x.field)) {
+      this.columns.forEach((x) => {
+        if (!row.hasOwnProperty(x.field)) {
+          if (x.edit && x.edit.type == "switch") {
             row[x.field] = x.type == "bool" ? false : 0;
+          } else if (!row.hidden) {
+            //2020.09.06添加行时，设置默认字段
+            row[x.field] = undefined;
           }
         }
       });
@@ -722,10 +956,11 @@ export default {
       this.rowData.push(row);
     },
     viewImg(row, column, url) {
-      this.base.previewImg(url, this.http.ipAddress);
+      this.base.previewImg(url);
       // window.open(row[column.field]);
     },
-    link(row, column) {
+    link(row, column, $e) {
+      $e.stopPropagation();
       this.$props.linkView(row, column);
     },
     getSelected() {
@@ -736,7 +971,7 @@ export default {
         //只有设置了属性index才有索引行
         return [];
       }
-      let indexArr = this.$refs.table.selection.map(x => {
+      let indexArr = this.$refs.table.selection.map((x) => {
         return x.elementIdex;
       });
       return indexArr ? indexArr : [];
@@ -750,7 +985,7 @@ export default {
         //  column.bind.data.splice(0);
         let key = column.bind.key;
         let data = [];
-        rows.forEach(row => {
+        rows.forEach((row) => {
           if (data.indexOf(row[column.field]) == -1) {
             data.push(row[column.field]);
           }
@@ -763,9 +998,9 @@ export default {
       //ha= Object.assign([], ha, hb)
       this.http
         .post("/api/Sys_Dictionary/GetTableDictionary", remoteInfo)
-        .then(dic => {
-          dic.forEach(x => {
-            this.remoteColumns.forEach(column => {
+        .then((dic) => {
+          dic.forEach((x) => {
+            this.remoteColumns.forEach((column) => {
               if (column.bind.key == x.key) {
                 column.bind.data = Object.assign([], column.bind.data, x.data);
                 //column.bind.data.push(...x.data);
@@ -785,7 +1020,7 @@ export default {
         rows: this.paginations.rows,
         sort: this.paginations.sort,
         order: this.paginations.order,
-        wheres: [] //查询条件，格式为[{ name: "字段", value: "xx" }]
+        wheres: [], //查询条件，格式为[{ name: "字段", value: "xx" }]
       };
       let status = true;
       //合并查询信息(包查询分页、排序、查询条件等)
@@ -798,7 +1033,7 @@ export default {
           callBack(true);
         })
       */
-      this.$emit("loadBefore", param, result => {
+      this.$emit("loadBefore", param, (result) => {
         status = result;
       });
       if (!status) return;
@@ -808,12 +1043,18 @@ export default {
       }
       this.loading = true;
       this.http.post(this.url, param).then(
-        data => {
+        (data) => {
           this.loading = false;
           //查询返回结果后处理
-          this.$emit("loadAfter", data.rows || [], result => {
-            status = result;
-          });
+          //2020.10.30增加查询后返回所有的查询信息
+          this.$emit(
+            "loadAfter",
+            data.rows || [],
+            (result) => {
+              status = result;
+            },
+            data
+          );
           if (!status) return;
           this.GetTableDictionary(data.rows);
           this.rowData = data.rows || [];
@@ -821,7 +1062,7 @@ export default {
           //合计
           this.getSummaries(data);
         },
-        error => {
+        (error) => {
           this.loading = false;
           // this.$Message.error(error || "网络异常");
         }
@@ -830,11 +1071,16 @@ export default {
     getSummaries(data) {
       if (!this.summary || !data.summary) return;
       this.summaryData.splice(0);
+      //开启了行号的，+1
+      if (this.columnIndex) {
+        this.summaryData.push("");
+      }
       //如果有checkbox，应该算作是第一行
       if (this.ck) {
-        this.summaryData.push(0);
+        this.summaryData.push("");
       }
-      this.columns.forEach(col => {
+
+      this.columns.forEach((col) => {
         if (!col.hidden) {
           if (data.summary.hasOwnProperty(col.field)) {
             this.summaryData.push(data.summary[col.field]);
@@ -848,11 +1094,6 @@ export default {
       }
     },
     getInputChangeSummaries() {},
-    filterColumns() {
-      return this.columns.filter(x => {
-        return !x.hidden;
-      });
-    },
     handleSizeChange(val) {
       this.paginations.rows = val;
       this.load();
@@ -868,7 +1109,7 @@ export default {
     },
     resetPage() {
       //重置查询分页
-      this.paginations.rows = 30;
+      // this.paginations.rows = 30;
       this.paginations.page = 1;
     },
     selectedlastChange(selection, row) {
@@ -950,7 +1191,7 @@ export default {
       ) {
         return this.getSelectFormatter(column, val);
       }
-      let source = column.bind.data.filter(x => {
+      let source = column.bind.data.filter((x) => {
         // return x.key != "" && x.key == val;
         //2020.06.06修复单独使用table组件时,key为数字0时转换成文本失败的问题
         return x.key !== "" && x.key !== undefined && x.key + "" === val + "";
@@ -962,9 +1203,13 @@ export default {
       //编辑多选table显示
       let valArr = val.split(",");
       for (let index = 0; index < valArr.length; index++) {
-        column.bind.data.forEach(x => {
-           //2020.06.06修复数据源为selectList时,key为数字0时不能转换文本的问题
-          if (x.key !== "" && x.key !== undefined && x.key+'' == valArr[index]+'') {
+        column.bind.data.forEach((x) => {
+          //2020.06.06修复数据源为selectList时,key为数字0时不能转换文本的问题
+          if (
+            x.key !== "" &&
+            x.key !== undefined &&
+            x.key + "" == valArr[index] + ""
+          ) {
             valArr[index] = x.value;
           }
         });
@@ -972,8 +1217,9 @@ export default {
       return valArr.join(",");
     },
     onChange(scope, val, event, column) {
+      //2020.09.03修复onChange不触发的问题
       let row = scope.row;
-      if (row.onChange && !row.onChange(row, val, event)) {
+      if (column.onChange && !column.onChange(row, val, event)) {
         return;
       }
       //输入框求和实时计算
@@ -991,9 +1237,22 @@ export default {
           sum += x[column.field] * 1;
         }
       });
-      this.$set(this.summaryData, this.summaryIndex[column.field] - 1, sum);
-    }
-  }
+      this.$set(this.summaryData, this.summaryIndex[column.field], sum);
+    },
+    getCellStyle(row) {
+      //2020.12.13增加设置单元格颜色
+      if (row.column.property) {
+        return (
+          this.cellStyleColumns[row.column.property] &&
+          this.cellStyleColumns[row.column.property](
+            row.row,
+            row.rowIndex,
+            row.columnIndex
+          )
+        );
+      }
+    },
+  },
 };
 </script>
  
@@ -1050,23 +1309,30 @@ export default {
   border-top: 0px;
 }
 .v-table >>> .el-table__header th {
-  padding: 1.5px !important;
+  padding: 9px 0 !important;
 
   background-color: #f8f8f9 !important;
   font-size: 13px;
 }
-.v-table >>> .el-table__body .cell {
+.v-table >>> .el-table__header th.is-sortable {
+  padding: 3px !important;
+}
+.vol-table.text-inline >>> .el-table__body .cell {
   word-break: inherit !important;
   white-space: nowrap !important;
 }
 .v-table >>> .el-table__body td {
-  padding: 7px 0 !important;
+  padding: 9px 0 !important;
 }
 
 .v-table >>> .el-table__footer td {
   padding: 5px 0 !important;
 }
-.vol-table >>> .el-table th > .cell {
+/* 2021.01.30修复火狐checkbox错位问题 */
+.vol-table >>> .el-table-column--selection .cell{
+  display: inline;
+}
+.vol-table.text-inline >>> .el-table th > .cell {
   white-space: inherit !important;
 }
 .vol-table >>> .el-table__body-wrapper::-webkit-scrollbar {
@@ -1091,18 +1357,5 @@ export default {
   border: none !important;
   background: none !important;
 }
-/* .spin-icon-load{
-        animation: ani-demo-spin 1s linear infinite;
-    }
-    @keyframes ani-demo-spin {
-        from { transform: rotate(0deg);}
-        50%  { transform: rotate(180deg);}
-        to   { transform: rotate(360deg);}
-    }
-    .message{
-        height: 50px;
-        position: relative;
-        border: 1px solid #eee;
-    } */
 </style>
 

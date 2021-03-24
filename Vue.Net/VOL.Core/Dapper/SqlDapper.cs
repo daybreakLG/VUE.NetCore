@@ -1,6 +1,7 @@
 ﻿
 using Dapper;
 using MySql.Data.MySqlClient;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Logical;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -32,6 +33,8 @@ namespace VOL.Core.Dapper
                 return _connection;
             }
         }
+
+
         public SqlDapper()
         {
             _connectionString = DBServerProvider.GetConnectionString();
@@ -45,6 +48,43 @@ namespace VOL.Core.Dapper
         public SqlDapper(string connKeyName)
         {
             _connectionString = DBServerProvider.GetConnectionString(connKeyName);
+        }
+
+
+        private bool _transaction { get; set; }
+
+        /// <summary>
+        /// 2020.06.15增加Dapper事务处理
+        /// <param name="action"></param>
+        /// <param name="error"></param>
+        public void BeginTransaction(Func<ISqlDapper, bool> action, Action<Exception> error)
+        {
+            _transaction = true;
+            try
+            {
+                Connection.Open();
+                dbTransaction = Connection.BeginTransaction();
+                bool result = action(this);
+                if (result)
+                {
+                    dbTransaction?.Commit();
+                }
+                else
+                {
+                    dbTransaction?.Rollback();
+                }
+            }
+            catch (Exception ex)
+            {
+                dbTransaction?.Rollback();
+                error(ex);
+            }
+            finally
+            {
+                Connection?.Dispose();
+                dbTransaction?.Dispose();
+                _transaction = false;
+            }
         }
 
         /// <summary>
@@ -61,9 +101,9 @@ namespace VOL.Core.Dapper
         public List<T> QueryList<T>(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false) where T : class
         {
             return Execute((conn, dbTransaction) =>
-             {
-                 return conn.Query<T>(cmd, param, dbTransaction, commandType: commandType ?? CommandType.Text).ToList();
-             }, beginTransaction);
+            {
+                return conn.Query<T>(cmd, param, dbTransaction, commandType: commandType ?? CommandType.Text).ToList();
+            }, beginTransaction);
         }
         public T QueryFirst<T>(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false) where T : class
         {
@@ -124,13 +164,11 @@ namespace VOL.Core.Dapper
                 return (reader.Read<T1>().ToList(), reader.Read<T2>().ToList(), reader.Read<T3>().ToList());
             }
         }
-
+        IDbTransaction dbTransaction = null;
 
         private T Execute<T>(Func<IDbConnection, IDbTransaction, T> func, bool beginTransaction = false, bool disposeConn = true)
         {
-            IDbTransaction dbTransaction = null;
-
-            if (beginTransaction)
+            if (beginTransaction && !_transaction)
             {
                 Connection.Open();
                 dbTransaction = Connection.BeginTransaction();
@@ -138,20 +176,29 @@ namespace VOL.Core.Dapper
             try
             {
                 T reslutT = func(Connection, dbTransaction);
-                dbTransaction?.Commit();
+                if (!_transaction && dbTransaction != null)
+                {
+                    dbTransaction.Commit();
+                }
                 return reslutT;
             }
             catch (Exception ex)
             {
-                dbTransaction?.Rollback();
-                Connection.Dispose();
+                if (!_transaction && dbTransaction != null)
+                {
+                    dbTransaction.Rollback();
+                }
                 throw ex;
             }
             finally
             {
-                if (disposeConn)
+                if (!_transaction)
                 {
-                    Connection.Dispose();
+                    if (disposeConn)
+                    {
+                        Connection.Dispose();
+                    }
+                    dbTransaction?.Dispose();
                 }
             }
         }
@@ -160,19 +207,19 @@ namespace VOL.Core.Dapper
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="entity"></param>
-        /// <param name="updateFileds">指定插入的字段</param>
+        /// <param name="addFileds">指定插入的字段</param>
         /// <param name="beginTransaction">是否开启事务</param>
         /// <returns></returns>
-        public int Add<T>(T entity, Expression<Func<T, object>> updateFileds = null, bool beginTransaction = false)
+        public int Add<T>(T entity, Expression<Func<T, object>> addFileds = null, bool beginTransaction = false)
         {
-            return AddRange<T>(new T[] { entity });
+            return AddRange<T>(new T[] { entity }, addFileds, beginTransaction);
         }
         /// <summary>
         /// 
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="entities"></param>
-        /// <param name="updateFileds">指定插入的字段</param>
+        /// <param name="addFileds">指定插入的字段</param>
         /// <param name="beginTransaction">是否开启事务</param>
         /// <returns></returns>
         public int AddRange<T>(IEnumerable<T> entities, Expression<Func<T, object>> addFileds = null, bool beginTransaction = true)
@@ -200,23 +247,30 @@ namespace VOL.Core.Dapper
                 columns = properties.Select(x => x.Name).ToArray();
             }
             string sql = null;
-            bool mysql = DBType.Name == DbCurrentType.MySql.ToString();
-            if (mysql)
+            if (DBType.Name == DbCurrentType.MySql.ToString())
             {
                 //mysql批量写入待优化
                 sql = $"insert into {entityType.GetEntityTableName()}({string.Join(",", columns)})" +
                  $"values(@{string.Join(",@", columns)});";
+            }
+            else if (DBType.Name == DbCurrentType.PgSql.ToString())
+            {
+                //todo pgsql批量写入 待检查是否正确
+                sql = $"insert into {entityType.GetEntityTableName()}({"\"" + string.Join("\",\"", columns) + "\""})" +
+                    $"values(@{string.Join(",@", columns)});";
             }
             else
             {
                 //sqlserver通过临时表批量写入
                 sql = $"insert into {entityType.GetEntityTableName()}({string.Join(",", columns)})" +
                  $"select *  from  {EntityToSqlTempName.TempInsert};";
-                sql = entities.GetEntitySql(entityType == typeof(Guid), sql, null, addFileds, null);
+                //2020.11.21修复sqlserver批量写入主键类型判断错误
+                sql = entities.GetEntitySql(key.PropertyType == typeof(Guid), sql, null, addFileds, null);
             }
             return Execute<int>((conn, dbTransaction) =>
             {
-                return conn.Execute(sql, mysql ? entities.ToList() : null);
+                //todo pgsql待实现
+                return conn.Execute(sql, (DBType.Name == DbCurrentType.MySql.ToString() || DBType.Name == DbCurrentType.PgSql.ToString()) ? entities.ToList() : null,dbTransaction);
             }, beginTransaction);
         }
 
@@ -292,9 +346,18 @@ namespace VOL.Core.Dapper
             string joinKeys = (fieldType == FieldType.Int || fieldType == FieldType.BigInt)
                  ? string.Join(",", keys)
                  : $"'{string.Join("','", keys)}'";
+            string sql;
+            // 2020.08.06增加pgsql删除功能
+            if (DBType.Name == DbCurrentType.PgSql.ToString())
+            {
+                sql = $"DELETE FROM \"public\".\"{entityType.GetEntityTableName()}\" where \"{tKey}\" in ({joinKeys});";
+            }
+            else
+            {
+                sql = $"DELETE FROM {entityType.GetEntityTableName() } where {tKey} in ({joinKeys});";
+            }
 
-            string sql = $"DELETE FROM {entityType.GetEntityTableName() } where {tKey} in ({joinKeys});";
-            return (int)ExecuteScalar(sql, null);
+            return ExcuteNonQuery(sql, null);
         }
         /// <summary>
         /// 使用key批量删除
@@ -347,6 +410,12 @@ namespace VOL.Core.Dapper
             }
             if (Connection.GetType().Name == "MySqlConnection")
                 return MySqlBulkInsert(table, tableName, fileName, tmpPath);
+            else if (Connection.GetType().Name == "NpgsqlConnection")
+            {
+                // 2020.08.07增加PGSQL批量写入
+                PGSqlBulkInsert(table, tableName);
+                return 0;
+            }
             return MSSqlBulkInsert(table, tableName, sqlBulkCopyOptions ?? SqlBulkCopyOptions.KeepIdentity);
         }
 
@@ -381,6 +450,7 @@ namespace VOL.Core.Dapper
                         FileName = path.ReplacePath(),
                         NumberOfLinesToSkip = 0,
                         TableName = tableName,
+                        CharacterSet = "UTF8"
                     };
                     bulk.Columns.AddRange(table.Columns.Cast<DataColumn>().Select(colum => colum.ColumnName).ToList());
                     insertCount = bulk.Load();
@@ -437,7 +507,36 @@ namespace VOL.Core.Dapper
 
             return sb.ToString();
         }
-
+        /// <summary>
+        /// 2020.08.07增加PGSQL批量写入
+        /// </summary>
+        /// <param name="table"></param>
+        /// <param name="tableName"></param>
+        private void PGSqlBulkInsert(DataTable table, string tableName)
+        {
+            List<string> columns = new List<string>();
+            for (int i = 0; i < table.Columns.Count; i++)
+            {
+                columns.Add("\"" + table.Columns[i].ColumnName + "\"");
+            }
+            string copySql = $"copy \"public\".\"{tableName}\"({string.Join(',', columns)}) FROM STDIN (FORMAT BINARY)";
+            using (var conn = new Npgsql.NpgsqlConnection(_connectionString))
+            {
+                conn.Open();
+                using (var writer = conn.BeginBinaryImport(copySql))
+                {
+                    foreach (DataRow row in table.Rows)
+                    {
+                        writer.StartRow();
+                        for (int i = 0; i < table.Columns.Count; i++)
+                        {
+                            writer.Write(row[i]);
+                        }
+                    }
+                    writer.Complete();
+                }
+            }
+        }
 
     }
 }

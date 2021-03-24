@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,6 +28,18 @@ namespace VOL.System.Services
         {
             string msg = string.Empty;
             WebResponseContent responseContent = new WebResponseContent();
+            //   2020.06.12增加验证码
+            IMemoryCache memoryCache = HttpContext.Current.GetService<IMemoryCache>();
+            string cacheCode = (memoryCache.Get(loginInfo.UUID) ?? "").ToString();
+            if (string.IsNullOrEmpty(cacheCode))
+            {
+                return responseContent.Error("验证码已失效");
+            }
+            if (cacheCode.ToLower() != loginInfo.VerificationCode.ToLower())
+            {
+                memoryCache.Remove(loginInfo.UUID);
+                return responseContent.Error("验证码不正确");
+            }
             try
             {
                 Sys_User user = await repository.FindAsIQueryable(x => x.UserName == loginInfo.UserName).FirstOrDefaultAsync();
@@ -59,6 +72,7 @@ namespace VOL.System.Services
             }
             finally
             {
+                memoryCache.Remove(loginInfo.UUID);
                 Logger.Info(LoggerType.Login, loginInfo.Serialize(), responseContent.Message, msg);
             }
         }
@@ -140,15 +154,13 @@ namespace VOL.System.Services
                 string _newPwd = newPwd.EncryptDES(AppSetting.Secret.User);
                 if (userCurrentPwd == _newPwd) return webResponse.Error("新密码不能与旧密码相同");
 
-                await Task.Run(() =>
+
+                repository.Update(new Sys_User
                 {
-                    base.repository.Update(new Sys_User
-                    {
-                        User_Id = userId,
-                        UserPwd = _newPwd,
-                        LastModifyPwdDate = DateTime.Now
-                    }, x => new { x.UserPwd, x.LastModifyPwdDate }, true);
-                });
+                    User_Id = userId,
+                    UserPwd = _newPwd,
+                    LastModifyPwdDate = DateTime.Now
+                }, x => new { x.UserPwd, x.LastModifyPwdDate }, true);
 
                 webResponse.OK("密码修改成功");
             }
@@ -573,24 +585,19 @@ namespace VOL.System.Services
             //禁止修改用户名
             base.UpdateOnExecute = (SaveModel saveInfo) =>
             {
-                if (saveModel.MainData.ContainsKey("Role_Id"))
+                int roleId = saveModel.MainData["Role_Id"].GetInt();
+                string roleName = GetChildrenName(roleId);
+                saveInfo.MainData.TryAdd("RoleName", roleName);
+                if (UserContext.IsRoleIdSuperAdmin(userInfo.Role_Id))
                 {
-                    int roleId = saveModel.MainData["Role_Id"].GetInt(); 
-                    string roleName = GetChildrenName(roleId);
-                    if (!string.IsNullOrEmpty(roleName)) {
-                        saveInfo.MainData.TryAdd("RoleName", roleName);
-                    }
-                    if (UserContext.IsRoleIdSuperAdmin(userInfo.Role_Id))
+                    if (userInfo.Role_Id == roleId)
                     {
-                        if (userInfo.Role_Id == roleId)
-                        {
-                            saveInfo.MainData["RoleName"] = userInfo.RoleName;
-                        }
-                        return responseContent.OK();
+                        saveInfo.MainData["RoleName"] = userInfo.RoleName;
                     }
-                    if (string.IsNullOrEmpty(roleName))
-                        return responseContent.Error("不能选择此角色");
+                    return responseContent.OK();
                 }
+                if (string.IsNullOrEmpty(roleName)) return responseContent.Error("不能选择此角色");
+
                 return responseContent.OK();
             };
             base.UpdateOnExecuting = (Sys_User user, object obj1, object obj2, List<object> list) =>

@@ -61,7 +61,7 @@
       </div>
     </div>
     <div class="right">
-      <vol-form ref="form" :width="500" :formRules="editFormOptions" :formFileds="editFormFileds">
+      <vol-form ref="form" :load-key="true" :width="500" :formRules="editFormOptions" :formFileds="editFormFileds">
         <div slot="header">
           <Divider>
             <span class="ivu-icon ios-alert-outline">个人信息</span>
@@ -87,7 +87,7 @@
       title="修改密码"
     >
       <div style="padding:10px;20px;">
-        <VolForm ref="pwd" :formRules="modifyOptions.data" :formFileds="modifyOptions.fileds"></VolForm>
+        <VolForm ref="pwd"  :formRules="modifyOptions.data" :formFileds="modifyOptions.fileds"></VolForm>
         <Button type="info" size="large" icon="md-checkmark-circle" long @click="savePwd">保存</Button>
       </div>
       <div slot="footer">
@@ -102,8 +102,7 @@ import VolUpload from "@/components/basic/VolUpload.vue";
 export default {
   components: {
     VolForm: VolForm,
-    VolUpload: VolUpload,
-    VolBox: () => import("@/components/basic/VolBox.vue")
+    VolBox: () => import("@/components/basic/VolBox.vue"),
   },
   methods: {
     uploadBefore(files) {
@@ -167,7 +166,7 @@ export default {
         this.modifyOptions.fileds.oldPwd +
         "&newPwd=" +
         this.modifyOptions.fileds.newPwd;
-      this.http.post(url, {}, true).then(x => {
+      this.http.post(url, {}, true).then((x) => {
         if (!x.status) {
           return this.$message.error(x.message);
         }
@@ -202,7 +201,7 @@ export default {
     }
   },
   created() {
-    this.http.post("/api/Sys_User/getCurrentUserInfo", {}, true).then(x => {
+    this.http.post("/api/user/getCurrentUserInfo", {}, true).then((x) => {
       if (!x.status) {
         return this.$message(x.message);
       }
@@ -235,15 +234,30 @@ export default {
         fileds: { oldPwd: "", newPwd: "", newPwd1: "" },
         data: [
           [
-            { columnType: "string",  required: true,  title: "旧密码", field: "oldPwd" }
+            {
+              columnType: "string",
+              required: true,
+              title: "旧密码",
+              field: "oldPwd",
+            },
           ],
           [
-            { type: "password",  required: true, title: "新密码", field: "newPwd" }
+            {
+              type: "password",
+              required: true,
+              title: "新密码",
+              field: "newPwd",
+            },
           ],
           [
-            {  type: "password",  required: true, title: "确认密码", field: "newPwd1"  }
-          ]
-        ]
+            {
+              type: "password",
+              required: true,
+              title: "确认密码",
+              field: "newPwd1",
+            },
+          ],
+        ],
       },
       binging: [{}],
       userInfo: {
@@ -255,6 +269,11 @@ export default {
         PhoneNo: "",
        // Gender: "",
         Remark: ""
+        img: "",
+        createDate: "--",
+        userName: "--",
+        email: "",
+        phoneNo: "",
       },
       editFormFileds: {
         RoleName: "",
@@ -264,6 +283,12 @@ export default {
         //Gender: "",
         Remark: "",
         HeadImageUrl: ""
+        roleName: "",
+        userName: "",
+        userTrueName: "",
+        address: "",
+        gender: "",
+        remark: "",
       },
       editFormOptions: [
          [
@@ -279,8 +304,8 @@ export default {
             columnType: "string",
             title: "用户名",
             field: "userName",
-            disabled: true
-          }
+            disabled: true,
+          },
         ],
        
         [
@@ -289,8 +314,8 @@ export default {
             title: "角色",
             field: "roleName",
             disabled: true,
-            type: "text"
-          }
+            type: "text",
+          },
         ],
         [
           {
@@ -298,15 +323,24 @@ export default {
             title: "真实姓名",
             field: "userTrueName",
             required: true,
-            type: "text"
-          }
+            type: "text",
+          },
         ],
         [
           {
             columnType: "string",
             title: "地址",
             field: "address",
-            type: "text"
+            type: "text",
+          },
+        ],
+        [
+          {
+            dataKey: "gender",
+            title: "性别",
+            field: "gender",
+            data: [],
+            type: "select",
           }
         ],
         // [
@@ -331,12 +365,12 @@ export default {
             title: "备注",
             field: "remark",
             colSize: 12,
-            type: "textarea"
-          }
-        ]
-      ]
+            type: "textarea",
+          },
+        ],
+      ],
     };
-  }
+  },
 };
 </script>
 <style scoped>

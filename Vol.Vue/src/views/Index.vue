@@ -1,98 +1,118 @@
 <template>
-  <div id="vol-container" :class="['vol-theme-'+theme]">
-    <div class="vol-aside">
-      <div class="header">
-        <img v-bind:src="log" />
+  <div id="vol-container"
+       :class="['vol-theme-' + theme]">
+    <div class="vol-aside"
+         :style="{width:menuWidth+'px'}">
+      <div class="header"
+           :style="{width:menuWidth-1+'px'}">
+        <img v-show="!isCollapse"
+             v-bind:src="logo" />
+        <Icon type="ios-list"
+              @click="toggleLeft"
+              class="collapse-menu" />
       </div>
       <div class="vol-menu">
-        <el-scrollbar style="height:100%;">
-          <VolMenu theme="dark" :onSelect="onSelect" :options="menuOptions"></VolMenu>
+        <el-scrollbar style="height: 100%">
+          <VolMenu :onSelect="onSelect"
+                   :isCollapse="isCollapse"
+                   :list="menuOptions"></VolMenu>
         </el-scrollbar>
       </div>
     </div>
-    <div class="vol-container">
+    <div class="vol-container"
+         :style="{left:menuWidth-1+'px'}">
       <div class="vol-header">
         <span class="header-text">管理系统</span>
         <div class="header-info">
           <div class="h-link">
             <ul>
-              <li
-                v-for="(item,index) in links"
-                :key="index"
-                v-bind:class="{actived:selectId==item.id}"
-              >
-                <a href="javascript:void(0)" @click="to(item)">{{item.text}}</a>
+              <li v-for="(item, index) in links"
+                  :key="index"
+                  v-bind:class="{ actived: selectId == item.id }">
+                <a href="javascript:void(0)"
+                   @click="to(item)">{{
+                  item.text
+                }}</a>
               </li>
             </ul>
           </div>
           <div>
-            <img class="user-header" :src="userImg" :onerror="errorImg" />
+            <img class="user-header"
+                 :src="userImg"
+                 :onerror="errorImg" />
           </div>
           <div class="user">
-            <span>{{userName}}</span>
+            <span>{{ userName }}</span>
             <br />
-            <span>{{date}}</span>
+            <span>{{ date }}</span>
             <!-- <span>星期五</span> -->
           </div>
           <div class="settings">
-            <Icon :size="20" type="md-settings" @click="()=>{theme_moel=true;}" />
+            <Icon :size="20"
+                  type="md-settings"
+                  @click="
+                () => {
+                  theme_moel = true;
+                }
+              " />
             <!-- <Icon type="md-paw" /> -->
           </div>
         </div>
       </div>
       <div class="vol-path">
         <!-- 2020.05.31增加顶部导tabs超出后滚动 -->
-        <Tabs
-          @on-click="selectNav"
-          :before-remove="removeNav"
-          v-model="selectId"
-          type="card"
-          :animated="false"
-          class="header-navigation"
-        >
-          <TabPane
-            :class="{active:item.id==selectId}"
-            :name="item.id+''"
-            :closable="navIndex!=0"
-            v-for="(item,navIndex) in navigation"
-            :key="navIndex"
-            :label="item.name"
-          ></TabPane>
+        <Tabs @on-click="selectNav"
+              :before-remove="removeNav"
+              v-model="selectId"
+              type="card"
+              :animated="false"
+              class="header-navigation">
+          <!-- 2020.07.31增加手动打开tabs -->
+          <TabPane :class="{ active: navIndex == selectId }"
+                   :name="item.navIndex"
+                   :closable="navIndex != 0"
+                   v-for="(item, navIndex) in navigation"
+                   :key="navIndex"
+                   :label="item.name"></TabPane>
         </Tabs>
       </div>
-      <div class="vol-main" id="vol-main">
-        <el-scrollbar style="height:100%;">
-           <!-- 2020.06.03增加路由切换时加载提示 -->
+      <div class="vol-main"
+           id="vol-main">
+        <el-scrollbar style="height: 100%">
+          <!-- 2020.06.03增加路由切换时加载提示 -->
           <loading v-show="$store.getters.isLoading()"></loading>
-          <!-- <transition name="fade" mode="in-out">  -->
-          <!-- <transition enter-active-class="animated fadeInLeftBig"> -->
+          <!-- 2020.10.09增加路由keepAlive属性设置不缓存组件(默认缓存组件) -->
           <keep-alive>
-            <router-view></router-view>
+            <router-view v-if="!$route.meta||($route.meta && !$route.meta.hasOwnProperty('keepAlive'))"></router-view>
           </keep-alive>
-          <!-- </transition> -->
+          <router-view v-if="$route.meta && $route.meta.hasOwnProperty('keepAlive')"></router-view>
         </el-scrollbar>
       </div>
     </div>
     <!-- 2020.04.02增加换皮肤功能 -->
-    <Drawer class="theme-selector" title="选择皮肤颜色" :closable="false" v-model="theme_moel">
-      <div
-        @click="changeThen(item.name)"
-        class="item"
-        v-for="(item,index) in theme_color"
-        :key="index"
-        :style="{background:item.color}"
-      ></div>
+    <Drawer class="theme-selector"
+            title="选择皮肤颜色"
+            :closable="false"
+            v-model="theme_moel">
+      <div @click="changeThen(item.name)"
+           class="item"
+           v-for="(item, index) in theme_color"
+           :key="index"
+           :style="{ background: item.color }"></div>
     </Drawer>
   </div>
 </template>
 <script>
 import loading from "@/components/basic/RouterLoading";
-import VolMenu from "@/components/basic/VolMenu.vue";
-let imgUrl = require("@/assets/imgs/log.png");
+import VolMenu from "@/components/basic/VolElementMenu.vue";
+let imgUrl = require("@/assets/imgs/logo.png");
 var $vueIndex;
 export default {
-  data() {
+  data () {
     return {
+      menuWidth: 200,
+      isCollapse: false,
+      menu_theme: "light",
       theme_moel: false,
       theme_color: [
         { name: "dark", color: "#272929" },
@@ -100,47 +120,54 @@ export default {
         { name: "red", color: "rgb(237, 64, 20)" },
         { name: "orange", color: "rgb(255, 153, 0)" },
         { name: "white", color: "#fff" },
-        { name: "green", color: "rgb(25, 190, 107)" }
+        { name: "green", color: "rgb(25, 190, 107)" },
       ], //2020.04.02增加换皮肤功能
       errorImg: 'this.src="' + require("@/assets/imgs/error-img.png") + '"',
       userName: "--",
       userImg: "",
       selectId: 0,
       navigation: [{ name: "首页", id: 0, path: "/home" }],
-      log: imgUrl,
+      logo: imgUrl,
       date: "",
       theme: "blue",
       links: [
+        { text: "大屏数据", path: "/bigdata", id: -3 },
+        { text: "框架文档", path: "/document", id: -2 },
+        { text: "GitHub", path: "#", id: -3 },
         // { text: "框架文档", path: "/document", id: -2 },
         // { text: "GitHub", path: "#", id: -3 },
         { text: "个人中心", path: "/UserInfo", id: -1 },
-        { text: "安全退出", path: "/login", id: -4 }
+        { text: "安全退出", path: "/login", id: -4 },
       ],
-      menuOptions: []
+      menuOptions: [],
     };
   },
   components: {
     VolMenu,
-    loading
+    loading,
   },
-  created() {
+  created () {
     let theme = localStorage.getItem("vol_theme");
     if (theme) {
       this.theme = theme;
     }
+    this.menu_theme = this.theme == "white" ? "dark" : "light";
     let userInfo = this.$store.getters.getUserInfo();
     this.userName = userInfo.userName;
     this.userImg = this.base.getImgSrc(userInfo.img, this.http.ipAddress);
+    /* 2020.07.31增加手动打开tabs*/
+    /***注意同时更新main.js中Vue.prototype.$tabs = {};***/
+    Object.assign(this.$tabs, { open: this.open, close: this.close });
     $vueIndex = this;
     this.showTime();
-    setInterval(function() {
+    setInterval(function () {
       $vueIndex.showTime();
     }, 1000);
     this.http.ajax({
       url: "api/menu/getTreeMenu",
       json: true,
-      success: function(data) {
-        data.forEach(d => {
+      success: function (data) {
+        data.forEach((d) => {
           if (!d.icon) d.icon = "ios-aperture";
           d.path = (d.url || "").replace("/Manager", "");
           d.to = (d.url || "").replace("/Manager", "");
@@ -149,108 +176,145 @@ export default {
         $vueIndex.menuOptions = data;
       },
       type: "get",
-      async: false
+      async: false,
     });
-
+    /* 2020.07.31增加手动打开tabs*/
     //当前刷新是不是首页
     if (this.$route.path != this.navigation[0].path) {
-      let linkNow = this.links.find(x => {
+      //查找系统菜单
+      let item = this.menuOptions.find((x) => {
         return x.path == this.$route.path;
       });
-      if (linkNow) {
-        this.selectId = linkNow.id;
-        return;
-      }
-      let item = this.menuOptions.find(x => {
+      if (item) return this.onSelect(item.id);
+      //查找顶部快捷连接
+      item = this.links.find((x) => {
         return x.path == this.$route.path;
       });
-      if (item == undefined) {
-        return (this.selectId = 0);
+      //查找最后一次跳转的页面
+      if (!item) {
+        item = this.getItem();
       }
-      this.onSelect(item.id);
+      if (item) {
+        return this.open(item, false);
+      }
     }
+    this.selectId = 0;
   },
   methods: {
-    changeThen(name) {
+    toggleLeft () {
+      this.isCollapse = !this.isCollapse;
+      this.menuWidth = this.isCollapse ? 63 : 200
+    }
+    ,
+    changeThen (name) {
       if (this.theme != name) {
         this.theme = name;
       }
+      this.menu_theme = this.theme == "white" ? "dark" : "light";
       localStorage.setItem("vol_theme", name);
     },
-    to(item) {
+    to (item) {
+      /* 2020.07.31增加手动打开tabs*/
       if (item.path == "#") {
         window.open("https://github.com/cq-panda/Vue.NetCore");
         return;
       }
-
-      var hasId = this.navigation.find(function(x) {
-        return x.id == item.id;
-      });
-      if (hasId && hasId.id == this.selectId) return;
-
-      if (item.path == "/login") {
-        this.$store.commit("clearUserInfo", "");
-      } else {
-        this.selectId = item.id;
-        if (!hasId) {
-          this.navigation.push({
-            id: item.id,
-            name: item.text,
-            path: item.path
-          });
+      //2020.07.31
+      //2020.08.08修复退出登陆切换帐号后权限缓存没刷新的问题
+      if (typeof item == "string" || item.path == "/login") {
+        if (item == "/login" || item.path == "/login") {
+          this.$store.commit("clearUserInfo", "");
+          window.location.href = "/";
+          return;
         }
+        this.$router.push({ path: item });
+        return;
       }
+      if (item.path == "#") return;
+      this.open(item);
+    },
+    open (item, useRoute) {
+      /* 2020.07.31增加手动打开tabs*/
+      let _index = this.navigation.findIndex((x) => {
+        return x.path == item.path;
+      });
+      if (_index == -1) {
+        this.navigation.push({
+          name: item.name || item.text || "无标题",
+          path: item.path,
+        });
+        //新打开的tab移至最后一个选项
+        this.selectId = this.navigation.length - 1;
+        //return;
+      } else {
+        this.selectId = _index;
+      }
+      if (useRoute === undefined) {
+        //非标准菜单，记录最后一次跳转的页面，用于刷新
+        this.setItem(item);
+        this.$router.push(item);
+      }
+    },
+    setItem (item) {
+      /* 2020.07.31增加手动打开tabs*/
+      localStorage.setItem(
+        window.location.origin + "_tabs",
+        JSON.stringify(item)
+      );
+    },
+    getItem () {
+      /* 2020.07.31增加手动打开tabs*/
+      let nav = localStorage.getItem(window.location.origin + "_tabs");
+      return nav ? JSON.parse(nav) : null;
+    },
+    close (path) {
+      /* 2020.07.31增加手动打开tabs*/
+      let index = this.navigation.findIndex((x) => {
+        return x.path == path;
+      });
+      if (index == -1) {
+        return this.$Message.error("未找到菜单");
+      }
+      this.removeNav(index);
+    },
+    selectNav (index) {
+      /* 2020.07.31增加手动打开tabs*/
+      this.selectId = index;
       this.$router.push({
-        path: item.path
+        path: this.navigation[index].path,
       });
     },
-    selectNav(id) {
-      this.selectId = id + "";
-      this.$router.push({
-        path: this.getNavigation(id).path
-      });
-    },
-    removeNav(_index) {
+    removeNav (_index) {
       //2020.06.02修复关闭tabs时，可能关闭两个tabs的问题
+      /* 2020.07.31增加手动打开tabs*/
       return new Promise(() => {
-        var navItem = this.navigation[_index - 1];
-        this.selectId = navItem.id + "";
+        //关闭的当前项,跳转到前一个页面
+        if (this.selectId == _index) {
+          this.setItem(this.navigation[_index - 1]);
+          this.$router.push({
+            path: this.navigation[_index - 1].path,
+          });
+          this.navigation.splice(_index, 1);
+          this.selectId = this.selectId - 1;
+          return;
+        }
+        if (_index < this.selectId) {
+          this.selectId = this.selectId - 1;
+        }
         this.navigation.splice(_index, 1);
-        this.$router.push({
-          path: navItem.path
-        });
       });
     },
-    getNavigation(id) {
-      return this.navigation.find(function(x) {
+    getSelectMenuName (id) {
+      return this.menuOptions.find(function (x) {
         return x.id == id;
       });
     },
-    getSelectMenuName(id) {
-      return this.menuOptions.find(function(x) {
-        return x.id == id;
-      });
-    },
-    onSelect(treeId) {
-      if (treeId == this.selectId) return;
-      var hasId = this.navigation.find(function(x) {
-        return x.id == treeId;
-      });
-      if (hasId && hasId.id == this.selectId) return;
-      console.log(treeId);
+    onSelect (treeId) {
+      /* 2020.07.31增加手动打开tabs*/
       var item = $vueIndex.getSelectMenuName(treeId);
-
-      console.log(item);
-      if (!hasId) {
-        $vueIndex.navigation.push({
-          id: treeId,
-          name: item.name,
-          path: item.path
-        });
-      }
-      $vueIndex.selectId = treeId + "";
+      this.open(item, false);
     },
-    showTime() {
+    showTime () {
       var week = new Array(
         "星期一",
         "星期二",
@@ -272,26 +336,27 @@ export default {
         "." +
         (month < 10 ? "0" + month : month) +
         "." +
-        day +
+        (day < 10 ? "0" + day : day) + //202.08.08修复日期天数小于10时添加0
         "" +
         " " +
-        hour +
+        (hour < 10 ? "0" + hour : hour) +
         ":" +
-        minutes +
+        (minutes < 10 ? "0" + minutes : minutes) +
         ":" +
         (second < 10 ? "0" + second : second) +
-        " " +
-        (week[date.getDay() - 1] || "");
+        " " + //2020.08.30修复首页日期星期天不显示的问题
+        (week[date.getDay() - 1] || week[6]);
     },
-    handleOpen(key, keyPath) {
+    handleOpen (key, keyPath) {
       console.log(key, keyPath);
     },
-    handleClose(key, keyPath) {
+    handleClose (key, keyPath) {
       console.log(key, keyPath);
-    }
-  }
+    },
+  },
 };
 </script>
+
 
 <style scoped>
 body {
@@ -301,22 +366,22 @@ body {
 .vol-aside {
   height: 100%;
   position: absolute;
-  width: 200px;
+  /* width: 200px; */
   float: left;
   overflow: hidden;
 }
 .vol-aside .tac {
   text-align: left;
 }
-.vol-aside .el-submenu .el-menu-item {
+/* .vol-aside .el-submenu .el-menu-item {
   max-width: 200px;
   min-width: 190px;
-}
+} */
 .vol-aside .header {
   text-align: center;
   position: absolute;
   height: 60px;
-  width: 199px;
+  /* width: 199px; */
   position: relative;
   line-height: 60px;
   /* background-color: rgb(1, 5, 8); */
@@ -326,19 +391,31 @@ body {
   width: 100%;
   top: 60px;
   bottom: 0;
+  background: white;
   border-right: 1px solid #e3e3e3;
 }
+
 .vol-aside .vol-menu >>> .ivu-menu {
   text-align: left;
+  position: unset;
   width: 100% !important;
 }
+.vol-aside .vol-menu >>> .is-horizontal {
+  display: none !important;
+}
+.vol-aside .vol-menu >>> .is-vertical {
+  width: 2px;
+}
+/* .vol-aside .vol-menu .vol-el-menu {
+  border-right: 1px solid #eee;
+} */
 .vol-container {
   min-width: 800px;
   right: 0;
   display: inline-block;
   position: absolute;
   margin: 0;
-  left: 199px;
+  /* left: 199px; */
   box-sizing: border-box;
   height: 100%;
 }
@@ -348,7 +425,7 @@ body {
   width: 100%;
   display: inline-block;
   /* border-top: 1px solid #e4e4e4; */
-  border-bottom: 2px solid #eee;
+  border-bottom: 1px solid #eee;
   /* z-index: 1; */
 }
 .vol-container .vol-path span {
@@ -357,7 +434,7 @@ body {
   color: #969696;
 }
 .vol-header {
-  height: 60px;
+  height: 61px;
   width: 100%;
   position: relative;
   border-bottom: 1px solid #eee;
@@ -365,12 +442,12 @@ body {
   /* background-color: #272929; */
 }
 .vol-main {
-  /* background: #ecebeb; */
+  border-left: 1px solid #eee;
   position: absolute;
   width: 100%;
   /* height: 100%; */
   bottom: 0;
-  top: 92px;
+  top: 93px;
   margin: 0;
   /* padding: 15px; */
   overflow: auto;
@@ -398,6 +475,7 @@ body {
   height: 100%;
 }
 .user-header {
+  background: white;
   height: 52px;
   width: 52px;
   border-radius: 50%;
@@ -405,7 +483,7 @@ body {
   top: 4px;
   position: relative;
   /* right: 35px; */
-  border: 2px solid #dfdfdf;
+  border: 1px solid #dfdfdf;
   /* float: right; */
 }
 .header-text {
@@ -507,11 +585,13 @@ img:not([src]) {
 <style lang="less" scoped>
 /*黑色*/
 .vol-theme-dark {
-  .header-text {
-    color: #dcdfe6;
-  }
-  .vol-header,
   .header {
+    background: #101010;
+  }
+  .header-text {
+    color: white;
+  }
+  .vol-header {
     background-color: #272929;
   }
   .h-link a:hover {
@@ -550,17 +630,38 @@ img:not([src]) {
 </style>
 
 <style  scoped>
-/* 黑色左侧菜单 */
-.vol-theme-dark .vol-aside .vol-menu >>> .ivu-menu {
-  color: hsla(0, 0%, 100%, 0.7);
+.vol-theme-white .vol-aside >>> .vol-el-menu-item {
+  background: black;
+  color: white;
+}
+.vol-theme-dark .vol-aside >>> .vol-menu .el-submenu {
   background: black;
 }
-.vol-theme-dark
-  .vol-aside
-  .vol-menu
-  >>> .ivu-menu-item-active.ivu-menu-item-selected {
-  color: white !important;
-  background: #0fa0e1 !important;
+.vol-theme-dark .vol-aside >>> .vol-menu .el-submenu__title * {
+  color: #d6d6d6;
+}
+.vol-theme-dark .vol-aside >>> .vol-el-menu-item .el-menu-item {
+  color: #eee;
+  background: #1f1f1f;
+}
+.vol-theme-dark .vol-aside >>> .vol-el-menu-item .el-menu-item.is-active,
+.vol-theme-dark .vol-aside >>> .menu-item-lv1 {
+  background: black;
+}
+
+.vol-theme-dark .vol-aside >>> .menu-item-lv1 {
+  background: black;
+  color: #d6d6d6;
+}
+
+.vol-theme-dark .vol-aside >>> .vol-el-menu-item .el-menu-item:hover {
+  background: black;
+}
+.vol-theme-dark .vol-aside >>> .el-submenu__title:hover {
+  background-color: black;
+}
+.vol-theme-dark .vol-aside >>> .el-submenu__title:hover * {
+  color: white;
 }
 </style>
 
@@ -598,9 +699,6 @@ img:not([src]) {
   }
   .vol-header .header-text {
     color: #fbfbfb;
-  }
-  .vol-aside .vol-menu {
-    background: #515a6e;
   }
 }
 </style>
@@ -640,9 +738,6 @@ img:not([src]) {
   .vol-header .header-text {
     color: #fbfbfb;
   }
-  .vol-aside .vol-menu {
-    background: #515a6e;
-  }
 }
 </style>
 
@@ -679,9 +774,6 @@ img:not([src]) {
   }
   .vol-header .header-text {
     color: #fbfbfb;
-  }
-  .vol-aside .vol-menu {
-    background: #515a6e;
   }
 }
 </style>
@@ -720,47 +812,29 @@ img:not([src]) {
   .vol-header .header-text {
     color: #fbfbfb;
   }
-  .vol-aside .vol-menu {
-    background: #005bb8;
-  }
 }
 </style>
 
 <style  scoped>
-.vol-theme-blue .vol-aside >>> .ivu-menu-submenu-title {
-  background: #005bb8 !important;
-}
-.vol-theme-blue .vol-aside >>> .ivu-menu-opened {
-  background: #006cdf !important;
-  color: white;
-}
 </style>
 
 
 <style lang="less" scoped>
 //白色
 .vol-theme-white {
-  // .header-text {
-  //   color: #dcdfe6;
-  // }
-  // .vol-header,
-  // .header {
-  //   background-color: rgb(45, 140, 240);
+  // .vol-aside .vol-menu {
+  //   // background: #0159fb;
   // }
 
-  .h-link a:hover {
-    color: #dfdfdf;
+  .header {
+    background-color: #434956;
   }
-  // .h-link .actived {
-  //   border-bottom: 2px solid white;
-  // }
-
-  // .h-link a,
-  // .h-link .actived a,
-  // .vol-header .settings,
-  // .vol-header .user {
-  //   color: white;
-  // }
+  .h-link a:hover {
+    color: #505252;
+  }
+  .h-link a {
+    color: #211f1f;
+  }
 
   .header-navigation {
     box-shadow: -7px 11px 10px -13px #678aa7;
@@ -780,25 +854,45 @@ img:not([src]) {
   }
   .header-navigation li.active,
   .header-navigation li:hover {
-    background: #1a89ff;
+    // background: #1a89ff;
     color: white;
-  }
-  // .vol-header .header-text {
-  //   color: #fbfbfb;
-  // }
-  .vol-aside .vol-menu {
-    background: #515a6e;
   }
 }
 </style>
 <style  scoped>
-.vol-theme-white .vol-aside >>> .ivu-menu-submenu-title {
-  background: #005bb8 !important;
-}
-.vol-theme-white .vol-aside >>> .ivu-menu-opened {
-  background: #006cdf !important;
+.vol-theme-white .vol-aside >>> .vol-el-menu-item {
+  background: #363e4f;
   color: white;
 }
+.vol-theme-white .vol-aside >>> .vol-menu .el-submenu,
+.vol-theme-white .vol-aside >>> .menu-item-lv1 {
+  background: #515a6e;
+}
+.vol-theme-white .vol-aside >>> .vol-menu{
+ background: #515a6e;
+}
+.vol-theme-white .vol-aside >>> .vol-menu .el-submenu__title *,
+.vol-theme-white .vol-aside >>> .menu-item-lv1 * {
+  color: #d6d6d6;
+}
+.vol-theme-white .vol-aside >>> .vol-el-menu-item .el-menu-item {
+  color: #eee;
+}
+.vol-theme-white .vol-aside >>> .vol-el-menu-item .el-menu-item.is-active,
+.vol-theme-white .vol-aside >>> .menu-item-lv1.is-active {
+  background: #59647b;
+  color: #fff;
+}
+.vol-theme-white .vol-aside >>> .vol-el-menu-item .el-menu-item:hover {
+  background: #6a758c;
+}
+.vol-theme-white .vol-aside >>> .el-submenu__title:hover {
+  background-color: #525865;
+}
+.vol-theme-white .vol-aside >>> .el-submenu__title:hover * {
+  color: white;
+}
+
 </style>
 
 <style>
@@ -822,7 +916,7 @@ img:not([src]) {
   background-color: #f0f6ff;
 }
 *::-webkit-scrollbar-thumb {
-  background-color: #73abb1;
+  /* background-color: #73abb1; */
   border-radius: 3px;
 }
 .scrollbarHide::-webkit-scrollbar {
@@ -908,5 +1002,18 @@ img:not([src]) {
   width: 30px;
   background: #f8f8f9;
   border-left: 1px solid #d8d7d7;
+}
+</style>
+
+<style lang="less" scoped>
+.collapse-menu {
+  font-size: 22px;
+  color: #fff;
+  font-weight: bold;
+  line-height: 60px;
+  position: absolute;
+  top: 0;
+  right: 5px;
+  cursor: pointer;
 }
 </style>
