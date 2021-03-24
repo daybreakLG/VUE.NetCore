@@ -10,15 +10,16 @@ using VOL.Entity.DomainModels;
 
 namespace VOL.System.Repositories
 {
-    public partial class Sys_UserRepository : RepositoryBase<Sys_User> , ISys_UserRepository
+    public partial class Sys_UserRepository : RepositoryBase<Sys_User>, ISys_UserRepository
     {
-    public Sys_UserRepository(VOLContext dbContext)
-    : base(dbContext)
-    {
+        public Sys_UserRepository(VOLContext dbContext)
+        : base(dbContext)
+        {
 
-    }
-    public static ISys_UserRepository Instance
-    {
-      get {  return AutofacContainerModule.GetService<ISys_UserRepository>(); } }
+        }
+        public static ISys_UserRepository Instance
+        {
+            get { return AutofacContainerModule.GetService<ISys_UserRepository>(); }
+        }
     }
 }

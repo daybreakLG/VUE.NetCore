@@ -9,6 +9,8 @@ using VOL.System.IServices;
 using VOL.Core.BaseProvider;
 using VOL.Core.Extensions.AutofacManager;
 using VOL.Entity.DomainModels;
+using System.Threading.Tasks;
+using VOL.Core.Utilities;
 
 namespace VOL.System.Services
 {
@@ -23,5 +25,7 @@ namespace VOL.System.Services
         {
            get { return AutofacContainerModule.GetService<ISys_UserService>(); }
         }
+
+     
     }
 }

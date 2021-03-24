@@ -2,37 +2,28 @@
   <div class="bg">
     <div class="content">
       <div class="desc">
-        <div class="title">vol.vue</div>
+        <!-- <div class="title">vol.vue</div>
         <p>前后端分离</p>
         <p>全自动代码生成</p>
         <p>支持前端、后台扩展的快速开发框架</p>
         <p>后台.NetCore 3.1、EntityFrameWorkCore 3.1、Dapper</p>
         <p>前端Vue、Promise、Vuex、Axios、Iview、Element-UI</p>
-        <p>帐号admin666,密码123456(本地帐号admin,密码123456)</p>
-  <div class="tm-bg" style="height: 100%; width: 100%;">
-    <!-- <div class="log-bg"></div> -->
-    <div class="login-contianer">
-      <div class="login-project">
-        <span class="project-name large">管理系统</span>
-        <span class="desc"></span>
+        <p>帐号admin666,密码123456(本地帐号admin,密码123456)</p> -->
       </div>
       <div class="login">
         <div class="login-contianer">
           <div class="login-form">
-            <Menu mode="horizontal"
-                  style="margin-bottom: 30px;"
-                  active-name="1">
+            <Menu mode="horizontal" style="margin-bottom: 30px" active-name="1">
               <MenuItem name="1">
-              <!-- <Icon type="md-contacts" /> -->
-              帐号登陆
+                <Icon type="md-contacts" />
+                帐号登陆
               </MenuItem>
-              <MenuItem name="2">
-              <!-- <Icon type="ios-mail" /> -->
-              短信登陆
-              </MenuItem>
+              <!-- <MenuItem name="2">
+                <Icon type="ios-mail" />
+                短信登陆
+              </MenuItem> -->
             </Menu>
-            <div class="form-user"
-                 @keypress="loginPress">
+            <div class="form-user" @keypress="loginPress">
               <div class="item">
                 <div class="f-text">
                   <label>
@@ -42,13 +33,14 @@
                   </label>
                 </div>
                 <div class="f-input">
-                  <input type="text"
-                         v-focus
-                         v-model="userInfo.userName"
-                         placeholder="输入用户" />
+                  <input
+                    type="text"
+                    v-focus
+                    v-model="userInfo.userName"
+                    placeholder="输入用户"
+                  />
                 </div>
-                <div class="f-remove"
-                     @click="userInfo.userName=''">
+                <div class="f-remove" @click="userInfo.userName = ''">
                   <!-- <Icon type="ios-close-circle" /> -->
                 </div>
               </div>
@@ -61,14 +53,14 @@
                   </label>
                 </div>
                 <div class="f-input">
-                  <input type="password"
-                         v-focus
-                         v-model="userInfo.passWord"
-                         placeholder="输入密码" />
+                  <input
+                    type="password"
+                    v-focus
+                    v-model="userInfo.passWord"
+                    placeholder="输入密码"
+                  />
                 </div>
-                <div v-focus
-                     class="f-remove"
-                     @click="userInfo.passWord=''">
+                <div v-focus class="f-remove" @click="userInfo.passWord = ''">
                   <Icon type="ios-close-circle" />
                 </div>
               </div>
@@ -82,31 +74,40 @@
                   </label>
                 </div>
                 <div class="f-input">
-                  <input v-focus
-                         type="text"
-                         v-model="userInfo.verificationCode"
-                         placeholder="输入验证码" />
+                  <input
+                    v-focus
+                    type="text"
+                    v-model="userInfo.verificationCode"
+                    placeholder="输入验证码"
+                  />
                 </div>
-                <div class="code"
-                     @click="()=>{getVierificationCode()}">
-                  <img v-show="codeImgSrc!=''"
-                       :src="codeImgSrc" />
+                <div
+                  class="code"
+                  @click="
+                    () => {
+                      getVierificationCode();
+                    }
+                  "
+                >
+                  <img v-show="codeImgSrc != ''" :src="codeImgSrc" />
                 </div>
               </div>
             </div>
             <div style="loging-btn">
-              <Button size="large"
-                      :loading="loading"
-                      type="info"
-                      @click="login"
-                      long>
+              <Button
+                size="large"
+                :loading="loading"
+                type="info"
+                @click="login"
+                long
+              >
                 <span v-if="!loading">登陆</span>
                 <span v-else>正在登陆...</span>
               </Button>
             </div>
             <div class="action">
-              <a @click="()=>{}">注册</a>
-              <a @click="()=>{}">忘记密码</a>
+              <a @click="() => {}">注册</a>
+              <a @click="() => {}">忘记密码</a>
             </div>
           </div>
         </div>
@@ -117,40 +118,52 @@
     <div class="login-footer">
       <a @click="toGitHub">
         <!-- <Icon type="logo-github" /> -->
-        GitHub
+        <!-- GitHub -->
       </a>
-      <a @click="()=>{this.$Message.info('还没写好')}">博客园介绍</a>
-      <a>QQ群：还没想好</a>
-      <a href="http://www.beian.miit.gov.cn/" target="_blank">京ICP备19056538号-1</a>
-    </div> -->
+      <a>QQ：863309676</a>
+      <!-- <a href="http://www.beian.miit.gov.cn/"
+         target="_blank">京ICP备19056538号-1
+      </a> -->
+    </div>
   </div>
 </template>
 <script>
 export default {
-  data () {
+  data() {
     return {
       loading: false,
       codeImgSrc: "",
       userInfo: {
         userName: "",
         passWord: "",
-        verificationCode: ""
-      }
+        verificationCode: "",
+      },
     };
   },
   directives: {
     focus: {
       inserted: function (el) {
         el.focus();
-      }
-    }
+      },
+    },
   },
-  created () {
+  created() {
     this.getVierificationCode();
   },
   methods: {
+    getVierificationCode() {
+      this.http.get("/api/Sys_User/getVierificationCode").then((x) => {
+        this.codeImgSrc = "data:image/png;base64," + x.img;
+        this.userInfo.UUID = x.uuid;
+      });
+    },
     toGitHub() {
-      window.open("https://github.com/cq-panda/Vue.NetCore");
+      // window.open("https://github.com/cq-panda/Vue.NetCore");
+    },
+    loginPress(e) {
+      if (event.keyCode == 13) {
+        this.login();
+      }
     },
     login() {
       if (this.userInfo.userName == "" || this.userInfo.userName.trim() == "")
@@ -164,18 +177,8 @@ export default {
         return this.$Message.error("请输入验证码");
       this.loading = true;
       this.http
-        .post("/api/user/login", this.userInfo, "正在登陆....")
-
-      this.http
-        .post(
-          "/api/Sys_User/login",
-          {
-            userName: this.userInfo.userName,
-            passWord: this.userInfo.passWord
-          },
-          "正在登陆...."
-        )
-        .then(result => {
+        .post("/api/Sys_User/login", this.userInfo, "正在登陆....")
+        .then((result) => {
           if (!result.status) {
             this.loading = false;
             this.getVierificationCode();
@@ -185,8 +188,8 @@ export default {
           this.$store.commit("setUserInfo", result.data);
           this.$router.push({ path: "/" });
         });
-    }
-  }
+    },
+  },
 };
 </script>
 

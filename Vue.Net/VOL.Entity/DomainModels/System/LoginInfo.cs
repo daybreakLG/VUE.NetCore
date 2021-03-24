@@ -24,6 +24,10 @@ namespace VOL.Entity.DomainModels
         /// 2020.06.12增加验证码
         /// </summary>
         public string UUID { get; set; }
+        /// <summary>
+        /// 浏览器类型 
+        /// </summary>
+        public string BrowserType { get; set; }
     }
 
     public class ModifyEmailPwd

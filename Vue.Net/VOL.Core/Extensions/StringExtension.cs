@@ -238,7 +238,6 @@ namespace VOL.Core.Extensions
             pattern += "$)";
 
             return Regex.IsMatch(str, pattern);
-            return  Regex.IsMatch(str, pattern);
         }
 
 

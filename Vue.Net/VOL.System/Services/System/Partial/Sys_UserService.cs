@@ -1,10 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
+
+using VOL.Core.BaseProvider;
 using VOL.Core.Configuration;
 using VOL.Core.Enums;
 using VOL.Core.Extensions;
@@ -18,6 +21,15 @@ namespace VOL.System.Services
 {
     public partial class Sys_UserService
     {
+
+        protected override void Init(IRepository<Sys_User> repository)
+        {
+            //2020.08.15
+            //开启多租户功能,开启后会对查询、导出、删除、编辑功能同时生效
+            //如果只需要对某个功能生效，如编辑，则在重写编辑方法中设置 IsMultiTenancy = true;
+            IsMultiTenancy = true;
+        }
+
         /// <summary>
         /// WebApi登陆
         /// </summary>
@@ -47,7 +59,7 @@ namespace VOL.System.Services
                 if (user == null || loginInfo.PassWord.Trim() != (user.UserPwd ?? "").DecryptDES(AppSetting.Secret.User))
                     return responseContent.Error(ResponseType.LoginError);
 
-                if (user.AuditStatus!=1)
+                if (user.AuditStatus != 1)
                     return responseContent.Error("帐号审核未通过,请联系管理员!");
 
                 string token = JwtHelper.IssueJwt(new UserInfo()
@@ -237,7 +249,6 @@ namespace VOL.System.Services
             return webResponse;
         }
 
-
         /// <summary>
         /// 个人中心获取当前用户信息
         /// </summary>
@@ -302,7 +313,7 @@ namespace VOL.System.Services
                     //设置过期
                     TimeSpan expiresIn = new TimeSpan(0, AppSetting.RegisterMinutes, 0);
 
-                    var keyValue = CacheContext.Add(current.User_Id.ToString() + "_" + current.UserName, code, expiresIn);
+                    var keyValue = CacheContext.Add(current.User_Id.ToString() + "_" + current.UserName, code, expiresIn.Seconds);
 
                     MailService.SendEmailDefault(current.Email, current.User_Id.ToString(), code, DateTime.Now.ToString());
 
@@ -356,9 +367,9 @@ namespace VOL.System.Services
                     //设置过期
                     TimeSpan expiresIn = new TimeSpan(0, AppSetting.RegisterMinutes, 0);
 
-                    var keyValue = CacheContext.Add(email, code, expiresIn);
+                    var keyValue = CacheContext.Add(email, code, expiresIn.Seconds);
 
-                     MailService.SendRegisterEmailDefault(email, "用户", code, DateTime.Now.ToString());
+                    MailService.SendRegisterEmailDefault(email, "用户", code, DateTime.Now.ToString());
 
                     return WebResponseContent.Instance.OK(null, "邮件已发送，请注意查收!");
                 }
@@ -380,7 +391,6 @@ namespace VOL.System.Services
 
         }
 
-
         // <summary>
         // 注册用户，根据实际情况自行处理
         // </summary>
@@ -389,8 +399,8 @@ namespace VOL.System.Services
         public async Task<WebResponseContent> Register(SaveModel saveModel)
         {
             var password = "";
-            
-             WebResponseContent responseData = new WebResponseContent();
+
+            WebResponseContent responseData = new WebResponseContent();
             base.AddOnExecute = (SaveModel userModel) =>
             {
 
@@ -409,10 +419,10 @@ namespace VOL.System.Services
                 if (tableExtra.VerificationCode?.ToLower() != keyValue?.ToLower())
                     return responseData.Error("验证码已经失效");
 
-                password= userModel?.MainData?["UserPwd"].ToString();
+                password = userModel?.MainData?["UserPwd"].ToString();
 
                 //标识缓存已更新
-                int roleId  = userModel?.MainData?["Role_Id"].GetInt() ?? 0;
+                int roleId = userModel?.MainData?["Role_Id"].GetInt() ?? 0;
                 roleId = (roleId == 1 ? 4 : 5);
                 var role = Sys_RoleRepository.Instance.FindAsIQueryable(x => x.Role_Id == roleId).FirstOrDefault();
                 userModel.MainData["Role_Id"] = roleId;
@@ -423,25 +433,24 @@ namespace VOL.System.Services
             ///生成6位数随机密码
             string pwd = 6.GenerateRandomNumber();
             //在AddOnExecuting之前已经对提交的数据做过验证是否为空
-             base.AddOnExecuting = (Sys_User user, object obj) =>
-            {
-                user.UserName = user.UserName.Trim();
-                
-                if (repository.Exists(x => x.UserName == user.UserName))
-                    return responseData.Error("用户名已经被注册");
-                pwd = password;
-                user.UserPwd = user.UserPwd?.EncryptDES(AppSetting.Secret.User) ?? pwd.EncryptDES(AppSetting.Secret.User);
-                //设置默认头像
-                return responseData.OK();
-            };
+            base.AddOnExecuting = (Sys_User user, object obj) =>
+           {
+               user.UserName = user.UserName.Trim();
+
+               if (repository.Exists(x => x.UserName == user.UserName))
+                   return responseData.Error("用户名已经被注册");
+               pwd = password;
+               user.UserPwd = user.UserPwd?.EncryptDES(AppSetting.Secret.User) ?? pwd.EncryptDES(AppSetting.Secret.User);
+               //设置默认头像
+               return responseData.OK();
+           };
 
             base.AddOnExecuted = (Sys_User user, object list) =>
             {
                 return responseData.OK($"用户新建成功.帐号{user.UserName}密码{pwd}");
             };
-            return  base.Add(saveModel); ;
+            return base.Add(saveModel); ;
         }
-
 
         /// <summary>
         /// 设置固定排序方式及显示用户过滤

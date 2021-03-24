@@ -52,7 +52,7 @@ export default {
       if (this.password.length < 6)
         return this.$Message.error("密码长度至少6位");
       let url =
-        "/api/user/modifyUserPwd?password=" +
+        "/api/Sys_User/modifyUserPwd?password=" +
         this.password +
         "&userName=" +
         this.row.UserName;

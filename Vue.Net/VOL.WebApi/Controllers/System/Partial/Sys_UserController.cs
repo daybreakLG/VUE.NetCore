@@ -2,42 +2,31 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using StackExchange.Redis;
 using Microsoft.Extensions.Caching.Memory;
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Expressions;
-using System.Net;
-using System.Net.Mail;
-using System.Text;
 using System.Threading.Tasks;
+
 using VOL.Core.Configuration;
-using VOL.Core.Controllers.Basic;
-using VOL.Core.DBManager;
-using VOL.Core.EFDbContext;
-using VOL.Core.Enums;
-using VOL.Core.Extensions;
 using VOL.Core.Extensions;
 using VOL.Core.Filters;
-using VOL.Core.Infrastructure;
 using VOL.Core.ManageUser;
 using VOL.Core.ObjectActionValidator;
 using VOL.Core.Utilities;
-using VOL.Entity.AttributeManager;
 using VOL.Entity.DomainModels;
 using VOL.System.IRepositories;
-using VOL.System.IServices;
 using VOL.System.Repositories;
 
 namespace VOL.System.Controllers
 {
-   // [Route("api/User")]
+    // [Route("api/User")]
     public partial class Sys_UserController
     {
         [HttpPost, HttpGet, Route("login"), AllowAnonymous]
         [ObjectModelValidatorFilter(ValidatorModel.Login)]
-        public async Task<IActionResult> Login([FromBody]LoginInfo loginInfo)
+        public async Task<IActionResult> Login([FromBody] LoginInfo loginInfo)
         {
             return Json(await Service.Login(loginInfo));
         }
@@ -85,7 +74,7 @@ namespace VOL.System.Controllers
             repository.Update(user, x => new { x.UserPwd }, true);
             //如果用户在线，强制下线
             UserContext.Current.LogOut(user.User_Id);
-            return Json(webResponse.OK("密码修改成功")); 
+            return Json(webResponse.OK("密码修改成功"));
         }
 
         /// <summary>
@@ -134,7 +123,7 @@ namespace VOL.System.Controllers
         /// <param name="saveModel"></param>
         /// <returns></returns>
         [HttpPost, Route("register"), AllowAnonymous]
-        public async Task<IActionResult> Register([FromBody]SaveModel saveModel)
+        public async Task<IActionResult> Register([FromBody] SaveModel saveModel)
         {
             return Json(await Service.Register(saveModel));
         }
@@ -147,9 +136,9 @@ namespace VOL.System.Controllers
         [HttpPost, Route("registerUpload"), AllowAnonymous]
         public async Task<IActionResult> RegisterUpload(IEnumerable<IFormFile> fileInput)
         {
-            return Json(await base.Upload(fileInput.ToList()));
+            return Json(base.Upload(fileInput.ToList()));
         }
-     
+
         /// <summary>
         /// 忘记密码,发送邮件找回密码
         /// </summary>
@@ -157,7 +146,7 @@ namespace VOL.System.Controllers
         /// < returns ></ returns >
         [HttpPost, Route("ModifRest"), AllowAnonymous]
         [ObjectModelValidatorFilter(ValidatorModel.Login)]
-        public async Task<IActionResult> Rest([FromBody]ModifyEmailPwd modify)
+        public async Task<IActionResult> Rest([FromBody] ModifyEmailPwd modify)
         {
             return Json(await Service.ModifyEmailPwd(modify.newpassword, modify.password, modify.u, modify.v));
         }

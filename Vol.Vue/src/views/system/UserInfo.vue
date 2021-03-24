@@ -201,7 +201,7 @@ export default {
     }
   },
   created() {
-    this.http.post("/api/user/getCurrentUserInfo", {}, true).then((x) => {
+    this.http.post("/api/Sys_User/getCurrentUserInfo", {}, true).then((x) => {
       if (!x.status) {
         return this.$message(x.message);
       }
@@ -269,11 +269,11 @@ export default {
         PhoneNo: "",
        // Gender: "",
         Remark: ""
-        img: "",
-        createDate: "--",
-        userName: "--",
-        email: "",
-        phoneNo: "",
+        // img: "",
+        // createDate: "--",
+        // userName: "--",
+        // email: "",
+        // phoneNo: "",
       },
       editFormFileds: {
         RoleName: "",
@@ -283,12 +283,12 @@ export default {
         //Gender: "",
         Remark: "",
         HeadImageUrl: ""
-        roleName: "",
-        userName: "",
-        userTrueName: "",
-        address: "",
-        gender: "",
-        remark: "",
+        // roleName: "",
+        // userName: "",
+        // userTrueName: "",
+        // address: "",
+        // gender: "",
+        // remark: "",
       },
       editFormOptions: [
          [

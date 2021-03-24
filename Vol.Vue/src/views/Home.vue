@@ -1,9 +1,12 @@
 <template>
   <div class="home-contianer">
-    <el-scrollbar style="height:100%;">
+    <el-scrollbar style="height: 100%">
       <div style>
-        <div data-v-542f4644
-             class="ivu-row">
+        <h1 style="padding: 15px; background: white; text-align: center">
+          欢迎光临管理系统
+        </h1>
+        <!-- class="ivu-row"  -->
+        <!--   <div data-v-542f4644     class="ivu-row">
           <div v-for="item in topColor"
                :key="item.name"
                class="ivu-col ivu-col-span-6">
@@ -32,8 +35,28 @@
             </div>
             <div class="bottom">平均增长趋势{{item.up}}%</div>
           </div>
-        </div>
-        <div class="charts-line">
+        </div> -->
+
+        <!-- <div data-v-542f4644 class="ivu-row" style="padding:15px;background: white;">
+          <div
+            v-for="item in topColor"
+            :key="item.name"
+            class="ivu-col ivu-col-span-6"
+            style="padding-left: 8px; padding-right: 8px;"
+          >
+            <div data-v-542f4644 class="ivu-card" :style="{background:item.background}">
+              <div class="icon-left">
+                <Icon :type="item.icon" />
+              </div>
+              <div class="ivu-card-body">
+                <div data-v-542f4644 class="demo-color-name">{{item.name}}</div>
+                <div data-v-542f4644 class="demo-color-desc">{{item.desc}}</div>
+              </div>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- <div class="charts-line">
           <div id="charts-line"
                class="left"
                style="height:350px;"></div>
@@ -55,8 +78,9 @@
               </div>
             </div>
           </div>
-        </div>
-        <div style="background:#fff; margin: 0 13px;">
+        </div> -->
+
+        <!-- <div style="background:#fff; margin: 0 13px;">
           <div class="h5-desc">
             <Divider>移动H5页面(此处是H5页面,可点击--功能未实现)</Divider>
           </div>
@@ -66,13 +90,13 @@
             </div>
             <div class="list">
               <Community></Community>
-            </div>
-
+            </div> 
             <div class="list">
               <Question></Question>
             </div>
           </div>
-        </div> -->
+        </div>   -->
+
         <!-- <div class="charts">
           <div id="charts" style="height:360px;padding-bottom:0;" class="left"></div>
           <div class="right">
@@ -90,7 +114,6 @@
             </div>
           </div>
         </div> -->
-        
       </div>
     </el-scrollbar>
   </div>
@@ -103,18 +126,18 @@ import Question from "@/../src/components/Community/question.vue";
 
 export default {
   components: { Community: Community, Cow: Cow, Question: Question },
-  data () {
+  data() {
     return {
       n: 90,
       cell: [
-        {
-          name: "小姐李好白",
-          img:
-            "https://imgs-1256993465.cos.ap-chengdu.myqcloud.com/u%3D1407034680%2C1803900872%26fm%3D26%26gp%3D0.jpg",
-          number: "342,766",
-          desc: "趁着年轻你需要多受一些苦。不然....",
-          slider: 90
-        }, 
+        // {
+        //   name: "小姐李好白",
+        //   img:
+        //     "https://imgs-1256993465.cos.ap-chengdu.myqcloud.com/u%3D1407034680%2C1803900872%26fm%3D26%26gp%3D0.jpg",
+        //   number: "342,766",
+        //   desc: "趁着年轻你需要多受一些苦。不然....",
+        //   slider: 90
+        // },
       ],
       topColor: [
         {
@@ -124,7 +147,7 @@ export default {
           total: 670000,
           down: -10,
           up: 60,
-          icon: "ios-home"
+          icon: "ios-home",
         },
         {
           name: "支付金额",
@@ -133,7 +156,7 @@ export default {
           down: -15,
           up: 45,
           background: "rgb(45, 183, 245)",
-          icon: "ios-help-buoy"
+          icon: "ios-help-buoy",
         },
         {
           name: "取消金额",
@@ -142,7 +165,7 @@ export default {
           down: -18,
           up: 70,
           background: "rgb(255, 153, 0)",
-          icon: "md-ionic"
+          icon: "md-ionic",
         },
         {
           name: "退货金额",
@@ -150,128 +173,138 @@ export default {
           down: -25,
           up: 45,
           background: "rgb(237, 64, 20)",
-          icon: "ios-navigate"
-        }
+          icon: "ios-navigate",
+        },
       ],
-      value1: "1"
+      value1: "1",
     };
   },
-  mounted () {
-    var $charts_line = echarts.init(document.getElementById("charts-line"));
-    $charts_line.setOption({
-      title: {
-        text: '销售订单'
-      },
-      tooltip: {
-        trigger: 'axis',
-        axisPointer: {
-          type: 'cross',
-          label: {
-            backgroundColor: '#6a7985'
-          }
-        }
-      },
+  mounted() {
+  //   var $charts_line = echarts.init(document.getElementById("charts-line"));
+  //   $charts_line.setOption({
+  //     title: {
+  //       text: "销售订单",
+  //     },
+  //     tooltip: {
+  //       trigger: "axis",
+  //       axisPointer: {
+  //         type: "cross",
+  //         label: {
+  //           backgroundColor: "#6a7985",
+  //         },
+  //       },
+  //     },
 
-      color: ['#ffab6f', '#09b916', '#83cddc'], //图例颜色
-      legend: {
-        icon: "roundRect",
-        data: ['销售订单', '退货订单', '折扣订单']
-      },
-      toolbox: {
-        feature: {
+  //     color: ["#ffab6f", "#09b916", "#83cddc"], //图例颜色
+  //     legend: {
+  //       icon: "roundRect",
+  //       data: ["销售订单", "退货订单", "折扣订单"],
+  //     },
+  //     toolbox: {
+  //       feature: {},
+  //     },
+  //     grid: {
+  //       left: "3%",
+  //       right: "4%",
+  //       bottom: "3%",
+  //       containLabel: true,
+  //     },
+  //     xAxis: [
+  //       {
+  //         type: "category",
+  //         boundaryGap: false,
+  //         data: [
+  //           "2020.06.15",
+  //           "2020.06.16",
+  //           "2020.06.17",
+  //           "2020.06.18",
+  //           "2020.06.19",
+  //           "2020.06.20",
+  //           "2020.06.21",
+  //         ],
+  //       },
+  //     ],
+  //     yAxis: [
+  //       {
+  //         type: "value",
+  //         splitLine: {
+  //           lineStyle: {
+  //             color: "#eee",
+  //           },
+  //         },
+  //       },
+  //     ],
+  //     series: [
+  //       {
+  //         name: "销售订单",
+  //         type: "line",
+  //         smooth: true,
+  //         lineStyle: {
+  //           color: "#45d4ba",
+  //           width: 1,
+  //         }, //线条的样式
+  //         areaStyle: {
+  //           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+  //             {
+  //               offset: 0,
+  //               color: "#83cddc",
+  //             },
+  //             {
+  //               offset: 1,
+  //               color: "#bfdffbb5",
+  //             },
+  //           ]),
+  //         },
+  //         data: [5, 22, 150, 54, 1, 230, 1],
+  //       },
+  //       {
+  //         name: "退货订单",
+  //         type: "line",
 
-        }
-      },
-      grid: {
-        left: '3%',
-        right: '4%',
-        bottom: '3%',
-        containLabel: true
-      },
-      xAxis: [
-        {
-          type: 'category',
-          boundaryGap: false,
-          data: ['2020.06.15', '2020.06.16', '2020.06.17',
-            '2020.06.18', '2020.06.19', '2020.06.20', '2020.06.21']
-        }
-      ],
-      yAxis: [
-        {
-          type: "value",
-          splitLine: {
-            lineStyle: {
-              color: "#eee"
-            }
-          }
-        }
-      ],
-      series: [
-        {
-          name: '销售订单',
-          type: 'line',
-          smooth: true,
-          lineStyle: {
-            color: "#45d4ba",
-            width: 1
-          }, //线条的样式
-          areaStyle: {
-            color: new
-              echarts.graphic.LinearGradient(0, 0, 0, 1, [{
-                offset: 0,
-                color: '#83cddc'
-              }, {
-                offset: 1,
-                color: '#bfdffbb5'
-              }])
-          },
-          data: [5, 22, 150, 54, 1, 230, 1]
-        },
-        {
-          name: '退货订单',
-          type: 'line',
+  //         smooth: true,
+  //         lineStyle: {
+  //           color: "#04a710",
+  //           width: 1,
+  //         }, //
+  //         areaStyle: {
+  //           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+  //             {
+  //               offset: 0,
+  //               color: "#0cbf22",
+  //             },
+  //             {
+  //               offset: 1,
+  //               color: "#b8f7d1b5",
+  //             },
+  //           ]),
+  //         },
+  //         data: [10, 150, 1, 250, 20, 100, 10],
+  //       },
+  //       {
+  //         name: "折扣订单",
+  //         type: "line",
 
-          smooth: true,
-          lineStyle: {
-            color: "#04a710",
-            width: 1
-          }, //
-          areaStyle: {
-            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
-              offset: 0,
-              color: '#0cbf22'
-            }, {
-              offset: 1,
-              color: '#b8f7d1b5'
-            }])
-          },
-          data: [10, 150, 1, 250,
-            20, 100, 10]
-        },
-        {
-          name: '折扣订单',
-          type: 'line',
-
-          lineStyle: {
-            color:
-              "#0864c3",
-            width: 1
-          }, //线条的样式
-          smooth: true,
-          areaStyle: {
-            color: new
-              echarts.graphic.LinearGradient(0, 0, 0, 1, [{
-                offset: 0,
-                color: '#29d7ff'
-              }, {
-                offset: 1,
-                color: '#34ccef85'
-              }])
-          },
-          data: [100, 2, 290, 1, 200, 30, 101]
-        }
-      ]
-    });
+  //         lineStyle: {
+  //           color: "#0864c3",
+  //           width: 1,
+  //         }, //线条的样式
+  //         smooth: true,
+  //         areaStyle: {
+  //           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+  //             {
+  //               offset: 0,
+  //               color: "#29d7ff",
+  //             },
+  //             {
+  //               offset: 1,
+  //               color: "#34ccef85",
+  //             },
+  //           ]),
+  //         },
+  //         data: [100, 2, 290, 1, 200, 30, 101],
+  //       },
+  //     ],
+  //   });
   }
 };
 </script>
@@ -280,7 +313,7 @@ export default {
   background: #efefef;
   width: 100%;
   height: 100%;
-  
+
   /* padding: 20px; */
 }
 .home-app {

@@ -75,6 +75,20 @@ namespace VOL.Core.Controllers.Basic
             return Json(InvokeService("Upload", new object[] { fileInput }));
         }
 
+        ///// <summary>
+        ///// 上传文件
+        ///// </summary>
+        ///// <param name="fileInput"></param>
+        ///// <returns></returns>
+        //[HttpPost, Route("Upload")]
+        //[ApiActionPermission(Enums.ActionPermissionOptions.Upload)]
+        //public IActionResult UploadFree(IEnumerable<IFormFile> fileInput)
+        //{
+        //    return Json(InvokeService("Upload", new object[] { fileInput }));
+        //    //return await base.Upload(fileInput.ToList());
+        //}
+
+
         /// <summary>
         /// 下载导入Excel模板
         /// </summary>
@@ -181,9 +195,7 @@ namespace VOL.Core.Controllers.Basic
         [HttpPost, Route("Add")]
         public virtual ActionResult Add([FromBody] SaveModel saveModel)
         {
-            _baseWebResponseContent =InvokeService("Add", 
-                new Type[] { typeof(SaveModel) }, 
-                new object[] { saveModel }) as WebResponseContent;
+            _baseWebResponseContent = InvokeService("Add", new Type[] { typeof(SaveModel) }, new object[] { saveModel }) as WebResponseContent;
             Logger.Info(Enums.LoggerType.Add, saveModel.Serialize(), _baseWebResponseContent.Status ? "Ok" : _baseWebResponseContent.Message);
             _baseWebResponseContent.Data = _baseWebResponseContent.Data?.Serialize();
             return Json(_baseWebResponseContent);
