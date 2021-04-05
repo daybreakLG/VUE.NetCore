@@ -165,8 +165,7 @@ namespace VOL.System.Services
 
                 string _newPwd = newPwd.EncryptDES(AppSetting.Secret.User);
                 if (userCurrentPwd == _newPwd) return webResponse.Error("新密码不能与旧密码相同");
-
-
+                
                 repository.Update(new Sys_User
                 {
                     User_Id = userId,
@@ -229,6 +228,52 @@ namespace VOL.System.Services
                     }, x => new { x.UserPwd, x.LastModifyPwdDate }, true);
                 });
                 webResponse.OK("密码修改成功");
+            }
+            catch (Exception ex)
+            {
+                message = ex.Message;
+                webResponse.Error("服务器了点问题,请稍后再试");
+            }
+            finally
+            {
+                if (message == "")
+                {
+                    Logger.OK(LoggerType.ApiModifyPwd, "密码修改成功");
+                }
+                else
+                {
+                    Logger.Error(LoggerType.ApiModifyPwd, message);
+                }
+            }
+            return webResponse;
+        }
+
+
+        /// <summary>
+        /// 重置默认密码
+        /// </summary>
+        /// <param name="newPwd"></param>
+        /// <returns></returns>
+        public async Task<WebResponseContent> ModifyUserPwd(string newPwd, int userId)
+        {
+            newPwd = newPwd?.Trim();
+            string message = "";
+            WebResponseContent webResponse = new WebResponseContent();
+            try
+            {
+                var current = await base.repository.FindAsIQueryable(x => x.User_Id == userId).Select(s => new { s.User_Id, s.UserName, }).FirstOrDefaultAsync();
+                string _newPwd = newPwd.EncryptDES(AppSetting.Secret.User);
+
+                await Task.Run(() =>
+                {
+                    base.repository.Update(new Sys_User
+                    {
+                        User_Id = userId,
+                        UserPwd = _newPwd,
+                        LastModifyPwdDate = DateTime.Now
+                    }, x => new { x.UserPwd, x.LastModifyPwdDate }, true);
+                });
+                webResponse.OK("密码重置成功！");
             }
             catch (Exception ex)
             {

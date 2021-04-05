@@ -2,11 +2,10 @@ import Vue from 'vue'
 import Router from 'vue-router'
 import store from '@/store'
 
-
-// import exampleRouter from './router/examplxe.js'
 import exampleRouter from './example'
 import redirect from './redirect'
 import viewgird from './viewGird'
+import bible from './bible'
 import h5 from './h5'
 import form from './form'
 import formsMulti from './formsMulti'
@@ -42,7 +41,8 @@ const router = new Router({
         ...form,//Demo表单路由
         ...formsMulti,//Demo一对多表单路由
         ...charts,//Demo图表单路由
-        ...tables,
+        ...tables, 
+        ...bible,
         ...workFlow,
         {
           path: '/home',

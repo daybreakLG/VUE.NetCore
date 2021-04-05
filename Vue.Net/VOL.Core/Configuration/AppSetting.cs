@@ -162,5 +162,10 @@ namespace VOL.Core.Configuration
 
         public string EmailPass { get; set; }
     }
-    
+
+    public class MaxSize {
+
+        public   int ExpMinutes { get; private set; } = 120;
+    }
+
 }

@@ -12,6 +12,8 @@ namespace VOL.System.IServices
 
         Task<WebResponseContent> ReplaceToken();
 
+        Task<WebResponseContent> ModifyUserPwd(string v, int userId);
+
         Task<WebResponseContent> ModifyPwd(string oldPwd, string newPwd);
 
         Task<WebResponseContent> ModifyEmailPwd(string newPwd, string verifyPwd, int userId, string v = "");

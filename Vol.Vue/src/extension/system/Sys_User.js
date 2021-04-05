@@ -1,8 +1,7 @@
 let extension = {
     components: { //动态扩充组件或组件路径
         //表单header、content、footer对应位置扩充的组件
-        gridHeader: () =>
-            import ("./Sys_User/Sys_UserGridHeader.vue"),
+        gridHeader: () => import ("./Sys_User/Sys_UserGridHeader.vue"),
         gridBody: '',
         gridFooter: '',
         //弹出框(修改、编辑、查看)header、content、footer对应位置扩充的组件
@@ -10,7 +9,7 @@ let extension = {
         modelBody: '',
         modelFooter: ''
     },
-    text: "只能看到当前角色下的所有帐号",
+    text: "",//只能看到当前角色下的所有帐号
     buttons: [], //扩展的按钮
     methods: { //事件扩展
         onInit() {
@@ -22,42 +21,94 @@ let extension = {
                 render: (h, { row, column, index }) => {
                     return h(
                         "div", { style: {} }, [
+                            // h(
+                            //     "a", {
+                            //         props: {},
+                            //         style: {},
+                            //         on: {
+                            //             click: (e) => {
+                            //                 e.stopPropagation()
+                            //                 this.$refs.gridHeader.open(row);
+                            //             }
+                            //         }
+                            //     },
+                            //     "修改密码"
+                            // ),
                             h(
                                 "a", {
                                     props: {},
                                     style: {},
                                     on: {
                                         click: (e) => {
+                                            debugger
+                                            var data=e;
                                             e.stopPropagation()
-                                            this.$refs.gridHeader.open(row);
+                                            let tigger = false;
+                                            this.$Modal.confirm({
+                                                title: "重置密码警告!",
+                                                content:
+                                                    '<p style="color: red;font-weight: bold;letter-spacing: 3px;">确认要重置密码?</p>',
+                                                onOk: () => {
+                                                    if (tigger) return;
+                                                    tigger = true;
+                                                    let s = row;
+                                                    let url = "/api/Sys_User/modifyResetpwd?userId=" + s.User_Id;
+                                                    this.http.post(url, {}, true).then((x) => {
+                                                        if (!x.status) {
+                                                            return this.$message.error(x.message);
+                                                        }else{
+                                                            return this.$message.success(x.message);
+                                                        }
+                                                        this.refresh();
+                                                    });
+
+                                                    //   let url = this.getUrl(this.const.DEL);
+                                                    //   this.http.post(url, delKeys, "正在删除数据....").then(x => {
+                                                    //     if (!x.status) return this.$error(x.message);
+                                                    //     this.$success(x.message);
+                                                    //     //删除后
+                                                    //     if (!this.delAfter(x)) {
+                                                    //       return;
+                                                    //     }
+                                                    //     this.refresh();
+                                                    //   });
+
+                                                } //, onCancel: () => {}
+                                            });
+
+                                            // this.$confirm("12345678", '重置密码', {  confirmButtonText: '确定',  type: 'success',  center: true
+                                            // }).then(() => {
+                                            //     alert("成功!")
+                                            // })
+                                            //this.$refs.gridHeader.open(row);
                                         }
                                     }
                                 },
-                                "修改密码"
+                                "重置密码"
                             ),
-                            h(
-                                "Dropdown", {
-                                    props: {},
-                                    style: {
-                                        "margin-left": "10px"
-                                    },
-                                    on: {
-                                        'on-click': (name) => {
-                                            if (name == 'add') {
-                                                this.add();
-                                            } else if (name == 'update') {
-                                                this.linkData(row);
-                                            } else {
-                                                this.$Message.info(name);
-                                            }
-                                        }
-                                    }
-                                }, [h('a', {}, ['更多', h('Icon', { props: { type: 'ios-arrow-down' } })]),
-                                    h('DropdownMenu', { slot: "list" }, [h('DropdownItem', { props: { name: 'update' } }, '编辑'),
-                                        h('DropdownItem', { props: { name: 'add' } }, '新建'),
-                                    ])
-                                ]
-                            )
+                            // h(
+                            //     "Dropdown", {
+                            //         props: {},
+                            //         style: {
+                            //             "margin-left": "10px"
+                            //         },
+                            //         on: {
+                            //             'on-click': (name) => {
+                            //                 if (name == 'add') {
+                            //                     this.add();
+                            //                 } else if (name == 'update') {
+                            //                     this.linkData(row);
+                            //                 } else {
+                            //                     this.$Message.info(name);
+                            //                 }
+                            //             }
+                            //         }
+                            //     }, [h('a', {}, ['更多', h('Icon', { props: { type: 'ios-arrow-down' } })]),
+                            //         h('DropdownMenu', { slot: "list" }, [h('DropdownItem', { props: { name: 'update' } }, '编辑'),
+                            //             h('DropdownItem', { props: { name: 'add' } }, '新建'),
+                            //         ])
+                            //     ]
+                            // )
                         ])
                 }
             })

@@ -140,7 +140,7 @@ namespace VOL.System.Controllers
         }
 
         /// <summary>
-        /// 忘记密码,发送邮件找回密码
+        /// 邮件验证码,重置忘记密码
         /// </summary>
         // <param name = "email" ></ param >
         /// < returns ></ returns >
@@ -150,10 +150,19 @@ namespace VOL.System.Controllers
         {
             return Json(await Service.ModifyEmailPwd(modify.newpassword, modify.password, modify.u, modify.v));
         }
-        //public async Task<IActionResult> Rest(string newpassword, string passWord, int u, string v)
+
+        //[HttpPost, Route("ModifyResetPwd"), ApiActionPermission(ActionRolePermission.Admin)]
+        //public async Task<IActionResult> ModifyResetPwd(string v)
         //{
         //    return Json(await Service.ModifyEmailPwd(newpassword, passWord, u, v));
         //}
+
+        [HttpPost, Route("ModifyResetPwd"), ApiActionPermission(ActionRolePermission.Admin)]
+        public async Task<IActionResult> ModifyUserPwdAsync(int userId)
+        {
+            return Json(await Service.ModifyUserPwd("12345678", userId));
+        }
+
 
     }
 }
