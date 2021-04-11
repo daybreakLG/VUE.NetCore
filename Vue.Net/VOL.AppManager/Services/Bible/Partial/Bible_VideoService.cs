@@ -17,6 +17,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Http;
 using VOL.AppManager.IRepositories;
+using System.Collections.Generic;
 
 namespace VOL.AppManager.Services
 {
@@ -37,5 +38,46 @@ namespace VOL.AppManager.Services
             //多租户会用到这init代码，其他情况可以不用
             //base.Init(dbRepository);
         }
-  }
+
+
+        protected override void Init(IRepository<Bible_Video> repository)
+        {
+            //2020.08.15
+            //开启多租户功能,开启后会对查询、导出、删除、编辑功能同时生效
+            //如果只需要对某个功能生效，如编辑，则在重写编辑方法中设置 IsMultiTenancy = true;
+            //IsMultiTenancy = true;
+            LimitUpFileSizee = 100;
+        }
+
+        /// <summary>
+        /// 设置固定排序方式及显示用户过滤
+        /// </summary>
+        /// <param name="pageData"></param>
+        /// <returns></returns>
+        public override PageGridData<Bible_Video> GetPageData(PageDataOptions pageData)
+        {
+            int classificationId = -1;
+            //树形菜单传查询角色下所有用户
+            if (pageData.Value != null)
+            {
+                classificationId = pageData.Value.ToString().GetInt();
+            }
+            QueryRelativeExpression = (IQueryable<Bible_Video> queryable) =>
+            {
+                //查看 
+                return queryable.Where(x => classificationId == x.ClassificationId);
+            };
+            base.OrderByExpression = x => new Dictionary<object, Core.Enums.QueryOrderBy>() {
+                { x.CreateDate, Core.Enums.QueryOrderBy.Desc },
+                { x.Enable,Core.Enums.QueryOrderBy.Desc}
+            };
+            return base.GetPageData(pageData);
+        }
+
+        public override WebResponseContent Upload(List<IFormFile> files)
+        {
+            LimitUpFileSizee = 100;
+            return base.Upload(files);
+        }
+    }
 }

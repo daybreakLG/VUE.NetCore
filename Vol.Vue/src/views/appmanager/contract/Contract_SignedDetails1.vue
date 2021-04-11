@@ -19,7 +19,7 @@
 </template>
 
 <script>
-    import extend from "@/extension/appmanager/Contract_SignedDetails.js";
+    import extend from "@/extension/appmanager/contract/Contract_SignedDetails.js";
     import ViewGrid from "@/components/basic/ViewGrid.vue";
     var vueParam = {
         components: {
@@ -36,7 +36,7 @@
                     sortName: "SignatoryDate"
                 },
                 extend: extend,
-                editFormFileds: {"SignatoryBy":"","LiaisonMain":"","SideBy":"","Payment":"","Mobile":"","Address":"","BankAccount":"","OpeningBank":"","PayerId":"","Payer":"","Enable":"","SignatureStatus":"","SignatoryDate":"","SignatoryID":"","Contract_Id":"","SignatureUrl":"","FaceUrl":"","FingerprintUrl":"","SoundRecordingUrl":"","Duration":""},
+                editFormFileds: {"SignatoryBy":"","LiaisonMain":"","SideBy":"","Payment":"","Mobile":"","Address":"","BankAccount":"","OpeningBank":"","PayerId":"","Payer":"","Enable":"","SignatureStatus":"","SignatoryDate":"","SignatoryID":"","Contract_Id":"","SignatureUrl":"","FaceUrl":"","FingerprintUrl":""},
                 editFormOptions: [[{"title":"签署方名称","required":true,"field":"SignatoryBy"},
                                {"title":"联系人","field":"LiaisonMain","type":"text"}],
                               [{"dataKey":"signedtype","title":"签订方","required":true,"field":"SideBy","type":"select"},
@@ -54,9 +54,7 @@
                               [{"title":"","required":true,"field":"Contract_Id","type":"text"}],
                               [{"title":"签名","field":"SignatureUrl","type":"img"}],
                               [{"title":"人脸","field":"FaceUrl","type":"img"}],
-                              [{"title":"指纹","field":"FingerprintUrl","type":"img"}],
-                              [{"title":"录音","field":"SoundRecordingUrl","type":"file"},
-                               {"title":"视频播放时长","field":"Duration","type":"decimal"}]],
+                              [{"title":"指纹","field":"FingerprintUrl","type":"img"}]],
                 searchFormFileds: {"LiaisonMain":""},
                 searchFormOptions: [[{"title":"联系人","field":"LiaisonMain","type":"text"}]],
                 columns: [{field:'SideBy',title:'签订方',type:'int',bind:{ key:'signedtype',data:[]},width:120,require:true,align:'left',sortable:true},
@@ -77,9 +75,7 @@
                        {field:'SignatoryDate',title:'签署时间',type:'datetime',width:120,align:'left',sortable:true},
                        {field:'SignatoryID',title:'甲方ID',type:'int',width:120,hidden:true,require:true,align:'left'},
                        {field:'FaceUrl',title:'人脸',type:'img',width:120,align:'left'},
-                       {field:'FingerprintUrl',title:'指纹',type:'img',width:120,align:'left'},
-                       {field:'SoundRecordingUrl',title:'录音',type:'file',width:120,align:'left'},
-                       {field:'Duration',title:'视频播放时长',type:'decimal',width:120,align:'left'}],
+                       {field:'FingerprintUrl',title:'指纹',type:'img',width:120,align:'left'}],
                 detail: {
                     cnName:"#detailCnName",
                     columns: [],

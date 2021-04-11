@@ -22,7 +22,7 @@
         },
         data() {
             return {
-                 table: {
+                table: {
                     key: 'VideoId',
                     footer: "Foots",
                     cnName: '视频管理',
@@ -49,12 +49,12 @@
                        {field:'taskone',title:'作业一',type:'string',width:90,align:'left'},
                        {field:'tasktwo',title:'作业二',type:'string',width:90,align:'left'},
                        {field:'OrderNo',title:'排序',type:'int',width:90,align:'left'},
-                       {field:'CreateDate',title:'CreateDate',type:'datetime',width:90,align:'left',sortable:true},
-                       {field:'Creator',title:'Creator',type:'string',width:130,align:'left'},
                        {field:'Enable',title:'是否启用',type:'sbyte',bind:{ key:'enable',data:[]},width:90,align:'left'},
-                       {field:'Modifier',title:'Modifier',type:'string',width:130,align:'left'},
-                       {field:'ModifyDate',title:'ModifyDate',type:'datetime',width:90,align:'left',sortable:true},
-                       {field:'ClassificationId',title:'ClassificationId',type:'bigint',bind:{ key:'classification_voids',data:[]},width:90,require:true,align:'left'}],
+                       {field:'ClassificationId',title:'ClassificationId',type:'bigint',bind:{ key:'classification_voids',data:[]},width:90,require:true,align:'left'},
+                       {field:'CreateDate',title:'CreateDate',type:'datetime',width:90,hidden:true,align:'left',sortable:true},
+                       {field:'Creator',title:'Creator',type:'string',width:130,hidden:true,align:'left'},
+                       {field:'Modifier',title:'Modifier',type:'string',width:130,hidden:true,align:'left'},
+                       {field:'ModifyDate',title:'ModifyDate',type:'datetime',width:90,hidden:true,align:'left',sortable:true}],
                 detail: {
                     cnName:"#detailCnName",
                     columns: [],

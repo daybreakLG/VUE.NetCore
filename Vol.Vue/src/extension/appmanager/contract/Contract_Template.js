@@ -4,7 +4,7 @@ import AsyncLoading from "@/components/basic/AsyncLoading.vue";
 let extension = {
     components: {//动态扩充组件或组件路径
         //表单header、content、footer对应位置扩充的组件
-        gridHeader: () => import("./App_News/App_NewGirdHeader.vue"),
+        gridHeader: () => import("../App_News/App_NewGirdHeader.vue"),
         gridBody: '',
         gridFooter: '',
         //弹出框(修改、编辑、查看)header、content、footer对应位置扩充的组件
@@ -13,7 +13,7 @@ let extension = {
         modelFooter: ''
     },
     buttons: {view: [], box:[],  detail:[]},//扩展的按钮
-    methods: {//事件扩展
+    methods: {//事件扩展 Bible_Sponsor_Record
         initButton() {
             //当前用户是否有编辑或新建权限
             //或者读取当前用户的按钮权限:

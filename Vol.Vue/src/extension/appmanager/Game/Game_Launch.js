@@ -14,6 +14,7 @@ let extension = {
     },
     buttons: { view: [], box: [], detail: [] },//扩展的按钮
     methods: {//事件扩展
+        
         getOption(field) {
             let option;
             var d = this.editFormFields;
@@ -166,6 +167,8 @@ let extension = {
                     }
                 })
             })
+
+
         },
         //打开编辑之前属性编辑
         modelOpenAfter() {

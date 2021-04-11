@@ -19,7 +19,7 @@
 </template>
 
 <script>
-    import extend from "@/extension/appmanager/Contract_Template.js";
+    import extend from "@/extension/appmanager/contract/Contract_Template.js";
     import ViewGrid from "@/components/basic/ViewGrid.vue";
     var vueParam = {
         components: {

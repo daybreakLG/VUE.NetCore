@@ -19,7 +19,7 @@
 </template>
 
 <script>
-    import extend from "@/extension/appmanager/Game_Launch.js";
+    import extend from "@/extension/appmanager/game/Game_Launch.js";
     import ViewGrid from "@/components/basic/ViewGrid.vue";
     var vueParam = {
         components: {

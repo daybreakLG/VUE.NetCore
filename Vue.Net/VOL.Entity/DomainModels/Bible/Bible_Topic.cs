@@ -62,13 +62,6 @@ namespace VOL.Entity.DomainModels
        /// <summary>
        ///
        /// </summary>
-       [Display(Name ="CreateBy")]
-       [Column(TypeName="bigint")]
-       public long? CreateBy { get; set; }
-
-       /// <summary>
-       ///
-       /// </summary>
        [Display(Name ="Modifier")]
        [MaxLength(50)]
        [Column(TypeName="nvarchar(50)")]
@@ -96,6 +89,14 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="CreateDate")]
        [Column(TypeName="datetime")]
        public DateTime? CreateDate { get; set; }
+
+       /// <summary>
+       ///发起人
+       /// </summary>
+       [Display(Name ="发起人")]
+       [MaxLength(50)]
+       [Column(TypeName="nvarchar(50)")]
+       public string Creator { get; set; }
 
        
     }

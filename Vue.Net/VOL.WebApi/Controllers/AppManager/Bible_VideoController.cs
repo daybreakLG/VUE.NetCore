@@ -6,9 +6,6 @@ using Microsoft.AspNetCore.Mvc;
 using VOL.Core.Controllers.Basic;
 using VOL.Entity.AttributeManager;
 using VOL.AppManager.IServices;
-using System.Collections.Generic;
-using Microsoft.AspNetCore.Http;
-
 namespace VOL.AppManager.Controllers
 {
     [Route("api/Bible_Video")]
@@ -18,12 +15,6 @@ namespace VOL.AppManager.Controllers
         public Bible_VideoController(IBible_VideoService service)
         : base(service)
         {
-        }
-
-        public override IActionResult Upload(IEnumerable<IFormFile> fileInput)
-        {
-            //LimitUpFileSizee = 100;
-            return base.Upload(fileInput);
         }
     }
 }

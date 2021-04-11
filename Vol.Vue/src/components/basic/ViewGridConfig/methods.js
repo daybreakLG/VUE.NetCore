@@ -481,7 +481,14 @@ let methods = {
               _cascaderParentTree.forEach(c => {
                 c.label = c.value;
               })
-              this.$refs.form.$refs[key][0].selected = _cascaderParentTree;
+              //2021.04.07
+              if (this.$refs.form.$refs[key] != null || this.$refs.form.$refs[key] != undefined) {
+                this.$refs.form.$refs[key][0].selected = _cascaderParentTree;
+              } else {
+               // form[key] =  _cascaderParentTree.map(s => s.label).join(' / ');
+               form[key] =  _cascaderParentTree.map(s => s.label).pop()
+              }
+             
             });
           }
         } else {

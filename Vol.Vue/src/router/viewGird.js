@@ -68,35 +68,35 @@ let viewgird = [
     }, {
         path: '/Contract_Made',
         name: 'Contract_Made',
-        component: () => import('@/views/appmanager/Contract_Made.vue')
+        component: () => import('@/views/appmanager/contract/Contract_Made.vue')
     }, {
         path: '/Contract_Template',
         name: 'Contract_Template',
-        component: () => import('@/views/appmanager/Contract_Template.vue')
+        component: () => import('@/views/appmanager/contract/Contract_Template.vue')
     }, {
         path: '/Contract_SignedDetails',
         name: 'Contract_SignedDetails',
-        component: () => import('@/views/appmanager/Contract_SignedDetails.vue')
+        component: () => import('@/views/appmanager/contract/Contract_SignedDetails.vue')
     }, {
         path: '/Game_Launch',
         name: 'Game_Launch',
-        component: () => import('@/views/appmanager/Game_Launch.vue')
+        component: () => import('@/views/appmanager/Game/Game_Launch.vue')
     }, {
         path: '/Game_Launch_Settings',
         name: 'Game_Launch_Settings',
-        component: () => import('@/views/appmanager/Game_Launch_Settings.vue')
+        component: () => import('@/views/appmanager/Game/Game_Launch_Settings.vue')
     }, {
         path: '/Game_Purchase',
         name: 'Game_Purchase',
-        component: () => import('@/views/appmanager/Game_Purchase.vue')
+        component: () => import('@/views/appmanager/Game/Game_Purchase.vue')
     }, {
         path: '/Game_Currency_Record',
         name: 'Game_Currency_Record',
-        component: () => import('@/views/appmanager/Game_Currency_Record.vue')
+        component: () => import('@/views/appmanager/Game/Game_Currency_Record.vue')
     }, {
         path: '/Game_Currency',
         name: 'Game_Currency',
-        component: () => import('@/views/appmanager/Game_Currency.vue')
+        component: () => import('@/views/appmanager/Game/Game_Currency.vue')
     }
 
 ]

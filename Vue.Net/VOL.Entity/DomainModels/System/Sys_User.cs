@@ -14,8 +14,7 @@ using VOL.Entity.SystemModels;
 
 namespace VOL.Entity.DomainModels
 {
-    [Table("Sys_User")]
-    [Entity(ApiInput = typeof(ApiSys_UserInput),ApiOutput = typeof(ApiSys_UserOutput))]
+    [Entity(TableCnName = "用户管理",TableName = "Sys_User",ApiInput = typeof(ApiSys_UserInput),ApiOutput = typeof(ApiSys_UserOutput))]
     public class Sys_User:BaseEntity
     {
         /// <summary>
@@ -27,6 +26,14 @@ namespace VOL.Entity.DomainModels
        [Editable(true)]
        [Required(AllowEmptyStrings=false)]
        public string UserName { get; set; }
+
+       /// <summary>
+       ///角色
+       /// </summary>
+       [Display(Name ="角色")]
+       [Column(TypeName="int")]
+       [Editable(true)]
+       public int Role_Id { get; set; }
 
        /// <summary>
        ///
@@ -71,22 +78,12 @@ namespace VOL.Entity.DomainModels
        public string DeptName { get; set; }
 
        /// <summary>
-       ///角色
-       /// </summary>
-       [Display(Name ="角色")]
-       [Column(TypeName="int")]
-       [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
-       public int Role_Id { get; set; }
-
-       /// <summary>
        ///
        /// </summary>
        [Display(Name ="RoleName")]
        [MaxLength(150)]
        [Column(TypeName="nvarchar(150)")]
        [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
        public string RoleName { get; set; }
 
        /// <summary>
@@ -290,7 +287,6 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="FrontOfIDCard")]
        [MaxLength(255)]
        [Column(TypeName="nvarchar(255)")]
-       [Editable(true)]
        public string FrontOfIDCard { get; set; }
 
        /// <summary>
@@ -299,7 +295,6 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="ReverseOfIDCard")]
        [MaxLength(255)]
        [Column(TypeName="nvarchar(255)")]
-       [Editable(true)]
        public string ReverseOfIDCard { get; set; }
 
        /// <summary>
@@ -307,7 +302,6 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="BankAccount")]
        [Column(TypeName="bigint")]
-       [Editable(true)]
        public long? BankAccount { get; set; }
 
        /// <summary>
@@ -316,7 +310,6 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="OpeningBank")]
        [MaxLength(100)]
        [Column(TypeName="nvarchar(100)")]
-       [Editable(true)]
        public string OpeningBank { get; set; }
 
        

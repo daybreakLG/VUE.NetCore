@@ -11,6 +11,7 @@
             return this.summaryData;
           }
         "
+        :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
         @selection-change="selectionChange"
         @select="selectedlastChange"
         @row-click="rowClick"

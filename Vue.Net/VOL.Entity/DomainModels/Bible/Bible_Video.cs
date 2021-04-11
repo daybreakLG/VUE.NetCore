@@ -75,6 +75,23 @@ namespace VOL.Entity.DomainModels
        public int? OrderNo { get; set; }
 
        /// <summary>
+       ///是否启用
+       /// </summary>
+       [Display(Name ="是否启用")]
+       [Column(TypeName="sbyte")]
+       [Editable(true)]
+       public sbyte? Enable { get; set; }
+
+       /// <summary>
+       ///
+       /// </summary>
+       [Display(Name ="ClassificationId")]
+       [Column(TypeName="bigint")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public long ClassificationId { get; set; }
+
+       /// <summary>
        ///
        /// </summary>
        [Display(Name ="CreateDate")]
@@ -90,14 +107,6 @@ namespace VOL.Entity.DomainModels
        public string Creator { get; set; }
 
        /// <summary>
-       ///是否启用
-       /// </summary>
-       [Display(Name ="是否启用")]
-       [Column(TypeName="sbyte")]
-       [Editable(true)]
-       public sbyte? Enable { get; set; }
-
-       /// <summary>
        ///
        /// </summary>
        [Display(Name ="Modifier")]
@@ -111,15 +120,6 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="ModifyDate")]
        [Column(TypeName="datetime")]
        public DateTime? ModifyDate { get; set; }
-
-       /// <summary>
-       ///
-       /// </summary>
-       [Display(Name ="ClassificationId")]
-       [Column(TypeName="bigint")]
-       [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
-       public long ClassificationId { get; set; }
 
        
     }

@@ -22,18 +22,18 @@
         },
         data() {
             return {
-                table: {
+               table: {
                     key: 'TopicId',
                     footer: "Foots",
                     cnName: '文章管理',
                     name: 'bible/Bible_Topic',
                     url: "/Bible_Topic/",
-                    sortName: ""
+                    sortName: "TopicId"
                 },
                 extend: extend,
                 editFormFields: {"Title":"","ClassificationId":[],"Content":"","Enable":"","OrderNo":""},
                 editFormOptions: [[{"title":"标题","field":"Title"}],
-                              [{"dataKey":"ClassificationId","data":[],"title":"所属类别","required":true,"field":"ClassificationId","type":"cascader"}],
+                              [{"dataKey":"classification_topic","data":[],"title":"所属类别","required":true,"field":"ClassificationId","type":"cascader"}],
                               [{"title":"内容","field":"Content","type":"editor"}],
                               [{"dataKey":"enable","data":[],"title":"是否启用","required":true,"field":"Enable","type":"switch"}],
                               [{"title":"排序","field":"OrderNo","type":"number"}]],
@@ -42,13 +42,13 @@
                 columns: [{field:'Title',title:'标题',type:'string',link:true,width:120,align:'left',sortable:true},
                        {field:'Content',title:'内容',type:'string',width:120,align:'left'},
                        {field:'Enable',title:'是否启用',type:'sbyte',bind:{ key:'enable',data:[]},width:120,require:true,align:'left'},
-                       {field:'ClassificationId',title:'所属类别',type:'bigint',bind:{ key:'ClassificationId',data:[]},width:120,require:true,align:'left'},
+                       {field:'ClassificationId',title:'所属类别',type:'bigint',bind:{ key:'classification_topic',data:[]},width:120,require:true,align:'left'},
                        {field:'OrderNo',title:'排序',type:'int',width:120,align:'left'},
-                       {field:'CreateBy',title:'CreateBy',type:'bigint',width:120,hidden:true,align:'left'},
                        {field:'Modifier',title:'Modifier',type:'string',width:120,hidden:true,align:'left'},
                        {field:'ModifyDate',title:'ModifyDate',type:'datetime',width:120,hidden:true,align:'left',sortable:true},
                        {field:'TopicId',title:'TopicId',type:'bigint',width:120,hidden:true,readonly:true,require:true,align:'left'},
-                       {field:'CreateDate',title:'CreateDate',type:'datetime',hidden:true,width:120,align:'left',sortable:true}],
+                       {field:'CreateDate',title:'CreateDate',type:'datetime',width:120,hidden:true,align:'left',sortable:true},
+                       {field:'Creator',title:'发起人',type:'string',width:120,align:'left'}],
                 detail: {
                     cnName:"#detailCnName",
                     columns: [],

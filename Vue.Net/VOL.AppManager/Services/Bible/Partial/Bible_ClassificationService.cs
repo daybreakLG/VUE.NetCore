@@ -73,5 +73,11 @@ namespace VOL.AppManager.Services
             data.AddRange((IEnumerable<TreeNode>)self);
             return WebResponseContent.Instance.OK(null, data);
         }
+
+        public override PageGridData<Bible_Classification> GetPageData(PageDataOptions options)
+        {
+            return base.GetPageData(options);
+        }
+        
     }
 }

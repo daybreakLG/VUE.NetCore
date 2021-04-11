@@ -16,5 +16,7 @@ namespace VOL.Entity.SystemModels
 
         public string Path { get; set; }
 
+        public IEnumerable<TreeNode> Children { get; set; }
+
     }
 }

@@ -14,6 +14,7 @@ namespace VOL.Core.Extensions
         {
             return context.RequestServices.GetService(typeof(T)) as T;
         }
+
         public static string GetUserIp(this HttpContext context)
         {
             string realIP = null;

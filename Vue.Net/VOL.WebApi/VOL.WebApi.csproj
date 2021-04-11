@@ -2,10 +2,11 @@
 
   <PropertyGroup>
     <TargetFramework>netcoreapp3.1</TargetFramework>
+    <UserSecretsId>9487a3d9-5785-4250-b89a-eadd5a1b02ee</UserSecretsId>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <DocumentationFile></DocumentationFile>
+    <DocumentationFile>bin\VOL.WebApi\VOL.WebApi.xml</DocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
