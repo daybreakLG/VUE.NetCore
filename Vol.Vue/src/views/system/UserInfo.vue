@@ -101,7 +101,7 @@ import VolForm from "@/components/basic/VolForm.vue";
 import VolUpload from "@/components/basic/VolUpload.vue";
 export default {
   components: {
-    VolForm: VolForm,
+    VolForm: VolForm,VolUpload,
     VolBox: () => import("@/components/basic/VolBox.vue"),
   },
   methods: {

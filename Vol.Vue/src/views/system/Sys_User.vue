@@ -56,7 +56,7 @@
                 searchFormOptions: [[{"title":"用户名","field":"UserName"},{"dataKey":"gender","data":[],"title":"性别","field":"Gender","type":"drop"},{"title":"用户真实姓名","field":"UserTrueName"}],[{"dataKey":"tree_roles","data":[],"title":"角色","field":"Role_Id","type":"cascader"},{"title":"部门","field":"DeptName"},{"title":"Token","field":"Token"}],[{"dataKey":"ut","data":[],"title":"登陆设备类型","field":"AppType","type":"dropList"},{"dataKey":"isphone","data":[],"title":"是否手机用户","field":"IsRegregisterPhone","type":"drop"},{"title":"手机号","field":"PhoneNo"}],[{"dataKey":"enable","data":[],"title":"是否可用","field":"Enable","type":"drop"},{"title":"地址","field":"Address"},{"title":"Email","field":"Email"}],[{"title":"注册时间","field":"CreateDate","type":"datetime"},{"title":"最后登陆时间","field":"LastLoginDate","type":"datetime"}]],
                 columns: [{field:'UserName',title:'用户名',type:'string',link:true,sort:true,width:120,readonly:true,require:true,align:'left',sortable:true},
                        {field:'Role_Id',title:'角色',type:'int',bind:{ key:'tree_roles',data:[]},width:150,align:'left'},
-                       {field:'User_Id',title:'User_Id',type:'int',width:90,readonly:true,require:true,align:'left'},
+                       {field:'User_Id',title:'User_Id',type:'int',width:90,readonly:true,require:true,align:'left',hidden:true},
                        {field:'Gender',title:'性别',type:'int',bind:{ key:'gender',data:[]},width:100,hidden:true,align:'left'},
                        {field:'HeadImageUrl',title:'头像',type:'img',width:150,align:'left'},
                        {field:'Dept_Id',title:'Dept_Id',type:'int',width:90,hidden:true,align:'left'},
