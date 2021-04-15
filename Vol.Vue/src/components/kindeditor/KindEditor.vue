@@ -9,13 +9,15 @@
         :width="520"
         :padding="15"
       >
+      <!-- :img="true"
+          :file="true"
+          :excel="true" -->
         <VolUpload
           style="text-align: center; border: 1px dotted #FF9800;padding: 20px;"
           :autoUpload="false"
           :multiple="true"
           :url="UploadImgUrl"
-          :max-file="uploadCount"
-          :img="true"
+          :max-file="uploadCount" 
           :upload-after="uploadAfter"
           :upload-before="uploadBefore"
         ></VolUpload>
@@ -440,11 +442,8 @@ export default {
         return;
       }
       let urls = files.map(x => {
-        return (
-          `<img class="editor-img" src="` +
-          (this.http.ipAddress + result.data + x.name) +
-          `"/>`
-        );
+        // if(x.name?.indexOf('https'))
+        return (`<img class="editor-img" src="` + (this.http.ipAddress + result.data + x.name) + `"/>`  );
       });
       this.editor.insertHtml(urls.join(","));
       this.uploadModel = false;
