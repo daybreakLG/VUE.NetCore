@@ -120,7 +120,7 @@
         <!-- <Icon type="logo-github" /> -->
         <!-- GitHub -->
       </a>
-      <a>QQ：863309676</a>
+      <a>技术支持 QQ：863309676</a>
       <!-- <a href="http://www.beian.miit.gov.cn/"
          target="_blank">京ICP备19056538号-1
       </a> -->
