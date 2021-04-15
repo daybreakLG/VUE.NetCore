@@ -3,7 +3,7 @@
 let extension = {
     components: {//动态扩充组件或组件路径
         //表单header、content、footer对应位置扩充的组件
-        gridHeader:'',//{ template: "<div>扩展组xx件</div>" },
+        gridHeader: '',//{ template: "<div>扩展组xx件</div>" },
         gridBody: '',
         gridFooter: '',
         //弹出框(修改、编辑、查看)header、content、footer对应位置扩充的组件
@@ -11,11 +11,24 @@ let extension = {
         modelBody: '',
         modelFooter: ''
     },
-    buttons: {view: [], box:[],  detail:[]},//扩展的按钮
+    buttons: { view: [], box: [], detail: [] },//扩展的按钮
     methods: {//事件扩展
-       onInit() {
+        onInit() {
 
-       }
+        },
+        searchBefore(param) {
+            //查询ViewGird表数据前,param查询参数
+            // param.wheres.push({
+            //     name: "SchoolId",
+            //     value: this.$route.params.SchoolId
+            // }); param.sort="Name"
+
+            param.wheres.push({
+                name: "ResourseType",
+                value: this.$route.query.ResourseType
+            });
+            return true;
+        }
     }
 };
 export default extension;
