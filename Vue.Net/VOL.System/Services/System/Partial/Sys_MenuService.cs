@@ -140,6 +140,7 @@ namespace VOL.System.Services
                     parentId = x.ParentId,
                     icon = x.Icon,
                     x.Enable,
+                    viewname = x.TableName,//获取视图地址前端权限判断使用2021.4.15 Jerry
                     permission = x.Actions.Select(s => s.Value).ToArray()
                 }).ToList());
             }
@@ -156,6 +157,7 @@ namespace VOL.System.Services
                            parentId = b.ParentId,
                            icon = b.Icon,
                            b.Enable,
+                           viewname = b.TableName,//获取视图地址前端权限判断使用2021.4.15 Jerry
                            permission = a.UserAuthArr
                        };
             return menu.ToList();

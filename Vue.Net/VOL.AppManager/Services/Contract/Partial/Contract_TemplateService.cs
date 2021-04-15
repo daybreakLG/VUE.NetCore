@@ -21,7 +21,6 @@ namespace VOL.AppManager.Services
 {
     public partial class Contract_TemplateService
     {
-
         public async Task<WebResponseContent> CreatePage(Contract_Template contract)
         {
             WebResponseContent webResponseContent = WebResponseContent.Instance;

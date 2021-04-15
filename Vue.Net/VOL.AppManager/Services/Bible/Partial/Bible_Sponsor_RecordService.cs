@@ -26,10 +26,7 @@ namespace VOL.AppManager.Services
         private readonly IBible_Sponsor_RecordRepository _repository;//访问数据库
 
         [ActivatorUtilitiesConstructor]
-        public Bible_Sponsor_RecordService(
-            IBible_Sponsor_RecordRepository dbRepository,
-            IHttpContextAccessor httpContextAccessor
-            )
+        public Bible_Sponsor_RecordService(IBible_Sponsor_RecordRepository dbRepository, IHttpContextAccessor httpContextAccessor)
         : base(dbRepository)
         {
             _httpContextAccessor = httpContextAccessor;
@@ -37,5 +34,5 @@ namespace VOL.AppManager.Services
             //多租户会用到这init代码，其他情况可以不用
             //base.Init(dbRepository);
         }
-  }
+    }
 }

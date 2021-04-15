@@ -50,9 +50,9 @@ namespace VOL.Core.Filters
         protected int Limit { get; set; } = 5000;
 
         /// <summary>
-        /// 默认上传文件大小限制3M
+        /// 默认上传文件大小限制20M
         /// </summary>
-        protected int LimitUpFileSizee { get; set; } = 3;
+        protected int LimitUpFileSizee { get; set; } = 20;
 
 
         /// <summary>

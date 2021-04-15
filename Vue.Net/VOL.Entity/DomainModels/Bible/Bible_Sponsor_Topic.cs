@@ -40,6 +40,7 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="项目详情")]
        [Column(TypeName="nvarchar(max)")]
        [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
        public string Content { get; set; }
 
        /// <summary>
@@ -81,6 +82,14 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="ModifyDate")]
        [Column(TypeName="datetime")]
        public DateTime? ModifyDate { get; set; }
+
+       /// <summary>
+       ///
+       /// </summary>
+       [Display(Name ="DetailUrl")]
+       [MaxLength(255)]
+       [Column(TypeName="nvarchar(255)")]
+       public string DetailUrl { get; set; }
 
        
     }

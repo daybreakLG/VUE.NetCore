@@ -22,6 +22,8 @@ namespace VOL.Core.EFDbContext
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception exception, Func<TState, Exception, string> formatter)
         {
             //ef core执行数据库查询时的categoryName为Microsoft.EntityFrameworkCore.Database.Command,日志级别为Information
+            var log = formatter(state, exception);
+            Console.WriteLine(log);
             if (categoryName == "Microsoft.EntityFrameworkCore.Database.Command"
                     && logLevel == LogLevel.Information)
             {

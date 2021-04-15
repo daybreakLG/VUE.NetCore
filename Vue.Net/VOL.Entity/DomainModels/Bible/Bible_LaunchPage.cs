@@ -46,9 +46,19 @@ namespace VOL.Entity.DomainModels
        ///排序
        /// </summary>
        [Display(Name ="排序")]
+       [Column(TypeName="bigint")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public long OrderNo { get; set; }
+
+       /// <summary>
+       ///是否启用
+       /// </summary>
+       [Display(Name ="是否启用")]
        [Column(TypeName="int")]
        [Editable(true)]
-       public int? OrderNo { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public int Enable { get; set; }
 
        /// <summary>
        ///
@@ -56,7 +66,6 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="Creator")]
        [MaxLength(50)]
        [Column(TypeName="nvarchar(50)")]
-       [Required(AllowEmptyStrings=false)]
        public string Creator { get; set; }
 
        /// <summary>
@@ -66,15 +75,6 @@ namespace VOL.Entity.DomainModels
        [Column(TypeName="datetime")]
        [Required(AllowEmptyStrings=false)]
        public DateTime CreateDate { get; set; }
-
-       /// <summary>
-       ///
-       /// </summary>
-       [Display(Name ="Enable")]
-       [Column(TypeName="sbyte")]
-       [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
-       public sbyte Enable { get; set; }
 
        /// <summary>
        ///
@@ -90,6 +90,20 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="ModifyDate")]
        [Column(TypeName="datetime")]
        public DateTime? ModifyDate { get; set; }
+
+       /// <summary>
+       ///创建Id
+       /// </summary>
+       [Display(Name ="创建Id")]
+       [Column(TypeName="int")]
+       public int? CreatorId { get; set; }
+
+       /// <summary>
+       ///修改人Id
+       /// </summary>
+       [Display(Name ="修改人Id")]
+       [Column(TypeName="int")]
+       public int? ModifierId { get; set; }
 
        
     }

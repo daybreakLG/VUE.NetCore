@@ -24,20 +24,20 @@ let bible = [
         name: 'Bible_Sponsor_Topic',
         component: () => import('@/views/appmanager/bible/Bible_Sponsor_Topic.vue')
     }, {
-        path: '/bible_task',
         name: 'bible_task',
+        path: '/bible_task',
         meta: {
             keepAlive: false // 不需要被缓存
         },
-        component: () => import('@/views/appmanager/bible/Bible_Resource.vue')
+        component: () => import('@/views/appmanager/bible/Bible_Task.vue')
     }, {
-        path: '/bible_questions',
-        name: 'bible_questions',
+        name: 'bible_question',
+        path: '/bible_question',
         meta: {
             keepAlive: false // 不需要被缓存
         },
-        component: () => import('@/views/appmanager/bible/Bible_Resource.vue')
-    } ,{
+        component: () => import('@/views/appmanager/bible/Bible_Question.vue')
+    }, {
         path: '/Bible_Livestreaming',
         name: 'Bible_Livestreaming',
         meta: {

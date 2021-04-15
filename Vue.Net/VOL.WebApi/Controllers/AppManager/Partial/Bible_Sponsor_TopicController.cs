@@ -11,6 +11,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Http;
 using VOL.Entity.DomainModels;
 using VOL.AppManager.IServices;
+using VOL.Core.Enums;
+using VOL.Core.Filters;
 
 namespace VOL.AppManager.Controllers
 {
@@ -20,14 +22,34 @@ namespace VOL.AppManager.Controllers
         private readonly IHttpContextAccessor _httpContextAccessor;
 
         [ActivatorUtilitiesConstructor]
-        public Bible_Sponsor_TopicController(
-            IBible_Sponsor_TopicService service,
-            IHttpContextAccessor httpContextAccessor
-        )
+        public Bible_Sponsor_TopicController(IBible_Sponsor_TopicService service, IHttpContextAccessor httpContextAccessor)
         : base(service)
         {
             _service = service;
             _httpContextAccessor = httpContextAccessor;
         }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="news"></param>
+        /// <returns></returns>
+        [HttpPost, Route("createPage")]
+        [ApiActionPermission("Bible_Sponsor_Topic", ActionPermissionOptions.Add)]
+        public async Task<IActionResult> CreatePage([FromBody] Bible_Sponsor_Topic news)
+        {
+            return Json(await Service.CreatePage(news));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sysTableInfo"></param>
+        /// <returns></returns>
+        //[Route("CreatePage")]
+        //public async Task<ActionResult> CreatePage([ModelBinder] Bible_Sponsor_Topic sysTableInfo)
+        //{
+        //    return Content(await Task.Run(() => _service.CreatePage(sysTableInfo)));
+        //}
     }
 }
