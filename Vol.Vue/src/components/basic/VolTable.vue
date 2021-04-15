@@ -236,6 +236,14 @@
               <Tag v-else-if="column.type == 'date'">{{
                 formatterDate(scope.row, column)
               }}</Tag>
+
+              <!---->
+             <div v-else-if="column.type == 'editor'" 
+               v-html="scope.row[column.field]"
+             > 
+             </div>
+
+
               <div
                 v-else-if="column.formatter"
                 @click="formatterClick(scope.row, column)"
@@ -260,6 +268,7 @@
                 :color="getColor(scope.row, column)"
                 >{{ formatter(scope.row, column, true) }}</Tag
               >
+
               <div v-else>{{ formatter(scope.row, column, true) }}</div>
             </div>
           </template>
