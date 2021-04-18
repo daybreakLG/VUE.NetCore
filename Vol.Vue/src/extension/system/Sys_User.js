@@ -40,7 +40,7 @@ let extension = {
                                     style: {},
                                     on: {
                                         click: (e) => {
-                                            debugger
+                                             
                                             var data=e;
                                             e.stopPropagation()
                                             let tigger = false;

@@ -82,16 +82,9 @@
           <loading v-show="$store.getters.isLoading()"></loading>
           <!-- 2020.10.09增加路由keepAlive属性设置不缓存组件(默认缓存组件) -->
           <keep-alive>
-            <router-view
-              v-if="
-                !$route.meta ||
-                ($route.meta && !$route.meta.hasOwnProperty('keepAlive'))
-              "
-            ></router-view>
+            <router-view v-if=" !$route.meta ||  ($route.meta && !$route.meta.hasOwnProperty('keepAlive'))" :key="key"  ></router-view>
           </keep-alive>
-          <router-view
-            v-if="$route.meta && $route.meta.hasOwnProperty('keepAlive')"
-          ></router-view>
+          <router-view  v-if="$route.meta && $route.meta.hasOwnProperty('keepAlive')"></router-view>
         </el-scrollbar>
       </div>
     </div>
@@ -153,6 +146,11 @@ export default {
   components: {
     VolMenu,
     loading,
+  },
+  computed:{
+    key(){
+      return this.$route.name?this.$route.name+ +new Date():this.$route+ +new Date()
+    }
   },
   created() {
     let theme = localStorage.getItem("vol_theme");
@@ -248,7 +246,9 @@ export default {
       if (_index == -1) {
         this.navigation.push({
           name: item.name || item.text || "无标题",
-          path: item.path,
+          path: item.path,  
+          params: item.params,
+          query:item.query
         });
         //新打开的tab移至最后一个选项
         this.selectId = this.navigation.length - 1;
@@ -289,6 +289,8 @@ export default {
       this.selectId = index;
       this.$router.push({
         path: this.navigation[index].path,
+        // query: this.navigation[index].query,
+        // params: this.navigation[index].params,
       });
     },
     removeNav(_index) {
@@ -300,6 +302,8 @@ export default {
           this.setItem(this.navigation[_index - 1]);
           this.$router.push({
             path: this.navigation[_index - 1].path,
+            // query: this.navigation[_index - 1].query,
+            // params: this.navigation[_index - 1].params,
           });
           this.navigation.splice(_index, 1);
           this.selectId = this.selectId - 1;

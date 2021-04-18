@@ -1,6 +1,7 @@
 
 import http from '@/../src/api/http.js'
 import buttons from '@/../config/buttons.js'
+import { path } from 'chromedriver';
 
 // let permission = {
 //     install(Vue, config) {
@@ -18,21 +19,26 @@ let permission = {
     getMenu() {
         return http.get("/api/getTreeMenu");
     },
-    getButtons(path, extra, table) {//extra自定额外按钮
+    getButtons(path,to, extra, table) {//extra自定额外按钮
         //  console.log('grid');
         //table获取指定表的权限
         if (table) {
-            table='/'+table;
+            table = '/' + table;
         }
         let permission = $vue.$store.getters.getPermission(table || path);
         if (!permission) {
-            permission = $vue.$store.getters.getPermission(path.substring(1));
+            let viewname = path.indexOf('/') > -1 ? path.substring(1) :path ;
+            permission = $vue.$store.getters.getPermissionViewname(viewname);
             if (!permission) {
+                permission = $vue.$store.getters.getPermission(to.substring(1));
+                if (!permission) {
+                    $vue.permission.to401();
+                    return;
+                }
                 $vue.permission.to401();
                 return;
             }
         }
-
         let permissions = permission.permission;//.split(',');
         let gridButtons = buttons.filter(item => {
             return !item.value || permissions.indexOf(item.value) != -1
@@ -42,6 +48,30 @@ let permission = {
         }
         return gridButtons;
     },
+    // getButtons(path, extra, table) {//extra自定额外按钮
+    //     //  console.log('grid');
+    //     //table获取指定表的权限
+    //     if (table) {
+    //         table='/'+table;
+    //     }
+    //     let permission = $vue.$store.getters.getPermission(table || path);
+    //     if (!permission) {
+    //         permission = $vue.$store.getters.getPermission(path.substring(1));
+    //         if (!permission) {
+    //             $vue.permission.to401();
+    //             return;
+    //         }
+    //     }
+
+    //     let permissions = permission.permission;//.split(',');
+    //     let gridButtons = buttons.filter(item => {
+    //         return !item.value || permissions.indexOf(item.value) != -1
+    //     });
+    //     if (extra && extra instanceof Array) {
+    //         gridButtons.push(...extra)
+    //     }
+    //     return gridButtons;
+    // },
     to401() {
         $vue.$router.push({
             path: '/401'

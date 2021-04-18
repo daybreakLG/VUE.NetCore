@@ -489,6 +489,7 @@ var vueParam = {
     }
     //如果没有指定排序字段，则用主键作为默认排序字段
     this.pagination.sortName = this.table.sortName || this.table.key;
+   
     this.initBoxButtons(); //初始化弹出框与明细表格按钮
     this.onInit(); //初始化前，如果需要做其他处理在扩展方法中覆盖此方法
     //初始编辑框等数据
@@ -497,6 +498,7 @@ var vueParam = {
     this.initDicKeys(); //初始下框数据源
 
     this.onInited(); //初始化后，如果需要做其他处理在扩展方法中覆盖此方法
+     
     this.splitButtons = this.getButtons();
   },
   beforeUpdate: function () { },

@@ -14,18 +14,21 @@ let extension = {
     buttons: { view: [], box: [], detail: [] },//扩展的按钮
     methods: {//事件扩展
         onInit() {
-
+            
+        },
+        loadBefore: (param, callBack) => {
+          //  param.wheres = [{ name: "ResourseType", value: "1234567890" }];
+           // callBack(true);
         },
         searchBefore(param) {
             //查询ViewGird表数据前,param查询参数
             // param.wheres.push({
             //     name: "SchoolId",
             //     value: this.$route.params.SchoolId
-            // }); param.sort="Name"
-
+            // }) 
             param.wheres.push({
                 name: "ResourseType",
-                value: this.$route.query.ResourseType
+                value: this.$route.params.ResourseType
             });
             return true;
         }

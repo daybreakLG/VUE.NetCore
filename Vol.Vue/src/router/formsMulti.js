@@ -1,4 +1,4 @@
-let formsMulti=[
+let formsMulti = [
     {
         path: '/multi1',
         name: 'multi1',

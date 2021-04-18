@@ -6,6 +6,7 @@ import exampleRouter from './example'
 import redirect from './redirect'
 import viewgird from './viewGird'
 import bible from './bible'
+import task from './task'
 import h5 from './h5'
 import form from './form'
 import formsMulti from './formsMulti'
@@ -38,11 +39,13 @@ const router = new Router({
       children: [
         ...viewgird,//代码生成的后配置菜单的路由
         ...redirect,//401,404,500等路由
+        ...task,
         ...form,//Demo表单路由
         ...formsMulti,//Demo一对多表单路由
         ...charts,//Demo图表单路由
         ...tables, 
         ...bible,
+       
         ...workFlow,
         {
           path: '/home',

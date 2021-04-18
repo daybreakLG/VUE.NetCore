@@ -8,12 +8,23 @@
 import "./assets/css/common.less";
 export default {
   name: "App",
+  // computed:{
+  //   key(){
+  //     return this.$route.name?this.$route.name+ +new Date():this.$route+ +new Date()
+  //   }
+  // },
+  watch: {
+    'route'(to, from) {
+      this.$router.go(0);
+    }
+  },
   created () {
 
   },
   mounted () {
     document.getElementById("v-loading-container").style.display = "none";
-  }
+  },
+  
 };
 </script>  
 

@@ -23,9 +23,7 @@ namespace VOL.AppManager.Services
     {
 
         public override PageGridData<Contract_SignedDetails> GetPageData(PageDataOptions options)
-        {
-
-             
+        { 
 
             //查询前可以自已设定查询表达式的条件
             QueryRelativeExpression = (IQueryable<Contract_SignedDetails> queryable) =>

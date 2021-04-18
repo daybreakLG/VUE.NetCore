@@ -31,6 +31,7 @@ let methods = {
   //   });
 
   getButtons() {//生成ViewGrid界面的操作按钮及更多选项
+    
     let searchIndex = this.buttons.findIndex(x => { return x.value == 'Search'; });
     //添加高级查询
     if (searchIndex != -1) {
@@ -68,14 +69,19 @@ let methods = {
     // }
   },
   initBoxButtons() {
+    
     //初始化ViewGird与弹出框/明细表按钮
-    let path = this.$route.path;
+    let path = this.$route.path.toLowerCase();
     //通过菜单获取用户所对应菜单需要显示的按钮
-    let permissionButtons = this.permission.getButtons(
-      path,
-      null,
-      this.extend.tableAction
-    );
+    //let permissionButtons = this.permission.getButtons(path, null, this.extend.tableAction);
+
+    let name = this.$route.name.toLowerCase();
+    let viewname = this.$route.viewname;
+     
+    //通过菜单获取用户所对应菜单需要显示的按钮
+    let permissionButtons = this.permission.getButtons(name, path, this.extend.tableAction);
+  
+
     if (permissionButtons) {
       //2020.03.31添加深拷贝按钮组
       permissionButtons.forEach(p => {

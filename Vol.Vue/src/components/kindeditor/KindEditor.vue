@@ -151,7 +151,8 @@ export default {
           "link",
           "unlink",
           "|",
-          "vue-img"
+          "vue-img",
+          "vue-video"
           //  "about"
         ];
       }
@@ -438,15 +439,60 @@ export default {
       return true;
     },
     uploadAfter(result, files) {
+
       if (!result.status) {
         return;
       }
       let urls = files.map(x => {
-        // if(x.name?.indexOf('https'))
-        return (`<img class="editor-img" src="` + (this.http.ipAddress + result.data + x.name) + `"/>`  );
+         if(x.name.indexOf('https')>-1){
+
+         }else{
+            //return (`<img class="editor-img" src="` + (result.data.indexOf('http')>-1? result.data: (this.http.ipAddress + result.data + x.name)) + `"/>`  );
+           return  this.formatHtml(x,null,result.data);
+         }
       });
+      //var ruls= this.formatHtml(files);
       this.editor.insertHtml(urls.join(","));
       this.uploadModel = false;
+    },
+    formatHtml(file, checkFileType,url) {
+      let format = file.name .split(".") .pop()  .toLocaleLowerCase() || "";
+      
+      if ( checkFileType && !(checkFileType instanceof Array) &&   checkFileType != "img" &&    checkFileType != "excel"  ) {
+        if (checkFileType.indexOf(format) > -1) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+
+      if (checkFileType == "img" || ["gif", "jpg", "jpeg", "png", "bmp", "webp"].indexOf(format) > -1      ) {
+          return (`<img class="editor-img" src="` + (url.indexOf('http')>-1? url: (this.http.ipAddress +url + file.name)) + `"/>`  );
+      }
+      if (["mp4", "m3u8", "rmvb", "avi", "swf", "3gp", "mkv", "flv"].indexOf(format) > -1) {
+        return(`<video src="` + (url.indexOf('http')>-1? url: (this.http.ipAddress + url + file.name)) + `" controls="controls">您的浏览器不支持 video 标签。 </video>`);
+      }
+      if (["mp3", "wav", "wma", "ogg", "aac", "flac"].indexOf(format) > -1) {
+        //fileIcon = "ios-musical-notes";
+        return(`<video src="` + (url.indexOf('http')>-1? url: (this.http.ipAddress + url + file.name)) + `" controls="controls">您的浏览器不支持 video 标签。 </video>`);
+      }
+      // if (["doc", "txt", "docx", "pages", "epub", "pdf"].indexOf(format) > -1) {
+      //   fileIcon = "md-document";
+      // }
+      // if (  checkFileType == "excel" ||  ["numbers", "csv", "xls", "xlsx"].indexOf(format) > -1 ) {
+      //   if (checkFileType == "excel") {
+      //     if (["numbers", "csv", "xls", "xlsx"].indexOf(format) > -1) {
+      //       return true;
+      //     } else {
+      //       return false;
+      //     }
+      //   }
+      //   fileIcon = "ios-podium";
+      // }
+      // if (["keynote", "ppt", "pptx"].indexOf(format) > -1) {
+      //   fileIcon = "ios-videocam";
+      // }
+     // return fileIcon;
     },
     getContent() {
       return this.outContent;
@@ -472,9 +518,24 @@ export default {
         $this.uploadModel = true;
       });
     });
+
     KindEditor.lang({
       "vue-img": "上传图片"
     });
+    KindEditor.plugin("vue-video", function(K) {
+      var editor = this,
+        name = "vue-video";
+      // 点击图标时执行
+      editor.clickToolbar(name, function() {
+        $this.uploadModel = true;
+      });
+    });
+    
+    KindEditor.lang({
+      "vue-video": "上传视频"
+    });
+
+
     var _this = this;
     _this.editor = window.KindEditor.create("#" + this.id, {
       width: _this.width,
@@ -547,6 +608,12 @@ export default {
 
 <style>
 .ke-icon-vue-img {
+  background-image: url(/../static/kindeditor/themes/default/default.png);
+  background-position: 0px -496px;
+  width: 16px;
+  height: 16px;
+}
+.ke-icon-vue-video {
   background-image: url(/../static/kindeditor/themes/default/default.png);
   background-position: 0px -496px;
   width: 16px;

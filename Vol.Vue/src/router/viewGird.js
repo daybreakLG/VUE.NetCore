@@ -1,7 +1,7 @@
 let viewgird = [
     {
-        path: '/Sys_Log',
         name: 'sys_Log',
+        path: '/Sys_Log',
         component: () => import('@/views/system/Sys_Log.vue')
     }
     , {

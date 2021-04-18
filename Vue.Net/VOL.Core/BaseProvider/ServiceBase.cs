@@ -334,7 +334,6 @@ namespace VOL.Core.BaseProvider
         }
 
 
-
         /// <summary>
         /// 上传文件
         /// </summary>

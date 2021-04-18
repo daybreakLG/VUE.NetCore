@@ -101,6 +101,12 @@ const system = {
     getPermission: (state) => (path) => {  //调用方式 store.getters.getPermission('sys_User')
       if (!path) return state.permission;
       return state.permission.find(x => x.path == path);
+      //return state.permission.find(x => x.viewname.toLowerCase() == path.toLowerCase());
+    },
+    getPermissionViewname: (state) => (path) => {  //调用方式 store.getters.getPermission('sys_User')
+      if (!path) return state.permission;
+      //return state.permission.find(x => x.path == path);
+      return state.permission.find(x => x.viewname.toLowerCase() == path.toLowerCase());
     },
     getUserInfo: (state) => () => {
       getUserInfo(state);

@@ -69,8 +69,7 @@ export default {
     };
   },
   methods: {
-    viewImg(src) {
-      debugger;
+    viewImg(src) { 
       window.open(src);
     },
     remove(index) {

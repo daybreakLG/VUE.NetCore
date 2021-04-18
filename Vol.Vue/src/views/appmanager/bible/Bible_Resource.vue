@@ -2,7 +2,7 @@
 *Author：jxx
  *Contact：283591387@qq.com
  *代码由框架生成,任何更改都可能导致被代码生成器覆盖
- *业务请在@/extension/appmanager/bible/Bible_Sponsor_Topic.js此处编写
+ *业务请在@/extension/appmanager/bible/Bible_Resource.js此处编写
  -->
 <template>
     <div>
@@ -23,7 +23,7 @@
 </template>
 
 <script>
-    import extend from "@/extension/appmanager/bible/Bible_Sponsor_Topic.js";
+    import extend from "@/extension/appmanager/bible/Bible_Resource.js";
     import ViewGrid from "@/components/basic/ViewGrid.vue";
     var vueParam = {
         components: {
@@ -32,30 +32,27 @@
         data() {
             return {
                 table: {
-                    key: 'SponsorTopicId',
+                    key: 'ResourceId',
                     footer: "Foots",
-                    cnName: '赞助主题',
-                    name: 'bible/Bible_Sponsor_Topic',
-                    url: "/Bible_Sponsor_Topic/",
-                    sortName: "SponsorTopicId"
+                    cnName: '作业管理',
+                    name: 'bible/Bible_Resource',
+                    url: "/Bible_Resource/",
+                    sortName: "ResourceId"
                 },
                 extend: extend,
-                editFormFields: {"CreateDate":"","Title":"","Content":"","Enable":""},
-                editFormOptions: [[{"title":"时间","field":"CreateDate","type":"date"}],
-                              [{"title":"简介","field":"Title","type":"text"}],
-                            //   [{"title":"项目详情","required":true,"field":"Content","type":"editor"}],
-                              [{"dataKey":"enable","data":[],"title":"是否启用","required":true,"field":"Enable","type":"switch"}]],
+                editFormFields: {},
+                editFormOptions: [],
                 searchFormFields: {},
                 searchFormOptions: [],
-                columns: [{field:'SponsorTopicId',title:'SponsorTopicId',type:'bigint',width:120,hidden:true,readonly:true,require:true,align:'left'},
-                       {field:'Title',title:'简介',type:'string',link:true,width:120,align:'left',sortable:true},
-                       {field:'Content',title:'项目详情',type:'editor',width:620,require:true,align:'left'},
-                       {field:'Enable',title:'是否启用',type:'sbyte',bind:{ key:'enable',data:[]},width:120,require:true,align:'left'},
-                       {field:'Creator',title:'发起人',type:'string',width:120,align:'left'},
-                       {field:'CreateDate',title:'时间',type:'datetime',width:120,align:'left',sortable:true},
-                       {field:'Modifier',title:'Modifier',type:'string',width:120,hidden:true,align:'left'},
-                       {field:'ModifyDate',title:'ModifyDate',type:'datetime',width:120,hidden:true,align:'left',sortable:true},
-                       {field:'DetailUrl',title:'DetailUrl',type:'string',width:120,hidden:true,align:'left'}],
+                columns: [{field:'ResourceId',title:'ResourceId',type:'bigint',width:120,hidden:true,readonly:true,require:true,align:'left'},
+                       {field:'RelationId',title:'所属视频',type:'bigint',link:true,width:120,require:true,align:'left',sortable:true},
+                       {field:'ResourseType',title:'类型',type:'sbyte',bind:{ key:'resourse_type',data:[]},width:120,require:true,align:'left'},
+                       {field:'Content',title:'内容',type:'string',width:120,align:'left'},
+                       {field:'Tel',title:'手机号码',type:'bigint',width:120,align:'left'},
+                       {field:'Enable',title:'是否显示',type:'sbyte',width:120,align:'left'},
+                       {field:'CreateDate',title:'创建时间',type:'datetime',width:120,align:'left',sortable:true},
+                       {field:'Creator',title:'创建人',type:'string',width:120,align:'left'},
+                       {field:'CreateID',title:'创建人',type:'int',width:120,hidden:true,require:true,align:'left'}],
                 detail: {
                     cnName:"#detailCnName",
                     columns: [],
