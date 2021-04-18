@@ -1,12 +1,13 @@
 #See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
 
-FROM mcr.microsoft.com/dotnet/core/aspnet:3.1-buster-slim AS base
+# FROM mcr.microsoft.com/dotnet/core/aspnet:3.1-buster-slim AS base
+FROM dotnetcore-with-libgdiplus:v3.1
 ENV TZ Asia/Shanghai
 WORKDIR /app
 
 COPY . /app
 # EXPOSE 80
-EXPOSE 8881
+EXPOSE 7771
 #
 #FROM mcr.microsoft.com/dotnet/core/sdk:3.1-buster AS build
 #WORKDIR /src
@@ -49,3 +50,12 @@ ENTRYPOINT ["dotnet", "VOL.WebApi.dll"]
 # 有效使用
 # docker build -t netcore_vol .
 # docker run -i -p 9991:9991 netcore
+
+
+
+
+#  bible_vol 项目有效使用
+# docker build -t bible_vol .
+
+# docker run -it  --name=bible_vol  -p  7771:7771 -v /home/docker/netcore/bible/publish:/app/  bible_vol:latest
+

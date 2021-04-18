@@ -28,10 +28,16 @@ namespace VOL.System.IServices
 
         Task<WebResponseContent> SendRegisterEmailCodeDefault(string email = "");
 
-      
-       // bool SendEmailDefault(string ToEmail, string f_username, string f_pass, string f_times);
+        /// <summary>
+        /// 设置角色
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        Task<WebResponseContent> SetUserRole(int id, int roleId);
 
-       // bool SendEmailDefault(string ToEmail, string f_username, string f_pass, string f_times);
+        // bool SendEmailDefault(string ToEmail, string f_username, string f_pass, string f_times);
+
+        // bool SendEmailDefault(string ToEmail, string f_username, string f_pass, string f_times);
 
     }
 }

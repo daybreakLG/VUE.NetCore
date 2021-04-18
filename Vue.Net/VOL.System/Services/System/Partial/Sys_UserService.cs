@@ -707,6 +707,47 @@ namespace VOL.System.Services
             return base.Export(pageData);
         }
 
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="roleId"></param>
+        /// <returns></returns>
+        public async Task<WebResponseContent> SetUserRole(int id, int roleId)
+        {
+            UserInfo userInfo = UserContext.Current.UserInfo;
+            return await Task.Run(() =>
+            {
+                WebResponseContent webResponse = repository.DbContextBeginTransaction(() =>
+                {
+                    var userInfo = repository.FindAsIQueryable(x => x.User_Id == id).FirstOrDefault();
+
+                    if (userInfo != null)
+                    {
+                        userInfo.Role_Id = roleId;
+                        repository.Update(userInfo, true);
+                    }
+                    return new WebResponseContent().OK("设置成功!");
+                });
+                //判断事务是否执行成功
+                if (webResponse.Status)
+                {
+                    webResponse.Message = "设置成功！";
+                    webResponse.OK();
+                    return webResponse;
+                }
+                else
+                {
+                    webResponse.Message = "设置失败！";
+                    webResponse.Error();
+                    return webResponse;
+                }
+            });
+
+        }
+
     }
 
     public class VerificationCodeExtra

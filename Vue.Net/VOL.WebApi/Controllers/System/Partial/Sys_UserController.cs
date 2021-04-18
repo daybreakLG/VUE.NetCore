@@ -163,6 +163,10 @@ namespace VOL.System.Controllers
             return Json(await Service.ModifyUserPwd("12345678", userId));
         }
 
-
+        [HttpGet, Route("Settlement"), AllowAnonymous]
+        public async Task<IActionResult> Settlement(int id,int roleId)
+        {
+            return Json(await Service.SetUserRole(id,roleId));
+        }
     }
 }

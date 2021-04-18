@@ -12,12 +12,16 @@
   <ItemGroup>
     <Compile Remove="Controllers\Order\**" />
     <Compile Remove="Download\**" />
+    <Compile Remove="wwwroot\Upload\**" />
     <Content Remove="Controllers\Order\**" />
     <Content Remove="Download\**" />
+    <Content Remove="wwwroot\Upload\**" />
     <EmbeddedResource Remove="Controllers\Order\**" />
     <EmbeddedResource Remove="Download\**" />
+    <EmbeddedResource Remove="wwwroot\Upload\**" />
     <None Remove="Controllers\Order\**" />
     <None Remove="Download\**" />
+    <None Remove="wwwroot\Upload\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -44,7 +48,6 @@
   <ItemGroup>
     <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="5.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="3.1.0" />
-    <PackageReference Include="NuGet.Server" Version="3.4.1" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="5.0.0-rc5" />
   </ItemGroup>
 

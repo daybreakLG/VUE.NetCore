@@ -20,19 +20,43 @@ let extension = {
                 width: 140,
                 render: (h, { row, column, index }) => {
                     return h(
-                        "div", { style: {} }, [
-                            // h(
+                        "div", { style: { } }, [
+                            // h( 
                             //     "a", {
                             //         props: {},
                             //         style: {},
                             //         on: {
                             //             click: (e) => {
-                            //                 e.stopPropagation()
-                            //                 this.$refs.gridHeader.open(row);
+                            //                // e.stopPropagation()
+                            //                 //this.$refs.gridHeader.open(row);
+                            //                 if (row.Role_Id == 3) {
+                            //                     // this.$Message.info("结算中。。。");
+                            //                      let url = "/api/Sys_User/SetUserRole" + "?id=" + row.User_Id+"&roleId=4";
+                            //                      this.http.get(url, {}, "设置普通用户....").then(x => {
+                            //                          if (x.status) {
+                            //                              this.$success(x.message);
+                            //                          } else {
+                            //                              this.$message.error("设置出错，联系管理员！");
+                            //                          }
+                            //                          this.refresh();
+                            //                      });
+                            //                  }
+                            //                 if (row.Role_Id == 4) {
+                            //                    // this.$Message.info("结算中。。。");
+                            //                     let url = "/api/Sys_User/Settlement" + "?id=" + row.User_Id+"&roleId=3";
+                            //                     this.http.get(url, {}, "设置会员用户....").then(x => {
+                            //                         if (x.status) {
+                            //                             this.$success(x.message);
+                            //                         } else {
+                            //                             this.$message.error("设置出错，联系管理员！");
+                            //                         }
+                            //                         this.refresh();
+                            //                     });
+                            //                 }
                             //             }
                             //         }
                             //     },
-                            //     "修改密码"
+                            //     "切换角色  "
                             // ),
                             h(
                                 "a", {
@@ -113,7 +137,58 @@ let extension = {
                 }
             })
         },
-        onInited() {},
+        onInited() {
+
+            var columnIndex = this.columns.findIndex(x => {
+              
+                if(x.field == 'Role_Id'){
+                    //返回一个标签
+                    x.formatter=(row) => {
+                        //if (row.Role_Id == 1) {
+                            if (row.Role_Id == 3) {
+                                return '<div  class="ivu-tag ivu-tag-cyan ivu-tag-checked" ' +
+                                   // ' style="cursor:pointer; line-height: 20px; background: #e6f7ff;border-color: #91d5ff;width:81px;text-align:center;border-radius:4px;"'+
+                                    '>' + '会员用户</div>'
+                            }
+                            if (row.Role_Id == 4)  {
+                                return '<div  class="ivu-tag ivu-tag-blue ivu-tag-checked"' +
+                                    //'style="cursor:pointer;line-height: 20px;background: #e6fffb;border-color: #87e8de;width:81px;text-align:center;border-radius:4px;"' +
+                                    '>' +'普通用户</div>'
+
+                            }
+                        //}
+                    },
+                     //触发事件,可以在此事件再打开一个弹出框等操作
+                     x.click=(row, column, event) => {
+                        //this.$refs.modelBody.open(row);
+                        //触发事件,可以在此事件再打开一个弹出框等操作
+                        if (row.Role_Id == 3) {
+                             let url = "/api/Sys_User/Settlement" + "?id=" + row.User_Id+"&roleId=4";
+                             this.http.get(url, {}, "设置普通用户....").then(x => {
+                                 if (x.status) {
+                                     this.$success(x.message);
+                                 } else {
+                                     this.$message.error("设置出错，联系管理员！");
+                                 }
+                                 this.refresh();
+                             });
+                         }
+                        if (row.Role_Id == 4) {
+                           // this.$Message.info("结算中。。。");
+                            let url = "/api/Sys_User/Settlement" + "?id=" + row.User_Id+"&roleId=3";
+                            this.http.get(url, {}, "设置会员用户....").then(x => {
+                                if (x.status) {
+                                    this.$success(x.message);
+                                } else {
+                                    this.$message.error("设置出错，联系管理员！");
+                                }
+                                this.refresh();
+                            });
+                        }
+                    }
+                }
+            })
+        },
         addAfter(result) { //用户新建后，显示随机生成的密码
             if (!result.status) {
                 return true;
