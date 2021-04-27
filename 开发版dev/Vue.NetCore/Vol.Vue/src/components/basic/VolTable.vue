@@ -572,7 +572,7 @@ export default {
           //2020.10.12修复结束编辑时，element table高版本属性获取不到的问题
           if (
             !this.columns.some(
-              (x) => x.field == (event.property || column.property) && x.edit
+              (x) => x.field == ((event && event.property) || (column && column.property)) && x.edit
             )
           ) {
             if (this.rowEndEdit(row, event)) {
