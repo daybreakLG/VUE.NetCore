@@ -6,6 +6,7 @@ let extension = {
         //表单header、content、footer对应位置扩充的组件
         gridHeader: '',//{ template: "<div>扩展组xx件</div>" },
         gridHeader: () => import("../App_News/App_NewGirdHeader.vue"),
+        // gridHeader: () => import("./App_News/App_NewGirdHeader.vue"),
         gridBody: '',
         gridFooter: '',
         //弹出框(修改、编辑、查看)header、content、footer对应位置扩充的组件

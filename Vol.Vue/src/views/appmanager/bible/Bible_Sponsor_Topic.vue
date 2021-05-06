@@ -49,7 +49,7 @@
                 searchFormOptions: [],
                 columns: [{field:'SponsorTopicId',title:'SponsorTopicId',type:'bigint',width:120,hidden:true,readonly:true,require:true,align:'left'},
                        {field:'Title',title:'简介',type:'string',link:true,width:120,align:'left',sortable:true},
-                       {field:'Content',title:'项目详情',type:'editor',width:620,require:true,align:'left'},
+                    //    {field:'Content',title:'项目详情',type:'editor',width:620,require:true,align:'left'},
                        {field:'Enable',title:'是否启用',type:'sbyte',bind:{ key:'enable',data:[]},width:120,require:true,align:'left'},
                        {field:'Creator',title:'发起人',type:'string',width:120,align:'left'},
                        {field:'CreateDate',title:'时间',type:'datetime',width:120,align:'left',sortable:true},

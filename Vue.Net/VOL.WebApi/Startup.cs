@@ -26,6 +26,7 @@ using VOL.Core.Extensions;
 using VOL.Core.Filters;
 using VOL.Core.Middleware;
 using VOL.Core.ObjectActionValidator;
+using VOL.Core.Quniu;
 
 namespace VOL.WebApi
 {
@@ -47,7 +48,9 @@ namespace VOL.WebApi
             Services = services;
             // services.Replace( ServiceDescriptor.Transient<IControllerActivator, ServiceBasedControllerActivator>());
             services.AddSession();
+
             services.AddMemoryCache();
+
             services.AddHttpContextAccessor();
             services.AddMvc(options =>
             {
@@ -106,13 +109,16 @@ namespace VOL.WebApi
                     {
                         builder.WithOrigins(corsUrls.Split(","))
                         //添加预检请求过期时间
-                         .SetPreflightMaxAge(TimeSpan.FromSeconds(2520))
+                        .SetPreflightMaxAge(TimeSpan.FromSeconds(2520))
                         .AllowCredentials()
                         .AllowAnyHeader().AllowAnyMethod();
                     });
             });
+
             services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+
             services.AddControllers();
+
             services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "VOL.Core后台Api", Version = "v1" });
@@ -153,11 +159,19 @@ namespace VOL.WebApi
                     "https://*/404";
             });
 
-         
+            //七牛
+            var qiniuuploader = new QiniuUploader(Configuration);
+
+            services.AddSingleton(qiniuuploader);
 
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="builder"></param>
         public void ConfigureContainer(ContainerBuilder builder)
         {
+            //初始化 配制文件 内容
             Services.AddModule(builder, Configuration);
         }
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -194,8 +208,6 @@ namespace VOL.WebApi
 
             app.UseDefaultFiles();
 
-         
-             
             app.UseSwagger();
             app.UseSwaggerUI(c =>
             {
@@ -206,7 +218,9 @@ namespace VOL.WebApi
             //UseCors,UseAuthenticationg两个位置的顺序很重要 
             app.UseCors();
             app.UseAuthentication();
+
             app.UseAuthorization();
+
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapControllerRoute(

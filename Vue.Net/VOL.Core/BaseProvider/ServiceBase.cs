@@ -351,25 +351,25 @@ namespace VOL.Core.BaseProvider
             string filePath = $"Upload/Tables/{typeof(T).GetEntityTableName()}/{DateTime.Now.ToString("yyyMMddHHmmsss") + new Random().Next(1000, 9999)}/";
             string fullPath = filePath.MapPath(true);
             int i = 0;
-            //   List<string> fileNames = new List<string>();
+            List<string> fileNames = new List<string>();
             try
             {
-
                 var domain = HttpContext.Current.Request.GetAbsoluteUri();
                 if (!Directory.Exists(fullPath)) Directory.CreateDirectory(fullPath);
                 for (i = 0; i < files.Count; i++)
                 {
-                    string fileName = files[i].FileName;
-                    //if (fileNames.Contains(fileName))
-                    //{
-                    //    fileName += $"({i}){fileName}";
-                    //}
-                    //fileNames.Add(fileName);
+                    string fileName = files[i].FileName; 
                     using (var stream = new FileStream(fullPath + fileName, FileMode.Create))
                     {
                         files[i].CopyTo(stream);
                     }
-                   filePath = domain + "/" + filePath + fileName;
+                    //filePath = domain + "/" + filePath + fileName;
+                    //if (fileNames.Contains(fileName))
+                    //{
+                    //    fileName += $"({i}){fileName}";
+                    //}
+                   fileNames.Add(domain + "/" + filePath + fileName);
+
                 }
             }
             catch (Exception ex)
@@ -377,7 +377,7 @@ namespace VOL.Core.BaseProvider
                 Logger.Error($"上传文件失败：{typeof(T).GetEntityTableCnName()},路径：{filePath},失败文件:{files[i]},{ex.Message + ex.StackTrace}");
                 return Response.Error("文件上传失败");
             }
-            return Response.OK("文件上传成功", filePath);
+            return Response.OK("文件上传成功", fileNames);
         }
 
         private List<string> GetIgnoreTemplate()

@@ -1,26 +1,11 @@
 <template>
   <div class="kindeditor">
     <div>
-      <VolBox
-        icon="ios-chatbubbles"
-        :model.sync="uploadModel"
-        title="图片上传"
-        :height="180"
-        :width="520"
-        :padding="15"
-      >
-      <!-- :img="true"
+      <VolBox icon="ios-chatbubbles" :model.sync="uploadModel" title="图片上传" :height="180" :width="520" :padding="15">
+        <!-- :img="true"
           :file="true"
           :excel="true" -->
-        <VolUpload
-          style="text-align: center; border: 1px dotted #FF9800;padding: 20px;"
-          :autoUpload="false"
-          :multiple="true"
-          :url="UploadImgUrl"
-          :max-file="uploadCount" 
-          :upload-after="uploadAfter"
-          :upload-before="uploadBefore"
-        ></VolUpload>
+        <VolUpload style="text-align: center; border: 1px dotted #FF9800;padding: 20px;" :autoUpload="false" :multiple="true" :url="UploadImgUrl" :max-file="uploadCount" :upload-after="uploadAfter" :upload-before="uploadBefore"></VolUpload>
       </VolBox>
     </div>
     <!-- <Button type="info" @click="appendContent()">插入内容</Button> -->
@@ -33,6 +18,10 @@ import "@/../static/kindeditor/themes/default/default.css";
 import "@/../static/kindeditor/kindeditor-all-min.js";
 // import "@/../static/kindeditor/kindeditor-all.js";
 import "@/../static/kindeditor/lang/zh-CN.js";
+
+// import { apis, chttp } from '@/libs/interfaces'
+// require('qiniu-js/dist/qiniu.min.js')
+
 let $this;
 export default {
   components: {
@@ -54,9 +43,9 @@ export default {
       type: String,
       default: ""
     },
-    upload:{ //上传方法
-      type:Function,
-      default:(file)=>{
+    upload: { //上传方法
+      type: Function,
+      default: (file) => {
 
       }
     },
@@ -91,7 +80,7 @@ export default {
     },
     items: {
       type: Array,
-      default: function() {
+      default: function () {
         return [
           "source",
           "|",
@@ -159,7 +148,7 @@ export default {
     },
     noDisableItems: {
       type: Array,
-      default: function() {
+      default: function () {
         return ["source", "fullscreen"];
       }
     },
@@ -169,7 +158,7 @@ export default {
     },
     htmlTags: {
       type: Object,
-      default: function() {
+      default: function () {
         return {
           font: ["color", "size", "face", ".background-color"],
           span: ["style"],
@@ -371,7 +360,7 @@ export default {
     },
     fontSizeTable: {
       type: Array,
-      default: function() {
+      default: function () {
         return ["9px", "10px", "12px", "14px", "16px", "18px", "24px", "32px"];
       }
     },
@@ -389,7 +378,7 @@ export default {
     },
     extraFileUploadParams: {
       type: Array,
-      default: function() {
+      default: function () {
         return [];
       }
     },
@@ -435,30 +424,77 @@ export default {
   },
   methods: {
     uploadBefore(files) {
+      // debugger
+      // //alert(1);
+      // var url="/api/Qiniu/GetUploadToken?bucket=sdres-video10";
+      // this.http.get(url, {}, true)
+      //     .then((result) => {
+      //         // if(result.status){
+      //         //      this.$store.commit("setUserInfo", result.data);
+      //         // }
+      //          if (!result.status) {
+      //             this.loading = false;
+      //             this.getVierificationCode();
+      //             return this.$Message.error(result.message);
+      //           }
+      //           this.$store.commit("setQiniuToken", result.data);
+      //     });
+
       //上传前,建议上传至第三方进行存储
       return true;
     },
     uploadAfter(result, files) {
-
       if (!result.status) {
         return;
       }
-      let urls = files.map(x => {
-         if(x.name.indexOf('https')>-1){
+      let urls = files.map((x, i) => {
+        if (x.name.indexOf('https') > -1) {
 
-         }else{
-            //return (`<img class="editor-img" src="` + (result.data.indexOf('http')>-1? result.data: (this.http.ipAddress + result.data + x.name)) + `"/>`  );
-           return  this.formatHtml(x,null,result.data);
-         }
+        } else {
+          //return (`<img class="editor-img" src="` + (result.data.indexOf('http')>-1? result.data: (this.http.ipAddress + result.data + x.name)) + `"/>`  );
+          return this.formatHtml(x, i, null, result.data);
+        }
       });
+      //this.formatHtml(x, null, result.data);
+
       //var ruls= this.formatHtml(files);
-      this.editor.insertHtml(urls.join(","));
+      this.editor.insertHtml(urls.join("<br/>"));
       this.uploadModel = false;
     },
-    formatHtml(file, checkFileType,url) {
-      let format = file.name .split(".") .pop()  .toLocaleLowerCase() || "";
-      
-      if ( checkFileType && !(checkFileType instanceof Array) &&   checkFileType != "img" &&    checkFileType != "excel"  ) {
+    formatHtml(file, index, checkFileType, urls) {
+      if (urls && urls instanceof Array) {
+        var html = "";
+        // urls.forEach(s => {
+        //   html += this.getHtml(file, checkFileType, s);
+        // })
+        html += this.getHtml(file, checkFileType, urls[index]);
+        return html;
+      } else {
+        return this.getHtml(file, checkFileType, urls);
+      }
+      // let format = file.name .split(".") .pop()  .toLocaleLowerCase() || "";
+      // if ( checkFileType && !(checkFileType instanceof Array) &&   checkFileType != "img" &&    checkFileType != "excel"  ) {
+      //   if (checkFileType.indexOf(format) > -1) {
+      //     return true;
+      //   } else {
+      //     return false;
+      //   }
+      // }
+
+      // if (checkFileType == "img" || ["gif", "jpg", "jpeg", "png", "bmp", "webp"].indexOf(format) > -1      ) {
+      //     return (`<img class="editor-img" src="` + (url.indexOf('http')>-1? url: (this.http.ipAddress +url + file.name)) + `"/>`  );
+      // }
+      // if (["mp4", "m3u8", "rmvb", "avi", "swf", "3gp", "mkv", "flv"].indexOf(format) > -1) {
+      //   return(`<video src="` + (url.indexOf('http')>-1? url: (this.http.ipAddress + url + file.name)) + `" controls="controls">您的浏览器不支持 video 标签。 </video>`);
+      // }
+      // if (["mp3", "wav", "wma", "ogg", "aac", "flac"].indexOf(format) > -1) {
+      //   //fileIcon = "ios-musical-notes";
+      //   return(`<video src="` + (url.indexOf('http')>-1? url: (this.http.ipAddress + url + file.name)) + `" controls="controls">您的浏览器不支持 video 标签。 </video>`);
+      // }
+    },
+    getHtml(file, checkFileType, url) {
+      let format = file.name.split(".").pop().toLocaleLowerCase() || "";
+      if (checkFileType && !(checkFileType instanceof Array) && checkFileType != "img" && checkFileType != "excel") {
         if (checkFileType.indexOf(format) > -1) {
           return true;
         } else {
@@ -466,33 +502,16 @@ export default {
         }
       }
 
-      if (checkFileType == "img" || ["gif", "jpg", "jpeg", "png", "bmp", "webp"].indexOf(format) > -1      ) {
-          return (`<img class="editor-img" src="` + (url.indexOf('http')>-1? url: (this.http.ipAddress +url + file.name)) + `"/>`  );
+      if (checkFileType == "img" || ["gif", "jpg", "jpeg", "png", "bmp", "webp"].indexOf(format) > -1) {
+        return (`<img class="editor-img" src="` + (url.indexOf('http') > -1 ? url : (this.http.ipAddress + url + file.name)) + `"/>`);
       }
       if (["mp4", "m3u8", "rmvb", "avi", "swf", "3gp", "mkv", "flv"].indexOf(format) > -1) {
-        return(`<video src="` + (url.indexOf('http')>-1? url: (this.http.ipAddress + url + file.name)) + `" controls="controls">您的浏览器不支持 video 标签。 </video>`);
+        return (`<video src="` + (url.indexOf('http') > -1 ? url : (this.http.ipAddress + url + file.name)) + `" controls="controls">您的浏览器不支持 video 标签。 </video>`);
       }
       if (["mp3", "wav", "wma", "ogg", "aac", "flac"].indexOf(format) > -1) {
         //fileIcon = "ios-musical-notes";
-        return(`<video src="` + (url.indexOf('http')>-1? url: (this.http.ipAddress + url + file.name)) + `" controls="controls">您的浏览器不支持 video 标签。 </video>`);
+        return (`<video src="` + (url.indexOf('http') > -1 ? url : (this.http.ipAddress + url + file.name)) + `" controls="controls">您的浏览器不支持 video 标签。 </video>`);
       }
-      // if (["doc", "txt", "docx", "pages", "epub", "pdf"].indexOf(format) > -1) {
-      //   fileIcon = "md-document";
-      // }
-      // if (  checkFileType == "excel" ||  ["numbers", "csv", "xls", "xlsx"].indexOf(format) > -1 ) {
-      //   if (checkFileType == "excel") {
-      //     if (["numbers", "csv", "xls", "xlsx"].indexOf(format) > -1) {
-      //       return true;
-      //     } else {
-      //       return false;
-      //     }
-      //   }
-      //   fileIcon = "ios-podium";
-      // }
-      // if (["keynote", "ppt", "pptx"].indexOf(format) > -1) {
-      //   fileIcon = "ios-videocam";
-      // }
-     // return fileIcon;
     },
     getContent() {
       return this.outContent;
@@ -510,11 +529,11 @@ export default {
   },
   mounted() {
     $this = this;
-    KindEditor.plugin("vue-img", function(K) {
+    KindEditor.plugin("vue-img", function (K) {
       var editor = this,
         name = "vue-img";
       // 点击图标时执行
-      editor.clickToolbar(name, function() {
+      editor.clickToolbar(name, function () {
         $this.uploadModel = true;
       });
     });
@@ -522,19 +541,18 @@ export default {
     KindEditor.lang({
       "vue-img": "上传图片"
     });
-    KindEditor.plugin("vue-video", function(K) {
+    KindEditor.plugin("vue-video", function (K) {
       var editor = this,
         name = "vue-video";
       // 点击图标时执行
-      editor.clickToolbar(name, function() {
+      editor.clickToolbar(name, function () {
         $this.uploadModel = true;
       });
     });
-    
+
     KindEditor.lang({
       "vue-video": "上传视频"
     });
-
 
     var _this = this;
     _this.editor = window.KindEditor.create("#" + this.id, {
@@ -572,7 +590,7 @@ export default {
       bodyClass: _this.bodyClass,
       colorTable: _this.colorTable,
       afterCreate: _this.afterCreate,
-      afterChange: function() {
+      afterChange: function () {
         _this.afterChange;
         _this.outContent = this.html();
       },

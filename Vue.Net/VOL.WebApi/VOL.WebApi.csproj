@@ -28,14 +28,12 @@
     <Compile Remove="Controllers\AppManager\App_ContractController.cs" />
     <Compile Remove="Controllers\AppManager\App_Contract_MadeController.cs" />
     <Compile Remove="Controllers\AppManager\App_ExpertController.cs" />
-    <Compile Remove="Controllers\AppManager\App_NewsController.cs" />
     <Compile Remove="Controllers\AppManager\App_ReportPriceController.cs" />
     <Compile Remove="Controllers\AppManager\App_TransactionAvgPriceController.cs" />
     <Compile Remove="Controllers\AppManager\App_TransactionController.cs" />
     <Compile Remove="Controllers\AppManager\Partial\App_ContractController.cs" />
     <Compile Remove="Controllers\AppManager\Partial\App_Contract_MadeController.cs" />
     <Compile Remove="Controllers\AppManager\Partial\App_ExpertController.cs" />
-    <Compile Remove="Controllers\AppManager\Partial\App_NewsController.cs" />
     <Compile Remove="Controllers\AppManager\Partial\App_ReportPriceController.cs" />
     <Compile Remove="Controllers\AppManager\Partial\App_TransactionAvgPriceController.cs" />
     <Compile Remove="Controllers\AppManager\Partial\App_TransactionController.cs" />

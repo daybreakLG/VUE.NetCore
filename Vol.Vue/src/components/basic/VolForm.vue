@@ -666,6 +666,7 @@ export default {
         if (!item.uploadBefore) {
           //  console.log("111");
           item.uploadBefore = (files) => {
+            
             return true
           }
         }

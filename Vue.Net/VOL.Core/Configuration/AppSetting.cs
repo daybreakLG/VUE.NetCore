@@ -5,6 +5,7 @@ using Microsoft.Extensions.Options;
 using System.IO;
 using VOL.Core.Const;
 using VOL.Core.Extensions;
+using VOL.Core.Quniu;
 
 namespace VOL.Core.Configuration
 {
@@ -67,6 +68,8 @@ namespace VOL.Core.Configuration
             services.Configure<GlobalFilter>(configuration.GetSection("GlobalFilter"));
 
             services.Configure<Emailsmtp>(configuration.GetSection("Emailsmtp"));
+
+           
 
 
             var provider = services.BuildServiceProvider();

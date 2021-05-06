@@ -1,5 +1,6 @@
 //author:jxx
 //此处是对表单的方法，组件，权限操作按钮等进行任意扩展(方法扩展可参照SellOrder.js)
+import AsyncLoading from "@/components/basic/AsyncLoading.vue";
 let extension = {
     components: {//动态扩充组件或组件路径
         //表单header、content、footer对应位置扩充的组件
@@ -8,7 +9,7 @@ let extension = {
         gridFooter: '',
         //弹出框(修改、编辑、查看)header、content、footer对应位置扩充的组件
         modelHeader: '',
-        modelBody: '',
+        modelBody: () => ({ component: import("./Bible_Classification/Bible_ClassificationModelBody.vue"), loading: AsyncLoading }),
         modelFooter: ''
     },
     buttons: { view: [], box: [], detail: [] },//扩展的按钮
@@ -74,60 +75,7 @@ let extension = {
 
                     }
 
-                    // if (item.field == 'Type') {
-                    //     this.editFormFields[selection.field] = type;
-                    //     this.editFormFileds[selection.field] = type;
-                    //     // if(type ==1){
-                    //     //     this.editFormFields[item.field]=type;
-                    //     //    // item.data=[];
-                    //     //     //item.data=[{ key: "1", value: "视频" }];
-                    //     // }else{
-                    //     //     //item.data=[{ key: "1", value: "文章" + ~(Math.random() * 100)}];
-                    //     // }
-
-                    //     //item.value = this.$route.params.Type;
-                    //     // item.text = this.$route.params.Type;
-                    //     // this.editFormFields[item.field] = this.$route.params.Type;
-                    //     // this.editFormFields[item.field] = this.$route.params.Type;
-                    //     // item.onChange = (arr) => {
-                    //     //    // this.editFormFields.ParentId='';
-                    //     //    let parents = this.getOption("ParentId");
-                    //     //    // parents.value ='';
-                    //     //    let type=this.$route.params.Type;
-                    //     //     let url = "/api/Bible_Classification/getChildTopic" + "?type=" + arr;
-                    //     //     this.http.get(url, {}, true)
-                    //     //         .then((result) => {
-                    //     //             let treedate = this.base.convertTree(result.data, (node, data, isRoot) => {
-                    //     //                 //设定其他字段属性
-                    //     //                 //node当前遍历的节点：{ name: 'tree1', id: 1, parentId: 0 }
-                    //     //                 //data整个数据源
-                    //     //                 //isRoot是否为根节点，一级节点 
-                    //     //                 //添加一些别的属性
-                    //     //                 node.value = node.name;
-                    //     //                 node.label = node.name;
-                    //     //                 node.text = node.name;
-                    //     //             });
-                    //     //             parents.data=treedate;
-
-                    //     //             // if (!result.status) return this.$message.error(result.message);
-                    //     //             // this.data.splice(0);
-                    //     //             // this.data = result.data;
-                    //     //             // this.data.forEach((x) => {
-                    //     //             //   if (x.parentId == 0) {
-                    //     //             //     x.lv = 1;
-                    //     //             //     x.children = [];
-                    //     //             //     this.tree.push(x);
-                    //     //             //     this.getTree(x.id, x);
-                    //     //             //   }
-                    //     //             // });
-                    //     //             // this.openKeys.push(this.tree[0].id);
-                    //     //             // this.selectId = this.openKeys[0];
-                    //     //             // //默认加载第一个树形菜单下面的数据
-                    //     //             // this.$store.getters.data().treeDemo1.treeId = this.selectId;
-                    //     //             // this.onChange(this.selectId);
-                    //     //         });
-                    //     // }
-                    // }
+                    
 
                 })
             })
@@ -169,7 +117,32 @@ let extension = {
                 value: this.$route.params.Type
             });
             return true;
+        },
+        //封面图片上传完成后，将图片的路径更新到表中
+        uploadBefore(result, files) {
+           // alert("123")
+            // if (!result.status) {
+            // return true;
+            // }
+            // //上传完成后，保存每个图片所存储的文件路径
+            // let fileUrls = files.map(x => {
+            // return result.data + x.name;
+            // });
+            // let data = { imageUrl: fileUrls.join(",") };
+            // //父组件vue对象
+            // let $parentVue;
+            // //获取父组件当前选中行的id用于后台更新
+            // this.$emit("parentCall", $vue => {
+            // $parentVue = $vue;
+            // data.Id = $vue.getSelectRows()[0].Id;
+            // });
+            // this.http.post("api/news/setCover", data, "正在设置图片封面").then(x => {
+            // //刷新查询界面table
+            // $parentVue.refresh();
+            // this.model = false;
+            // });
+            return true;
         }
-    }
+    } 
 };
 export default extension;

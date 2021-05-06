@@ -5,7 +5,7 @@ services:
     container_name: bible_vol
     build:
       context: ./publish/
-      dockerfile: /home/docker/netcore/publish/Dockerfile
+      dockerfile: /home/docker/netcore/bible/publish/Dockerfile
     ports:
       - "7771:7771"
 #    volumes:

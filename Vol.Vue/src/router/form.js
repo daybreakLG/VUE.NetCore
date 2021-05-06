@@ -42,7 +42,17 @@ let form = [
     path: '/volUploadExample',
     name: 'volUploadExample',
     component: () => import('@/views/upload/volUploadExample.vue')
-  }, {
+  },{
+    path: '/VolQiNiuUpload',
+    name: 'VolQiNiuUpload',
+    component: () => import('@/views/upload/VolQiNiuUpload.vue')
+  },  
+   {
+    path: '/VolQiNiuUploadcopy',
+    name: 'VolQiNiuUploadcopy',
+    component: () => import('@/views/upload/VolQiNiuUploadcopy.vue')
+  },  
+  {
     path: '/formUpload',
     name: 'formUpload',
     component: () => import('@/views/upload/formUpload.vue')

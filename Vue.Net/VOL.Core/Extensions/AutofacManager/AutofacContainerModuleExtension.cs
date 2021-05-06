@@ -34,6 +34,7 @@ namespace VOL.Core.Extensions
             //services.AddMemoryCache();
             //初始化配置文件
             AppSetting.Init(services, configuration);
+
             Type baseType = typeof(IDependency);
             var compilationLibrary = DependencyContext.Default
                 .CompileLibraries
