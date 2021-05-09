@@ -9,6 +9,7 @@
   </div>
 </template>
 <script>
+// 右侧树形菜单
 import treeDemo from "./video/Tree.vue";
 import TableDemo from "./video/Table.vue";
 export default {

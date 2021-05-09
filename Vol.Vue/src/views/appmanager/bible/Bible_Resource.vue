@@ -45,7 +45,7 @@
                 searchFormFields: {},
                 searchFormOptions: [],
                 columns: [{field:'ResourceId',title:'ResourceId',type:'bigint',width:120,hidden:true,readonly:true,require:true,align:'left'},
-                       {field:'RelationId',title:'所属视频',type:'bigint',link:true,width:120,require:true,align:'left',sortable:true},
+                       {field:'RelationId',title:'所属视频',type:'bigint',width:120,require:true,align:'left',sortable:true},
                        {field:'ResourseType',title:'类型',type:'sbyte',bind:{ key:'resourse_type',data:[]},width:120,require:true,align:'left'},
                        {field:'Content',title:'内容',type:'string',width:120,align:'left'},
                        {field:'Tel',title:'手机号码',type:'bigint',width:120,align:'left'},

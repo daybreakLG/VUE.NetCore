@@ -49,8 +49,9 @@
                               [{"dataKey":"enable","data":[],"title":"是否启用","required":true,"field":"Enable","type":"switch"}]],
                 searchFormFields: {},
                 searchFormOptions: [],
-                columns: [{field:'LiveId',title:'LiveId',type:'int',width:90,hidden:true,readonly:true,require:true,align:'left'},
-                       {field:'Name',title:'名称',type:'string',width:90,align:'left',sortable:true},
+                columns: [
+                       {field:'LiveId',title:'LiveId',type:'int',width:90,hidden:true,readonly:true,require:true,align:'left'},
+                       {field:'Name',title:'名称',link:true, type:'string',width:90,align:'left',sortable:true},
                        {field:'Url',title:'海报地址',type:'img',width:90,align:'left'},
                        {field:'VideoUrl',title:'直播地址',type:'string',width:120,align:'left'},
                        {field:'RoleId',title:'角色',type:'int',bind:{ key:'roles',data:[]},width:90,align:'left'},

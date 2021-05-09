@@ -72,11 +72,17 @@ let extension = {
                                 });
                                 item.data = treedate;
                             });
-
                     }
-
-                    
-
+                    //跟指定的编辑字段加事件
+                    if (item.field == 'Url') {
+                        item.fileTypes = ["jpg", "jpeg", "png", "bmp", "gif", "webp", "ico"];
+                        // item.autoUpload = false;
+                        item.uploadBefore = (files) => {
+                            //上传七牛
+                            this.dataapi.uploader(files, this.editFormFileds, item.field, "img");
+                            return false;
+                        }
+                    }
                 })
             })
         },
@@ -97,7 +103,7 @@ let extension = {
             //     delKeys: null //删除明细表行数据的id
             // }
 
-            formData.mainData.Type= this.$route.params.Type;;//还可以继续手动添加值
+            formData.mainData.Type = this.$route.params.Type;;//还可以继续手动添加值
             //var selection = this.getFormOption('Type');
             //this.editFormFields[selection.field] = this.$route.params.Type;
             //this.editFormFileds[selection.field]=this.$route.params.Type;
@@ -120,7 +126,7 @@ let extension = {
         },
         //封面图片上传完成后，将图片的路径更新到表中
         uploadBefore(result, files) {
-           // alert("123")
+            // alert("123")
             // if (!result.status) {
             // return true;
             // }
@@ -143,6 +149,6 @@ let extension = {
             // });
             return true;
         }
-    } 
+    }
 };
 export default extension;

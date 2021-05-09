@@ -5,7 +5,8 @@
         <!-- :img="true"
           :file="true"
           :excel="true" -->
-        <VolUpload style="text-align: center; border: 1px dotted #FF9800;padding: 20px;" :autoUpload="false" :multiple="true" :url="UploadImgUrl" :max-file="uploadCount" :upload-after="uploadAfter" :upload-before="uploadBefore"></VolUpload>
+        <VolUpload style="text-align: center; border: 1px dotted #FF9800;padding: 20px;" :autoUpload="false" :multiple="true" :url="UploadImgUrl" :max-file="uploadCount" :upload-after="uploadAfter" :upload-before="uploadBefore">
+        </VolUpload>
       </VolBox>
     </div>
     <!-- <Button type="info" @click="appendContent()">插入内容</Button> -->
@@ -21,12 +22,14 @@ import "@/../static/kindeditor/lang/zh-CN.js";
 
 // import { apis, chttp } from '@/libs/interfaces'
 // require('qiniu-js/dist/qiniu.min.js')
+// import GetQiniuToken from "@/api/data-api";
 
 let $this;
 export default {
   components: {
     VolBox: () => import("@/components/basic/VolBox.vue"),
-    VolUpload: () => import("@/components/basic/VolUpload.vue")
+    VolUpload: () => import("@/components/basic/VolUpload.vue"),
+    //GetQiniuToken
   },
   name: "kindeditor",
   data() {
@@ -141,7 +144,7 @@ export default {
           "unlink",
           "|",
           "vue-img",
-          "vue-video"
+          // "vue-video"
           //  "about"
         ];
       }
@@ -424,6 +427,9 @@ export default {
   },
   methods: {
     uploadBefore(files) {
+
+      let urls = this.dataapi.uploaderUrl(files, "img");
+      //this.dataapi.uploader(files,,,"img")
       // debugger
       // //alert(1);
       // var url="/api/Qiniu/GetUploadToken?bucket=sdres-video10";
@@ -439,9 +445,25 @@ export default {
       //           }
       //           this.$store.commit("setQiniuToken", result.data);
       //     });
+      //  if (!result.status) {
+      //     return;
+      //   }
+      //   let urls = files.map((x, i) => {
+      //     if (x.name.indexOf('https') > -1) {
 
+      //     } else {
+      //       //return (`<img class="editor-img" src="` + (result.data.indexOf('http')>-1? result.data: (this.http.ipAddress + result.data + x.name)) + `"/>`  );
+      //       return this.formatHtml(x, i, null, result.data);
+      //     }
+      //   });
+      //this.formatHtml(x, null, result.data);
+
+      //var ruls= this.formatHtml(files);
+      this.editor.insertHtml(urls.join("<br/>"));
+
+      this.uploadModel = false;
       //上传前,建议上传至第三方进行存储
-      return true;
+      return false;
     },
     uploadAfter(result, files) {
       if (!result.status) {
@@ -550,9 +572,9 @@ export default {
       });
     });
 
-    KindEditor.lang({
-      "vue-video": "上传视频"
-    });
+    // KindEditor.lang({
+    //   "vue-video": "上传视频"
+    // });
 
     var _this = this;
     _this.editor = window.KindEditor.create("#" + this.id, {

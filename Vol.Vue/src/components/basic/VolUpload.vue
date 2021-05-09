@@ -1,7 +1,7 @@
 <template>
-  <div class="upload-container">
+  <div class="upload-container" id="video_container">
     <div>
-      <div class="input-btns"
+      <div class="input-btns" id="pickfiles"
            style="margin-bottom: 10px;">
         <input ref="input"
                type="file"
@@ -339,6 +339,7 @@ export default {
       });
       // forms.append("fileInput", this.files);
       this.loadingStatus = true;
+  
       this.loadText = "上传中..";
       this.http
         .post(this.url, forms, this.autoUpload ? "正在上传文件" : "")

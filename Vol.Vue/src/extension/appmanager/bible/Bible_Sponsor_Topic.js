@@ -32,7 +32,7 @@ let extension = {
             this.tableMaxHeight = 400;
             //table内容超出后自动换行
             this.textInline = false;
-            
+
             //添加弹出框生成静态页面的按钮
             this.boxButtons.splice(0, 0, ...[{
                 name: "生成静态页面", icon: 'ios-cart', type: 'info',
@@ -41,14 +41,13 @@ let extension = {
             {
                 name: "预览页面", icon: 'ios-globe', type: 'info',
                 onClick: function () {
-                    if (!this.currentRow
-                        || !this.currentRow.Content
-                        || !this.currentRow.DetailUrl) {
+                    if (!this.currentRow || !this.currentRow.Content || !this.currentRow.DetailUrl) {
                         return this.$Message.error("请先【保存】,再点击【生成静态页面】")
                     }
                     this.preview(this.currentRow);
                 }
-            }])
+            }
+            ])
         },
         onInit() { //初始化预览与弹出框大小
             //根据用户权限初始化按钮
@@ -65,20 +64,22 @@ let extension = {
             this.boxOptions.height = document.documentElement.clientHeight * 0.8
             this.boxOptions.width = document.documentElement.clientWidth * 0.8;
             //设置table表格DetailUrl字段点击预览静态页面
-            this.editFormOptions.forEach(x => {
-                x.forEach(item => {
-                    this.columns.forEach(item => {
-                        //设置url点击事件
-                        if (item.field == 'DetailUrl') {
-                            item.title = "页面预览";
-                            item.formatter = (row) => { return '<a>预览</a>' }
-                            item.click = (row, column, event) => {
-                                this.preview(row);
-                            }
-                        }
-                    })
-                })
-            })
+            // this.editFormOptions.forEach(x => {
+            //     x.forEach(item => {
+
+            //     })
+            // })
+            // table 表格新增页面预览列
+            // this.columns.forEach(item => {
+            //     //设置url点击事件
+            //     if (item.field == 'DetailUrl') {
+            //         item.title = "页面预览";
+            //         item.formatter = (row) => { return '<a>预览</a>' }
+            //         item.click = (row, column, event) => {
+            //             this.preview(row);
+            //         }
+            //     }
+            // });
         },
         modelOpenAfter(row) { }, //点击编辑/新建按钮弹出框后，可以在此处写逻辑，如，从后台获取数据
         addBefore(formData) {//新建前验证

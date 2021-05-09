@@ -46,8 +46,9 @@ export default {
       fileSpeed: 0,
       filePercent: 0,
       uploader: null,
+      token:'',
       //token: 'FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:rWuXAJpwlsX4yVEilKqN2Rca02Y=:eyJzY29wZSI6InNkLXBhY2thZ2UiLCJkZWFkbGluZSI6MTYxOTcwODI4M30=',
-      token: '111FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:OqYNo0VITmtVcYJ4qdeLYqXS7bc=:eyJzY29wZSI6InNkLXBhY2thZ2UiLCJkZWFkbGluZSI6MTYyMDM5NzQyOX0=',
+      //token: '111FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:OqYNo0VITmtVcYJ4qdeLYqXS7bc=:eyJzY29wZSI6InNkLXBhY2thZ2UiLCJkZWFkbGluZSI6MTYyMDM5NzQyOX0=',
       //token: 'FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:QNshIbHph3v-8B462GeF6rN2EZc=:eyJzY29wZSI6InNkcmVzLXZpZGVvMTAiLCJkZWFkbGluZSI6MTYyMDI2MTM3MX0=',
       filename: '',
       hash: '',
@@ -94,11 +95,11 @@ export default {
         uptoken: this.token, // uptoken是上传凭证，由其他程序生成
         get_new_uptoken: true, // 设置上传文件的时候是否每次都重新获取新的uptoken
         //bucket_name: 'common-web', // 空间名    //
-        bucket_name: 'sd-package', // 空间名  
+        bucket_name: 'bible-sdres-video', // 空间名  
         unique_names: false, // 默认false，key为文件名。若开启该选项，JS-SDK会为每个文件自动生成key（文件名）
         save_key: false, // 默认false。若在服务端生成uptoken的上传策略中指定了sava_key，则开启，SDK在前端将不对key进行任何处理
         //domain: 'http://v10.shenduxuetang.com',
-        domain: 'https://package.shenduxuetang.com/', // bucket domain eg:http://qiniu-plupload.qiniudn.com/
+        domain: 'https://video.beixuanzhijia.com/', // bucket domain eg:http://qiniu-plupload.qiniudn.com/
         container: 'video_container', // 上传区域DOM ID，默认是browser_button的父元素
         max_file_size: '100mb', // 最大文件体积限制
         dragdrop: false, // 开启可拖曳上传
@@ -141,7 +142,7 @@ export default {
             let response = JSON.parse(info.response)
             _this.hash = response.hash
             _this.resFileName = response.key
-            _this.coverPic = 'https://package.shenduxuetang.com/' + response.key;
+            _this.coverPic = 'https://img.beixuanzhijia.com/' + response.key;
           },
           Error: function (up, err, errTip) {
             // 上传出错时，处理相关的事情
@@ -158,21 +159,12 @@ export default {
       })
     },
     getToken(callback) {
-      // this.filename = 'webvideo/' + new Date().getTime() + '.mp3'
-      // let params = {
-      //   filename: this.filename
-      // }
-      this.http.get('/api/Qiniu/GetUploadToken?bucket=sd-package', {}, "")
+      this.http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-video', {}, "")
         .then(x => {
           if (x.status) {
             this.token = x.data;
           }
-        },
-        error => {
-           // this.loadText = "上传文件";
-            //this.loadingStatus = false;
-          }
-        );
+        });
     },
     getPhoneType() {
       // 正则,忽略大小写

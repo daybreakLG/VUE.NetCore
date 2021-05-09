@@ -3,110 +3,47 @@
     <div class="vol-table" :class="[textInline ? 'text-inline':'']">
       <div class="mask" v-show="loading"></div>
       <div class="message" v-show="loading">加载中.....</div>
-      <el-table
-        highlight-current-row
-        :show-summary="summary"
-        :summary-method="
+      <el-table highlight-current-row :show-summary="summary" :summary-method="
           (columns, row) => {
             return this.summaryData;
           }
-        "
-        :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
-        @selection-change="selectionChange"
-        @select="selectedlastChange"
-        @row-click="rowClick"
-        @header-click="headerClick"
-        @cell-mouse-leave="
+        " :tree-props="{children: 'children', hasChildren: 'hasChildren'}" @selection-change="selectionChange" @select="selectedlastChange" @row-click="rowClick" @header-click="headerClick" @cell-mouse-leave="
           (row, column, cell) => {
             !this.clickEdit && this.rowEndEdit(row, column, cell);
           }
-        "
-        ref="table"
-        class="v-table"
-        @sort-change="sortChange"
-        tooltip-effect="dark"
-        :height="realHeight"
-        :max-height="realMaxHeight"
-        :data="url ? rowData : tableData"
-        border
-        :row-class-name="initIndex"
-        :cell-style="getCellStyle"
-        style="width: 100%"
-      >
-        <el-table-column
-          v-if="columnIndex"
-          type="index"
-          :fixed="true"
-          width="55"
-        ></el-table-column>
-        <el-table-column
-          v-if="ck"
-          type="selection"
-          :fixed="true"
-          width="55"
-        ></el-table-column>
+        " ref="table" class="v-table" @sort-change="sortChange" tooltip-effect="dark" :height="realHeight" :max-height="realMaxHeight" :data="url ? rowData : tableData" border :row-class-name="initIndex" :cell-style="getCellStyle" style="width: 100%">
+        <el-table-column v-if="columnIndex" type="index" :fixed="true" width="55"></el-table-column>
+        <el-table-column v-if="ck" type="selection" :fixed="true" width="55"></el-table-column>
         <!-- 2020.10.10移除table第一行强制排序 -->
-        <el-table-column
-          v-for="(column, cindex) in filterColumns"
-          :key="cindex"
-          :prop="column.field"
-          :label="column.title"
-          :min-width="column.width"
-          :formatter="formatter"
-          :fixed="column.fixed"
-          :align="column.align"
-          :sortable="column.sort ? 'custom' : false"
-        >
+        <el-table-column v-for="(column, cindex) in filterColumns" :key="cindex" :prop="column.field" :label="column.title" :min-width="column.width" :formatter="formatter" :fixed="column.fixed" :align="column.align" :sortable="column.sort ? 'custom' : false">
           <template slot-scope="scope">
             <!-- 2020.06.18增加render渲染自定义内容 -->
-            <table-render
-              v-if="column.render && typeof column.render == 'function'"
-              :row="scope.row"
-              :index="scope.$index"
-              :column="column"
-              :render="column.render"
-            ></table-render>
+            <table-render v-if="column.render && typeof column.render == 'function'" :row="scope.row" :index="scope.$index" :column="column" :render="column.render"></table-render>
             <!-- 启用双击编辑功能，带编辑功能的不会渲染下拉框文本背景颜色 -->
             <!-- @click="rowBeginEdit(scope.$index,cindex)" -->
             <div v-else-if="column.edit" class="edit-el">
-              <div
-                v-if="column.edit.keep || edit.rowIndex == scope.$index"
-                class="e-item"
-              >
+              <div v-if="column.edit.keep || edit.rowIndex == scope.$index" class="e-item">
                 <div>
                   <!-- 2020.07.24增加日期onChange事件 -->
-                  <DatePicker
-                    :transfer="true"
-                    v-if="
+                  <DatePicker :transfer="true" v-if="
                       column.edit.type == 'date' ||
                       column.edit.type == 'datetime'
-                    "
-                    :type="column.edit.type"
-                    :format="
+                    " :type="column.edit.type" :format="
                       column.edit.type == 'date'
                         ? 'yyyy-MM-dd'
                         : 'yyyy-MM-dd HH:mm:ss'
-                    "
-                    :placeholder="column.title"
-                    :value="scope.row[column.field]"
-                    @on-change="
+                    " :placeholder="column.title" :value="scope.row[column.field]" @on-change="
                       (time) => {
                         scope.row[column.field] = time;
                         column.onChange && column.onChange(time, column);
                         return time;
                       }
-                    "
-                  ></DatePicker>
-                  <i-switch
-                    v-else-if="column.edit.type == 'switch'"
-                    :true-value="
+                    "></DatePicker>
+                  <i-switch v-else-if="column.edit.type == 'switch'" :true-value="
                       typeof scope.row[column.field] == 'boolean' ? true : 1
-                    "
-                    :false-value="
+                    " :false-value="
                       typeof scope.row[column.field] == 'boolean' ? false : 0
-                    "
-                    v-model="scope.row[column.field]"
-                    @on-change="
+                    " v-model="scope.row[column.field]" @on-change="
                       (value) => {
                         column.onChange &&
                           column.onChange(
@@ -116,68 +53,41 @@
                             value
                           );
                       }
-                    "
-                  >
+                    ">
                     <span slot="open">是</span>
                     <span slot="close">否</span>
                   </i-switch>
                   <!--如果是1或0请加上属性 true-value="1" false-value="0"
                如果value是字符串数字则使用 :true-value="1" :false-value="0"
                   -->
-                  <Select
-                    :transfer="true"
-                    v-else-if="column.edit.type == 'select'"
-                    v-model="scope.row[column.field]"
-                    :filterable="
+                  <Select :transfer="true" v-else-if="column.edit.type == 'select'" v-model="scope.row[column.field]" :filterable="
                       column.filter || getSelectedOptions(column).length > 10
                         ? true
                         : false
-                    "
-                    :placeholder="'请选择' + column.title"
-                    @on-change="
+                    " :placeholder="'请选择' + column.title" @on-change="
                       column.onChange &&
                         column.onChange(
                           column,
                           scope.row,
                           url ? rowData : tableData
                         )
-                    "
-                    clearable
-                  >
-                    <Option
-                      v-for="(kv, kvIndex) in getSelectedOptions(column)"
-                      :key="kvIndex"
-                      :value="kv.key === undefined ? '' : kv.key"
-                      >{{ kv.value }}</Option
-                    >
+                    " clearable>
+                    <Option v-for="(kv, kvIndex) in getSelectedOptions(column)" :key="kvIndex" :value="kv.key === undefined ? '' : kv.key">{{ kv.value }}</Option>
                   </Select>
                   <!-- 2020.10.18增加iview input组件on-keypress事件 -->
-                  <Input
-                    v-else
-                    clearable
-                    :ref="column.field + scope.$index"
-                    @on-change="
+                  <Input v-else clearable :ref="column.field + scope.$index" @on-change="
                       (event) => {
                         onChange(scope, scope.row[column.field], event, column);
                       }
-                    "
-                    @on-keypress="
+                    " @on-keypress="
                       ($event) => {
                         column.onKeyPress &&
                           column.onKeyPress($event, scope, column);
                       }
-                    "
-                    v-model="scope.row[column.field]"
-                    :placeholder="'请输入' + column.title"
-                  ></Input>
+                    " v-model="scope.row[column.field]" :placeholder="'请输入' + column.title"></Input>
                 </div>
-                <div
-                  class="extra"
-                  v-if="column.extra && edit.rowIndex == scope.$index"
-                >
-                  <a
-                    :style="column.extra.style"
-                    @click="
+                <div class="extra" v-if="column.extra && edit.rowIndex == scope.$index">
+                  <a :style="column.extra.style" @click="
                       () => {
                         column.extra.click &&
                           column.extra.click(
@@ -186,128 +96,60 @@
                             url ? rowData : tableData
                           );
                       }
-                    "
-                  >
+                    ">
                     <Icon v-if="column.extra.icon" :type="column.extra.icon" />
                     {{ column.extra.text }}
                   </a>
                 </div>
               </div>
               <template v-else>
-                <div
-                  v-if="column.formatter"
-                  v-html="column.formatter(scope.row, column)"
-                ></div>
+                <div v-if="column.formatter" v-html="column.formatter(scope.row, column)"></div>
                 <div v-else>{{ formatter(scope.row, column, true) }}</div>
               </template>
             </div>
             <!--没有编辑功能的直接渲染标签-->
             <div v-else>
-              <a
-                href="javascript:void(0)"
-                @click="link(scope.row, column, $event)"
-                v-if="column.link"
-                v-text="scope.row[column.field]"
-              ></a>
-              <img
-                v-else-if="column.type == 'img'"
-                v-for="(file, vIndex) in getFilePath(
+              <a href="javascript:void(0)" @click="link(scope.row, column, $event)" v-if="column.link" v-text="scope.row[column.field]"></a>
+              <img v-else-if="column.type == 'img'" v-for="(file, vIndex) in getFilePath(
                   scope.row[column.field],
                   column
-                )"
-                :key="vIndex"
-                :onerror="defaultImg"
-                @click="viewImg(scope.row, column, file.path)"
-                class="table-img"
-                :src="file.path"
-              />
-              <a
-                style="margin-right: 15px"
-                v-else-if="column.type == 'file' || column.type == 'excel'"
-                class="t-file"
-                v-for="(file, vIndex) in getFilePath(
+                )" :key="vIndex" :onerror="defaultImg" @click="viewImg(scope.row, column, file.path)" class="table-img" :src="file.path" />
+              <a style="margin-right: 15px" v-else-if="column.type == 'file' || column.type == 'excel'" class="t-file" v-for="(file, vIndex) in getFilePath(
                   scope.row[column.field],
                   column
-                )"
-                :key="vIndex"
-                @click="dowloadFile(file)"
-                >{{ file.name }}</a
-              >
+                )" :key="vIndex" @click="dowloadFile(file,column.isQiniu)">{{ file.name }}</a>
               <Tag v-else-if="column.type == 'date'">{{
                 formatterDate(scope.row, column)
               }}</Tag>
 
               <!---->
-             <div v-else-if="column.type == 'editor'" 
-               v-html="scope.row[column.field]"
-             > 
-             </div>
+              <div v-else-if="column.type == 'editor'" v-html="scope.row[column.field]">
+              </div>
 
-
-              <div
-                v-else-if="column.formatter"
-                @click="formatterClick(scope.row, column)"
-                v-html="column.formatter(scope.row, column)"
-              ></div>
+              <div v-else-if="column.formatter" @click="formatterClick(scope.row, column)" v-html="column.formatter(scope.row, column)"></div>
               <!--2020.09.06增加table有数据源的列，可以移除或自定义显示背景颜色及点击事件-->
-              <div
-                v-else-if="column.bind && column.normal"
-                @click="formatterClick(scope.row, column)"
-                :style="column.getStyle && column.getStyle(scope.row, column)"
-              >
+              <div v-else-if="column.bind && column.normal" @click="formatterClick(scope.row, column)" :style="column.getStyle && column.getStyle(scope.row, column)">
                 {{ formatter(scope.row, column, true) }}
               </div>
-              <div
-                v-else-if="column.click"
-                @click="formatterClick(scope.row, column)"
-              >
+              <div v-else-if="column.click" @click="formatterClick(scope.row, column)">
                 {{ scope.row[column.field] }}
               </div>
-              <Tag
-                v-else-if="column.bind"
-                :color="getColor(scope.row, column)"
-                >{{ formatter(scope.row, column, true) }}</Tag
-              >
+              <Tag v-else-if="column.bind" :color="getColor(scope.row, column)">{{ formatter(scope.row, column, true) }}</Tag>
 
               <div v-else>{{ formatter(scope.row, column, true) }}</div>
             </div>
           </template>
         </el-table-column>
-        <el-table-column
-          v-if="!doubleEdit"
-          :min-width="100"
-          label="操作"
-          fixed="right"
-        >
+        <el-table-column v-if="!doubleEdit" :min-width="100" label="操作" fixed="right">
           <template slot-scope="scope">
-            <Button
-              type="info"
-              size="small"
-              @click="beginWithButtonEdit(scope)"
-              ghost
-              >编辑</Button
-            >
-            <Button
-              type="info"
-              size="small"
-              @click="endWithButtonEdit(scope)"
-              ghost
-              >完成</Button
-            >
+            <Button type="info" size="small" @click="beginWithButtonEdit(scope)" ghost>编辑</Button>
+            <Button type="info" size="small" @click="endWithButtonEdit(scope)" ghost>完成</Button>
           </template>
         </el-table-column>
       </el-table>
     </div>
     <div class="block pagination" v-if="!paginationHide">
-      <el-pagination
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-        :current-page="paginations.page"
-        :page-sizes="paginations.sizes"
-        :page-size="paginations.size"
-        layout="total, sizes, prev, pager, next, jumper"
-        :total="paginations.total"
-      ></el-pagination>
+      <el-pagination @size-change="handleSizeChange" @current-change="handleCurrentChange" :current-page="paginations.page" :page-sizes="paginations.sizes" :page-size="paginations.size" layout="total, sizes, prev, pager, next, jumper" :total="paginations.total"></el-pagination>
     </div>
   </div>
 </template>
@@ -630,16 +472,25 @@ export default {
       //this.$refs.table.toggleRowSelection(row)
 
     },
-    dowloadFile(file) {
-      this.base.dowloadFile(
-        file.path,
-        file.name,
-        {
-          Authorization: this.$store.getters.getToken(),
-        },
-        this.http.ipAddress
-      );
+    dowloadFile(file, isQiniu) {
+      debugger
+      if (!isQiniu) {
+        this.base.dowloadFile(
+          file.path,
+          file.name,
+          {
+            Authorization: this.$store.getters.getToken(),
+          },
+          this.http.ipAddress
+        );
+      } else {
+        this.http.get("/api/Qiniu/GetVideoPlay?url=" + file.path, {})
+          .then(x => {
+            window.open(x.url);
+          });
+      }
     },
+
     getFilePath(pathSring, column) {
       //获取表的图片与文件显示
       if (!pathSring) return [];
@@ -730,7 +581,7 @@ export default {
       }
       return "";
     },
-    toggleEdit(event) {},
+    toggleEdit(event) { },
     setEditStatus(status) {
       this.columns.forEach((x) => {
         if (x.hasOwnProperty("edit")) {
@@ -1103,7 +954,7 @@ export default {
         this.summaryData[0] = "合计";
       }
     },
-    getInputChangeSummaries() {},
+    getInputChangeSummaries() { },
     handleSizeChange(val) {
       this.paginations.rows = val;
       this.load();
@@ -1125,8 +976,8 @@ export default {
     selectedlastChange(selection, row) {
       //多选想查数据
       //取最后获取行查询想数据
-      if(this.selectedlast==true){
-            this.$emit("rowChange", row);  
+      if (this.selectedlast == true) {
+        this.$emit("rowChange", row);
       }
       // this.rowChange(row)
       // 清除 所有勾选项 
@@ -1140,7 +991,7 @@ export default {
       // console.log(selection);
       //选择行事件,只有单选才触发
       if (this.single && selection.length == 1) {
-         this.$emit("rowChange", selection[0]); //
+        this.$emit("rowChange", selection[0]); //
       }
       if (this.single && selection.length > 1) {
         this.$refs.table.toggleRowSelection(selection[0]);
@@ -1268,7 +1119,6 @@ export default {
  
  
 <style lang="less" scoped>
-
 .vol-table {
   position: relative;
   .mask {
@@ -1339,7 +1189,7 @@ export default {
   padding: 5px 0 !important;
 }
 /* 2021.01.30修复火狐checkbox错位问题 */
-.vol-table >>> .el-table-column--selection .cell{
+.vol-table >>> .el-table-column--selection .cell {
   display: inline;
 }
 .vol-table.text-inline >>> .el-table th > .cell {

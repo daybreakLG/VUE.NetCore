@@ -49,7 +49,8 @@ const test = new Vuex.Store({
       parState.count = 888;
       return parState.count;
     }
-  }, actions: {
+  },
+  actions: {
     increment(context, par1) {//传入参数
       context.commit('increment', par1)  //store.dispatch('increment')
     }
@@ -62,17 +63,27 @@ function getUserInfo(state) {
   if (userInfo) {
     state.userInfo = JSON.parse(userInfo);
   }
+  let sdresvideo = sessionStorage.getItem(keys.SDRESVIDEO);
+  if (sdresvideo) {
+    state.sdresvideo = JSON.parse(sdresvideo);
+  }
+  let sdresimage = sessionStorage.getItem(keys.SDRESIMAGE);
+  if (sdresimage) {
+    state.sdresimage = JSON.parse(sdresimage);
+  }
   return state.userInfo;
 }
 //getter 相当于 state 的计算属性，mutation 是用来修改 state 的
 //使用actions或mutation获取不了state对象
-const keys = { USER: 'user' }
+const keys = { USER: 'user',SDRESVIDEO:'sdresvideo',SDRESIMAGE:'sdresimage'}
 //因为分了模块所有属性调试方法都需要加上this.$store.system(system为模块名称)
 const system = {
   state: {
     permission: [],
     isLoading: false,//2020.06.03增加路由切换时加载提示
-    userInfo: null
+    userInfo: null,
+    sdresvideo:"",
+    sdresimage:"",
   },
   mutations: {
     setPermission(state, data) {  //调用方式 this.$store.commit('setPermission', data)
@@ -82,9 +93,20 @@ const system = {
       } else {
         state.permission = data;
       }
-    }, setUserInfo(state, data) {
+    },
+    setUserInfo(state, data) {
       state.userInfo = data;
       localStorage.setItem(keys.USER, JSON.stringify(data));
+    },
+    setQiniuSdresvideoToken(state, data) {
+      state.sdresvideo = data;
+      //放session中
+      sessionStorage.setItem(keys.SDRESVIDEO, JSON.stringify(data));
+    },
+    setQiniuSdresimageToken(state, data) {
+      state.sdresimage = data; 
+      sessionStorage.setItem(keys.SDRESIMAGE, JSON.stringify(data));
+      //sessionStorage
     },
     clearUserInfo(state) {
       state.permission = [];
@@ -97,7 +119,8 @@ const system = {
     updateLoadingState(state, flag) {
       state.isLoading = flag
     }
-  }, getters: {
+  },
+  getters: {
     getPermission: (state) => (path) => {  //调用方式 store.getters.getPermission('sys_User')
       if (!path) return state.permission;
       return state.permission.find(x => x.path == path);
@@ -111,7 +134,8 @@ const system = {
     getUserInfo: (state) => () => {
       getUserInfo(state);
       return state.userInfo;
-    }, getUserName: (state) => () => {
+    },
+    getUserName: (state) => () => {
       getUserInfo(state);
       if (state.userInfo) {
         return state.userInfo.userName;
@@ -125,6 +149,20 @@ const system = {
       }
       return '';
     },
+    getQiniuSdresvideoToken: (state) => () => {
+      getUserInfo(state);
+      if (state.sdresvideo) {
+        return  state.sdresvideo;
+      }
+      return '';
+    },
+    getQiniuSdresimageToken: (state) => () => {
+      getUserInfo(state);
+      if (state.sdresimage) {
+        return  state.sdresimage;
+      }
+      return '';
+    },
     isLogin: (state) => () => {
       if (getUserInfo(state)) {
         return true;
@@ -135,7 +173,8 @@ const system = {
       return state.isLoading;
     }
 
-  }, actions: {
+  },
+  actions: {
     setPermission(context, data) {
       context.commit('setPermission', data); //调用方式 store.dispatch('push')
     },

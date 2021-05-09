@@ -8,9 +8,12 @@ import iView from 'iview'
 import 'iview/dist/styles/iview.css'
 import router from './router'
 import http from './api/http'
+import dataapi from './api/data_api'
 import permission from './api/permission'
 import store from './store/index'
 import base from './utilities/common'
+
+
 // import NProgress from 'nprogress'
 // import 'nprogress/nprogress.css'
 // import Vuex from 'vuex'
@@ -38,6 +41,10 @@ var vue = new Vue({
     // Vue.use(permission);
 Vue.prototype.http = http;
 Vue.prototype.http.init(vue);
+
+Vue.prototype.dataapi = dataapi;
+Vue.prototype.dataapi.init(vue);
+
 Vue.prototype.permission = permission;
 Vue.prototype.permission.init(vue);
 Vue.prototype.base = base;

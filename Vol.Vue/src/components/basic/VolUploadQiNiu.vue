@@ -80,7 +80,7 @@ export default {
         uptoken: this.token, // uptoken是上传凭证，由其他程序生成
         get_new_uptoken: true, // 设置上传文件的时候是否每次都重新获取新的uptoken
         //bucket_name: 'common-web', // 空间名    //
-        bucket_name: 'sd-package', // 空间名  
+        bucket_name: 'bible-sdres-video', // 空间名  
         unique_names: false, // 默认false，key为文件名。若开启该选项，JS-SDK会为每个文件自动生成key（文件名）
         save_key: false, // 默认false。若在服务端生成uptoken的上传策略中指定了sava_key，则开启，SDK在前端将不对key进行任何处理
         //domain: 'http://v10.shenduxuetang.com',

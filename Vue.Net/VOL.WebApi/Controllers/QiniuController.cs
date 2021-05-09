@@ -114,7 +114,7 @@ namespace VOL.WebApi.Controllers
         [HttpGet, Route("GetVideoPlay")]
         public IActionResult GetVideoPlay(string url)
         {
-            return Content("{\"video\":\"" + this.qiniuUploader.GetDownloadUrl(url) + "\"}", "application/json");
+            return Content("{\"url\":\"" + this.qiniuUploader.GetDownloadUrl(url) + "\"}", "application/json");
         }
     }
 }

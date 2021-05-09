@@ -3,7 +3,7 @@
 let extension = {
     components: {//动态扩充组件或组件路径
         //表单header、content、footer对应位置扩充的组件
-        gridHeader:'',//{ template: "<div>扩展组xx件</div>" },
+        gridHeader: '',//{ template: "<div>扩展组xx件</div>" },
         gridBody: '',
         gridFooter: '',
         //弹出框(修改、编辑、查看)header、content、footer对应位置扩充的组件
@@ -11,11 +11,25 @@ let extension = {
         modelBody: '',
         modelFooter: ''
     },
-    buttons: {view: [], box:[],  detail:[]},//扩展的按钮
+    buttons: { view: [], box: [], detail: [] },//扩展的按钮
     methods: {//事件扩展
-       onInit() {
-
-       }
+        onInit() {
+            //处理编辑数据 
+            this.editFormOptions.forEach(x => {
+                x.forEach(item => {
+                    //跟指定的编辑字段加事件
+                    if (item.field == 'Url') {
+                        item.fileTypes = ["jpg", "jpeg", "png", "bmp", "gif", "webp", "ico"];
+                        // item.autoUpload = false;
+                        item.uploadBefore = (files) => {
+                            //上传七牛
+                            this.dataapi.uploader(files, this.editFormFileds, item.field, "img");
+                            return false;
+                        }
+                    }
+                })
+            })
+        }
     }
 };
 export default extension;
