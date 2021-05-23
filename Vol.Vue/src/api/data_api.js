@@ -125,10 +125,7 @@ let qiniu = {
                             urls.push('http://video.beixuanzhijia.com/' + x.key);
                             break;
                     }
-                },
-                    error => {
-
-                    }
+                } 
                 );
         });
         return urls;

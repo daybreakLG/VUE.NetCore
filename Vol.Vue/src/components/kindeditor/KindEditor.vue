@@ -428,7 +428,7 @@ export default {
   methods: {
     uploadBefore(files) {
 
-      let urls = this.dataapi.uploaderUrl(files, "img");
+       let urls = this.dataapi.uploaderUrl(files, "img");
       //this.dataapi.uploader(files,,,"img")
       // debugger
       // //alert(1);
