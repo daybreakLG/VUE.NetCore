@@ -428,7 +428,7 @@ export default {
   methods: {
     uploadBefore(files) {
 
-       let urls = this.dataapi.uploaderUrl(files, "img");
+      //let urls = this.dataapi.uploaderUrl(files, "img");
       //this.dataapi.uploader(files,,,"img")
       // debugger
       // //alert(1);
@@ -457,10 +457,56 @@ export default {
       //     }
       //   });
       //this.formatHtml(x, null, result.data);
+      files.forEach(file => {
+        let extType = this.dataapi.matchFileSuffixType(file);
+        let key = file.name;
+        const formdata = new FormData()
+        formdata.append('file', file)
+        let qiniutoken = "";
+        if (qiniutoken == "") {
+          this.dataapi.GetTokenVideo();
+          this.dataapi.GetTokenImage();
+        }
+        //获取不同空间的token
+        switch (extType) {
+          case "image":
+            qiniutoken = this.$store.getters.getQiniuSdresimageToken();
+            break;
+          case "video":
+            qiniutoken = this.$store.getters.getQiniuSdresvideoToken();
+            break;
+          default:
+            qiniutoken = "";
+            break;
+        }
+        formdata.append('token', qiniutoken)
+        if (key !== null && key !== undefined && key !== '') {
+          formdata.append('key', key)
+        };
 
+        this.http
+          .post("http://upload-z2.qiniup.com/", formdata, true)
+          .then(x => {
+            this.$message.success({ duration: 5, content: "文件上传成功!" });
+            let url = "";
+            // this.editFormFileds.VideoUrl = 'http://video.beixuanzhijia.com/' + x.key;
+            switch (extType) {
+              case "image":
+                //urls.push('http://img.beixuanzhijia.com/' + x.key);
+                //url = 'http://img.beixuanzhijia.com/' + x.key;
+                url = (`<img class="editor-img" src="` + ('http://img.beixuanzhijia.com/' + x.key) + `"/>`);
+                break;
+              case "video":
+                //urls.push('http://video.beixuanzhijia.com/' + x.key);
+                //url = 'http://video.beixuanzhijia.com/' + x.key
+                url = '<video src="' + 'http://video.beixuanzhijia.com/' + x.key + '" controls="controls"></video>';
+                break;
+            }
+            this.editor.insertHtml(url + "<br/>");
+          });
+      });
       //var ruls= this.formatHtml(files);
-      this.editor.insertHtml(urls.join("<br/>"));
-
+      //this.editor.insertHtml(urls.join("<br/>"));
       this.uploadModel = false;
       //上传前,建议上传至第三方进行存储
       return false;
