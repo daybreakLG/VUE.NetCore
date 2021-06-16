@@ -16,8 +16,8 @@
 
 <script>
 import "@/../static/kindeditor/themes/default/default.css";
-import "@/../static/kindeditor/kindeditor-all-min.js";
-// import "@/../static/kindeditor/kindeditor-all.js";
+//import "@/../static/kindeditor/kindeditor-all-min.js";
+import "@/../static/kindeditor/kindeditor-all.js";
 import "@/../static/kindeditor/lang/zh-CN.js";
 
 // import { apis, chttp } from '@/libs/interfaces'
@@ -129,8 +129,8 @@ export default {
           "lineheight",
           "removeformat",
           "|",
-          //   "image",
-          //   "multiimage",
+          "image",
+          "multiimage",
           "flash",
           "media",
           "insertfile",
@@ -157,7 +157,7 @@ export default {
     },
     filterMode: {
       type: Boolean,
-      default: true
+      default: false
     },
     htmlTags: {
       type: Object,

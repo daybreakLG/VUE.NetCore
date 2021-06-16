@@ -67,7 +67,8 @@ namespace VOL.Core.Infrastructure
             }
             int currnetRoleId = UserContext.Current.RoleId;
             List<int> roleIds = RoleContext.GetAllChildrenIds(currnetRoleId);
-            roleIds.Add(currnetRoleId);
+            //去掉自己的角色
+            //roleIds.Add(currnetRoleId);
             string sql = $@"SELECT Role_Id as 'key',RoleName as 'value' FROM Sys_Role 
                            WHERE Enable=1  and Role_Id in ({string.Join(',', roleIds)})";
             return sql;

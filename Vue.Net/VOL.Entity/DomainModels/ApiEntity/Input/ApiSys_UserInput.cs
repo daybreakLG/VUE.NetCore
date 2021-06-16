@@ -34,8 +34,8 @@ namespace VOL.Entity.DomainModels
        ///手机号
        /// </summary>
        [Display(Name ="手机号")]
-       [MaxLength(11)]
-       [Column(TypeName="nvarchar(11)")]
+       [MaxLength(12)]
+       [Column(TypeName="nvarchar(12)")]
        [Required(AllowEmptyStrings=false)]
        public string PhoneNo { get; set; }
 

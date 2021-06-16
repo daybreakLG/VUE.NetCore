@@ -54,16 +54,36 @@ namespace VOL.WebApi.Controllers
             return response;
             // return Content(this.qiniuUploader.GetUploadToken(bucket));
         }
+        // public IActionResult Upload(string bucket, string domain, IFormCollection form)
+        // public async Task<ResponseContext<string>> Upload(string bucket, string domain, List<IFormFile> files)
 
-        ///// <summary>
-        /////  文件上传
-        ///// </summary>
-        ///// <param name="bucket">空间</param>
-        ///// <param name="domain">域名</param>
-        ///// <returns></returns>
+        /// <summary>
+        ///  文件上传
+        /// </summary>
+        /// <param name="bucket">空间</param>
+        /// <param name="domain">域名</param>
+        /// <param name="files">域名</param>
+        /// <returns></returns>
+        [HttpPost]
+        public WebResponseContent Upload(string bucket, string domain, List<IFormFile> files)
+        {
+            var response = new WebResponseContent { };
+            foreach (var file in files)
+            {
+                using (var stream = file.OpenReadStream())
+                {
+                    var filename = Guid.NewGuid() + Path.GetExtension(file.FileName);
+                    this.qiniuUploader.Upload(bucket, stream, filename);
+                    response.Data = new
+                    {
+                        error = 0,
+                        url = $"{domain.TrimEnd('/')}/{filename}"
+                    };
+                }
+            }
+            return response;
+        }
         //[HttpPost]
-        //// public IActionResult Upload(string bucket, string domain, IFormCollection form)
-        //// public async Task<ResponseContext<string>> Upload(string bucket, string domain, List<IFormFile> files)
         //public WebResponseContent Upload(string bucket, string domain, List<IFormFile> files)
         //{
         //    var response = new WebResponseContent { };
@@ -72,9 +92,7 @@ namespace VOL.WebApi.Controllers
         //        using (var stream = file.OpenReadStream())
         //        {
         //            var filename = Guid.NewGuid() + Path.GetExtension(file.FileName);
-
         //            this.qiniuUploader.Upload(bucket, stream, filename);
-
         //            response.Data = new
         //            {
         //                filename,
@@ -85,7 +103,6 @@ namespace VOL.WebApi.Controllers
         //    }
         //    return response;
         //}
-
         ///// <summary>
         ///// 获取下载地址
         ///// </summary>

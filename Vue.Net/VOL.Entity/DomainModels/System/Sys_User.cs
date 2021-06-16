@@ -127,7 +127,8 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="注册时间")]
        [Column(TypeName="datetime")]
        [Editable(true)]
-       public DateTime? CreateDate { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public DateTime CreateDate { get; set; }
 
        /// <summary>
        ///是否手机用户
@@ -142,16 +143,16 @@ namespace VOL.Entity.DomainModels
        ///手机号
        /// </summary>
        [Display(Name ="手机号")]
-       [MaxLength(11)]
-       [Column(TypeName="nvarchar(11)")]
+       [MaxLength(12)]
+       [Column(TypeName="nvarchar(12)")]
        public string PhoneNo { get; set; }
 
        /// <summary>
        ///
        /// </summary>
        [Display(Name ="Tel")]
-       [MaxLength(20)]
-       [Column(TypeName="nvarchar(20)")]
+       [MaxLength(12)]
+       [Column(TypeName="nvarchar(12)")]
        public string Tel { get; set; }
 
        /// <summary>
@@ -174,10 +175,10 @@ namespace VOL.Entity.DomainModels
        ///是否可用
        /// </summary>
        [Display(Name ="是否可用")]
-       [Column(TypeName="sbyte")]
+       [Column(TypeName="int")]
        [Editable(true)]
        [Required(AllowEmptyStrings=false)]
-       public sbyte Enable { get; set; }
+       public int Enable { get; set; }
 
        /// <summary>
        ///
@@ -247,11 +248,11 @@ namespace VOL.Entity.DomainModels
        public string Address { get; set; }
 
        /// <summary>
-       ///电话
+       ///手机
        /// </summary>
-       [Display(Name ="电话")]
-       [MaxLength(100)]
-       [Column(TypeName="nvarchar(100)")]
+       [Display(Name ="手机")]
+       [MaxLength(12)]
+       [Column(TypeName="nvarchar(12)")]
        [Editable(true)]
        public string Mobile { get; set; }
 
@@ -277,9 +278,10 @@ namespace VOL.Entity.DomainModels
        ///排序号
        /// </summary>
        [Display(Name ="排序号")]
-       [Column(TypeName="int")]
+       [Column(TypeName="bigint")]
        [Editable(true)]
-       public int? OrderNo { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public long OrderNo { get; set; }
 
        /// <summary>
        ///
@@ -311,6 +313,30 @@ namespace VOL.Entity.DomainModels
        [MaxLength(100)]
        [Column(TypeName="nvarchar(100)")]
        public string OpeningBank { get; set; }
+
+       /// <summary>
+       ///微信OpenId
+       /// </summary>
+       [Display(Name ="微信OpenId")]
+       [MaxLength(255)]
+       [Column(TypeName="nvarchar(255)")]
+       public string WeChat { get; set; }
+
+       /// <summary>
+       ///Unionid
+       /// </summary>
+       [Display(Name ="Unionid")]
+       [MaxLength(255)]
+       [Column(TypeName="nvarchar(255)")]
+       public string Unionid { get; set; }
+
+       /// <summary>
+       ///微信昵称
+       /// </summary>
+       [Display(Name ="微信昵称")]
+       [MaxLength(100)]
+       [Column(TypeName="nvarchar(100)")]
+       public string Nickname { get; set; }
 
        
     }

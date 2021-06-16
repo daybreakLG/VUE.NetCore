@@ -49,15 +49,14 @@
                             //  [{"dataKey":"gender","data":[],"title":"性别","field":"Gender","type":"drop"} ,{"title":"Email","field":"Email","type":"text"}],
                             //  [{"title":"注册时间","field":"CreateDate","disabled":true},   {"title":"创建人","field":"Creator","disabled":true}],
                                [{"title":"头像","field":"HeadImageUrl","type":"img"}],
-                               [{"title":"备注","field":"Remark","colSize":12,"type":"textarea"}]
-                             
+                               [{"title":"手机","field":"Mobile","type":"number"},{"title":"备注","field":"Remark","colSize":12,"type":"textarea"}]
                               ],
-                searchFormFields: {"UserName":"","Role_Id":[],"PhoneNo":"",
+                searchFormFields: {"UserName":"","Role_Id":[],"PhoneNo":"","Mobile":""
                 //"Gender":"","DeptName":"","Token":"","AppType":"","UserTrueName":"","CreateDate":"","IsRegregisterPhone":"",
                 //"Enable":"","LastLoginDate":"","Address":"","Email":""
                 },
                 searchFormOptions: [
-                    [{"title":"用户名","field":"UserName"},{"title":"用户真实姓名","field":"UserTrueName"},{"title":"手机号","field":"PhoneNo"},{"dataKey":"tree_roles","data":[],"title":"角色","field":"Role_Id","type":"cascader"}]
+                    [{"title":"用户名","field":"UserName"},{"title":"用户真实姓名","field":"UserTrueName"},{"title":"手机号","field":"Mobile"},{"title":"手机号","field":"PhoneNo"},{"dataKey":"tree_roles","data":[],"title":"角色","field":"Role_Id","type":"cascader"}]
                     // [,{"title":"部门","field":"DeptName"},{"title":"Token","field":"Token"}],
                     // [{"dataKey":"ut","data":[],"title":"登陆设备类型","field":"AppType","type":"dropList"},
                     // {"dataKey":"isphone","data":[],"title":"是否手机用户","field":"IsRegregisterPhone","type":"drop"},
@@ -92,7 +91,7 @@
                        {field:'LastLoginDate',title:'最后登陆时间',type:'datetime',width:150,hidden:true,align:'left',sortable:true},
                        {field:'LastModifyPwdDate',title:'最后密码修改时间',type:'datetime',width:150,hidden:true,align:'left',sortable:true},
                        {field:'Address',title:'地址',type:'string',width:190,hidden:true,align:'left'},
-                       {field:'Mobile',title:'电话',type:'string',width:140,hidden:true,align:'left'},
+                       {field:'Mobile',title:'电话',type:'string',width:140, align:'left'},
                        {field:'Email',title:'Email',type:'string',width:140,hidden:true,align:'left'},
                        {field:'Remark',title:'备注',type:'string',width:180,hidden:true,align:'left'},
                        {field:'OrderNo',title:'排序号',type:'int',width:90,hidden:true,align:'left'},
