@@ -21,6 +21,9 @@ else if (process.env.NODE_ENV == 'production') {
   axios.defaults.baseURL = 'http://api.beixuanzhijia.com/';
 }
 let ipAddress = axios.defaults.baseURL;
+
+window.ipAddress=ipAddress;
+
 axios.interceptors.request.use((config) => {
   //axios.defaults.headers[_Authorization] = $httpVue.$store.getters.getToken();
 
