@@ -52,8 +52,8 @@ namespace VOL.WebApi.Controllers
             response.Data = this.qiniuUploader.GetUploadToken(bucket);
             response.Status = true;
             return response;
-            // return Content(this.qiniuUploader.GetUploadToken(bucket));
         }
+
         // public IActionResult Upload(string bucket, string domain, IFormCollection form)
         // public async Task<ResponseContext<string>> Upload(string bucket, string domain, List<IFormFile> files)
 
@@ -83,6 +83,7 @@ namespace VOL.WebApi.Controllers
             }
             return response;
         }
+
         //[HttpPost]
         //public WebResponseContent Upload(string bucket, string domain, List<IFormFile> files)
         //{
@@ -103,6 +104,7 @@ namespace VOL.WebApi.Controllers
         //    }
         //    return response;
         //}
+
         ///// <summary>
         ///// 获取下载地址
         ///// </summary>
@@ -128,10 +130,30 @@ namespace VOL.WebApi.Controllers
         /// </summary>
         /// <param name="url"></param>
         /// <returns></returns>
+        //[HttpGet, Route("GetVideoPlay")]
+        //public IActionResult GetVideoPlay(string url)
+        //{
+        //    return Content("{\"url\":\"" + this.qiniuUploader.GetDownloadUrl(url) + "\"}", "application/json");
+        //}
+
+        /// <summary>
+        /// 播放地址
+        /// </summary>
+        /// <param name="url"></param>
+        /// <returns></returns>
         [HttpGet, Route("GetVideoPlay")]
-        public IActionResult GetVideoPlay(string url)
+        public WebResponseContent GetVideoPlay(string url)
         {
-            return Content("{\"url\":\"" + this.qiniuUploader.GetDownloadUrl(url) + "\"}", "application/json");
+            var response = new WebResponseContent { };
+            if (url == null)
+            {
+                response.Message = "参数不能为空";
+                response.Status = false;
+                return response;
+            }
+            response.Data = this.qiniuUploader.GetDownloadUrl(url);
+            response.Status = true;
+            return response;
         }
     }
 }

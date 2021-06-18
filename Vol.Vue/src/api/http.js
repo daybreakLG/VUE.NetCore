@@ -9,7 +9,8 @@ axios.defaults.headers.post['Content-Type'] = 'application/x-www-form-urlencoded
 
 //'application/json;charset=utf-8';//
 if (process.env.NODE_ENV == 'development') {
-  axios.defaults.baseURL = 'http://127.0.0.1:7771/';
+  //axios.defaults.baseURL = 'http://127.0.0.1:7771/';
+  axios.defaults.baseURL = 'http://api.beixuanzhijia.com/';
 }
 else if (process.env.NODE_ENV == 'debug') {
   axios.defaults.baseURL = 'http://127.0.0.1:9991/';
