@@ -24,8 +24,9 @@
 <script>
 import '@/../static/kindeditor/themes/default/default.css';
 //import "@/../static/kindeditor/kindeditor-all-min.js";
-import '@/../static/kindeditor/kindeditor-all.js';
-import '@/../static/kindeditor/lang/zh-CN.js';
+//import '@/../static/kindeditor/kindeditor-all.js';
+import '@/../static/kindeditor/kindeditor_copy.js';
+import '@/../static/kindeditor/lang/zh_CN.js';
 
 // import { apis, chttp } from '@/libs/interfaces'
 // require('qiniu-js/dist/qiniu.min.js')
@@ -135,7 +136,8 @@ export default {
           'lineheight',
           'removeformat',
           '|',
-          'diy_video',
+          //'diy_video',
+          'htmlfvideo',
           'image',
           //"multiimage",
           'flash',
@@ -151,8 +153,8 @@ export default {
           'unlink',
           '|',
           'vue-img',
-          // "vue-video"
-          //  "about"
+          //"vue-video"
+          //"about"
         ];
       },
     },
@@ -178,6 +180,7 @@ export default {
           a: ['class', 'href', 'target', 'name', 'style'],
           embed: ['src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', 'style', 'align', 'allowscriptaccess', '/'],
           img: ['src', 'width', 'height', 'border', 'alt', 'title', 'align', 'style', '/'],
+          video : ['src', 'type', 'width','height','autostart','loop'],
           hr: ['class', '/'],
           br: ['/'],
           'p,ol,ul,li,blockquote,h1,h2,h3,h4,h5,h6': ['align', 'style'],
@@ -199,7 +202,7 @@ export default {
     },
     langType: {
       type: String,
-      default: 'zh-CN',
+      default: 'zh_CN',
     },
     designMode: {
       type: Boolean,
@@ -662,7 +665,7 @@ export default {
       fixToolBar: _this.fixToolBar,
       tabIndex: _this.tabIndex,
     });
-  },
+  }, 
 };
 </script>
 

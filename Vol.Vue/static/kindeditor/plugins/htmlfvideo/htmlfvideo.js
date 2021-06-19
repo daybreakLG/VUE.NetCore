@@ -33,6 +33,8 @@ KindEditor.plugin('htmlfvideo', function (K) {
         '<label for="atention">注意：</label>',
         '只支持mp4格式视频,转码工具<a href="http://www.pcfreetime.com/CN/dow nload.html">下载</a>,查看<a href="/lib/document/videoAttention.docx">操作说明</a>', '</div>', '</div>'
       ].join('');
+
+      
       var dialog = self.createDialog({
           name: name,
           width: 450,
