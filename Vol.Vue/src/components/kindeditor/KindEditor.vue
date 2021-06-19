@@ -4,9 +4,16 @@
       <VolBox icon="ios-chatbubbles" :model.sync="uploadModel" title="图片上传" :height="180" :width="520" :padding="15">
         <!-- :img="true"
           :file="true"
-          :excel="true" -->
-        <VolUpload style="text-align: center; border: 1px dotted #FF9800;padding: 20px;" :autoUpload="false" :multiple="true" :url="UploadImgUrl" :max-file="uploadCount" :upload-after="uploadAfter" :upload-before="uploadBefore">
-        </VolUpload>
+        :excel="true"-->
+        <VolUpload
+          style="text-align: center; border: 1px dotted #FF9800;padding: 20px;"
+          :autoUpload="false"
+          :multiple="true"
+          :url="UploadImgUrl"
+          :max-file="uploadCount"
+          :upload-after="uploadAfter"
+          :upload-before="uploadBefore"
+        ></VolUpload>
       </VolBox>
     </div>
     <!-- <Button type="info" @click="appendContent()">插入内容</Button> -->
@@ -15,10 +22,10 @@
 </template>
 
 <script>
-import "@/../static/kindeditor/themes/default/default.css";
+import '@/../static/kindeditor/themes/default/default.css';
 //import "@/../static/kindeditor/kindeditor-all-min.js";
-import "@/../static/kindeditor/kindeditor-all.js";
-import "@/../static/kindeditor/lang/zh-CN.js";
+import '@/../static/kindeditor/kindeditor-all.js';
+import '@/../static/kindeditor/lang/zh-CN.js';
 
 // import { apis, chttp } from '@/libs/interfaces'
 // require('qiniu-js/dist/qiniu.min.js')
@@ -27,39 +34,38 @@ import "@/../static/kindeditor/lang/zh-CN.js";
 let $this;
 export default {
   components: {
-    VolBox: () => import("@/components/basic/VolBox.vue"),
-    VolUpload: () => import("@/components/basic/VolUpload.vue"),
+    VolBox: () => import('@/components/basic/VolBox.vue'),
+    VolUpload: () => import('@/components/basic/VolUpload.vue'),
     //GetQiniuToken
   },
-  name: "kindeditor",
+  name: 'kindeditor',
   data() {
     return {
       uploadModel: false,
-      id: "vue-kind" + ~~(Math.random() * 1000),
+      id: 'vue-kind' + ~~(Math.random() * 1000),
       editor: null,
-      outContent: this.content
+      outContent: this.content,
     };
   },
   props: {
     UploadImgUrl: {
       //上传图片的url
       type: String,
-      default: ""
+      default: '',
     },
-    upload: { //上传方法
+    upload: {
+      //上传方法
       type: Function,
-      default: (file) => {
-
-      }
+      default: (file) => {},
     },
     uploadCount: {
       //最多可以上传(图片)的数量
       type: Number,
-      default: 3
+      default: 3,
     },
     content: {
       type: String,
-      default: ""
+      default: '',
     },
     // id: {
     //   type: String,
@@ -67,368 +73,326 @@ export default {
     // },
     width: {
       type: String,
-      default: "100%"
+      default: '100%',
     },
     height: {
       type: String,
-      default: "500px"
+      default: '500px',
     },
     minWidth: {
       type: Number,
-      default: 650
+      default: 650,
     },
     minHeight: {
       type: Number,
-      default: 100
+      default: 100,
     },
     items: {
       type: Array,
       default: function () {
         return [
-          "source",
-          "|",
-          "undo",
-          "redo",
-          "|",
-          "preview",
-          "print",
-          "template",
-          "code",
-          "cut",
-          "copy",
-          "paste",
-          "plainpaste",
-          "wordpaste",
-          "|",
-          "justifyleft",
-          "justifycenter",
-          "justifyright",
-          "justifyfull",
-          "insertorderedlist",
-          "insertunorderedlist",
-          "indent",
-          "outdent",
-          "subscript",
-          "superscript",
-          "clearhtml",
-          "quickformat",
-          "selectall",
-          "|",
-          "fullscreen",
-          "/",
-          "formatblock",
-          "fontname",
-          "fontsize",
-          "|",
-          "forecolor",
-          "hilitecolor",
-          "bold",
-          "italic",
-          "underline",
-          "strikethrough",
-          "lineheight",
-          "removeformat",
-          "|",
-          "diy_video",
-          "image",
-           //"multiimage",
-          "flash",
-          "media",
-          "insertfile",
-          "table",
-          "hr",
-          "emoticons",
-          "baidumap",
-          "pagebreak",
-          "anchor",
-          "link",
-          "unlink",
-          "|",
-          "vue-img",
+          'source',
+          '|',
+          'undo',
+          'redo',
+          '|',
+          'preview',
+          'print',
+          'template',
+          'code',
+          'cut',
+          'copy',
+          'paste',
+          'plainpaste',
+          'wordpaste',
+          '|',
+          'justifyleft',
+          'justifycenter',
+          'justifyright',
+          'justifyfull',
+          'insertorderedlist',
+          'insertunorderedlist',
+          'indent',
+          'outdent',
+          'subscript',
+          'superscript',
+          'clearhtml',
+          'quickformat',
+          'selectall',
+          '|',
+          'fullscreen',
+          '/',
+          'formatblock',
+          'fontname',
+          'fontsize',
+          '|',
+          'forecolor',
+          'hilitecolor',
+          'bold',
+          'italic',
+          'underline',
+          'strikethrough',
+          'lineheight',
+          'removeformat',
+          '|',
+          'diy_video',
+          'image',
+          //"multiimage",
+          'flash',
+          'media',
+          'insertfile',
+          'table',
+          'hr',
+          'emoticons',
+          'baidumap',
+          'pagebreak',
+          'anchor',
+          'link',
+          'unlink',
+          '|',
+          'vue-img',
           // "vue-video"
           //  "about"
         ];
-      }
+      },
     },
     noDisableItems: {
       type: Array,
       default: function () {
-        return ["source", "fullscreen"];
-      }
+        return ['source', 'fullscreen'];
+      },
     },
     filterMode: {
       type: Boolean,
-      default: false
+      default: false,
     },
     htmlTags: {
       type: Object,
       default: function () {
         return {
-          font: ["color", "size", "face", ".background-color"],
-          span: ["style"],
-          div: ["class", "align", "style"],
-          table: [
-            "class",
-            "border",
-            "cellspacing",
-            "cellpadding",
-            "width",
-            "height",
-            "align",
-            "style"
-          ],
-          "td,th": [
-            "class",
-            "align",
-            "valign",
-            "width",
-            "height",
-            "colspan",
-            "rowspan",
-            "bgcolor",
-            "style"
-          ],
-          a: ["class", "href", "target", "name", "style"],
-          embed: [
-            "src",
-            "width",
-            "height",
-            "type",
-            "loop",
-            "autostart",
-            "quality",
-            "style",
-            "align",
-            "allowscriptaccess",
-            "/"
-          ],
-          img: [
-            "src",
-            "width",
-            "height",
-            "border",
-            "alt",
-            "title",
-            "align",
-            "style",
-            "/"
-          ],
-          hr: ["class", "/"],
-          br: ["/"],
-          "p,ol,ul,li,blockquote,h1,h2,h3,h4,h5,h6": ["align", "style"],
-          "tbody,tr,strong,b,sub,sup,em,i,u,strike": []
+          font: ['color', 'size', 'face', '.background-color'],
+          span: ['style'],
+          div: ['class', 'align', 'style'],
+          table: ['class', 'border', 'cellspacing', 'cellpadding', 'width', 'height', 'align', 'style'],
+          'td,th': ['class', 'align', 'valign', 'width', 'height', 'colspan', 'rowspan', 'bgcolor', 'style'],
+          a: ['class', 'href', 'target', 'name', 'style'],
+          embed: ['src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', 'style', 'align', 'allowscriptaccess', '/'],
+          img: ['src', 'width', 'height', 'border', 'alt', 'title', 'align', 'style', '/'],
+          hr: ['class', '/'],
+          br: ['/'],
+          'p,ol,ul,li,blockquote,h1,h2,h3,h4,h5,h6': ['align', 'style'],
+          'tbody,tr,strong,b,sub,sup,em,i,u,strike': [],
         };
-      }
+      },
     },
     wellFormatMode: {
       type: Boolean,
-      default: true
+      default: true,
     },
     resizeType: {
       type: Number,
-      default: 2
+      default: 2,
     },
     themeType: {
       type: String,
-      default: "default"
+      default: 'default',
     },
     langType: {
       type: String,
-      default: "zh-CN"
+      default: 'zh-CN',
     },
     designMode: {
       type: Boolean,
-      default: true
+      default: true,
     },
     fullscreenMode: {
       type: Boolean,
-      default: false
+      default: false,
     },
     basePath: {
-      type: String
+      type: String,
     },
     themesPath: {
-      type: String
+      type: String,
     },
     pluginsPath: {
       type: String,
-      default: ""
+      default: '',
     },
     langPath: {
-      type: String
+      type: String,
     },
     minChangeSize: {
       type: Number,
-      default: 5
+      default: 5,
     },
     loadStyleMode: {
       type: Boolean,
-      default: true
+      default: true,
     },
     urlType: {
       type: String,
-      default: ""
+      default: '',
     },
     newlineTag: {
       type: String,
-      default: "p"
+      default: 'p',
     },
     pasteType: {
       type: Number,
-      default: 2
+      default: 2,
     },
     dialogAlignType: {
       type: String,
-      default: "page"
+      default: 'page',
     },
     shadowMode: {
       type: Boolean,
-      default: true
+      default: true,
     },
     zIndex: {
       type: Number,
-      default: 811213
+      default: 811213,
     },
     useContextmenu: {
       type: Boolean,
-      default: true
+      default: true,
     },
     syncType: {
       type: String,
-      default: "form"
+      default: 'form',
     },
     indentChar: {
       type: String,
-      default: "\t"
+      default: '\t',
     },
     cssPath: {
-      type: [String, Array]
+      type: [String, Array],
     },
     cssData: {
-      type: String
+      type: String,
     },
     bodyClass: {
       type: String,
-      default: "ke-content"
+      default: 'ke-content',
     },
     colorTable: {
-      type: Array
+      type: Array,
     },
     afterCreate: {
-      type: Function
+      type: Function,
     },
     afterChange: {
-      type: Function
+      type: Function,
     },
     afterTab: {
-      type: Function
+      type: Function,
     },
     afterFocus: {
-      type: Function
+      type: Function,
     },
     afterBlur: {
-      type: Function
+      type: Function,
     },
     afterUpload: {
-      type: Function
+      type: Function,
     },
     uploadJson: {
-      type: String
+      type: String,
     },
     fileManagerJson: {
-      type: Function
+      type: Function,
     },
     allowPreviewEmoticons: {
       type: Boolean,
-      default: true
+      default: true,
     },
     allowImageUpload: {
       type: Boolean,
-      default: true
+      default: true,
     },
     allowFlashUpload: {
       type: Boolean,
-      default: true
+      default: true,
     },
     allowMediaUpload: {
       type: Boolean,
-      default: true
+      default: true,
     },
     allowFileUpload: {
       type: Boolean,
-      default: true
+      default: true,
     },
     allowFileManager: {
       type: Boolean,
-      default: false
+      default: false,
     },
     fontSizeTable: {
       type: Array,
       default: function () {
-        return ["9px", "10px", "12px", "14px", "16px", "18px", "24px", "32px"];
-      }
+        return ['9px', '10px', '12px', '14px', '16px', '18px', '24px', '32px'];
+      },
     },
     imageTabIndex: {
       type: Number,
-      default: 0
+      default: 0,
     },
     formatUploadUrl: {
       type: Boolean,
-      default: true
+      default: true,
     },
     fullscreenShortcut: {
       type: Boolean,
-      default: false
+      default: false,
     },
     extraFileUploadParams: {
       type: Array,
       default: function () {
         return [];
-      }
+      },
     },
     filePostName: {
       type: String,
-      default: "imgFile"
+      default: 'imgFile',
     },
     fillDescAfterUploadImage: {
       type: Boolean,
-      default: false
+      default: false,
     },
     afterSelectFile: {
-      type: Function
+      type: Function,
     },
     pagebreakHtml: {
       type: String,
-      default: "<hr style=”page-break-after: always;” class=”ke-pagebreak” />"
+      default: '<hr style=”page-break-after: always;” class=”ke-pagebreak” />',
     },
     allowImageRemote: {
       type: Boolean,
-      default: true
+      default: true,
     },
     autoHeightMode: {
       type: Boolean,
-      default: false
+      default: false,
     },
     fixToolBar: {
       type: Boolean,
-      default: false
+      default: false,
     },
     tabIndex: {
-      type: Number
-    }
+      type: Number,
+    },
   },
   watch: {
     content(val) {
       this.editor && val !== this.outContent && this.editor.html(val);
     },
     outContent(val) {
-      this.$emit("update:content", val);
-      this.$emit("on-content-change", val);
-    }
+      this.$emit('update:content', val);
+      this.$emit('on-content-change', val);
+    },
   },
   methods: {
     uploadBefore(files) {
-
       //let urls = this.dataapi.uploaderUrl(files, "img");
       //this.dataapi.uploader(files,,,"img")
       // debugger
@@ -458,53 +422,57 @@ export default {
       //     }
       //   });
       //this.formatHtml(x, null, result.data);
-      files.forEach(file => {
+      files.forEach((file) => {
         let extType = this.dataapi.matchFileSuffixType(file);
         let key = file.name;
-        const formdata = new FormData()
-        formdata.append('file', file)
-        let qiniutoken = "";
-        if (qiniutoken == "") {
+        const formdata = new FormData();
+        formdata.append('file', file);
+        let qiniutoken = '';
+        if (qiniutoken == '') {
           this.dataapi.GetTokenVideo();
           this.dataapi.GetTokenImage();
         }
         //获取不同空间的token
         switch (extType) {
-          case "image":
+          case 'image':
             qiniutoken = this.$store.getters.getQiniuSdresimageToken();
             break;
-          case "video":
+          case 'video':
             qiniutoken = this.$store.getters.getQiniuSdresvideoToken();
             break;
           default:
-            qiniutoken = "";
+            qiniutoken = '';
             break;
         }
-        formdata.append('token', qiniutoken)
+        formdata.append('token', qiniutoken);
         if (key !== null && key !== undefined && key !== '') {
-          formdata.append('key', key)
-        };
+          formdata.append('key', key);
+        }
 
-        this.http
-          .post("http://upload-z2.qiniup.com/", formdata, true)
-          .then(x => {
-            this.$message.success({ duration: 5, content: "文件上传成功!" });
-            let url = "";
-            // this.editFormFileds.VideoUrl = 'http://video.beixuanzhijia.com/' + x.key;
-            switch (extType) {
-              case "image":
-                //urls.push('http://img.beixuanzhijia.com/' + x.key);
-                //url = 'http://img.beixuanzhijia.com/' + x.key;
-                url = (`<img class="editor-img" src="` + ('http://img.beixuanzhijia.com/' + x.key) + `"/>`);
-                break;
-              case "video":
-                //urls.push('http://video.beixuanzhijia.com/' + x.key);
-                //url = 'http://video.beixuanzhijia.com/' + x.key
-                url = '<video src="' + 'http://video.beixuanzhijia.com/' + x.key + '" controls="controls"></video>';
-                break;
-            }
-            this.editor.insertHtml(url + "<br/>");
-          });
+        this.http.post('http://upload-z2.qiniup.com/', formdata, true).then((x) => {
+          this.$message.success({ duration: 5, content: '文件上传成功!' });
+          let htmlcontrol = '';
+          // this.editFormFileds.VideoUrl = 'http://video.beixuanzhijia.com/' + x.key;
+          switch (extType) {
+            case 'image':
+              //urls.push('http://img.beixuanzhijia.com/' + x.key);
+              //url = 'http://img.beixuanzhijia.com/' + x.key;
+              htmlcontrol = `<img class="editor-img" src="` + ('http://img.beixuanzhijia.com/' + x.key) + `"/>`;
+              this.editor.insertHtml(htmlcontrol + '<br/>');
+              break;
+            case 'video':
+              //urls.push('http://video.beixuanzhijia.com/' + x.key);
+              //url = 'http://video.beixuanzhijia.com/' + x.key
+                let param =  'http://video.beixuanzhijia.com/' + x.key ;
+                this.http.get("/api/Qiniu/GetVideoPlay?url=" + param, {})
+                .then(res => {
+                    htmlcontrol = '<video src="' +  res.data + '" controls="controls"></video>';
+                    this.editor.insertHtml(htmlcontrol + '<br/>');
+                });
+              break;
+          }
+         
+        });
       });
       //var ruls= this.formatHtml(files);
       //this.editor.insertHtml(urls.join("<br/>"));
@@ -518,7 +486,6 @@ export default {
       }
       let urls = files.map((x, i) => {
         if (x.name.indexOf('https') > -1) {
-
         } else {
           //return (`<img class="editor-img" src="` + (result.data.indexOf('http')>-1? result.data: (this.http.ipAddress + result.data + x.name)) + `"/>`  );
           return this.formatHtml(x, i, null, result.data);
@@ -527,12 +494,12 @@ export default {
       //this.formatHtml(x, null, result.data);
 
       //var ruls= this.formatHtml(files);
-      this.editor.insertHtml(urls.join("<br/>"));
+      this.editor.insertHtml(urls.join('<br/>'));
       this.uploadModel = false;
     },
     formatHtml(file, index, checkFileType, urls) {
       if (urls && urls instanceof Array) {
-        var html = "";
+        var html = '';
         // urls.forEach(s => {
         //   html += this.getHtml(file, checkFileType, s);
         // })
@@ -562,8 +529,8 @@ export default {
       // }
     },
     getHtml(file, checkFileType, url) {
-      let format = file.name.split(".").pop().toLocaleLowerCase() || "";
-      if (checkFileType && !(checkFileType instanceof Array) && checkFileType != "img" && checkFileType != "excel") {
+      let format = file.name.split('.').pop().toLocaleLowerCase() || '';
+      if (checkFileType && !(checkFileType instanceof Array) && checkFileType != 'img' && checkFileType != 'excel') {
         if (checkFileType.indexOf(format) > -1) {
           return true;
         } else {
@@ -571,15 +538,21 @@ export default {
         }
       }
 
-      if (checkFileType == "img" || ["gif", "jpg", "jpeg", "png", "bmp", "webp"].indexOf(format) > -1) {
-        return (`<img class="editor-img" src="` + (url.indexOf('http') > -1 ? url : (this.http.ipAddress + url + file.name)) + `"/>`);
+      if (checkFileType == 'img' || ['gif', 'jpg', 'jpeg', 'png', 'bmp', 'webp'].indexOf(format) > -1) {
+        return `<img class="editor-img" src="` + (url.indexOf('http') > -1 ? url : this.http.ipAddress + url + file.name) + `"/>`;
       }
-      if (["mp4", "m3u8", "rmvb", "avi", "swf", "3gp", "mkv", "flv"].indexOf(format) > -1) {
-        return (`<video src="` + (url.indexOf('http') > -1 ? url : (this.http.ipAddress + url + file.name)) + `" controls="controls">您的浏览器不支持 video 标签。 </video>`);
+      if (['mp4', 'm3u8', 'rmvb', 'avi', 'swf', '3gp', 'mkv', 'flv'].indexOf(format) > -1) {
+        return (`<video src="` + (url.indexOf('http') > -1 ? url : this.http.ipAddress + url + file.name) +
+          `" controls="controls">您的浏览器不支持 video 标签。 </video>`
+        );
       }
-      if (["mp3", "wav", "wma", "ogg", "aac", "flac"].indexOf(format) > -1) {
+      if (['mp3', 'wav', 'wma', 'ogg', 'aac', 'flac'].indexOf(format) > -1) {
         //fileIcon = "ios-musical-notes";
-        return (`<video src="` + (url.indexOf('http') > -1 ? url : (this.http.ipAddress + url + file.name)) + `" controls="controls">您的浏览器不支持 video 标签。 </video>`);
+        return (
+          `<video src="` +
+          (url.indexOf('http') > -1 ? url : this.http.ipAddress + url + file.name) +
+          `" controls="controls">您的浏览器不支持 video 标签。 </video>`
+        );
       }
     },
     getContent() {
@@ -587,20 +560,20 @@ export default {
     },
     setContent(content) {
       //设置内容
-      this.outContent = content || "";
+      this.outContent = content || '';
       this.editor.html(this.outContent);
     },
     appendContent(htmlContent) {
       //kindEditor中当前光标的位置插入内容
       var startOffset = this.editor.cmd.range.startOffset;
       this.editor.insertHtml(htmlContent);
-    }
+    },
   },
   mounted() {
     $this = this;
-    KindEditor.plugin("vue-img", function (K) {
+    KindEditor.plugin('vue-img', function (K) {
       var editor = this,
-        name = "vue-img";
+        name = 'vue-img';
       // 点击图标时执行
       editor.clickToolbar(name, function () {
         $this.uploadModel = true;
@@ -608,11 +581,11 @@ export default {
     });
 
     KindEditor.lang({
-      "vue-img": "上传图片"
+      'vue-img': '上传图片',
     });
-    KindEditor.plugin("vue-video", function (K) {
+    KindEditor.plugin('vue-video', function (K) {
       var editor = this,
-        name = "vue-video";
+        name = 'vue-video';
       // 点击图标时执行
       editor.clickToolbar(name, function () {
         $this.uploadModel = true;
@@ -624,7 +597,7 @@ export default {
     // });
 
     var _this = this;
-    _this.editor = window.KindEditor.create("#" + this.id, {
+    _this.editor = window.KindEditor.create('#' + this.id, {
       width: _this.width,
       height: _this.height,
       minWidth: _this.minWidth,
@@ -687,9 +660,9 @@ export default {
       allowImageRemote: _this.allowImageRemote,
       autoHeightMode: _this.autoHeightMode,
       fixToolBar: _this.fixToolBar,
-      tabIndex: _this.tabIndex
+      tabIndex: _this.tabIndex,
     });
-  }
+  },
 };
 </script>
 

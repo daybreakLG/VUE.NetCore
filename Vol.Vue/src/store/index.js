@@ -101,12 +101,13 @@ const system = {
     setQiniuSdresvideoToken(state, data) {
       state.sdresvideo = data;
       //放session中
-      sessionStorage.setItem(keys.SDRESVIDEO, JSON.stringify(data));
+      //sessionStorage.setItem(keys.SDRESVIDEO, JSON.stringify(data));
+      localStorage.setItem(keys.SDRESVIDEO, JSON.stringify(data));
     },
     setQiniuSdresimageToken(state, data) {
       state.sdresimage = data; 
-      sessionStorage.setItem(keys.SDRESIMAGE, JSON.stringify(data));
-      //sessionStorage
+      //sessionStorage.setItem(keys.SDRESIMAGE, JSON.stringify(data));
+      localStorage.setItem(keys.SDRESIMAGE, JSON.stringify(data));
     },
     clearUserInfo(state) {
       state.permission = [];

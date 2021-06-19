@@ -18,6 +18,7 @@ let qiniu = {
                 .then(x => {
                     if (x.status) {
                         $vue.$store.commit("setQiniuSdresvideoToken", x.data);
+                       //this.$store.commit("setUserInfo", result.data);
                     }
                 });
         }
@@ -99,6 +100,7 @@ let qiniu = {
             switch (type) {
                 case "img":
                     qiniutoken = $vue.$store.getters.getQiniuSdresimageToken();
+
                     break;
                 case "video":
                     qiniutoken = $vue.$store.getters.getQiniuSdresvideoToken();

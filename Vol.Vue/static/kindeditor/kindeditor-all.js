@@ -209,11 +209,11 @@
 		json: _json,
 		// ajax_method :_ajax_method
 	};
-	var _INLINE_TAG_MAP = _toMap('a,abbr,acronym,b,basefont,bdo,big,br,button,cite,code,del,dfn,em,font,i,img,input,ins,kbd,label,map,q,s,samp,select,small,span,strike,strong,sub,sup,textarea,tt,u,var'),
-		_BLOCK_TAG_MAP = _toMap('address,applet,blockquote,body,center,dd,dir,div,dl,dt,fieldset,form,frameset,h1,h2,h3,h4,h5,h6,head,hr,html,iframe,ins,isindex,li,map,menu,meta,noframes,noscript,object,ol,p,pre,script,style,table,tbody,td,tfoot,th,thead,title,tr,ul'),
+	var _INLINE_TAG_MAP = _toMap('a,abbr,acronym,b,basefont,bdo,big,br,button,cite,code,del,dfn,em,font,i,img,input,ins,kbd,label,map,q,s,samp,select,small,span,strike,strong,sub,sup,textarea,tt,u,var,video'),
+		_BLOCK_TAG_MAP = _toMap('address,applet,blockquote,body,center,dd,dir,div,dl,dt,fieldset,form,frameset,h1,h2,h3,h4,h5,h6,head,hr,html,iframe,ins,isindex,li,map,menu,meta,noframes,noscript,object,ol,p,pre,script,style,table,tbody,td,tfoot,th,thead,title,tr,ul,video'),
 		_SINGLE_TAG_MAP = _toMap('area,base,basefont,br,col,frame,hr,img,input,isindex,link,meta,param,embed'),
 		_STYLE_TAG_MAP = _toMap('b,basefont,big,del,em,font,i,s,small,span,strike,strong,sub,sup,u'),
-		_CONTROL_TAG_MAP = _toMap('img,table,input,textarea,button'),
+		_CONTROL_TAG_MAP = _toMap('img,table,input,textarea,button,video'),
 		_PRE_TAG_MAP = _toMap('pre,style,script'),
 		_NOSPLIT_TAG_MAP = _toMap('html,head,body,td,tr,table,ol,ul,li'),
 		_AUTOCLOSE_TAG_MAP = _toMap('colgroup,dd,dt,li,options,p,td,tfoot,th,thead,tr'),
@@ -232,8 +232,8 @@
 		return '';
 	}
 	//配置七牛上传地址
-	K.basePath = // _getBasePath();
-	K.QiniupDom = "http://upload-z2.qiniup.com";
+	K.basePath =  _getBasePath();
+	K.QiniupDomain = "http://upload-z2.qiniup.com";
 	K.baseUrl = "api/Qiniu/";
 
 	K.options = {
@@ -271,7 +271,10 @@
 			'justifyfull', 'insertorderedlist', 'insertunorderedlist', 'indent', 'outdent', 'subscript',
 			'superscript', 'clearhtml', 'quickformat', 'selectall', '|', 'fullscreen', '/',
 			'formatblock', 'fontname', 'fontsize', '|', 'forecolor', 'hilitecolor', 'bold',
-			'italic', 'underline', 'strikethrough', 'lineheight', 'removeformat', '|', 'diy_video', 'image', 'multiimage',
+			'italic', 'underline', 'strikethrough', 'lineheight', 'removeformat', '|',
+			'htmlfvideo',
+			// 'diy_video',
+			'image', 'multiimage',
 			'flash', 'media', 'insertfile', 'table', 'hr', 'emoticons', 'baidumap', 'pagebreak',
 			'anchor', 'link', 'unlink', '|', 'about'
 		],
@@ -307,12 +310,18 @@
 			],
 			a: ['id', 'class', 'href', 'target', 'name'],
 			embed: ['id', 'class', 'src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', '.width', '.height', 'align', 'allowscriptaccess', 'wmode'],
-			video: ['id', 'class', 'src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', '.width', '.height', 'align', 'controls', 'allowscriptaccess', 'wmode'],
+			// video: ['id', 'class', 'src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', '.width', '.height', 'align', 'controls', 'allowscriptaccess', 'wmode'],
 			img: ['id', 'class', 'src', 'width', 'height', 'border', 'alt', 'title', 'align', '.width', '.height', '.border'],
 			'p,ol,ul,li,blockquote,h1,h2,h3,h4,h5,h6': [
 				'id', 'class', 'align', '.text-align', '.color', '.background-color', '.font-size', '.font-family', '.background',
 				'.font-weight', '.font-style', '.text-decoration', '.vertical-align', '.text-indent', '.margin-left'
 			],
+			video: ['src', 'width', 'height', 'loop', 'autoplay', 'controls'],
+			// video: ['id', 'class', 'src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', '.width', '.height', 'align', 'controls', 'allowscriptaccess', 'wmode','border', 'alt', 'title', 'align', '.width', '.height', '.border'],
+			// 'p,ol,ul,li,blockquote,h1,h2,h3,h4,h5,h6': [
+			// 	'id', 'class', 'align', '.text-align', '.color', '.background-color', '.font-size', '.font-family', '.background',
+			// 	'.font-weight', '.font-style', '.text-decoration', '.vertical-align', '.text-indent', '.margin-left'
+			// ],
 			pre: ['id', 'class'],
 			hr: ['id', 'class', '.page-break-after'], 'br,tbody,tr,strong,b,sub,sup,em,i,u,strike,s,del': ['id', 'class'],
 			iframe: ['id', 'class', 'src', 'frameborder', 'width', 'height', '.width', '.height']
@@ -936,10 +945,22 @@
 		if (/\.(swf|flv)(\?|$)/i.test(src)) {
 			return 'application/x-shockwave-flash';
 		}
-		if (/\.(mp4)(\?|$)/i.test(src)) {
-			return 'video/mp4';
+		// if (/\.(mp4)(\?|$)/i.test(src)) {
+		// 	return 'video/mp4';
+		// }
+		if(/\.(mp4|ogg|mpg4)(\?|$)/i.test(src)){ 
+			return "htmlfvideo"; 
 		}
 		return 'video/x-ms-asf-plugin';
+	}
+
+	function _htmlfvideo(attrs){ 
+		var html = '<video ';
+		 _each(attrs, function(key, val) { 
+			 html += key + '="' + val + '" '; 
+			}); 
+			html += '></video>'; 
+		return html; 
 	}
 
 	function _mediaClass(type) {
@@ -976,6 +997,9 @@
 			type = attrs.type || _mediaType(attrs.src),
 			srcTag = _mediaEmbed(attrs),
 			style = '';
+		if (type == "htmlfvideo") {
+			srcTag = _htmlfvideo(attrs);
+		}
 		if (/\D/.test(width)) {
 			style += 'width:' + width + ';';
 		} else if (width > 0) {
@@ -1017,6 +1041,7 @@
 	K.mediaType = _mediaType;
 	K.mediaAttrs = _mediaAttrs;
 	K.mediaEmbed = _mediaEmbed;
+	K.htmlfvideo = _htmlfvideo;
 	K.mediaImg = _mediaImg;
 	K.clearMsWord = _clearMsWord;
 	K.tmpl = _tmpl;
@@ -3640,6 +3665,14 @@
 			'	width:100px;',
 			'	height:100px;',
 			'}',
+			'img.ke-htmlfvideo {',
+			' border:1px solid #AAA;',
+			' background-image:url(' + themesPath + 'common/media.gif);',
+			' background-position:center center;',
+			' background-repeat:no-repeat;',
+			' width:100px;',
+			' height:100px;',
+			'}',
 			'img.ke-media {',
 			'	border:1px solid #AAA;',
 			'	background-image:url(' + themesPath + 'common/media.gif);',
@@ -4309,11 +4342,11 @@
 				}
 			});
 			//因为submit有问题，所以我将submit事件提取了处理，单独进行ajax，设置的参数都是必需的
-			if (self.form.attr('action') == 'http://upload-z2.qiniup.com') {
+			if (self.form.attr('action') == K.QiniupDomain) {
 				console.log($(self.form).find('input[name="token"]').val());
 				var data = new FormData($(self.form)[0]);
 				$.ajax({
-					url: 'http://upload-z2.qiniup.com',
+					url: 	K.QiniupDomain,
 					type: 'post',
 					data: data,
 					dataType: 'JSON',
@@ -5919,6 +5952,10 @@
 		self.plugin.getSelectedLink = function () {
 			return self.cmd.commonAncestor('a');
 		};
+		self.plugin.getSelectedhtmlfvideo = function() { 
+			return _getImageFromRange(self.edit.cmd.range, function(img) { 
+				return img[0].className == 'ke-htmlfvideo'|| img[0].className == 'ke-rm'; }); 
+		};
 		self.plugin.getSelectedImage = function () {
 			return _getImageFromRange(self.edit.cmd.range, function (img) {
 				return !/^ke-\w+$/i.test(img[0].className);
@@ -5939,7 +5976,7 @@
 				return img[0].className == 'ke-anchor';
 			});
 		};
-		_each('link,image,flash,media,anchor'.split(','), function (i, name) {
+		_each('link,image,flash,media,anchor,htmlfvideo'.split(','), function (i, name) {
 			var uName = name.charAt(0).toUpperCase() + name.substr(1);
 			_each('edit,delete'.split(','), function (j, val) {
 				self.addContextmenu({
@@ -6106,7 +6143,7 @@
 			return html.replace(/(<(?:noscript|noscript\s[^>]*)>)([\s\S]*?)(<\/noscript>)/ig, function ($0, $1, $2, $3) {
 				return $1 + _unescape($2).replace(/\s+/g, ' ') + $3;
 			})
-				.replace(/<img[^>]*class="?ke-(flash|rm|media)"?[^>]*>/ig, function (full) {
+				.replace(/<img[^>]*class="?ke-(flash|htmlfvideo|rm|media)"?[^>]*>/ig, function (full) {
 					var imgAttrs = _getAttrList(full);
 					var styles = _getCssList(imgAttrs.style || '');
 					var attrs = _mediaAttrs(imgAttrs['data-ke-tag']);
@@ -6120,7 +6157,19 @@
 					}
 					attrs.width = _undef(imgAttrs.width, width);
 					attrs.height = _undef(imgAttrs.height, height);
+					if (imgAttrs.class == "ke-htmlfvideo") {
+						return _htmlfvideo(attrs);
+					} else {
+						return _mediaEmbed(attrs);
+					}
 					return _mediaEmbed(attrs);
+				})
+				.replace(/<video[^>]*src="([^"]+)"[^>]*>(?:<\/video>)?/ig, function(full) {
+					var attrs = _getAttrList(full);
+					attrs.src = _undef(attrs.src, '');
+					attrs.width = _undef(attrs.width, 0);
+					attrs.height = _undef(attrs.height, 0);
+					return _mediaImg(self.themesPath + 'common/blank.gif', attrs);
 				})
 				.replace(/<img[^>]*class="?ke-anchor"?[^>]*>/ig, function (full) {
 					var imgAttrs = _getAttrList(full);
@@ -7320,7 +7369,8 @@ KindEditor.plugin('image', function (K) {
 			'key': ''
 		}), //七牛云上传需要返回的token和key参数
 		// filePostName = K.undef(self.filePostName, 'file'),
-		uploadJson = K.undef(self.uploadJson, 'http://upload-z2.qiniup.com/') //七牛云上传url华南区
+		uploadJson = K.undef(self.uploadJson, 	K.QiniupDomain) //七牛云上传url华南区
+	  //uploadJson = K.undef(self.uploadJson, 	K.QiniupDomain) //七牛云上传url华南区
 	    imageTabIndex = K.undef(self.imageTabIndex, 0),
 		imgPath = self.pluginsPath + 'image/images/',
 		filePostName = K.undef(self.filePostName, 'file'), //七牛云上传文件类型为file
@@ -7401,20 +7451,20 @@ KindEditor.plugin('image', function (K) {
 							return;
 						}
 						dialog.showLoading(self.lang('uploadLoading'));
-						var formData = new FormData();
-						var file=uploadbutton.fileBox[0].files[0];
-						formData.append(file.name, file);
-						//console.log(file,formData)
-						K.ajaxForm(self.options.uploadJson, function(data) {
-							dialog.hideLoading();
-							//console.log(data);
-							if (data.error==0) {
-								//console.log(self.options);
-								var html = '<img src="' + self.options.basePath + data.url + '" />';
-								//console.log(html)
-								self.appendHtml(html).hideDialog().focus();
-							}
-						},'POST',formData,'json');
+						// var formData = new FormData();
+						// var file=uploadbutton.fileBox[0].files[0];
+						// formData.append(file.name, file);
+						// //console.log(file,formData)
+						// K.ajaxForm(self.options.uploadJson, function(data) {
+						// 	dialog.hideLoading();
+						// 	//console.log(data);
+						// 	if (data.error==0) {
+						// 		//console.log(self.options);
+						// 		var html = '<img src="' + self.options.basePath + data.url + '" />';
+						// 		//console.log(html)
+						// 		self.appendHtml(html).hideDialog().focus();
+						// 	}
+						// },'POST',formData,'json');
 
 						uploadbutton.submit();
 						localUrlBox.val('');

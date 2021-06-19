@@ -486,7 +486,7 @@ export default {
       } else {
         this.http.get("/api/Qiniu/GetVideoPlay?url=" + file.path, {})
           .then(x => {
-            window.open(x.url);
+            window.open(x.data);
           });
       }
     },
