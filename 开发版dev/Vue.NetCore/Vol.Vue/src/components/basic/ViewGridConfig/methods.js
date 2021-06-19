@@ -166,6 +166,7 @@ let methods = {
           name: "保 存",
           icon: "md-checkmark",
           type: "error",
+          value: "save",
           onClick() {
             this.save();
           }
@@ -222,6 +223,12 @@ let methods = {
     }
   },
   emptyValue(value) {
+    if (typeof value == 'string' && value.trim() === "") {
+      return true;
+    }
+    if (value instanceof Array && !value.length) {
+      return true;
+    }
     return value === null || value === undefined || value === "";
   },
   getSearchParameters() {
@@ -240,33 +247,38 @@ let methods = {
         value = value + "";
       }
       let displayType = this.getSearchItem(key);
+
       //联级只保留选中节点的最后一个值
       if (displayType == "cascader") {
         //查询下面所有的子节点，如：选中的是父节点，应该查询下面所有的节点数据--待完
         value = value.length ? (value[value.length - 1] + "") : "";
       }
+      //2021.05.02增加区间查询
       if (
         typeof value == "string" ||
-        ["date", "datetime"].indexOf(displayType) == -1
+        ["date", "datetime", "range"].indexOf(displayType) == -1
       ) {
+
         query.wheres.push({
           name: key,
-          value: typeof value == "string" || !value ? value : value.join(","),
+          value: typeof value == "string" ? (value + '').trim() : value.join(","),
           displayType: displayType
         });
         continue;
       }
       for (let index = 0; index < value.length; index++) {
-        query.wheres.push({
-          name: key,
-          value: value[index],
-          displayType: (() => {
-            if (["date", "datetime"].indexOf(displayType) != -1) {
-              return index ? "lessorequal" : "thanorequal";
-            }
-            return displayType;
-          })()
-        });
+        if (!this.emptyValue(value[index])) {
+          query.wheres.push({
+            name: key,
+            value: (value[index] + '').trim(),
+            displayType: (() => {
+              if (["date", "datetime", "range"].indexOf(displayType) != -1) {
+                return index ? "lessorequal" : "thanorequal";
+              }
+              return displayType;
+            })()
+          });
+        }
       }
     }
     return query;
@@ -527,7 +539,13 @@ let methods = {
         });
         _editFormFields[key] = allPath.join(",");
       } else {
-        _editFormFields[key] = this._editFormFields[key];
+        //2021.05.30修复下拉框清除数据后后台不能保存的问题
+        if (this._editFormFields[key] === undefined && this.dicKeys.some(x => { return x.fileds && x.fileds.indexOf(key) != -1 })) {
+          _editFormFields[key] = null;
+        }else{
+          _editFormFields[key] = this._editFormFields[key];
+        }
+       
       }
     }
     //将数组转换成string
@@ -572,6 +590,16 @@ let methods = {
       //保存后
       if (_currentIsAdd) {
         if (!this.addAfter(x)) return;
+        //连续添加 
+        if (this.continueAdd && x.status) {
+          this.$success(x.message);
+          //新建
+          this.currentAction = this.const.ADD;
+          this.currentRow = {};
+          this.resetAdd();
+          this.refresh();
+          return;
+        }
       } else {
         if (!this.updateAfter(x)) return;
       }
@@ -685,16 +713,20 @@ let methods = {
     if (!await this.initBox()) return;
     this.resetDetailTable(row);
     this.setEditForm(row);
+    this.setContinueAdd(false);
     //设置远程查询表单的默认key/value
     this.getRemoteFormDefaultKeyValue();
     //点击编辑按钮弹出框后，可以在此处写逻辑，如，从后台获取数据
     this.modelOpenProcess(row);
   },
-  async add() {
-    //新建
-    this.currentAction = this.const.ADD;
-    this.currentRow = {};
-    if (!await this.initBox()) return;
+  setContinueAdd(isAdd) {
+    if (!this.continueAdd) return;
+    var _button = this.boxButtons.find(x => { return x.value == "save" });
+    if (_button) {
+      _button.name = isAdd ? this.continueAddName : '保 存';
+    }
+  },
+  resetAdd() {
     if (this.hasDetail) {
       this.$refs.detail &&
         //  this.$refs.detail.rowData &&
@@ -710,6 +742,15 @@ let methods = {
       });
     });
     this.resetEditForm(obj);
+  },
+  async add() {
+    //新建
+    this.currentAction = this.const.ADD;
+    this.currentRow = {};
+    if (!await this.initBox()) return;
+
+    this.resetAdd();
+    this.setContinueAdd(true);
     //  this.resetEditForm();
     this.boxModel = true;
     //点击新建按钮弹出框后，可以在此处写逻辑，如，从后台获取数据
@@ -727,6 +768,7 @@ let methods = {
     this.currentRow = rows[0];
     //初始化弹出框
     if (!await this.initBox()) return;
+    this.setContinueAdd(false);
     //重置表单
     this.resetDetailTable();
 
@@ -1099,6 +1141,10 @@ let methods = {
     });
     //初始化datatable表数据源,默认为一个空数组,dicKeys为界面所有的数据字典编号
     this.initColumns(this.columns, this.dicKeys, keys);
+    //2021.05.23默认开启查询页面所有字段排序,如果不需要排序，在onInited遍历columns设置sort=false
+    this.columns.forEach(x => {
+      x.sort = x.render ? false : true;
+    })
     if (this.detailOptions && this.detailOptions.columns) {
       this.initColumns(this.detailOptions.columns, this.dicKeys, keys);
     }
@@ -1165,7 +1211,7 @@ let methods = {
     let maxTableWidth = clientWidth - 270;
     this.setFiexdColumn(this.columns, maxTableWidth);
 
-    this.height = this.tableHeight || clientHeight - 210;
+    this.height = this.tableHeight || clientHeight - 206;
     this.url = this.getUrl(this.const.PAGE);
     //计算弹出框的高与宽度
     //如果有明细表，高度与宽带设置为0.9/0.82
@@ -1221,6 +1267,12 @@ let methods = {
   rowClick({ row, column, event }) {
     // 点击行事件(2020.11.07)
   },
+  rowOnDbClick({ row, column, event }) {
+    this.rowDbClick({ row, column, event });
+  },
+  rowDbClick({ row, column, event }) {
+    // 双击击行事件(2021.05.23)
+  },
   $error(message) {
     this.$Message.error({
       content: message,
@@ -1253,6 +1305,15 @@ let methods = {
     //:["Search","Add","Delete","Update","Import","Export","Upload","Audit"]
     const _result = (this.$store.state.system.permission || []).find(x => { return x.url == '/' + tableName });
     return _result && _result.permission.some(x => x == permission);
+  },
+  destroyed() { //2021.04.11增加vue页面销毁方法,路由必须设置keepLive:false，设置方法见：前端开发文档-》[禁用页面缓存keepAlive]
+
+  },
+  loadTreeTableChildren(tree, treeNode, resolve) {
+    this.loadTreeChildren.call(this, tree, treeNode, resolve);
+  },
+  loadTreeChildren(tree, treeNode, resolve) {//树形结构加载子节点(2021.05.02),在onInit中设置了rowKey主键字段后才会生效
+    return resolve([]);
   }
 };
 //合并扩展方法
