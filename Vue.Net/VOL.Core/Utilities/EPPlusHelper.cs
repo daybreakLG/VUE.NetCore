@@ -94,11 +94,16 @@ namespace VOL.Core.Utilities
 
                         CellOptions options = cellOptions.Where(x => x.Index == j).FirstOrDefault();
                         PropertyInfo property = propertyInfos.Where(x => x.Name == options.ColumnName).FirstOrDefault();
-
-                        if (options.Requierd && string.IsNullOrEmpty(value))
+                        //2021.06.04优化判断
+                        if (string.IsNullOrEmpty(value))
                         {
-                            return responseContent.Error($"第{m}行[{options.ColumnCNName}]验证未通过,不能为空。");
+                            if (options.Requierd)
+                            {
+                                return responseContent.Error($"第{m}行[{options.ColumnCNName}]验证未通过,不能为空。");
+                            }
+                            continue;
                         }
+                    
 
                         //验证字典数据
                         //2020.09.20增加判断数据源是否有值
@@ -119,6 +124,19 @@ namespace VOL.Core.Utilities
                             }
                             //将值设置为数据字典的Key,如果导入为是/否字典项，存在表中应该对为1/0
                             value = key;
+                        }
+                        else if (property.PropertyType== typeof(DateTime)||property.PropertyType==typeof(DateTime?))
+                        {
+                            //2021.06.04增加日期格式处理
+                            if (value.Length == 5 && int.TryParse(value, out int days))
+                            {
+                                property.SetValue(entity, new DateTime(1900, 1, 1).AddDays(days - 2));
+                            }
+                            else
+                            {
+                                property.SetValue(entity, value.ChangeType(property.PropertyType));
+                            }
+                            continue;
                         }
 
                         //验证导入与实体数据类型是否相同
@@ -396,7 +414,7 @@ namespace VOL.Core.Utilities
                 {
                     for (int j = 0; j < propertyInfo.Count; j++)
                     {
-                        string cellValue = null;
+                        object cellValue = null;
                         if (dateArr != null && dateArr.Contains(propertyInfo[j].Name))
                         {
                             object value = propertyInfo[j].GetValue(list[i]);
@@ -404,21 +422,21 @@ namespace VOL.Core.Utilities
                         }
                         else
                         {
-                            cellValue = (propertyInfo[j].GetValue(list[i]) ?? "").ToString();
+                            cellValue = propertyInfo[j].GetValue(list[i]);
                         }
-                        if (dicNoKeys.Exists(x => x.ColumnName == propertyInfo[j].Name))
+                        if (cellValue!=null&&dicNoKeys.Exists(x => x.ColumnName == propertyInfo[j].Name))
                         {
                             //2021.01.24修复多选类型，导出excel文件没有转换数据源的问题
                             if (selectList.Contains(propertyInfo[j].Name))
                             {
-                                cellValue = string.Join(",", GetListValues(cellValue, propertyInfo[j].Name));
+                                cellValue = string.Join(",", GetListValues(cellValue.ToString(), propertyInfo[j].Name));
                             }
                             else
                             {
                                 cellOptions.Where(x => x.ColumnName == propertyInfo[j].Name)
                             .Select(s => s.KeyValues)
                             .FirstOrDefault()
-                            .TryGetValue(cellValue, out string result);
+                            .TryGetValue(cellValue.ToString(), out string result);
                                 cellValue = result ?? cellValue;
                             }
 

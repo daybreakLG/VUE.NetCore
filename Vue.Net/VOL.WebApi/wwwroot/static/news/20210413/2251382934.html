@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <title> 感谢弟兄姐妹 </title>
+    <meta name="Generator" content="vue.netcore">
+    <meta id="viewport" name="viewport"
+          content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <meta name="Author" content="">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="Keywords" content="">
+    <meta name="Description" content="">
+    <style>
+        body {
+            position: relative;
+            height: 100%;
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        .title h2 {
+            text-align: center;
+            font-weight: 700;
+            color: #4d4f53;
+            letter-spacing: 1px;
+            line-height: 54px;
+            padding-bottom: 8px;
+            margin-bottom: 13px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .title .source {
+            text-align: center;
+        }
+
+        .title .date,
+        .title .author,
+        .title .count {
+            letter-spacing: 1px;
+            margin-left: 50px;
+            font-size: 14px;
+            color: #8c8b8b;
+        }
+
+        #count {
+            font-size: 14px;
+            color: #8c8b8b;
+        }
+
+        .tm-content {
+            margin-top: 40px;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">
+        <h2>
+            感谢弟兄姐妹
+        </h2>
+        <!--<h3>甲方：</h3>
+        <h3>地址：</h3>
+        <h3>乙方：</h3>
+        <h3>地址</h3>
+        <h3>身份证:</h3>
+        <h3>户籍所在地:</h3>
+        <h3>现居住地址:</h3>
+        <h3>联系方式:</h3>
+        <h3>电子邮箱:</h3>-->
+        <div class="source">
+            <!--甲方：-->
+            <!--<span class="author">来源：vol-core</span>-->
+            <span class="date">发布时间：2021-06-16 22:15:53</span>
+            <!--<span class="count">浏览次数：</span><span id="count">0</span>-->
+        </div>
+    </div>
+    <div class="tm-content">
+        <p style="text-align:left;">
+	<span style="color:#222222;font-family:consolas, &quot;white-space:pre-wrap;background-color:#FFFFFF;">感谢弟兄姐妹、爱心人士，在过去的一年里对圣网事工的支持。圣网是2006年就已经创办的专业的综合网站，旗下有十几个网站。圣网十几年来一直是公益性的，没有做盈利性设置。网络事工的继续与发展需要资金支持。2021年圣网仍然需要交托、靠弟兄姐妹的支持，这里是基本经费预算报告：一、服务器的机房托管费与宽带费，加云空间的日常费用：10万元二、专职、兼职、技术，人员的薪金：40万元。三、技术外包开发（APP、小程序、网站程序开发）5万元。六、办公室费用（电费、宽带费、办公耗材）：1万元。2021年基本运行费用共计：56万元。资金的的多直接的影响着拓展的工作的多少。请弟兄姐妹为我们祷告。愿上帝赐福每一位支持关注我们的弟兄姐妹！</span> 
+</p>
+<p style="text-align:left;">
+	<span style="color:#222222;font-family:consolas, &quot;white-space:pre-wrap;background-color:#FFFFFF;"><br />
+<br />
+</span>
+</p>
+<p>
+	<br />
+</p>
+    </div>
+</body>
+
+</html>
+<script>
+    var count = 0;
+    window.onload = function () {
+        var params = window.location.href.split("?");
+        if (!params || params.length <= 1) {
+            return;
+        }
+        params[1].split("&").forEach(function (item) {
+            var query = item.split("=");
+            if (query.length > 0 && query[0] == "c") {
+                document.getElementById("count").innerText = (~~query[1]) + 1;
+            }
+        })
+    }
+</script>
