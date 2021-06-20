@@ -429,14 +429,14 @@ namespace VOL.Core.Utilities
                             //2021.01.24修复多选类型，导出excel文件没有转换数据源的问题
                             if (selectList.Contains(propertyInfo[j].Name))
                             {
-                                cellValue = string.Join(",", GetListValues(cellValue, propertyInfo[j].Name));
+                                cellValue = string.Join(",", GetListValues(cellValue.ToString(), propertyInfo[j].Name));
                             }
                             else
                             {
                                 cellOptions.Where(x => x.ColumnName == propertyInfo[j].Name)
                             .Select(s => s.KeyValues)
                             .FirstOrDefault()
-                            .TryGetValue(cellValue, out string result);
+                            .TryGetValue(cellValue.ToString(), out string result);
                                 cellValue = result ?? cellValue;
                             }
 

@@ -21,7 +21,7 @@
 </template>
 
 <script>
-import extend from "@/extension/system/Sys_Role.js";
+import extend from "@/extension/system/Sys_Role1.js";
 import ViewGrid from "@/components/basic/ViewGrid.vue";
 var vueParam = {
   components: {
@@ -50,7 +50,7 @@ var vueParam = {
       searchFormFields: { "ParentId": [], "RoleName": "", "DeptName": "", "Enable": "", "CreateDate": "", "ModifyDate": "" },
       searchFormOptions: [[{ "title": "角色名称", "field": "RoleName", "type": "text" }, { "title": "部门名称", "field": "DeptName", "type": "text" }, { "dataKey": "enable", "data": [], "title": "是否启用", "field": "Enable", "type": "select" }], [{ "dataKey": "tree_roles", "data": [], "title": "父级ID", "field": "ParentId", "type": "cascader" }, { "title": "创建时间", "field": "CreateDate", "type": "datetime" }, { "title": "修改时间", "field": "ModifyDate", "type": "datetime" }]],
       columns: [{ field: 'Role_Id', title: '角色ID', type: 'int', width: 70, readonly: true, require: true, align: 'left', sortable: true },
-      { field: 'ParentId', title: '父级ID', type: 'int', bind: { key: 'tree_roles', data: [] }, width: 70, require: true, align: 'left' },
+      //{ field: 'ParentId', title: '父级ID', type: 'int', bind: { key: 'tree_roles', data: [] }, width: 70, require: true, align: 'left' },
       { field: 'RoleName', title: '角色名称', type: 'string', link: true, width: 90, require: true, align: 'left' },
       { field: 'Dept_Id', title: '部门ID', type: 'int', width: 90, hidden: true, align: 'left' },
       { field: 'DeptName', title: '部门名称', type: 'string', width: 90, align: 'left' },

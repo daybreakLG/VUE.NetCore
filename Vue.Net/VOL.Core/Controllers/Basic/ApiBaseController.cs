@@ -69,12 +69,12 @@ namespace VOL.Core.Controllers.Basic
         /// </summary>
         /// <param name="fileInput"></param>
         /// <returns></returns>
-        [HttpPost, Route("Upload")]
-        [ApiActionPermission(Enums.ActionPermissionOptions.Upload)]
-        public virtual IActionResult Upload(IEnumerable<IFormFile> fileInput)
-        {
-            return Json(InvokeService("Upload", new object[] { fileInput }));
-        }
+        //[HttpPost, Route("Upload")]
+        //[ApiActionPermission(Enums.ActionPermissionOptions.Upload)]
+        //public virtual IActionResult Upload(IEnumerable<IFormFile> fileInput)
+        //{
+        //    return Json(InvokeService("Upload", new object[] { fileInput }));
+        //}
 
         ///// <summary>
         ///// 上传文件

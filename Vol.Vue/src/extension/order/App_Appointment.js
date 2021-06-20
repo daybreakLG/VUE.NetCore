@@ -50,8 +50,9 @@ let extension = {
     //   console.log('选中行：' + JSON.stringify(row));
     //   //选中行后，加载扩展组件里tabs的数据
     //   this.$refs.gridFooter.rowChangeLoadData(row);
-    // },
-    rowClick ({ row, column, event }) {//选中行事件
+    },
+    rowClick ({ row, column })
+    {//选中行事件
       //2020.11.07更新Basic文件夹的文件后才能使用rowClick方法
       //选中点击的行
       this.$refs.table.$refs.table.toggleRowSelection(row);

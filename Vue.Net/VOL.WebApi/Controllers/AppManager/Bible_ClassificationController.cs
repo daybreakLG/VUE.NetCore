@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 using VOL.Core.Controllers.Basic;
 using VOL.Entity.AttributeManager;
 using VOL.AppManager.IServices;
+using VOL.Core.Filters;
+
 namespace VOL.AppManager.Controllers
 {
     [Route("api/Bible_Classification")]
@@ -15,6 +17,7 @@ namespace VOL.AppManager.Controllers
         public Bible_ClassificationController(IBible_ClassificationService service)
         : base(service)
         {
+           
         }
     }
 }

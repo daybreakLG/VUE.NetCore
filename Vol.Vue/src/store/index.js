@@ -63,11 +63,19 @@ function getUserInfo(state) {
   if (userInfo) {
     state.userInfo = JSON.parse(userInfo);
   }
-  let sdresvideo = sessionStorage.getItem(keys.SDRESVIDEO);
+  // let sdresvideo = sessionStorage.getItem(keys.SDRESVIDEO);
+  // if (sdresvideo) {
+  //   state.sdresvideo = JSON.parse(sdresvideo);
+  // }
+  // let sdresimage = sessionStorage.getItem(keys.SDRESIMAGE);
+  // if (sdresimage) {
+  //   state.sdresimage = JSON.parse(sdresimage);
+  // }
+  let sdresvideo = localStorage.getItem(keys.SDRESVIDEO);
   if (sdresvideo) {
     state.sdresvideo = JSON.parse(sdresvideo);
   }
-  let sdresimage = sessionStorage.getItem(keys.SDRESIMAGE);
+  let sdresimage = localStorage.getItem(keys.SDRESIMAGE);
   if (sdresimage) {
     state.sdresimage = JSON.parse(sdresimage);
   }

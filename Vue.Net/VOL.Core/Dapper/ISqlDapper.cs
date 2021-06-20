@@ -10,8 +10,6 @@ namespace VOL.Core.Dapper
     public interface ISqlDapper
     {
 
-        void BeginTransaction(Func<ISqlDapper, bool> action, Action<Exception> error);
-
         /// <summary>
         ///  超时时间(秒)2021.05.05
         /// </summary>

@@ -64,13 +64,6 @@ namespace VOL.Core.Filters
 
 
         /// <summary>
-        /// 2020.08.15添加自定义原生查询sql,这个对于不想写表达式关联或者复杂查询非常有用
-        /// 例：QuerySql=$"select * from tb1 as a where  a.name='xxxx' x.id in (select b.id from tb2 b)";
-        ///  select * 这里可以自定义，但select 必须返回表所有的列，不能少
-        /// </summary>
-        protected string QuerySql = null;
-
-        /// <summary>
         /// 查询前,对现在有的查询字符串条件增加或删除
         /// </summary>
         protected Action<List<SearchParameters>> QueryRelativeList { get; set; }

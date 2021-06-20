@@ -13,15 +13,24 @@ let qiniu = {
     // },
     GetTokenVideo() {
         let token = $vue.$store.getters.getQiniuSdresvideoToken()
+        //ajax.get = function (url, param, success, errror)
+        // http.ajax("/api/Qiniu/GetUploadToken?bucket=bible-sdres-video", {}, function (x) {
+        //     if (x.status) {
+        //         $vue.$store.commit("setQiniuSdresvideoToken", x.data);
+        //        //this.$store.commit("setUserInfo", result.data);
+        //        return x.data;
+        //     }
+        // });
         if (token == "") {
             http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-video', {}, "")
                 .then(x => {
                     if (x.status) {
                         $vue.$store.commit("setQiniuSdresvideoToken", x.data);
-                       //this.$store.commit("setUserInfo", result.data);
+                        return x.data;
                     }
                 });
         }
+        return token;
     },
     GetTokenImage() {
         let token = $vue.$store.getters.getQiniuSdresimageToken();
@@ -30,9 +39,11 @@ let qiniu = {
                 .then(x => {
                     if (x.status) {
                         $vue.$store.commit("setQiniuSdresimageToken", x.data);
+                        return x.data;
                     }
                 });
         }
+        return token;
     },
     /***
      * 七牛表单上传

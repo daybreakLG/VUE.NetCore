@@ -2,22 +2,38 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+
 using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
+
+using VOL.Core.CacheManager;
+using VOL.Core.Configuration;
 using VOL.Core.Controllers.Basic;
 using VOL.Core.DBManager;
 using VOL.Core.EFDbContext;
+using VOL.Core.Enums;
+using VOL.Core.Extensions;
 using VOL.Core.Filters;
 using VOL.Core.Infrastructure;
+using VOL.Core.ManageUser;
 using VOL.Core.ObjectActionValidator;
+using VOL.Core.Services;
+using VOL.Core.Utilities;
 using VOL.Entity.AttributeManager;
 using VOL.Entity.DomainModels;
+using VOL.System.IRepositories;
 using VOL.System.IServices;
 
 namespace VOL.System.Controllers
 {
-    // [Route("api/User")]
+    [Route("api/User")]
     public partial class Sys_UserController
     {
         private ISys_UserRepository _userRepository;
@@ -100,7 +116,7 @@ namespace VOL.System.Controllers
             finally
             {
                 _lockCurrent.TryRemove(UserContext.Current.UserId, out object val);
-                string _message = $"用户{userInfo?.User_Id}_{userInfo?.UserTrueName},({(responseContent.Status ? "token替换成功": "token替换失败")})";
+                string _message = $"用户{userInfo?.User_Id}_{userInfo?.UserTrueName},({(responseContent.Status ? "token替换成功" : "token替换失败")})";
                 Logger.Info(LoggerType.ReplaceToeken, _message, null, error);
             }
             return Json(responseContent);
@@ -121,5 +137,97 @@ namespace VOL.System.Controllers
         {
             return Json(await Service.GetCurrentUserInfo());
         }
+        /// <summary>
+        /// 2020.06.15增加登陆验证码
+        /// </summary>
+        /// <returns></returns>
+        [HttpGet, Route("getVierificationCode"), AllowAnonymous]
+        public IActionResult GetVierificationCode()
+        {
+            string code = VierificationCode.RandomText();
+            var data = new
+            {
+                img = VierificationCode.CreateBase64Imgage(code),
+                uuid = Guid.NewGuid()
+            };
+            HttpContext.GetService<IMemoryCache>().Set(data.uuid.ToString(), code, new TimeSpan(0, 5, 0));
+            return Json(data);
+        }
 
+        /// <summary>
+        /// 忘记密码,发送邮件找回密码
+        /// </summary>
+        /// <param name="email"></param>
+        /// <returns></returns>
+        [HttpGet, Route("sendMail"), AllowAnonymous]
+        public async Task<IActionResult> SendEmail(string email)
+        {
+            return Json(await Service.SendEmailDefault(email));
+        }
+
+
+        /// <summary>
+        /// 注册发送邮件验证码
+        /// </summary>
+        /// <param name="email"></param>
+        /// <returns></returns>
+        [HttpGet, Route("SendEmailVerificationCode"), AllowAnonymous]
+        public async Task<IActionResult> SendEmailVerificationCode(string email)
+        {
+            return Json(await Service.SendRegisterEmailCodeDefault(email));
+        }
+
+        /// <summary>
+        /// 用户注册
+        /// </summary>
+        /// <param name="saveModel"></param>
+        /// <returns></returns>
+        [HttpPost, Route("register"), AllowAnonymous]
+        public async Task<IActionResult> Register([FromBody] SaveModel saveModel)
+        {
+            return Json(await Service.Register(saveModel));
+        }
+
+        /// <summary>
+        /// 用户注册上传文件
+        /// </summary>
+        /// <param name="fileInput"></param>
+        /// <returns></returns>
+        [HttpPost, Route("registerUpload"), AllowAnonymous]
+        public async Task<IActionResult> RegisterUpload(IEnumerable<IFormFile> fileInput)
+        {
+            return Json(base.Upload(fileInput.ToList()));
+        }
+
+        /// <summary>
+        /// 邮件验证码,重置忘记密码
+        /// </summary>
+        // <param name = "email" ></ param >
+        /// < returns ></ returns >
+        [HttpPost, Route("ModifRest"), AllowAnonymous]
+        [ObjectModelValidatorFilter(ValidatorModel.Login)]
+        public async Task<IActionResult> Rest([FromBody] ModifyEmailPwd modify)
+        {
+            return Json(await Service.ModifyEmailPwd(modify.newpassword, modify.password, modify.u, modify.v));
+        }
+
+        //[HttpPost, Route("ModifyResetPwd"), ApiActionPermission(ActionRolePermission.Admin)]
+        //public async Task<IActionResult> ModifyResetPwd(string v)
+        //{
+        //    return Json(await Service.ModifyEmailPwd(newpassword, passWord, u, v));
+        //}
+
+        [HttpPost, Route("ModifyResetPwd"), ApiActionPermission(ActionRolePermission.Admin)]
+        public async Task<IActionResult> ModifyUserPwdAsync(int userId)
+        {
+            return Json(await Service.ModifyUserPwd("12345678", userId));
+        }
+
+        [HttpGet, Route("Settlement"), AllowAnonymous]
+        public async Task<IActionResult> Settlement(int id, int roleId)
+        {
+            return Json(await Service.SetUserRole(id, roleId));
+        }
+
+    }
 }

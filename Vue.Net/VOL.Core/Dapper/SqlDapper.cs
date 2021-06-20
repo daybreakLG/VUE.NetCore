@@ -29,12 +29,27 @@ namespace VOL.Core.Dapper
             _connectionString = DBServerProvider.GetConnectionString();
         }
 
+        private IDbConnection _connection { get; set; }
+        public IDbConnection Connection
+        {
+            get
+            {
+                if (_connection == null || _connection.State == ConnectionState.Closed)
+                {
+                    _connection = DBServerProvider.GetDbConnection(_connectionString);
+                }
+                return _connection;
+            }
+        }
+
+
         public SqlDapper(string connKeyName)
         {
             _connectionString = DBServerProvider.GetConnectionString(connKeyName);
         }
 
         private bool _transaction { get; set; }
+  
 
         private IDbConnection _transactionConnection = null;
 
@@ -127,42 +142,6 @@ namespace VOL.Core.Dapper
             }
         }
 
-
-        private bool _transaction { get; set; }
-
-        /// <summary>
-        /// 2020.06.15增加Dapper事务处理
-        /// <param name="action"></param>
-        /// <param name="error"></param>
-        public void BeginTransaction(Func<ISqlDapper, bool> action, Action<Exception> error)
-        {
-            _transaction = true;
-            try
-            {
-                Connection.Open();
-                dbTransaction = Connection.BeginTransaction();
-                bool result = action(this);
-                if (result)
-                {
-                    dbTransaction?.Commit();
-                }
-                else
-                {
-                    dbTransaction?.Rollback();
-                }
-            }
-            catch (Exception ex)
-            {
-                dbTransaction?.Rollback();
-                error(ex);
-            }
-            finally
-            {
-                Connection?.Dispose();
-                dbTransaction?.Dispose();
-                _transaction = false;
-            }
-        }
 
         /// <summary>
         /// var p = new object();

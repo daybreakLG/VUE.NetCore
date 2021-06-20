@@ -64,9 +64,9 @@ let methods = {
     //     })
     // }
   },
-  initBoxButtons() {
-    //初始化ViewGird与弹出框/明细表按钮
-    let path = this.$route.path;
+  // initBoxButtons() {
+  //   //初始化ViewGird与弹出框/明细表按钮
+  //   let path = this.$route.path;
   initBoxButtons() {
     
     //初始化ViewGird与弹出框/明细表按钮

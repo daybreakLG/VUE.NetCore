@@ -41,6 +41,8 @@ let extension = {
             return option;
         },
         onInit() {
+            //设置treetable的唯一值字段(这个字段的值在表里面必须是唯一的)
+            this.rowKey = "ClassificationId";
 
             let classification_type = this.getOption("classification_type");
             var selectOption = this.getFormOption('classification_type');
@@ -112,13 +114,17 @@ let extension = {
             //this.$Notice.success({ title: this.detailOptions.cnName + '新建前：', desc: '提前的数据：' + JSON.stringify(formData) });
             return true;
         },
-        searchBefore(param) {
+        /***加载后台数据见Sys_RoleController.cs文件***/
+        searchBefore(params) {
             //查询ViewGird表数据前,param查询参数
             // param.wheres.push({
             //     name: "SchoolId",
             //     value: this.$route.params.SchoolId
             // }) 
-            param.wheres.push({
+            if (!params.wheres.length) {
+                params.value = 1;
+            }
+            params.wheres.push({
                 name: "Type",
                 value: this.$route.params.Type
             });
@@ -148,6 +154,13 @@ let extension = {
             // this.model = false;
             // });
             return true;
+        },
+        /***加载后台数据见Sys_RoleController.cs文件***/
+        loadTreeChildren(tree, treeNode, resolve) { //加载子节点
+            let url = `api/Bible_Classification/getTreeTableChildrenData?classificationId=${tree.ClassificationId}`;
+            this.http.post(url, {}).then(result => {
+                resolve(result.rows)
+            })
         }
     }
 };

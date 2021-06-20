@@ -25,14 +25,14 @@
 import '@/../static/kindeditor/themes/default/default.css';
 //import "@/../static/kindeditor/kindeditor-all-min.js";
 //import '@/../static/kindeditor/kindeditor-all.js';
-import '@/../static/kindeditor/kindeditor_copy.js';
-import '@/../static/kindeditor/lang/zh_CN.js';
+import '@/../static/kindeditor/kindeditor-all.js';
+import '@/../static/kindeditor/lang/zh-CN.js';
 
 // import { apis, chttp } from '@/libs/interfaces'
 // require('qiniu-js/dist/qiniu.min.js')
 // import GetQiniuToken from "@/api/data-api";
 
-let $this;
+let $this; 
 export default {
   components: {
     VolBox: () => import('@/components/basic/VolBox.vue'),
@@ -432,10 +432,10 @@ export default {
         const formdata = new FormData();
         formdata.append('file', file);
         let qiniutoken = '';
-        if (qiniutoken == '') {
-          this.dataapi.GetTokenVideo();
-          this.dataapi.GetTokenImage();
-        }
+        // if (qiniutoken == '') {
+        //   this.dataapi.GetTokenVideo();
+        //   this.dataapi.GetTokenImage();
+        // }
         //获取不同空间的token
         switch (extType) {
           case 'image':
@@ -470,7 +470,7 @@ export default {
                 let param =  'http://video.beixuanzhijia.com/' + x.key ;
                 this.http.get("/api/Qiniu/GetVideoPlay?url=" + param, {})
                 .then(res => {
-                    htmlcontrol = '<video src="' +  res.data + '" controls="controls"></video>';
+                    htmlcontrol = '<div style="text-align: left;z-index:999;" ><video src="' +  res.data + '" controls="controls"></video></div>';
                     this.editor.insertHtml(htmlcontrol + '<br/>');
                 });
               break;
@@ -666,7 +666,12 @@ export default {
       fixToolBar: _this.fixToolBar,
       tabIndex: _this.tabIndex,
     });
-  }, 
+  
+    //获取七牛
+    this.dataapi.GetTokenVideo();
+    this.dataapi.GetTokenImage();
+       
+  }
 };
 </script>
 
