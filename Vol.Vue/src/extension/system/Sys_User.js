@@ -1,7 +1,8 @@
 let extension = {
     components: { //动态扩充组件或组件路径
         //表单header、content、footer对应位置扩充的组件
-        gridHeader: () => import ("./Sys_User/Sys_UserGridHeader.vue"),
+        gridHeader: () =>
+            import ("./Sys_User/Sys_UserGridHeader.vue"),
         gridBody: '',
         gridFooter: '',
         //弹出框(修改、编辑、查看)header、content、footer对应位置扩充的组件
@@ -9,7 +10,7 @@ let extension = {
         modelBody: '',
         modelFooter: ''
     },
-    text: "",//只能看到当前角色下的所有帐号
+    text: "只能看到当前角色下的所有帐号",
     buttons: [], //扩展的按钮
     methods: { //事件扩展
         onInit() {

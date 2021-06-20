@@ -16,7 +16,12 @@ let viewgird = [
         path: '/Sys_Role',
         name: 'Sys_Role',
         component: () => import('@/views/system/Sys_Role.vue')
-    }, {
+    }  ,{
+        path: '/Sys_Role1',
+        name: 'Sys_Role1',
+        component: () => import('@/views/system/Sys_Role1.vue')
+    }
+    ,{
         path: '/Sys_DictionaryList',
         name: 'Sys_DictionaryList',
         component: () => import('@/views/system/Sys_DictionaryList.vue')
@@ -24,11 +29,19 @@ let viewgird = [
         path: '/SellOrder',
         name: 'SellOrder',
         component: () => import('@/views/order/SellOrder.vue')
-    }, {
-        path: '/vSellOrderImg',
-        name: 'vSellOrderImg',
-        component: () => import('@/views/order/vSellOrderImg.vue')
-    }, {
+    }  ,{
+        path: '/SellOrder2',
+        name: 'SellOrder2',
+        component: () => import('@/views/order/SellOrder2.vue')
+    }    ,{
+        path: '/SellOrder3',
+        name: 'SellOrder3',
+        component: () => import('@/views/order/SellOrder3.vue')
+    }     ,{
+      path: '/vSellOrderImg',
+      name: 'vSellOrderImg',
+      component: () => import('@/views/order/vSellOrderImg.vue')
+      }     ,{
         path: '/App_Appointment',
         name: 'App_Appointment',
         component: () => import('@/views/order/App_Appointment.vue')
@@ -40,15 +53,19 @@ let viewgird = [
         path: '/App_Expert',
         name: 'App_Expert',
         component: () => import('@/views/appmanager/App_Expert.vue')
-    }, {
+    }   ,{
         path: '/App_Expert2',
         name: 'App_Expert2',
         component: () => import('@/views/appmanager/App_Expert2.vue')
-    }, {
+    }     ,{
         path: '/App_Transaction',
         name: 'App_Transaction',
         component: () => import('@/views/appmanager/App_Transaction.vue')
-    }, {
+    }    ,{
+        path: '/App_Transaction2',
+        name: 'App_Transaction2',
+        component: () => import('@/views/appmanager/App_Transaction2.vue')
+    }     ,{
         path: '/App_ReportPrice',
         name: 'App_ReportPrice',
         component: () => import('@/views/appmanager/App_ReportPrice.vue')

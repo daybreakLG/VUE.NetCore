@@ -42,16 +42,23 @@
             v-for="item in topColor"
             :key="item.name"
             class="ivu-col ivu-col-span-6"
-            style="padding-left: 8px; padding-right: 8px;"
           >
-            <div data-v-542f4644 class="ivu-card" :style="{background:item.background}">
-              <div class="icon-left">
-                <Icon :type="item.icon" />
-              </div>
-              <div class="ivu-card-body">
-                <div data-v-542f4644 class="demo-color-name">{{item.name}}</div>
-                <div data-v-542f4644 class="demo-color-desc">{{item.desc}}</div>
-              </div>
+            <div class="item-name">
+              {{ item.name }}
+              <Tooltip class="icon" placement="left-start">
+                <Icon type="ios-information-circle-outline" />
+                <div slot="content">
+                  <p>{{ item.name }}</p>
+                </div>
+              </Tooltip>
+            </div>
+            <div class="total">
+              ￥{{
+                (item.total + "").replace(
+                  /(\d{1,3})(?=(\d{3})+(?:$|\.))/g,
+                  "$1,"
+                )
+              }}
             </div>
           </div>
         </div> -->
@@ -82,11 +89,11 @@
 
         <!-- <div style="background:#fff; margin: 0 13px;">
           <div class="h5-desc">
-            <Divider>移动H5页面(此处是H5页面,可点击--功能未实现)</Divider>
+            <Divider>移动H5页面(此处是H5页面)</Divider>
           </div>
           <div class="home-app">
             <div class="list">
-              <Cow></Cow>
+              <list></list>
             </div>
             <div class="list">
               <Community></Community>
@@ -120,12 +127,15 @@
 </template>
 <script>
 import Community from "@/../src/components/Community/index.vue";
-import Cow from "@/../src/components/Community/cow.vue";
+import list from "@/../src/components/Community/list.vue";
 import Question from "@/../src/components/Community/question.vue";
-// var echarts = require("echarts");
+
+import flex from "@/../src/views/charts/flex.vue";
+
+var echarts = require("echarts");
 
 export default {
-  components: { Community: Community, Cow: Cow, Question: Question },
+  components: { Community: Community, list: list, Question: Question, flex },
   data() {
     return {
       n: 90,

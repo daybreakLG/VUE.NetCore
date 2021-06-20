@@ -236,8 +236,7 @@ namespace VOL.Core.Extensions
                 pattern += @"\.\d{0," + scale + "}$)|" + pattern;
             }
             pattern += "$)";
-
-            return Regex.IsMatch(str, pattern);
+            return  Regex.IsMatch(str, pattern);
         }
 
 

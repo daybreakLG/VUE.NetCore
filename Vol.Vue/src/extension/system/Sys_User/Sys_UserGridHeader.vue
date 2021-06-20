@@ -1,16 +1,10 @@
 <template>
   <div>
-    <vol-box
-      :model.sync="model"
-      :padding="30"
-      title="修改密码"
-      :width="450"
-      :height="200"
-    >
+    <vol-box :model.sync="model" :padding="30" title="修改密码" :width="450" :height="200">
       <Alert type="info">
         <h3>
-          <span>帐号：{{ row.UserName }}</span>
-          <span>用户：{{ row.UserTrueName }}</span>
+          <span>帐号：{{row.UserName}}</span>
+          <span>用户：{{row.UserTrueName}}</span>
         </h3>
       </Alert>
       <div>
@@ -18,30 +12,19 @@
           placeholder="请输入密码"
           v-model="password"
           size="large"
-          style="width: 100%; margin-top: 15px"
+          style="  width: 100%;margin-top: 15px;"
         >
           <Icon type="ios-lock" slot="prefix" />
         </Input>
       </div>
       <div slot="footer">
-        <Button
-          type="info"
-          size="large"
-          icon="md-checkmark-circle"
-          @click="savePwd()"
-          >修改密码</Button
-        >
+        <Button type="info" size="large" icon="md-checkmark-circle" @click="savePwd()">修改密码</Button>
         <Button
           type="info"
           size="large"
           icon="md-close"
-          @click="
-            () => {
-              this.model = false;
-            }
-          "
-          >关闭</Button
-        >
+          @click="()=>{this.model=false}"
+        >关闭</Button>
       </div>
     </vol-box>
   </div>

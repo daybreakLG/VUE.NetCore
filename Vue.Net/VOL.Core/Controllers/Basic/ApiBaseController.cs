@@ -58,6 +58,7 @@ namespace VOL.Core.Controllers.Basic
         /// <returns></returns>
         [ApiActionPermission(Enums.ActionPermissionOptions.Search)]
         [HttpPost, Route("GetDetailPage")]
+        [ApiExplorerSettings(IgnoreApi = true)]
         public virtual ActionResult GetDetailPage([FromBody] PageDataOptions loadData)
         {
             return Content(InvokeService("GetDetailPage", new object[] { loadData }).Serialize());
@@ -90,11 +91,24 @@ namespace VOL.Core.Controllers.Basic
 
 
         /// <summary>
+        /// 上传文件
+        /// </summary>
+        /// <param name="fileInput"></param>
+        /// <returns></returns>
+        [HttpPost, Route("Upload")]
+        [ApiActionPermission(Enums.ActionPermissionOptions.Upload)]
+        [ApiExplorerSettings(IgnoreApi = true)]
+        public virtual IActionResult Upload(IEnumerable<IFormFile> fileInput)
+        {
+            return Json(InvokeService("Upload", new object[] { fileInput }));
+        }
+        /// <summary>
         /// 下载导入Excel模板
         /// </summary>
         /// <returns></returns>
         [HttpGet, Route("DownLoadTemplate")]
         [ApiActionPermission(Enums.ActionPermissionOptions.Import)]
+        [ApiExplorerSettings(IgnoreApi = true)]
         public virtual ActionResult DownLoadTemplate()
         {
             _baseWebResponseContent = InvokeService("DownLoadTemplate", new object[] { }) as WebResponseContent;
@@ -113,6 +127,7 @@ namespace VOL.Core.Controllers.Basic
         /// <returns></returns>
         [HttpPost, Route("Import")]
         [ApiActionPermission(Enums.ActionPermissionOptions.Import)]
+        [ApiExplorerSettings(IgnoreApi = true)]
         public  virtual ActionResult Import(List<IFormFile> fileInput)
         {
             return Json(InvokeService("Import", new object[] { fileInput }));
@@ -124,6 +139,7 @@ namespace VOL.Core.Controllers.Basic
         /// <param name="loadData"></param>
         /// <returns></returns>
         [ApiActionPermission(Enums.ActionPermissionOptions.Export)]
+        [ApiExplorerSettings(IgnoreApi = true)]
         [HttpPost, Route("Export")]
         public virtual ActionResult Export([FromBody] PageDataOptions loadData)
         {
@@ -136,6 +152,7 @@ namespace VOL.Core.Controllers.Basic
         /// <returns></returns>
         [ApiActionPermission(Enums.ActionPermissionOptions.Export)]
         [HttpGet, Route("DownLoadFile")]
+        [ApiExplorerSettings(IgnoreApi = true)]
         public virtual IActionResult DownLoadFile()
         {
             string path = HttpContext.Request("path");
@@ -165,6 +182,7 @@ namespace VOL.Core.Controllers.Basic
         /// <returns></returns>
         [ApiActionPermission(Enums.ActionPermissionOptions.Delete)]
         [HttpPost, Route("Del")]
+        [ApiExplorerSettings(IgnoreApi = true)]
         public virtual ActionResult Del([FromBody] object[] keys)
         {
             _baseWebResponseContent = InvokeService("Del", new object[] { keys, true }) as WebResponseContent;
@@ -179,6 +197,7 @@ namespace VOL.Core.Controllers.Basic
         /// <returns></returns>
         [ApiActionPermission(Enums.ActionPermissionOptions.Audit)]
         [HttpPost, Route("Audit")]
+        [ApiExplorerSettings(IgnoreApi = true)]
         public virtual ActionResult Audit([FromBody] object[] id, int? auditStatus, string auditReason)
         {
             _baseWebResponseContent =InvokeService("Audit", new object[] { id, auditStatus, auditReason }) as WebResponseContent;
@@ -193,9 +212,12 @@ namespace VOL.Core.Controllers.Basic
         /// <returns></returns>
         [ApiActionPermission(Enums.ActionPermissionOptions.Add)]
         [HttpPost, Route("Add")]
+        [ApiExplorerSettings(IgnoreApi = true)]
         public virtual ActionResult Add([FromBody] SaveModel saveModel)
         {
-            _baseWebResponseContent = InvokeService("Add", new Type[] { typeof(SaveModel) }, new object[] { saveModel }) as WebResponseContent;
+            _baseWebResponseContent =InvokeService("Add", 
+                new Type[] { typeof(SaveModel) }, 
+                new object[] { saveModel }) as WebResponseContent;
             Logger.Info(Enums.LoggerType.Add, saveModel.Serialize(), _baseWebResponseContent.Status ? "Ok" : _baseWebResponseContent.Message);
             _baseWebResponseContent.Data = _baseWebResponseContent.Data?.Serialize();
             return Json(_baseWebResponseContent);
@@ -209,6 +231,7 @@ namespace VOL.Core.Controllers.Basic
         /// <returns></returns>
         [ApiActionPermission(Enums.ActionPermissionOptions.Update)]
         [HttpPost, Route("Update")]
+        [ApiExplorerSettings(IgnoreApi = true)]
         public virtual ActionResult Update([FromBody] SaveModel saveModel)
         {
             _baseWebResponseContent = InvokeService("Update", new object[] { saveModel }) as WebResponseContent;

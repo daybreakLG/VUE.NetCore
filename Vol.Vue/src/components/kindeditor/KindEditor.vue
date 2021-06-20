@@ -54,10 +54,11 @@ export default {
       type: String,
       default: '',
     },
-    upload: {
-      //上传方法
-      type: Function,
-      default: (file) => {},
+    upload:{ //上传方法
+      type:Function,
+      default:(file)=>{
+
+      }
     },
     uploadCount: {
       //最多可以上传(图片)的数量
@@ -617,7 +618,7 @@ export default {
       fullscreenMode: _this.fullscreenMode,
       basePath: _this.basePath,
       themesPath: _this.cssPath,
-      pluginsPath: _this.pluginsPath,
+      pluginsPath: 'static/kindeditor/plugins/', // _this.pluginsPath,
       langPath: _this.langPath,
       minChangeSize: _this.minChangeSize,
       loadStyleMode: _this.loadStyleMode,

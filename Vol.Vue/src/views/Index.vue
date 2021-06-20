@@ -91,6 +91,7 @@
     <!-- 2020.04.02增加换皮肤功能 -->
     <Drawer
       class="theme-selector"
+      :width="400"
       title="选择皮肤颜色"
       :closable="false"
       v-model="theme_moel"
@@ -101,7 +102,15 @@
         v-for="(item, index) in theme_color"
         :key="index"
         :style="{ background: item.color }"
-      ></div>
+      >
+        <div
+          v-show="item.leftColor"
+          :style="{ background: item.leftColor }"
+          style="height: 100%; width: 20px"
+          class="t-left"
+        ></div>
+        <div class="t-right"></div>
+      </div>
     </Drawer>
   </div>
 </template>
@@ -118,12 +127,16 @@ export default {
       menu_theme: "light",
       theme_moel: false,
       theme_color: [
-        { name: "dark", color: "#272929" },
         { name: "blue", color: "rgb(45, 140, 240)" },
+        { name: "blue2", color: "rgb(45, 140, 240)", leftColor: "#0068d6" },
         { name: "red", color: "rgb(237, 64, 20)" },
-        { name: "orange", color: "rgb(255, 153, 0)" },
-        { name: "white", color: "#fff" },
+        { name: "red2", color: "rgb(237, 64, 20)", leftColor: "#a90000" },
+        { name: "dark", color: "#272929" },
+        { name: "orange", color: "#ff9900" },
+        { name: "orange2", color: "#ff9900", leftColor: "rgb(232 141 5)" },
         { name: "green", color: "rgb(25, 190, 107)" },
+        { name: "green2", color: "rgb(25, 190, 107)", leftColor: "#019e4f" },
+        { name: "white", color: "#fff" },
       ], //2020.04.02增加换皮肤功能
       errorImg: 'this.src="' + require("@/assets/imgs/error-img.png") + '"',
       userName: "--",
@@ -679,16 +692,15 @@ img:not([src]) {
 
 
 <style lang="less" scoped>
-/*红色*/
-.vol-theme-red {
+//红色
+.vol-theme-red,
+.vol-theme-red2 {
+  .vol-header {
+    background-color: rgb(237, 64, 20);
+  }
   .header-text {
     color: #dcdfe6;
   }
-  .vol-header,
-  .header {
-    background-color: rgb(237, 64, 20);
-  }
-
   .h-link a:hover {
     color: #dfdfdf;
   }
@@ -712,18 +724,29 @@ img:not([src]) {
     color: #fbfbfb;
   }
 }
+//红色
+.vol-theme-red {
+  .header {
+    background-color: rgb(237, 64, 20);
+  }
+}
+.vol-theme-red2 {
+  .header {
+    background-color: #a90000;
+  }
+}
 </style>
 
 
 
 <style lang="less" scoped>
-/*橙色*/
-.vol-theme-orange {
+//橙色
+.vol-theme-orange,
+.vol-theme-orange2 {
   .header-text {
     color: #dcdfe6;
   }
-  .vol-header,
-  .header {
+  .vol-header {
     background-color: rgb(255, 153, 0);
   }
 
@@ -750,17 +773,26 @@ img:not([src]) {
     color: #fbfbfb;
   }
 }
+.vol-theme-orange {
+  .header {
+    background: rgb(255, 153, 0);
+  }
+}
+.vol-theme-orange2 {
+  .header {
+    background-color: rgb(232, 141, 5);
+  }
+}
 </style>
 
 
 <style lang="less" scoped>
-/*绝色*/
-.vol-theme-green {
+//绝色
+.vol-theme-green,.vol-theme-green2 {
   .header-text {
     color: #dcdfe6;
   }
-  .vol-header,
-  .header {
+  .vol-header {
     background-color: rgb(25, 190, 107);
   }
 
@@ -787,17 +819,27 @@ img:not([src]) {
     color: #fbfbfb;
   }
 }
+.vol-theme-green {
+  .header {
+   background: rgb(25, 190, 107);
+  }
+}
+.vol-theme-green2 {
+  .header {
+    background-color: rgb(1, 158, 79);
+  }
+}
 </style>
 
 
 <style lang="less" scoped>
-/*蓝色*/
-.vol-theme-blue {
+//蓝色
+.vol-theme-blue,
+.vol-theme-blue2 {
   .header-text {
     color: #dcdfe6;
   }
-  .vol-header,
-  .header {
+  .vol-header {
     background-color: rgb(45, 140, 240);
   }
 
@@ -822,6 +864,16 @@ img:not([src]) {
   }
   .vol-header .header-text {
     color: #fbfbfb;
+  }
+}
+.vol-theme-blue {
+  .header {
+    background-color: rgb(45, 140, 240);
+  }
+}
+.vol-theme-blue2 {
+  .header {
+    background-color: rgb(0, 104, 214);
   }
 }
 </style>
@@ -986,11 +1038,13 @@ img:not([src]) {
 .theme-selector {
   .item {
     cursor: pointer;
-    width: 230px;
-    height: 80px;
+    width: 60px;
+    height: 60px;
     border-radius: 5px;
     margin-bottom: 17px;
     border: 1px solid #d4d2d2;
+    float: left;
+    margin-right: 13px;
   }
 }
 </style>

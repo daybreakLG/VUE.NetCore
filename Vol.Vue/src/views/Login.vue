@@ -165,6 +165,11 @@ export default {
         this.login();
       }
     },
+    loginPress(e) {
+      if (event.keyCode == 13) {
+        this.login();
+      }
+    },
     login() {
       if (this.userInfo.userName == "" || this.userInfo.userName.trim() == "")
         return this.$Message.error("请输入用户名");
@@ -196,7 +201,7 @@ export default {
 <style lang="less" scoped>
 .bg {
   display: flex;
-  overflow-x: hidden;
+  overflow: hidden;
   position: relative;
   height: 100%;
   width: 100%;
@@ -211,7 +216,7 @@ export default {
   display: flex;
   z-index: 99;
   position: relative;
-  width: 1000px;
+  width: 860px;
   left: 0;
   right: 0;
 
@@ -219,16 +224,68 @@ export default {
   transform: translateY(-50%);
   // background: #dedede40;
   top: 50%;
-  height: 450px;
+  height: 400px;
   border-radius: 10px;
+  .l-left {
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    width: 400px;
+    background-image: linear-gradient( 
+135deg
+ , #0d82ff 10%, #0cd7bd);
+    border: 1px solid #5c87ff;
+  }
 }
 
 .desc {
-  width: 500px;
-  padding: 40px 50px;
+  width: 450px;
+padding: 10px 30px;
   box-sizing: border-box;
   height: 100%;
 }
+
+.desc p {
+  font-size: 15px;
+  color: white;
+  line-height: 30px;
+}
+
+.desc p:before {
+  top: -1px;
+  content: "o";
+  position: relative;
+  margin-right: 7px;
+}
+
+.title {
+  z-index: 999;
+  font-size: 70px;
+  font-weight: bold;
+  color: white;
+}
+
+.l-bg {
+  height: 1200px;
+  width: 1200px;
+  border-radius: 50%;
+  background: #2cecff;
+  position: absolute;
+  top: -700px;
+  left: -700px;
+  background-image: linear-gradient(135deg, #00a7f5 10%, #0cb3ff);
+}
+
+.r-bg {
+  height: 2000px;
+  width: 2000px;
+  border-radius: 50%;
+  background: #2cecff;
+  position: absolute;
+  top: -1500px;
+  right: -900px;
+  background-image: linear-gradient(135deg, #42c2ff 10%, #1da1dc);
+}
+</style>
 
 .desc p {
   font-size: 15px;
@@ -321,11 +378,13 @@ input:-webkit-autofill {
 .login-contianer {
   .login-form {
     // margin-top: 25px;
-    border-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
     padding: 10px 30px 40px 30px;
     width: 400px;
     min-height: 340px;
     background: white;
+        height: 400px;
     box-shadow: 0px 4px 21px #d6d6d6;
   }
 }
@@ -393,6 +452,12 @@ input:-webkit-autofill {
   .l-bg {
     display: none;
   }
+  .l-left{
+        display: none;
+  }
+  .c-bg-item{
+    background: none !important;
+  }
 }
 </style>
 <style scoped>
@@ -419,6 +484,19 @@ input {
   outline: none;
   font-size: 16px;
   line-height: 20px;
+}
+</style>
+<style lang="less" scoped>
+.c-bg {
+  position: absolute;
+  width: 100%;
+  height: 200px;
+
+  .c-bg-item {
+    width: 25%;
+    background: #00a7f5;
+    height: 200px;
+  }
 }
 </style>
 
