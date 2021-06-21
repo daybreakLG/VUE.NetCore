@@ -181,7 +181,8 @@ export default {
           a: ['class', 'href', 'target', 'name', 'style'],
           embed: ['src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', 'style', 'align', 'allowscriptaccess', '/'],
           img: ['src', 'width', 'height', 'border', 'alt', 'title', 'align', 'style', '/'],
-          video : ['src', 'type', 'width','height','autostart','loop'],
+          video : ['src', 'type', 'width','height','autostart','loop','width', 'height', 'loop', 'autoplay', 'controls'],
+          // video: ['src', 'width', 'height', 'loop', 'autoplay', 'controls'],
           hr: ['class', '/'],
           br: ['/'],
           'p,ol,ul,li,blockquote,h1,h2,h3,h4,h5,h6': ['align', 'style'],
@@ -495,42 +496,18 @@ export default {
           return this.formatHtml(x, i, null, result.data);
         }
       });
-      //this.formatHtml(x, null, result.data);
-
-      //var ruls= this.formatHtml(files);
+     
       this.editor.insertHtml(urls.join('<br/>'));
       this.uploadModel = false;
     },
     formatHtml(file, index, checkFileType, urls) {
       if (urls && urls instanceof Array) {
         var html = '';
-        // urls.forEach(s => {
-        //   html += this.getHtml(file, checkFileType, s);
-        // })
         html += this.getHtml(file, checkFileType, urls[index]);
         return html;
       } else {
         return this.getHtml(file, checkFileType, urls);
       }
-      // let format = file.name .split(".") .pop()  .toLocaleLowerCase() || "";
-      // if ( checkFileType && !(checkFileType instanceof Array) &&   checkFileType != "img" &&    checkFileType != "excel"  ) {
-      //   if (checkFileType.indexOf(format) > -1) {
-      //     return true;
-      //   } else {
-      //     return false;
-      //   }
-      // }
-
-      // if (checkFileType == "img" || ["gif", "jpg", "jpeg", "png", "bmp", "webp"].indexOf(format) > -1      ) {
-      //     return (`<img class="editor-img" src="` + (url.indexOf('http')>-1? url: (this.http.ipAddress +url + file.name)) + `"/>`  );
-      // }
-      // if (["mp4", "m3u8", "rmvb", "avi", "swf", "3gp", "mkv", "flv"].indexOf(format) > -1) {
-      //   return(`<video src="` + (url.indexOf('http')>-1? url: (this.http.ipAddress + url + file.name)) + `" controls="controls">您的浏览器不支持 video 标签。 </video>`);
-      // }
-      // if (["mp3", "wav", "wma", "ogg", "aac", "flac"].indexOf(format) > -1) {
-      //   //fileIcon = "ios-musical-notes";
-      //   return(`<video src="` + (url.indexOf('http')>-1? url: (this.http.ipAddress + url + file.name)) + `" controls="controls">您的浏览器不支持 video 标签。 </video>`);
-      // }
     },
     getHtml(file, checkFileType, url) {
       let format = file.name.split('.').pop().toLocaleLowerCase() || '';

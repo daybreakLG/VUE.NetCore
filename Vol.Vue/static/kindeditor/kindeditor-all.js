@@ -207,11 +207,11 @@ var K = {
 	extend : _extend,
 	json : _json
 };
-var _INLINE_TAG_MAP = _toMap('a,abbr,acronym,b,basefont,bdo,big,br,button,cite,code,del,dfn,em,font,i,img,input,ins,kbd,label,map,q,s,samp,select,small,span,strike,strong,sub,sup,textarea,tt,u,var'),
-	_BLOCK_TAG_MAP = _toMap('address,applet,blockquote,body,center,dd,dir,div,dl,dt,fieldset,form,frameset,h1,h2,h3,h4,h5,h6,head,hr,html,iframe,ins,isindex,li,map,menu,meta,noframes,noscript,object,ol,p,pre,script,style,table,tbody,td,tfoot,th,thead,title,tr,ul'),
-	_SINGLE_TAG_MAP = _toMap('area,base,basefont,br,col,frame,hr,img,input,isindex,link,meta,param,embed'),
-	_STYLE_TAG_MAP = _toMap('b,basefont,big,del,em,font,i,s,small,span,strike,strong,sub,sup,u'),
-	_CONTROL_TAG_MAP = _toMap('img,table,input,textarea,button'),
+var _INLINE_TAG_MAP = _toMap('a,abbr,acronym,b,basefont,bdo,big,br,button,cite,code,del,dfn,em,font,i,img,input,ins,kbd,label,map,q,s,samp,select,small,span,strike,strong,sub,sup,textarea,tt,u,var,video'),
+	_BLOCK_TAG_MAP = _toMap('address,applet,blockquote,body,center,dd,dir,div,dl,dt,fieldset,form,frameset,h1,h2,h3,h4,h5,h6,head,hr,html,iframe,ins,isindex,li,map,menu,meta,noframes,noscript,object,ol,p,pre,script,style,table,tbody,td,tfoot,th,thead,title,tr,ul,video'),
+	_SINGLE_TAG_MAP = _toMap('area,base,basefont,br,col,frame,hr,img,input,isindex,link,meta,param,embed,video'),
+	_STYLE_TAG_MAP = _toMap('b,basefont,big,del,em,font,i,s,small,span,strike,strong,sub,sup,u,video'),
+	_CONTROL_TAG_MAP = _toMap('img,table,input,textarea,button,video'),
 	_PRE_TAG_MAP = _toMap('pre,style,script'),
 	_NOSPLIT_TAG_MAP = _toMap('html,head,body,td,tr,table,ol,ul,li'),
 	_AUTOCLOSE_TAG_MAP = _toMap('colgroup,dd,dt,li,options,p,td,tfoot,th,thead,tr'),
@@ -305,6 +305,7 @@ K.options = {
 			'id', 'class', 'align', '.text-align', '.color', '.background-color', '.font-size', '.font-family', '.background',
 			'.font-weight', '.font-style', '.text-decoration', '.vertical-align', '.text-indent', '.margin-left'
 		],
+		video: ['src', 'width', 'height', 'loop', 'autoplay', 'controls'],
 		pre : ['id', 'class'],
 		hr : ['id', 'class', '.page-break-after'],
 		'br,tbody,tr,strong,b,sub,sup,em,i,u,strike,s,del' : ['id', 'class'],
@@ -930,7 +931,19 @@ function _mediaType(src) {
 	if (/\.(swf|flv)(\?|$)/i.test(src)) {
 		return 'application/x-shockwave-flash';
 	}
+	if(/\.(mp4|ogg|mpg4)(\?|$)/i.test(src)){ 
+    return "htmlfvideo"; 
+  } 
 	return 'video/x-ms-asf-plugin';
+}
+
+function _htmlfvideo(attrs){ 
+  var html = '<video ';
+   _each(attrs, function(key, val) { 
+     html += key + '="' + val + '" '; 
+    }); 
+    html += '></video>'; 
+  return html; 
 }
 
 function _mediaClass(type) {
@@ -939,6 +952,9 @@ function _mediaClass(type) {
 	}
 	if (/flash/i.test(type)) {
 		return 'ke-flash';
+	}	
+	if (/htmlfvideo/i.test(type)) {
+		return 'ke-htmlfvideo';
 	}
 	return 'ke-media';
 }
@@ -959,6 +975,11 @@ function _mediaImg(blankPath, attrs) {
 		type = attrs.type || _mediaType(attrs.src),
 		srcTag = _mediaEmbed(attrs),
 		style = '';
+	console.log("type-----{0}",type)
+
+	if(type == "htmlfvideo"){ 
+			srcTag = _htmlfvideo(attrs); 
+	}
 	if (/\D/.test(width)) {
 		style += 'width:' + width + ';';
 	} else if (width > 0) {
@@ -969,16 +990,20 @@ function _mediaImg(blankPath, attrs) {
 	} else if (height > 0) {
 		style += 'height:' + height + 'px;';
 	}
-	var html = '<img class="' + _mediaClass(type) + '" src="' + blankPath + '" ';
-	if (style !== '') {
-		html += 'style="' + style + '" ';
+	if (attrs.src.indexOf(".mp4")!=-1||attrs.src.indexOf(".webm")!=-1) {
+		        var html = '<video controls="" width="500px;" class="' + _mediaClass(type) + '" ';
+		        html += '><source src="' + attrs.src + '" data-ke-src="'+attrs.src+'" >'
+		        html += '</video>';
+		        return html;
+	}else{ 
+		var html = '<img class="' + _mediaClass(type) + '" src="' + blankPath + '" ';
+		if (style !== '') {
+			html += 'style="' + style + '" ';
+		}
+		html += 'data-ke-tag="' + escape(srcTag) + '" alt="" />';	
 	}
-	html += 'data-ke-tag="' + escape(srcTag) + '" alt="" />';
 	return html;
 }
-
-
-
 
 function _tmpl(str, data) {
 	var fn = new Function("obj",
@@ -1000,6 +1025,7 @@ K.getAttrList = _getAttrList;
 K.mediaType = _mediaType;
 K.mediaAttrs = _mediaAttrs;
 K.mediaEmbed = _mediaEmbed;
+K.htmlfvideo = _htmlfvideo;
 K.mediaImg = _mediaImg;
 K.clearMsWord = _clearMsWord;
 K.tmpl = _tmpl;
@@ -3615,6 +3641,14 @@ function _getInitHtml(themesPath, bodyClass, cssPath, cssData) {
 		'	width:100px;',
 		'	height:100px;',
 		'}',
+		'img.ke-htmlfvideo {',
+		' border:1px solid #AAA;',
+		' background-image:url(' + themesPath + 'common/media.gif);',
+		' background-position:center center;',
+		' background-repeat:no-repeat;',
+		' width:100px;',
+		' height:100px;',
+		'}',
 		'img.ke-rm {',
 		'	border:1px solid #AAA;',
 		'	background-image:url(' + themesPath + 'common/rm.gif);',
@@ -5806,12 +5840,16 @@ _plugin('core', function(K) {
 			return img[0].className == 'ke-media' || img[0].className == 'ke-rm';
 		});
 	};
+	self.plugin.getSelectedhtmlfvideo = function() { 
+		return _getImageFromRange(self.edit.cmd.range, function(img) { 
+			return img[0].className == 'ke-htmlfvideo'|| img[0].className == 'ke-rm'; }); 
+	};
 	self.plugin.getSelectedAnchor = function() {
 		return _getImageFromRange(self.edit.cmd.range, function(img) {
 			return img[0].className == 'ke-anchor';
 		});
 	};
-	_each('link,image,flash,media,anchor'.split(','), function(i, name) {
+	_each('link,image,flash,media,anchor,htmlfvideo'.split(','), function(i, name) {
 		var uName = name.charAt(0).toUpperCase() + name.substr(1);
 		_each('edit,delete'.split(','), function(j, val) {
 			self.addContextmenu({
@@ -5978,7 +6016,9 @@ _plugin('core', function(K) {
 		return html.replace(/(<(?:noscript|noscript\s[^>]*)>)([\s\S]*?)(<\/noscript>)/ig, function($0, $1, $2, $3) {
 			return $1 + _unescape($2).replace(/\s+/g, ' ') + $3;
 		})
-		.replace(/<img[^>]*class="?ke-(flash|rm|media)"?[^>]*>/ig, function(full) {
+		
+		.replace(/<img[^>]*class="?ke-(flash|htmlfvideo|rm|media)"?[^>]*>/ig, function(full) {
+			console.log("1111"+full)
 			var imgAttrs = _getAttrList(full);
 			var styles = _getCssList(imgAttrs.style || '');
 			var attrs = _mediaAttrs(imgAttrs['data-ke-tag']);
@@ -5992,7 +6032,19 @@ _plugin('core', function(K) {
 			}
 			attrs.width = _undef(imgAttrs.width, width);
 			attrs.height = _undef(imgAttrs.height, height);
-			return _mediaEmbed(attrs);
+			if (imgAttrs.class == "ke-htmlfvideo") {
+				return _htmlfvideo(attrs);
+			} else {
+				return _mediaEmbed(attrs);
+			}
+		})
+		.replace(/<video[^>]*src="([^"]+)"[^>]*>(?:<\/video>)?/ig, function(full) {
+			console.log(full)
+			var attrs = _getAttrList(full);
+			attrs.src = _undef(attrs.src, '');
+			attrs.width = _undef(attrs.width, 0);
+			attrs.height = _undef(attrs.height, 0);
+			return _mediaImg(self.themesPath + 'common/blank.gif', attrs);
 		})
 		.replace(/<img[^>]*class="?ke-anchor"?[^>]*>/ig, function(full) {
 			var imgAttrs = _getAttrList(full);
