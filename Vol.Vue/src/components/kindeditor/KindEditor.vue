@@ -204,7 +204,11 @@ export default {
     },
     langType: {
       type: String,
-      default: 'zh_CN',
+      default: 'zh-CN',
+    },
+     isQiniu: {
+      type: Boolean,
+      default: true,
     },
     designMode: {
       type: Boolean,
