@@ -473,8 +473,8 @@ export default {
               //urls.push('http://video.beixuanzhijia.com/' + x.key);
               //url = 'http://video.beixuanzhijia.com/' + x.key
                  let param =  'http://video.beixuanzhijia.com/' + x.key ;
-                htmlcontrol = '<video src="' + param + '" controls="controls" original="' + param + '"></video>';
-                this.editor.insertHtml(htmlcontrol + '<br/>');
+                htmlcontrol = '<video class="ke-htmlfvideo" src="' + param + '" controls="controls" original="' + param + '" width="200" height="100" type="htmlfvideo" ></video>';
+                this.editor.insertHtml(htmlcontrol + '<br/>'); 
                 // this.http.get("/api/Qiniu/GetVideoPlay?url=" + param, {})
                 // .then(res => {
                 //     htmlcontrol = '<div style="text-align: left;z-index:999;" ><video src="' +  res.data + '" controls="controls" original="' + param + '"></video></div>';
@@ -516,6 +516,8 @@ export default {
       }
     },
     getHtml(file, checkFileType, url) {
+      debugger 
+
       let format = file.name.split('.').pop().toLocaleLowerCase() || '';
       if (checkFileType && !(checkFileType instanceof Array) && checkFileType != 'img' && checkFileType != 'excel') {
         if (checkFileType.indexOf(format) > -1) {

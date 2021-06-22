@@ -22,7 +22,7 @@ let qiniu = {
         //     }
         // });
         if (token == "") {
-            http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-video', {}, "")
+            http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-video', {async: true}, "")
                 .then(x => {
                     if (x.status) {
                         $vue.$store.commit("setQiniuSdresvideoToken", x.data);
@@ -35,7 +35,7 @@ let qiniu = {
     GetTokenImage() {
         let token = $vue.$store.getters.getQiniuSdresimageToken();
         if (token == "") {
-            http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-image', {}, "")
+            http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-image', { async: true}, "")
                 .then(x => {
                     if (x.status) {
                         $vue.$store.commit("setQiniuSdresimageToken", x.data);

@@ -4342,7 +4342,7 @@
 				}
 			});
 			//因为submit有问题，所以我将submit事件提取了处理，单独进行ajax，设置的参数都是必需的
-			if (self.form.attr('action') == K.QiniupDomain) {
+			if (self.form.attr('action').indexOf(K.QiniupDomain)) {
 				console.log($(self.form).find('input[name="token"]').val());
 				var data = new FormData($(self.form)[0]);
 				$.ajax({
@@ -5976,7 +5976,7 @@
 				return img[0].className == 'ke-anchor';
 			});
 		};
-		_each('link,image,flash,media,anchor,htmlfvideo'.split(','), function (i, name) {
+		_each('link,image,flash,media,anchor,htmlfvideo,video'.split(','), function (i, name) {
 			var uName = name.charAt(0).toUpperCase() + name.substr(1);
 			_each('edit,delete'.split(','), function (j, val) {
 				self.addContextmenu({
@@ -6143,7 +6143,8 @@
 			return html.replace(/(<(?:noscript|noscript\s[^>]*)>)([\s\S]*?)(<\/noscript>)/ig, function ($0, $1, $2, $3) {
 				return $1 + _unescape($2).replace(/\s+/g, ' ') + $3;
 			})
-				.replace(/<img[^>]*class="?ke-(flash|htmlfvideo|rm|media)"?[^>]*>/ig, function (full) {
+				.replace(/<img[^>]*class="?ke-(flash|htmlfvideo|video|rm|media)"?[^>]*>/ig, function (full) {
+					 
 					var imgAttrs = _getAttrList(full);
 					var styles = _getCssList(imgAttrs.style || '');
 					var attrs = _mediaAttrs(imgAttrs['data-ke-tag']);

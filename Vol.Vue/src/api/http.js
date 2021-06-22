@@ -229,7 +229,8 @@ function ajax (param) {
             param: {}, json: true,
             success: function () { },
             errror: function () { },
-            type: 'post', async: true
+            type: 'post', 
+            async: true
         }, param);
 
     httpParam.url = axios.defaults.baseURL + httpParam.url.replace(/\/?/, '');
