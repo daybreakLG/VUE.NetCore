@@ -995,31 +995,34 @@ function _mediaImg(blankPath, attrs) {
 	}
 	if (attrs.src.indexOf(".mp4") != -1 || attrs.src.indexOf(".webm") != -1) {
 
+		debugger
 		//K.ajax()
 		// K.ajax(K.addParam(K.options.qiniuDomian+"/api/qiniu/", param + '&' + new Date().getTime()), function(data) {
 		// 	dialog.hideLoading();
 		// 	func(data);
 		// }); 
-		var param = { url: attrs.src };
-		dialog.showLoading(self.lang('ajaxLoading'));
+		var param = { url: attrs.original };
+	  //dialog.showLoading(self.lang('ajaxLoading'));
 		var token = JSON.parse(window.localStorage.getItem("user")).token
-		let qiniuToken = JSON.parse(window.localStorage.getItem("qiniuToken"))
-		if (qiniuToken == "") {
-			K.ajax(K.addParam(window.ipAddress + "/api/qiniu/GetVideoPlay", param), function (resp) {
-				dialog.hideLoading();
+		//let qiniuToken = JSON.parse(window.localStorage.getItem("sdresvideo"))
+	  //if (qiniuToken == "")
+		 {
+			K.ajax(K.addParam(window.ipAddress + "api/qiniu/GetVideoPlay", "url=" + attrs.original), function (resp) {
+				//	dialog.hideLoading();
 				if (resp.status) {
 					var html = '<video controls="" width="500px;" class="' + _mediaClass(type) + '" ';
-					html += '><source src="' + resp.data + '" data-ke-src="' + resp.data + '" >'
+					html += '><source src="' + resp.data + '" data-ke-src="' + resp.data + '"  original-src="' + attrs.original + '">'
 					html += '</video>';
 					return html;
 				}
 			}, "get", null, "json", token);
-		} else {
-			var html = '<video controls="" width="500px;" class="' + _mediaClass(type) + '" ';
-			html += '><source src="' + attrs.src + '" data-ke-src="' + attrs.src + '" >'
-			html += '</video>';
-			return html;
 		}
+		// else {
+		// 	var html = '<video controls="" width="500px;" class="' + _mediaClass(type) + '" ';
+		// 	html += '><source src="' + attrs.src + '" data-ke-src="' + attrs.src + '" >'
+		// 	html += '</video>';
+		// 	return html;
+		// }
 	} else {
 		var html = '<img class="' + _mediaClass(type) + '" src="' + blankPath + '" ';
 		if (style !== '') {
@@ -4603,11 +4606,14 @@ function _loadStyle(url) {
 	link.href = url;
 	link.rel = 'stylesheet';
 }
-function _ajax(url, fn, method, param, dataType) {
+function _ajax(url, fn, method, param, dataType,token) {
 	method = method || 'GET';
 	dataType = dataType || 'json';
 	var xhr = window.XMLHttpRequest ? new window.XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
 	xhr.open(method, url, true);
+	if (token) {
+		xhr.setRequestHeader("Authorization", "Bearer " + token);
+	}
 	xhr.onreadystatechange = function () {
 		if (xhr.readyState == 4 && xhr.status == 200) {
 			if (fn) {

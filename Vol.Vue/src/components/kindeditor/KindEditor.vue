@@ -472,12 +472,14 @@ export default {
             case 'video':
               //urls.push('http://video.beixuanzhijia.com/' + x.key);
               //url = 'http://video.beixuanzhijia.com/' + x.key
-                let param =  'http://video.beixuanzhijia.com/' + x.key ;
-                this.http.get("/api/Qiniu/GetVideoPlay?url=" + param, {})
-                .then(res => {
-                    htmlcontrol = '<div style="text-align: left;z-index:999;" ><video src="' +  res.data + '" controls="controls" original-src="' + param + '"></video></div>';
-                    this.editor.insertHtml(htmlcontrol + '<br/>');
-                });
+                 let param =  'http://video.beixuanzhijia.com/' + x.key ;
+                htmlcontrol = '<video src="' + param + '" controls="controls" original="' + param + '"></video>';
+                this.editor.insertHtml(htmlcontrol + '<br/>');
+                // this.http.get("/api/Qiniu/GetVideoPlay?url=" + param, {})
+                // .then(res => {
+                //     htmlcontrol = '<div style="text-align: left;z-index:999;" ><video src="' +  res.data + '" controls="controls" original="' + param + '"></video></div>';
+                //     this.editor.insertHtml(htmlcontrol + '<br/>');
+                // });
               break;
           }
          
