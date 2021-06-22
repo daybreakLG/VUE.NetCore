@@ -230,7 +230,10 @@ function _getBasePath() {
 	return '';
 }
 K.basePath = _getBasePath();
+	
 K.options = {
+	isQiniu : false,
+	qiniuDomian:'http://upload-z2.qiniup.com/',
 	designMode : true,
 	fullscreenMode : false,
 	filterMode : true,
@@ -990,17 +993,39 @@ function _mediaImg(blankPath, attrs) {
 	} else if (height > 0) {
 		style += 'height:' + height + 'px;';
 	}
-	if (attrs.src.indexOf(".mp4")!=-1||attrs.src.indexOf(".webm")!=-1) {
-		        var html = '<video controls="" width="500px;" class="' + _mediaClass(type) + '" ';
-		        html += '><source src="' + attrs.src + '" data-ke-src="'+attrs.src+'" >'
-		        html += '</video>';
-		        return html;
-	}else{ 
+	if (attrs.src.indexOf(".mp4") != -1 || attrs.src.indexOf(".webm") != -1) {
+
+		//K.ajax()
+		// K.ajax(K.addParam(K.options.qiniuDomian+"/api/qiniu/", param + '&' + new Date().getTime()), function(data) {
+		// 	dialog.hideLoading();
+		// 	func(data);
+		// }); 
+		var param = { url: attrs.src };
+		dialog.showLoading(self.lang('ajaxLoading'));
+		var token = JSON.parse(window.localStorage.getItem("user")).token
+		let qiniuToken = JSON.parse(window.localStorage.getItem("qiniuToken"))
+		if (qiniuToken == "") {
+			K.ajax(K.addParam(window.ipAddress + "/api/qiniu/GetVideoPlay", param), function (resp) {
+				dialog.hideLoading();
+				if (resp.status) {
+					var html = '<video controls="" width="500px;" class="' + _mediaClass(type) + '" ';
+					html += '><source src="' + resp.data + '" data-ke-src="' + resp.data + '" >'
+					html += '</video>';
+					return html;
+				}
+			}, "get", null, "json", token);
+		} else {
+			var html = '<video controls="" width="500px;" class="' + _mediaClass(type) + '" ';
+			html += '><source src="' + attrs.src + '" data-ke-src="' + attrs.src + '" >'
+			html += '</video>';
+			return html;
+		}
+	} else {
 		var html = '<img class="' + _mediaClass(type) + '" src="' + blankPath + '" ';
 		if (style !== '') {
 			html += 'style="' + style + '" ';
 		}
-		html += 'data-ke-tag="' + escape(srcTag) + '" alt="" />';	
+		html += 'data-ke-tag="' + escape(srcTag) + '" alt="" />';
 	}
 	return html;
 }
