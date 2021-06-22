@@ -471,7 +471,7 @@ export default {
                 let param =  'http://video.beixuanzhijia.com/' + x.key ;
                 this.http.get("/api/Qiniu/GetVideoPlay?url=" + param, {})
                 .then(res => {
-                    htmlcontrol = '<div style="text-align: left;z-index:999;" ><video src="' +  res.data + '" controls="controls"></video></div>';
+                    htmlcontrol = '<div style="text-align: left;z-index:999;" ><video src="' +  res.data + '" controls="controls" original-src="' + param + '"></video></div>';
                     this.editor.insertHtml(htmlcontrol + '<br/>');
                 });
               break;
