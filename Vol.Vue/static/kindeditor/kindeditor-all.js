@@ -946,33 +946,35 @@ function _mediaType(src) {
 
 function _htmlfvideo(attrs){ 
 	
+	debugger
 	var param = { url: attrs.original };
 	//获取登录用户token
 	var token = JSON.parse(window.localStorage.getItem("user")).token
 	// 获取七牛播放有效地址，存到本地sessiongStorage，再次请求前存在这不在请求正确的播放地址，直接拿缓存中的数据
-	var playUrl = JSON.parse(window.sessionStorage.getItem("videoPlay"));
-	let playUrls = [];
-	//	if (playUrl == "" || playUrl == null) {
-	if (playUrl && playUrl instanceof Array) {
-		var a = playUrl && playUrl.indexOf(attrs.original);
-	}
-	{
-
+	var playItems = JSON.parse(window.sessionStorage.getItem("videoPlay")) || [];
+	let playUrl = playItems.filter((item) => {
+		if(item.key == attrs.original){
+			return item;
+		};
+	});
+	if (playUrl.length <= 0)
+	{ 
 		K.ajax(K.addParam(window.ipAddress + "api/qiniu/GetVideoPlay", "url=" + attrs.original), function (resp) {
 			if (resp.status) {
 				attrs.src = resp.data;
-				var item = playUrls.push({ "key": attrs.original, "src": resp.data });
-				sessionStorage.setItem("videoPlay", JSON.stringify(item));
+				//var item = 
+				playItems.push({ "key": attrs.original, "src": resp.data });
+				sessionStorage.setItem("videoPlay", JSON.stringify(playItems));
 				//var checkedIdStr = JSON.stringify(obj);
 				//sessionStorage.setItem("videoPlay", JSON.stringify(resp.data));
 			}
 		}, "get", null, "json", token, true);
 	}
-	// else {
-	// 	if (attrs.original == playUrl.key) {
-	// 		attrs.src = playUrl.src;
-	// 	}
-	// }
+	else {
+		if (attrs.original == playUrl[0].key) {
+			attrs.src = playUrl[0].src;
+		}
+	}
 
 	var html = '<video ';
 	_each(attrs, function (key, val) {
@@ -6199,8 +6201,7 @@ _plugin('core', function(K) {
 			attrs.height = _undef(attrs.height, 100);
 			var html = _mediaImg(self.themesPath + 'common/media.gif', attrs);
 			return html;
-		})
-		;
+		});
 	});
 	self.beforeSetHtml(function(html) {
 		if (_IE && _V <= 8) {
@@ -6248,7 +6249,18 @@ _plugin('core', function(K) {
 				return full;
 			}
 			return _addClassToTag(full, 'ke-zeroborder');
-		});
+		})
+		.replace(/<video[^>]*src="([^"]+)"[^>]*>(?:<\/video>)?/ig, function(full) {
+			//debugger
+			console.log(full)
+			var attrs = _getAttrList(full);
+			attrs.src = _undef(attrs.src, '');
+			attrs.width = _undef(attrs.width, 200);
+			attrs.height = _undef(attrs.height, 100);
+			var html = _mediaImg(self.themesPath + 'common/media.gif', attrs);
+			return html;
+		})
+		;
 	});
 });
 
