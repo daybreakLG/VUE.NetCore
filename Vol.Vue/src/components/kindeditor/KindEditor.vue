@@ -181,7 +181,8 @@ export default {
           a: ['class', 'href', 'target', 'name', 'style'],
           embed: ['src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', 'style', 'align', 'allowscriptaccess', '/'],
           img: ['src', 'width', 'height', 'border', 'alt', 'title', 'align', 'style', '/'],
-          video : ['src', 'type', 'width','height','autostart','loop','width', 'height', 'loop', 'autoplay', 'controls'],
+          //video : ['src', 'type', 'width','height','autostart','loop','width', 'height', 'loop', 'autoplay', 'controls'],
+          video : ['id', 'class', 'src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', '.width', '.height', 'align', 'controls', 'autoplay'],
           // video: ['src', 'width', 'height', 'loop', 'autoplay', 'controls'],
           hr: ['class', '/'],
           br: ['/'],
@@ -461,18 +462,14 @@ export default {
         this.http.post('http://upload-z2.qiniup.com/', formdata, true).then((x) => {
           this.$message.success({ duration: 5, content: '文件上传成功!' });
           let htmlcontrol = '';
-          // this.editFormFileds.VideoUrl = 'http://video.beixuanzhijia.com/' + x.key;
           switch (extType) {
             case 'image':
-              //urls.push('http://img.beixuanzhijia.com/' + x.key);
-              //url = 'http://img.beixuanzhijia.com/' + x.key;
               htmlcontrol = `<img class="editor-img" src="` + ('http://img.beixuanzhijia.com/' + x.key) + `"/>`;
               this.editor.insertHtml(htmlcontrol + '<br/>');
               break;
             case 'video':
-              //urls.push('http://video.beixuanzhijia.com/' + x.key);
               //url = 'http://video.beixuanzhijia.com/' + x.key
-                 let param =  'http://video.beixuanzhijia.com/' + x.key ;
+                let param =  'http://video.beixuanzhijia.com/' + x.key ;
                 htmlcontrol = '<video class="ke-htmlfvideo" src="' + param + '" controls="controls" original="' + param + '" width="200" height="100" type="htmlfvideo" ></video>';
                 this.editor.insertHtml(htmlcontrol + '<br/>'); 
                 // this.http.get("/api/Qiniu/GetVideoPlay?url=" + param, {})

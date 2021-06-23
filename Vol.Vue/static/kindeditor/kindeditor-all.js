@@ -311,7 +311,8 @@ K.options = {
 			'id', 'class', 'align', '.text-align', '.color', '.background-color', '.font-size', '.font-family', '.background',
 			'.font-weight', '.font-style', '.text-decoration', '.vertical-align', '.text-indent', '.margin-left'
 		],
-		video: ['src', 'width', 'height', 'loop', 'autoplay', 'controls'],
+		//video: ['src', 'width', 'height', 'loop', 'autoplay', 'controls'],
+		video : ['id', 'class', 'src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', '.width', '.height', 'align', 'controls', 'autoplay'],
 		pre : ['id', 'class'],
 		hr : ['id', 'class', '.page-break-after'],
 		'br,tbody,tr,strong,b,sub,sup,em,i,u,strike,s,del' : ['id', 'class'],
@@ -945,35 +946,40 @@ function _mediaType(src) {
 
 function _htmlfvideo(attrs){ 
 	
-	// var param = { url: attrs.original };
-	// var token = JSON.parse(window.localStorage.getItem("user")).token
-	// if (token != "") {
-	// 	K.ajax(K.addParam(window.ipAddress + "api/qiniu/GetVideoPlay", "url=" + attrs.original), function (resp) {
-	// 		if (resp.status) {
-	// 			attrs.src = resp.data;
-	// 			// let html = '<video class="' + _mediaClass(type)
-	// 			// if (style !== '') {
-	// 			// 	html += 'style="' + style + '" ';
-	// 			// }
-	// 			// html += '" src="' + resp.data + 'data-ke-tag="' + escape(srcTag) + '" controls="controls" original="' + attrs.original + '"></video>';
+	var param = { url: attrs.original };
+	//获取登录用户token
+	var token = JSON.parse(window.localStorage.getItem("user")).token
+	// 获取七牛播放有效地址，存到本地sessiongStorage，再次请求前存在这不在请求正确的播放地址，直接拿缓存中的数据
+	var playUrl = JSON.parse(window.sessionStorage.getItem("videoPlay"));
+	let playUrls = [];
+	//	if (playUrl == "" || playUrl == null) {
+	if (playUrl && playUrl instanceof Array) {
+		var a = playUrl && playUrl.indexOf(attrs.original);
+	}
+	{
 
-	// 			// var html = '<video controls="" width="500px;" class="' + _mediaClass(type) + '" ';
-	// 			// if (style !== '') {
-	// 			// 	html += 'style="' + style + '" ';
-	// 			// }
-	// 			// html += '><source src="' + resp.data +  'data-ke-tag="' + escape(srcTag) + '" original-src="' + attrs.original + '">'
-	// 			// html += '</video>';
-	// 			//return html;
-	// 		}
-	// 	}, "get", null, "json", token, true);
+		K.ajax(K.addParam(window.ipAddress + "api/qiniu/GetVideoPlay", "url=" + attrs.original), function (resp) {
+			if (resp.status) {
+				attrs.src = resp.data;
+				var item = playUrls.push({ "key": attrs.original, "src": resp.data });
+				sessionStorage.setItem("videoPlay", JSON.stringify(item));
+				//var checkedIdStr = JSON.stringify(obj);
+				//sessionStorage.setItem("videoPlay", JSON.stringify(resp.data));
+			}
+		}, "get", null, "json", token, true);
+	}
+	// else {
+	// 	if (attrs.original == playUrl.key) {
+	// 		attrs.src = playUrl.src;
+	// 	}
 	// }
 
-   var html = '<video ';
-   _each(attrs, function(key, val) { 
-     html += key + '="' + val + '" '; 
-    }); 
-    html += '></video>'; 
-  return html; 
+	var html = '<video ';
+	_each(attrs, function (key, val) {
+		html += key + '="' + val + '" ';
+	});
+	html += '></video>';
+	return html;
 }
 
 function _mediaClass(type) {
@@ -6163,15 +6169,7 @@ _plugin('core', function(K) {
 				return _mediaEmbed(attrs);
 			}
 		})
-		.replace(/<video[^>]*src="([^"]+)"[^>]*>(?:<\/video>)?/ig, function(full) {
-			//debugger
-			console.log(full)
-			var attrs = _getAttrList(full);
-			attrs.src = _undef(attrs.src, '');
-			attrs.width = _undef(attrs.width, 200);
-			attrs.height = _undef(attrs.height, 100);
-			return _mediaImg(self.themesPath + 'common/media.gif', attrs);
-		})
+	
 		.replace(/<img[^>]*class="?ke-anchor"?[^>]*>/ig, function(full) {
 			var imgAttrs = _getAttrList(full);
 			return '<a name="' + unescape(imgAttrs['data-ke-name']) + '"></a>';
@@ -6191,7 +6189,18 @@ _plugin('core', function(K) {
 		})
 		.replace(/(<[^>]+\s)data-ke-(on\w+="[^"]*"[^>]*>)/ig, function(full, start, end) {
 			return start + end;
-		});
+		})	
+		.replace(/<video[^>]*src="([^"]+)"[^>]*>(?:<\/video>)?/ig, function(full) {
+			//debugger
+			console.log(full)
+			var attrs = _getAttrList(full);
+			attrs.src = _undef(attrs.src, '');
+			attrs.width = _undef(attrs.width, 200);
+			attrs.height = _undef(attrs.height, 100);
+			var html = _mediaImg(self.themesPath + 'common/media.gif', attrs);
+			return html;
+		})
+		;
 	});
 	self.beforeSetHtml(function(html) {
 		if (_IE && _V <= 8) {

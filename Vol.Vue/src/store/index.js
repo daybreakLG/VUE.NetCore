@@ -63,35 +63,35 @@ function getUserInfo(state) {
   if (userInfo) {
     state.userInfo = JSON.parse(userInfo);
   }
-  // let sdresvideo = sessionStorage.getItem(keys.SDRESVIDEO);
-  // if (sdresvideo) {
-  //   state.sdresvideo = JSON.parse(sdresvideo);
-  // }
-  // let sdresimage = sessionStorage.getItem(keys.SDRESIMAGE);
-  // if (sdresimage) {
-  //   state.sdresimage = JSON.parse(sdresimage);
-  // }
-  let sdresvideo = localStorage.getItem(keys.SDRESVIDEO);
+  let sdresvideo = sessionStorage.getItem(keys.SDRESVIDEO);
   if (sdresvideo) {
     state.sdresvideo = JSON.parse(sdresvideo);
   }
-  let sdresimage = localStorage.getItem(keys.SDRESIMAGE);
+  let sdresimage = sessionStorage.getItem(keys.SDRESIMAGE);
   if (sdresimage) {
     state.sdresimage = JSON.parse(sdresimage);
   }
+  // let sdresvideo = localStorage.getItem(keys.SDRESVIDEO);
+  // if (sdresvideo) {
+  //   state.sdresvideo = JSON.parse(sdresvideo);
+  // }
+  // let sdresimage = localStorage.getItem(keys.SDRESIMAGE);
+  // if (sdresimage) {
+  //   state.sdresimage = JSON.parse(sdresimage);
+  // }
   return state.userInfo;
 }
 //getter 相当于 state 的计算属性，mutation 是用来修改 state 的
 //使用actions或mutation获取不了state对象
-const keys = { USER: 'user',SDRESVIDEO:'sdresvideo',SDRESIMAGE:'sdresimage'}
+const keys = { USER: 'user', SDRESVIDEO: 'sdresvideo', SDRESIMAGE: 'sdresimage' }
 //因为分了模块所有属性调试方法都需要加上this.$store.system(system为模块名称)
 const system = {
   state: {
     permission: [],
     isLoading: false,//2020.06.03增加路由切换时加载提示
     userInfo: null,
-    sdresvideo:"",
-    sdresimage:"",
+    sdresvideo: "",
+    sdresimage: "",
   },
   mutations: {
     setPermission(state, data) {  //调用方式 this.$store.commit('setPermission', data)
@@ -109,13 +109,13 @@ const system = {
     setQiniuSdresvideoToken(state, data) {
       state.sdresvideo = data;
       //放session中
-      //sessionStorage.setItem(keys.SDRESVIDEO, JSON.stringify(data));
-      localStorage.setItem(keys.SDRESVIDEO, JSON.stringify(data));
+      sessionStorage.setItem(keys.SDRESVIDEO, JSON.stringify(data));
+      //localStorage.setItem(keys.SDRESVIDEO, JSON.stringify(data));
     },
     setQiniuSdresimageToken(state, data) {
-      state.sdresimage = data; 
-      //sessionStorage.setItem(keys.SDRESIMAGE, JSON.stringify(data));
-      localStorage.setItem(keys.SDRESIMAGE, JSON.stringify(data));
+      state.sdresimage = data;
+      sessionStorage.setItem(keys.SDRESIMAGE, JSON.stringify(data));
+      //localStorage.setItem(keys.SDRESIMAGE, JSON.stringify(data));
     },
     clearUserInfo(state) {
       state.permission = [];
@@ -161,14 +161,14 @@ const system = {
     getQiniuSdresvideoToken: (state) => () => {
       getUserInfo(state);
       if (state.sdresvideo) {
-        return  state.sdresvideo;
+        return state.sdresvideo;
       }
       return '';
     },
     getQiniuSdresimageToken: (state) => () => {
       getUserInfo(state);
       if (state.sdresimage) {
-        return  state.sdresimage;
+        return state.sdresimage;
       }
       return '';
     },

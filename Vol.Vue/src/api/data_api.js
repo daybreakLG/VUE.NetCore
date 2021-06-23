@@ -13,14 +13,6 @@ let qiniu = {
     // },
     GetTokenVideo() {
         let token = $vue.$store.getters.getQiniuSdresvideoToken()
-        //ajax.get = function (url, param, success, errror)
-        // http.ajax("/api/Qiniu/GetUploadToken?bucket=bible-sdres-video", {}, function (x) {
-        //     if (x.status) {
-        //         $vue.$store.commit("setQiniuSdresvideoToken", x.data);
-        //        //this.$store.commit("setUserInfo", result.data);
-        //        return x.data;
-        //     }
-        // });
         if (token == "") {
             http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-video', {async: true}, "")
                 .then(x => {
@@ -74,11 +66,9 @@ let qiniu = {
         if (key !== null && key !== undefined && key !== '') {
             formdata.append('key', key)
         };
-
         http
             .post("http://upload-z2.qiniup.com/", formdata, true)
             .then(x => {
-
                 $vue.$message.success({ duration: 5, content: "文件上传成功!" });
                 // this.editFormFileds.VideoUrl = 'http://video.beixuanzhijia.com/' + x.key;
                 switch (type) {
@@ -111,7 +101,6 @@ let qiniu = {
             switch (type) {
                 case "img":
                     qiniutoken = $vue.$store.getters.getQiniuSdresimageToken();
-
                     break;
                 case "video":
                     qiniutoken = $vue.$store.getters.getQiniuSdresvideoToken();
