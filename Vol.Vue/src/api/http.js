@@ -8,10 +8,12 @@ import { Loading, Message } from 'element-ui';
 
 let loadingInstance;
 let loadingStatus = false;
+
 if (process.env.NODE_ENV == 'development') {
-  //axios.defaults.baseURL = 'http://127.0.0.1:7771/';
-  axios.defaults.baseURL = 'http://api.beixuanzhijia.com/';
+    axios.defaults.baseURL = 'http://127.0.0.1:7771/';
+    //axios.defaults.baseURL = 'http://api.beixuanzhijia.com/';
 }
+
 else if (process.env.NODE_ENV == 'debug') {
   axios.defaults.baseURL = 'http://127.0.0.1:9991/';
 }

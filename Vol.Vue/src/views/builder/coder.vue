@@ -342,7 +342,11 @@ export default {
           "&nameSpace=" +
           this.layOutOptins.fileds.namespace +
           "&foldername=" +
-          this.layOutOptins.fileds.folderName;
+          this.layOutOptins.fileds.folderName+
+           "&partial=" +
+          true   +
+          "&api=" +
+          true ;
         this.http
           .post(
             "/api/builder/CreateServices?" + queryParam,

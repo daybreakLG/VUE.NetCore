@@ -111,7 +111,7 @@ namespace VOL.Core.UserManager
             }
             return DBServerProvider.DbContext
                   .Set<Sys_User>()
-                  .Where(u => roles.Contains(u.Role_Id)).Select(s => s.User_Id);
+                  .Where(u => roles.Contains((int)u.Role_Id)).Select(s => s.User_Id);
 
         }
     }

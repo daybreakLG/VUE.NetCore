@@ -98,6 +98,22 @@ namespace VOL.Entity.DomainModels
        [Column(TypeName="nvarchar(50)")]
        public string Creator { get; set; }
 
+       /// <summary>
+       ///封面地址
+       /// </summary>
+       [Display(Name ="封面地址")]
+       [Column(TypeName="nvarchar(max)")]
+       [Editable(true)]
+       public string Url { get; set; }
+
+       /// <summary>
+       ///文章地址
+       /// </summary>
+       [Display(Name ="文章地址")]
+       [MaxLength(255)]
+       [Column(TypeName="nvarchar(255)")]
+       public string DetailUrl { get; set; }
+
        
     }
 }

@@ -77,7 +77,7 @@
                        {field:'Token',title:'Token',type:'string',width:180,hidden:true,align:'left'},
                        {field:'AppType',title:'登陆设备类型',type:'int',bind:{ key:'ut',data:[]},width:150,hidden:true,align:'left'},
                        {field:'UserTrueName',title:'真实姓名',type:'string',width:120,require:true,align:'left'},
-                       {field:'UserTrueName',title:'用户真实姓名',type:'string',width:150,align:'left'},
+                       {field:'Nickname',title:'微信昵称',type:'string',width:120,align:'left'},
                        {field:'CreateDate',title:'注册时间',type:'datetime',width:150,readonly:true,align:'left',sortable:true},
                        {field:'IsRegregisterPhone',title:'手机用户',type:'int',bind:{ key:'isphone',data:[]},width:120,hidden:true,require:true,align:'left'},
                        {field:'PhoneNo',title:'手机号',type:'string',width:150,hidden:true,require:true,align:'left'},

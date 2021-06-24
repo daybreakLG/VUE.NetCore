@@ -43,7 +43,7 @@
                 searchFormFields: {},
                 searchFormOptions: [],
                 columns: [{field:'VideoId',title:'VideoId',type:'bigint',width:90,hidden:true,readonly:true,require:true,align:'left'},
-                       {field:'Title',title:'标题',type:'string',link:true,width:220,align:'left',sortable:true},
+                       {field:'Title',title:'标题',type:'string',link:true,width:200,align:'left',sortable:true},
                        {field:'VideoUrl',title:'视频文件',type:'file',width:90,align:'left',isQiniu:true },
                        {field:'AudioUrl',title:'音频文件',type:'file',width:90,align:'left',isQiniu:true },
                     //    {field:'VideoUrl',title:'视频文件',type:'string',width:90,align:'left'},

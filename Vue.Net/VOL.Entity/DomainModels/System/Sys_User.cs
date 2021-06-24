@@ -14,8 +14,7 @@ using VOL.Entity.SystemModels;
 
 namespace VOL.Entity.DomainModels
 {
-    [Table("Sys_User")]
-    [Entity(ApiInput = typeof(ApiSys_UserInput),ApiOutput = typeof(ApiSys_UserOutput))]
+    [Entity(TableCnName = "用户管理",TableName = "Sys_User",ApiInput = typeof(ApiSys_UserInput),ApiOutput = typeof(ApiSys_UserOutput))]
     public class Sys_User:BaseEntity
     {
         /// <summary>
@@ -335,8 +334,8 @@ namespace VOL.Entity.DomainModels
        ///微信昵称
        /// </summary>
        [Display(Name ="微信昵称")]
-       [MaxLength(100)]
-       [Column(TypeName="nvarchar(100)")]
+       [MaxLength(255)]
+       [Column(TypeName="nvarchar(255)")]
        public string Nickname { get; set; }
 
        

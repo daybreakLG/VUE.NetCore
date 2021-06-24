@@ -18,6 +18,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Http;
 using VOL.AppManager.IRepositories;
 using System.Collections.Generic;
+using System.Threading.Tasks;
+using System;
 
 namespace VOL.AppManager.Services
 {
@@ -69,6 +71,55 @@ namespace VOL.AppManager.Services
                 { x.Enable,Core.Enums.QueryOrderBy.Desc}
             };
             return base.GetPageData(pageData);
+        }
+
+
+        public async Task<WebResponseContent> CreatePage(Bible_Topic contract)
+        {
+            WebResponseContent webResponseContent = WebResponseContent.Instance;
+            if (contract == null)
+            {
+                return webResponseContent.Error("未获取到数据");
+            }
+            if (!await repository.ExistsAsync(x => x.TopicId == contract.TopicId))
+            {
+                return webResponseContent.Error("请求的数据已发生变化,请刷新页面重新提交");
+            }
+            string template = FileHelper.ReadFile(@"Template\\AppHtml\\contract.html");
+            if (string.IsNullOrEmpty(template))
+            {
+                return webResponseContent.Error("未获取到页面的模板,请确认模板是否存在");
+            }
+            string filePath;
+            string fileName;
+            string urlPath;
+            if (!string.IsNullOrEmpty(contract.Content) && contract.DetailUrl?.IndexOf("/") != -1 && contract.DetailUrl?.Split(".").Length == 2)
+            {
+                var file = contract.DetailUrl.Split("/");
+                fileName = file[file.Length - 1];
+                filePath = contract.DetailUrl.Replace(fileName, "");
+                urlPath = filePath;
+            }
+            else
+            {
+                string day = DateTime.Now.ToString("yyyyMMdd");
+                fileName = DateTime.Now.ToString("HHmmsss") + new Random().Next(1000, 9999) + ".html";
+                urlPath = $"static/news/{day}/";
+                filePath = urlPath.MapPath(true);
+            }
+            string content = template.Replace("{title}", contract.Title).Replace("{date}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")).Replace("{content}", contract.Content);
+            FileHelper.WriteFile((filePath.IndexOf("wwwroot") == -1 ? "wwwroot/" : "") + filePath, fileName, content);
+            //更新数据库的url
+            contract.DetailUrl = $"{urlPath}{fileName}";//HttpContext.Current.Request.GetAbsoluteUri()+
+            repository.Update(contract, x => new { contract.DetailUrl, contract.Content }, true);
+            return webResponseContent.OK("面发布成功,可预览看效果", new { url = contract.DetailUrl });
+        }
+
+
+        public override WebResponseContent Upload(List<IFormFile> files)
+        {
+            LimitUpFileSizee = 100;
+            return base.Upload(files);
         }
 
     }

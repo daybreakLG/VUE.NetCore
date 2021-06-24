@@ -76,7 +76,7 @@ namespace VOL.AppManager.Services
 
         public override WebResponseContent Upload(List<IFormFile> files)
         {
-            LimitUpFileSizee = 100;
+            LimitUpFileSizee = 500;
             return base.Upload(files);
         }
     }

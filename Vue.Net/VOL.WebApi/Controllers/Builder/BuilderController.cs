@@ -16,6 +16,7 @@ namespace VOL.WebApi.Controllers.Builder
         {
             Service = service;
         }
+
         [HttpPost]
         [Route("GetTableTree")]
         //[ApiActionPermission(ActionRolePermission.SuperAdmin)]
@@ -40,6 +41,7 @@ namespace VOL.WebApi.Controllers.Builder
         {
             return Content(Service.CreatePage(sysTableInfo));
         }
+
         [Route("CreateVuePage")]
         [ApiActionPermission(ActionRolePermission.SuperAdmin)]
         [HttpPost]
@@ -47,6 +49,7 @@ namespace VOL.WebApi.Controllers.Builder
         {
             return Content(Service.CreateVuePage(sysTableInfo, vuePath));
         }
+
         [Route("CreateModel")]
         [ApiActionPermission(ActionRolePermission.SuperAdmin)]
         [HttpPost]
@@ -54,6 +57,7 @@ namespace VOL.WebApi.Controllers.Builder
         {
             return Content(Service.CreateEntityModel(tableInfo));
         }
+
         [Route("Save")]
         [ApiActionPermission(ActionRolePermission.SuperAdmin)]
         [HttpPost]
@@ -61,6 +65,7 @@ namespace VOL.WebApi.Controllers.Builder
         {
             return Json(Service.SaveEidt(tableInfo));
         }
+
         [Route("CreateServices")]
         [ApiActionPermission(ActionRolePermission.SuperAdmin)]
         [HttpPost]
@@ -68,6 +73,7 @@ namespace VOL.WebApi.Controllers.Builder
         {
             return Content(Service.CreateServices(tableName, nameSpace, foldername, false, true));
         }
+
         [Route("LoadTableInfo")]
         [HttpPost]
         public ActionResult LoadTable(int parentId, string tableName, string columnCNName, string nameSpace, string foldername, int table_Id, bool isTreeLoad)
@@ -75,6 +81,7 @@ namespace VOL.WebApi.Controllers.Builder
             return Json(Service.LoadTable(parentId, tableName, columnCNName, nameSpace, foldername, table_Id, isTreeLoad));
 
         }
+
         [Route("delTree")]
         [ApiActionPermission(ActionRolePermission.SuperAdmin)]
         [HttpPost]
@@ -82,6 +89,7 @@ namespace VOL.WebApi.Controllers.Builder
         {
             return Json(await Service.DelTree(table_Id));
         }
+
         [Route("syncTable")]
         [ApiActionPermission(ActionRolePermission.SuperAdmin)]
         [HttpPost]

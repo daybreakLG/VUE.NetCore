@@ -40,7 +40,6 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="项目详情")]
        [Column(TypeName="nvarchar(max)")]
        [Editable(true)]
-       [Required(AllowEmptyStrings=false)]
        public string Content { get; set; }
 
        /// <summary>
@@ -90,6 +89,20 @@ namespace VOL.Entity.DomainModels
        [MaxLength(255)]
        [Column(TypeName="nvarchar(255)")]
        public string DetailUrl { get; set; }
+
+       /// <summary>
+       ///开始时间
+       /// </summary>
+       [Display(Name ="开始时间")]
+       [Column(TypeName="datetime")]
+       public DateTime? StartDate { get; set; }
+
+       /// <summary>
+       ///截止时间
+       /// </summary>
+       [Display(Name ="截止时间")]
+       [Column(TypeName="datetime")]
+       public DateTime? EndDate { get; set; }
 
        
     }

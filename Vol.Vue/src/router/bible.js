@@ -34,10 +34,17 @@ let bible = [
         component: () => import('@/views/appmanager/bible/Bible_Video.vue')
     }, {
 
+        name: 'bible_mall_order', 
+        path: '/bible_mall_order',
+        component: () => import('@/views/appmanager/bible/bible_mall_order.vue')
+    }, 
+    {
+
         name: 'bible_sponsor_record', 
         path: '/Bible_Sponsor_Record',
         component: () => import('@/views/appmanager/bible/Bible_Sponsor_Record.vue')
-    }, {
+    }, 
+    {
 
         name: 'bible_sponsor_topic', 
         path: '/Bible_Sponsor_Topic',
