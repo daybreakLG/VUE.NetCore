@@ -13,7 +13,7 @@ using VOL.Entity.SystemModels;
 
 namespace VOL.Entity.DomainModels
 {
-    [Entity(TableCnName = "视频管理",TableName = "Bible_Video")]
+    [Entity(TableCnName = "视频管理",TableName = "Bible_Video",DetailTable =  new Type[] { typeof(Bible_Video_Task)},DetailTableCnName = "作业记录")]
     public class Bible_Video:BaseEntity
     {
         /// <summary>
@@ -21,9 +21,9 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Key]
        [Display(Name ="VideoId")]
-       [Column(TypeName="bigint")]
+       [Column(TypeName="int")]
        [Required(AllowEmptyStrings=false)]
-       public long VideoId { get; set; }
+       public int VideoId { get; set; }
 
        /// <summary>
        ///标题
@@ -51,22 +51,6 @@ namespace VOL.Entity.DomainModels
        public string AudioUrl { get; set; }
 
        /// <summary>
-       ///作业一
-       /// </summary>
-       [Display(Name ="作业一")]
-       [Column(TypeName="nvarchar(max)")]
-       [Editable(true)]
-       public string taskone { get; set; }
-
-       /// <summary>
-       ///作业二
-       /// </summary>
-       [Display(Name ="作业二")]
-       [Column(TypeName="nvarchar(max)")]
-       [Editable(true)]
-       public string tasktwo { get; set; }
-
-       /// <summary>
        ///排序
        /// </summary>
        [Display(Name ="排序")]
@@ -83,13 +67,13 @@ namespace VOL.Entity.DomainModels
        public sbyte? Enable { get; set; }
 
        /// <summary>
-       ///
+       ///所属类别
        /// </summary>
-       [Display(Name ="ClassificationId")]
-       [Column(TypeName="bigint")]
+       [Display(Name ="所属类别")]
+       [Column(TypeName="int")]
        [Editable(true)]
        [Required(AllowEmptyStrings=false)]
-       public long ClassificationId { get; set; }
+       public int ClassificationId { get; set; }
 
        /// <summary>
        ///
@@ -121,6 +105,9 @@ namespace VOL.Entity.DomainModels
        [Column(TypeName="datetime")]
        public DateTime? ModifyDate { get; set; }
 
-       
+       [Display(Name ="作业记录")]
+       [ForeignKey("VideoId")]
+       public List<Bible_Video_Task> Bible_Video_Task { get; set; }
+
     }
 }
