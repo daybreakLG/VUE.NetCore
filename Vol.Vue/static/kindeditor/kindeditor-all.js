@@ -962,11 +962,8 @@ function _htmlfvideo(attrs){
 		K.ajax(K.addParam(window.ipAddress + "api/qiniu/GetVideoPlay", "url=" + attrs.original), function (resp) {
 			if (resp.status) {
 				attrs.src = resp.data;
-				//var item = 
 				playItems.push({ "key": attrs.original, "src": resp.data });
 				sessionStorage.setItem("videoPlay", JSON.stringify(playItems));
-				//var checkedIdStr = JSON.stringify(obj);
-				//sessionStorage.setItem("videoPlay", JSON.stringify(resp.data));
 			}
 		}, "get", null, "json", token, true);
 	}
