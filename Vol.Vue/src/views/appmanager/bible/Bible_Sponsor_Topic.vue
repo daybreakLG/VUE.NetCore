@@ -56,7 +56,7 @@
                        {field:'CreateDate',title:'时间',type:'datetime',width:120,hidden:true,align:'left',sortable:true},
                        {field:'Modifier',title:'Modifier',type:'string',width:120,hidden:true,align:'left'},
                        {field:'ModifyDate',title:'ModifyDate',type:'datetime',width:120,hidden:true,align:'left',sortable:true},
-                       {field:'DetailUrl',title:'DetailUrl',type:'string',width:120,hidden:true,align:'left'},
+                       {field:'DetailUrl',title:'DetailUrl',type:'string',width:120,align:'left'},
                        {field:'StartDate',title:'开始时间',type:'datetime',width:120,align:'left',sortable:true},
                        {field:'EndDate',title:'截止时间',type:'datetime',width:120,align:'left',sortable:true}],
                 detail: {

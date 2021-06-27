@@ -964,6 +964,7 @@ export default {
       this.rowData.push(row);
     },
     viewImg(row, column, url) {
+    
       this.base.previewImg(url);
       // window.open(row[column.field]);
     },

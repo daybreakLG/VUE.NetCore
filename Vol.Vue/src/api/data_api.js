@@ -7,14 +7,21 @@ let qiniu = {
     init(vue) {
         $vue = vue;
     },
-    // GetQiniuToken() {
-    //     console.log("123----")
-    //     return http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-video');
-    // },
+    playVideoFile(url, fileName, header, backGroundUrl) {
+        if (!url) return alert('此文件没有url不能下载')
+        // if (!this.isUrl(url)) {
+        //     url = backGroundUrl + url
+        // }
+        //七牛播放
+        http.get("/api/Qiniu/GetVideoPlay?url=" + url, {})
+        .then(x => {
+            window.open(x.data);
+        });
+},
     GetTokenVideo() {
         let token = $vue.$store.getters.getQiniuSdresvideoToken()
         if (token == "") {
-            http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-video', {async: true}, "")
+            http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-video', { async: true }, "")
                 .then(x => {
                     if (x.status) {
                         $vue.$store.commit("setQiniuSdresvideoToken", x.data);
@@ -27,7 +34,7 @@ let qiniu = {
     GetTokenImage() {
         let token = $vue.$store.getters.getQiniuSdresimageToken();
         if (token == "") {
-            http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-image', { async: true}, "")
+            http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-image', { async: true }, "")
                 .then(x => {
                     if (x.status) {
                         $vue.$store.commit("setQiniuSdresimageToken", x.data);
@@ -38,7 +45,7 @@ let qiniu = {
         return token;
     },
     /***
-     * 七牛表单上传
+     * 七牛表单上传 使用最后使用中
      */
     uploader(files, editFormFileds, item, type) {
         let key = files[0].name;

@@ -1,6 +1,8 @@
-let columnType = [{ "key": 1, "value": "img" },
-{ "key": 2, "value": "excel" },
-{ "key": 3, "value": "file" }
+let columnType = [
+  { "key": 1, "value": "img" },
+  { "key": 2, "value": "excel" },
+  { "key": 3, "value": "file" },
+  { "key": 3, "value": "video" }
 ]
 
 let dataType = [
@@ -24,6 +26,7 @@ let dataType = [
   { "key": "decimal", "value": "decimal" },
   { "key": "phone", "value": "phone" },
   { "key": "img", "value": "img" },
+  { "key": "video", "value": "video" },
   { "key": "excel", "value": "excel" },
   { "key": "file", "value": "file" }
 ];

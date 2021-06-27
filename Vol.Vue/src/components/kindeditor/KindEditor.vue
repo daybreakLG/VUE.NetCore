@@ -403,45 +403,12 @@ export default {
   },
   methods: {
     uploadBefore(files) {
-      //let urls = this.dataapi.uploaderUrl(files, "img");
-      //this.dataapi.uploader(files,,,"img")
-      // debugger
-      // //alert(1);
-      // var url="/api/Qiniu/GetUploadToken?bucket=sdres-video10";
-      // this.http.get(url, {}, true)
-      //     .then((result) => {
-      //         // if(result.status){
-      //         //      this.$store.commit("setUserInfo", result.data);
-      //         // }
-      //          if (!result.status) {
-      //             this.loading = false;
-      //             this.getVierificationCode();
-      //             return this.$Message.error(result.message);
-      //           }
-      //           this.$store.commit("setQiniuToken", result.data);
-      //     });
-      //  if (!result.status) {
-      //     return;
-      //   }
-      //   let urls = files.map((x, i) => {
-      //     if (x.name.indexOf('https') > -1) {
-
-      //     } else {
-      //       //return (`<img class="editor-img" src="` + (result.data.indexOf('http')>-1? result.data: (this.http.ipAddress + result.data + x.name)) + `"/>`  );
-      //       return this.formatHtml(x, i, null, result.data);
-      //     }
-      //   });
-      //this.formatHtml(x, null, result.data);
       files.forEach((file) => {
         let extType = this.dataapi.matchFileSuffixType(file);
         let key = file.name;
         const formdata = new FormData();
         formdata.append('file', file);
         let qiniutoken = '';
-        // if (qiniutoken == '') {
-        //   this.dataapi.GetTokenVideo();
-        //   this.dataapi.GetTokenImage();
-        // }
         //获取不同空间的token
         switch (extType) {
           case 'image':
@@ -449,16 +416,12 @@ export default {
             break;
           case 'video':
             qiniutoken = this.$store.getters.getQiniuSdresvideoToken();
-            break;
-          default:
-            qiniutoken = '';
-            break;
+            break; 
         }
         formdata.append('token', qiniutoken);
         if (key !== null && key !== undefined && key !== '') {
           formdata.append('key', key);
         }
-
         this.http.post('http://upload-z2.qiniup.com/', formdata, true).then((x) => {
           this.$message.success({ duration: 5, content: '文件上传成功!' });
           let htmlcontrol = '';
@@ -482,8 +445,6 @@ export default {
          
         });
       });
-      //var ruls= this.formatHtml(files);
-      //this.editor.insertHtml(urls.join("<br/>"));
       this.uploadModel = false;
       //上传前,建议上传至第三方进行存储
       return false;

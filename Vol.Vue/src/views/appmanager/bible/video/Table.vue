@@ -31,13 +31,13 @@
                     sortName: "VideoId"
                 },
                 extend: extend,
-                 editFormFields: {"ClassificationId":[],"Title":"","VideoUrl":"","AudioUrl":"","Enable":"","OrderNo":""},
-                editFormOptions: [[{"dataKey":"classification_voids","data":[],"title":"所属类别","required":true,"field":"ClassificationId","type":"cascader"}],
-                              [{"title":"标题","field":"Title"}],
-                              [{"title":"视频文件","field":"VideoUrl","type":"file"}],
-                              [{"title":"音频文件","field":"AudioUrl","type":"file"}],
-                              [{"dataKey":"enable","data":[],"title":"是否启用","field":"Enable","type":"switch"}],
-                              [{"title":"排序","field":"OrderNo","type":"number"}]],
+                editFormFields: {"ClassificationId":[],"Title":"","VideoUrl":"","AudioUrl":"","Enable":"","OrderNo":""},
+                editFormOptions: [[{"title":"标题","field":"Title"},
+                               {"dataKey":"classification_voids","data":[],"title":"所属类别","required":true,"field":"ClassificationId","type":"cascader"}],
+                              [{"title":"视频文件","field":"VideoUrl","type":"file"},
+                               {"title":"音频文件","field":"AudioUrl","type":"file"}],
+                              [{"title":"排序","field":"OrderNo","type":"number"},
+                               {"dataKey":"enable","data":[],"title":"是否启用","field":"Enable","type":"switch"}]],
                 searchFormFields: {},
                 searchFormOptions: [],
                 columns: [{field:'VideoId',title:'VideoId',type:'int',width:90,hidden:true,readonly:true,require:true,align:'left'},
@@ -52,18 +52,18 @@
                        {field:'Modifier',title:'Modifier',type:'string',width:130,hidden:true,align:'left'},
                        {field:'ModifyDate',title:'ModifyDate',type:'datetime',width:90,hidden:true,align:'left',sortable:true}],
                 detail: {
-                    cnName:"作业记录",
+                    cnName:"作业记录", 
                     columns: [{field:'Content',title:'内容',type:'string',width:120,edit:{type:'textarea'},align:'left',sortable:true},
                        {field:'Enable',title:'是否启用',type:'sbyte',bind:{ key:'enable',data:[]},width:120,edit:{type:'switch'},align:'left'},
                        {field:'OrderNo',title:'排序',type:'int',width:120,edit:{type:'number'},align:'left'},
-                       {field:'TasksId',title:'TasksId',type:'int',width:120,hidden:true,readonly:true,require:true,align:'left'},
+                       {field:'TaskId',title:'TaskId',type:'int',width:120,hidden:true,readonly:true,require:true,align:'left'},
                        {field:'VideoId',title:'VideoId',type:'int',width:120,hidden:true,require:true,align:'left'},
                        {field:'CreateDate',title:'CreateDate',type:'datetime',width:120,hidden:true,align:'left',sortable:true},
                        {field:'Creator',title:'Creator',type:'string',width:120,hidden:true,align:'left'},
                        {field:'Modifier',title:'Modifier',type:'string',width:120,hidden:true,align:'left'},
                        {field:'ModifyDate',title:'ModifyDate',type:'datetime',width:120,hidden:true,align:'left',sortable:true}],
-                    sortName: "TasksId",
-                    key:"TasksId"
+                    sortName: "TaskId",
+                    key:"TaskId"
                 }
             };
         }

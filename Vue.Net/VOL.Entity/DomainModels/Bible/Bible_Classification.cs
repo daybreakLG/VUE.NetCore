@@ -54,9 +54,10 @@ namespace VOL.Entity.DomainModels
        ///排序
        /// </summary>
        [Display(Name ="排序")]
-       [Column(TypeName="int")]
+       [Column(TypeName="bigint")]
        [Editable(true)]
-       public int? OrderNo { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public long OrderNo { get; set; }
 
        /// <summary>
        ///类别
@@ -89,7 +90,8 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="CreateDate")]
        [Column(TypeName="datetime")]
-       public DateTime? CreateDate { get; set; }
+       [Required(AllowEmptyStrings=false)]
+       public DateTime CreateDate { get; set; }
 
        /// <summary>
        ///
@@ -103,10 +105,10 @@ namespace VOL.Entity.DomainModels
        ///是否启用
        /// </summary>
        [Display(Name ="是否启用")]
-       [Column(TypeName="sbyte")]
+       [Column(TypeName="int")]
        [Editable(true)]
        [Required(AllowEmptyStrings=false)]
-       public sbyte Enable { get; set; }
+       public int Enable { get; set; }
 
        /// <summary>
        ///
@@ -122,6 +124,23 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="ModifyDate")]
        [Column(TypeName="datetime")]
        public DateTime? ModifyDate { get; set; }
+
+       /// <summary>
+       ///层级
+       /// </summary>
+       [Display(Name ="层级")]
+       [Column(TypeName="int")]
+       [Editable(true)]
+       [Required(AllowEmptyStrings=false)]
+       public int Level { get; set; }
+
+       /// <summary>
+       ///创建Id
+       /// </summary>
+       [Display(Name ="创建Id")]
+       [Column(TypeName="bigint")]
+       [Required(AllowEmptyStrings=false)]
+       public long CreateID { get; set; }
 
        
     }

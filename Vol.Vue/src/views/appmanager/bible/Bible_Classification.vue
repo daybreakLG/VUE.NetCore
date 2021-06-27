@@ -40,15 +40,17 @@
                     sortName: "OrderNo"
                 },
                 extend: extend,
-                editFormFields: {"Name":"","Type":"","ClassificationType":"","IsRecommend":"","OrderNo":"","ParentId":[],"Url":"","Enable":""},
-                editFormOptions: [[{"title":"分类名称","field":"Name"},
-                               {"title":"类别","field":"Type","type":"number",hidden:true }],//"dataKey":"classification_type","data":[],"required":true,
+                editFormFields: {"Name":"","Type":"","ClassificationType":"","IsRecommend":"","OrderNo":"","ParentId":[],"Url":"","Enable":"","Level":"" },
+                editFormOptions: [[{"title":"分类名称","field":"Name"},{"dataKey":"classifications","data":[],"title":"上级分类","field":"ParentId","type":"cascader"},
+                                {"title":"层级","field":"Level","type":"number",hidden:true },
+                                {"title":"类别","field":"Type","type":"number",hidden:true }],//"dataKey":"classification_type","data":[],"required":true,
                               [{"dataKey":"roles","data":[],"title":"会员类型","field":"ClassificationType","type":"select"},
                                {"dataKey":"enable","data":[],"title":"推荐位","field":"IsRecommend","type":"switch"}],
-                              [{"dataKey":"classifications","data":[],"title":"上级分类","field":"ParentId","type":"cascader"},//
-                               {"title":"排序","field":"OrderNo","type":"number"}],
-                              [{"title":"分类海报","field":"Url","type":"img"},
-                               {"dataKey":"enable","data":[],"title":"是否启用","required":true,"field":"Enable","type":"switch"}]],
+                            
+                              [{"title":"分类海报","field":"Url","type":"img"},{"dataKey":"enable","data":[],"title":"是否启用","required":true,"field":"Enable","type":"switch"}],
+                              [//{"dataKey":"classifications","data":[],"title":"上级分类","field":"ParentId","type":"cascader"},//
+                                {"title":"排序","field":"OrderNo","type":"number"}],
+                              ],
                 searchFormFields: {},
                 searchFormOptions: [],
                 columns: [{field:'Name',title:'分类名称',type:'string',link:true,width:120,align:'left',sortable:true},

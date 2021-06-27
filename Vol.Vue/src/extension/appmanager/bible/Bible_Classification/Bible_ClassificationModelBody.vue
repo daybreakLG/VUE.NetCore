@@ -1,5 +1,5 @@
 <template>
-   <div>
+  <div>
   </div>
 </template>
 <script>
@@ -9,7 +9,7 @@ import VolForm from "@/components/basic/VolForm.vue";
 import VolBox from "@/components/basic/VolBox.vue";
 import VolUpload from "@/components/basic/VolUpload.vue";
 export default {
-  components: { VolTable, VolBox, VolForm,VolHeader, VolUpload },
+  components: { VolTable, VolBox, VolForm, VolHeader, VolUpload },
   methods: {
     beginEdit(row, column, index) {
       console.log("编辑开始前" + JSON.stringify(row));

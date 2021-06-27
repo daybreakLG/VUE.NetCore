@@ -11,6 +11,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Http;
 using VOL.Entity.DomainModels;
 using VOL.AppManager.IServices;
+using VOL.Core.Filters;
+using VOL.Core.Enums;
 
 namespace VOL.AppManager.Controllers
 {
@@ -30,7 +32,17 @@ namespace VOL.AppManager.Controllers
             _httpContextAccessor = httpContextAccessor;
         }
 
-        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="news"></param>
+        /// <returns></returns>
+        [HttpPost, Route("createPage")]
+        [ApiActionPermission("Bible_Topic", ActionPermissionOptions.Add)]
+        public async Task<IActionResult> CreatePage([FromBody] Bible_Topic news)
+        {
+            return Json(await Service.CreatePage(news));
+        }
 
     }
 }

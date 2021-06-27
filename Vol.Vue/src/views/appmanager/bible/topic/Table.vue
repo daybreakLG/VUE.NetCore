@@ -31,13 +31,14 @@
                     sortName: "TopicId"
                 },
                 extend: extend,
-                 editFormFields: {"Title":"","ClassificationId":[],"Url":"","Content":"","Enable":"","OrderNo":""},
-                editFormOptions: [[{"title":"标题","field":"Title"}],
-                              [{"dataKey":"classification_topic","data":[],"title":"所属类别","required":true,"field":"ClassificationId","type":"cascader"}],
+                editFormFields: {"Title":"","ClassificationId":[],"Url":"","Content":"","Enable":"","OrderNo":""},
+                editFormOptions: [[{"title":"标题","field":"Title"},
+                               {"dataKey":"classification_topic","data":[],"title":"所属类别","required":true,"field":"ClassificationId","type":"cascader"}],
                               [{"title":"封面地址","field":"Url","type":"img"}],
-                              [{"title":"内容","field":"Content","type":"editor"}],
-                              [{"dataKey":"enable","data":[],"title":"是否启用","required":true,"field":"Enable","type":"switch"}],
-                              [{"title":"排序","field":"OrderNo","type":"number"}]],
+                              [{"dataKey":"enable","data":[],"title":"是否启用","required":true,"field":"Enable","type":"switch"},
+                               {"title":"排序","field":"OrderNo","type":"number"}]
+                            //   [{"title":"内容","field":"Content","type":"editor"}]
+                              ],
                 searchFormFields: {},
                 searchFormOptions: [],
                 columns: [{field:'Title',title:'标题',type:'string',link:true,width:120,align:'left',sortable:true},

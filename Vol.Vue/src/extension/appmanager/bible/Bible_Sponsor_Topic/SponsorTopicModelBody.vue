@@ -31,7 +31,6 @@ export default {
   data() {
     return {
       uploadUrl:'/api/Bible_Sponsor_Topic/upload',//上传图片保存的接口地址，可以自己写一个接口存储
-      //content:"" //文本编辑器内容
     };
   }
 };

@@ -44,10 +44,10 @@ let extension = {
             //设置treetable的唯一值字段(这个字段的值在表里面必须是唯一的)
             this.rowKey = "ClassificationId";
 
-            let classification_type = this.getOption("classification_type");
-            var selectOption = this.getFormOption('classification_type');
-            let classifitype = this.getOption("Type");
-            var selection = this.getFormOption('Type');
+            // let classification_type = this.getOption("classification_type");
+            // var selectOption = this.getFormOption('classification_type');
+            let isRecommend = this.getOption("IsRecommend");
+            //var isRecommendselection = this.getFormOption('IsRecommend');
 
             let type = this.$route.params.Type;
             //this.$refs
@@ -55,6 +55,30 @@ let extension = {
             //处理编辑数据 
             this.editFormOptions.forEach(x => {
                 x.forEach(item => {
+                    if (item.field == 'ClassificationType') {
+                        item.onChange = (arr) => {
+                            if (arr == 3) {
+                                isRecommend.hidden = false;
+                                //isRecommend.
+                            } else {
+                                isRecommend.hidden = true;
+                                let selection = this.getFormOption('IsRecommend');
+                                this.editFormFields[selection.field] = 0;
+                            }
+                        }
+                    }
+                    // if (item.field == 'ParentId') {
+                    //     item.onChange = (arr) => {
+                    //         if (arr == 3) {
+                    //             isRecommend.hidden = false;
+                    //             //isRecommend.
+                    //         } else {
+                    //             isRecommend.hidden = true;
+                    //             let selection = this.getFormOption('IsRecommend');
+                    //             this.editFormFields[selection.field] = 0;
+                    //         }
+                    //     }
+                    // }
                     //跟指定的编辑字段加事件
                     if (item.field == 'ParentId') {
                         item.changeOnSelect = true;
@@ -73,7 +97,22 @@ let extension = {
                                     node.text = node.name;
                                 });
                                 item.data = treedate;
+                                item.onChange = (arr,index) => {
+                                    let selection = this.getFormOption('Level');
+                                    this.editFormFields[selection.field] =  arr.length;
+                                };
                             });
+
+                        // item.onChange = (arr) => {
+                        //     if (arr == 3) {
+                        //         isRecommend.hidden = false;
+                        //         //isRecommend.
+                        //     } else {
+                        //         isRecommend.hidden = true;
+                        //         let selection = this.getFormOption('IsRecommend');
+                        //         this.editFormFields[selection.field] = 0;
+                        //     }
+                        // }
                     }
                     //跟指定的编辑字段加事件
                     if (item.field == 'Url') {
@@ -90,7 +129,9 @@ let extension = {
         },
         resetAddFormBefore() { //重置新建表单前的内容
             var selection = this.getFormOption('Type');
+            var selection = this.getFormOption('Level');
             this.editFormFields[selection.field] = this.$route.params.Type;
+            this.editFormFields[selection.field] = this.$route.params.Level;
             return true;
         },
         // addAfter(result) {//新建保存后result返回的状态及表单对象
@@ -104,8 +145,10 @@ let extension = {
             //     detailData: [{ 明细表字段1: d1 }],
             //     delKeys: null //删除明细表行数据的id
             // }
-
-            formData.mainData.Type = this.$route.params.Type;;//还可以继续手动添加值
+            debugger
+            formData.mainData.Type = this.$route.params.Type;//还可以继续手动添加值
+            formData.mainData.Type = this.$route.params.Level;//还可以继续手动添加值
+            formData.mainData.IsRecommend = 0;
             //var selection = this.getFormOption('Type');
             //this.editFormFields[selection.field] = this.$route.params.Type;
             //this.editFormFileds[selection.field]=this.$route.params.Type;
@@ -130,29 +173,19 @@ let extension = {
             });
             return true;
         },
-        //封面图片上传完成后，将图片的路径更新到表中
-        uploadBefore(result, files) {
-            // alert("123")
-            // if (!result.status) {
-            // return true;
-            // }
-            // //上传完成后，保存每个图片所存储的文件路径
-            // let fileUrls = files.map(x => {
-            // return result.data + x.name;
-            // });
-            // let data = { imageUrl: fileUrls.join(",") };
-            // //父组件vue对象
-            // let $parentVue;
-            // //获取父组件当前选中行的id用于后台更新
-            // this.$emit("parentCall", $vue => {
-            // $parentVue = $vue;
-            // data.Id = $vue.getSelectRows()[0].Id;
-            // });
-            // this.http.post("api/news/setCover", data, "正在设置图片封面").then(x => {
-            // //刷新查询界面table
-            // $parentVue.refresh();
-            // this.model = false;
-            // });
+        updateBefore(formData) { //编辑保存前formData为对象，包括明细表、删除行的Id
+            if (formData.mainData.ClassificationType == 4) {
+                formData.mainData.IsRecommend = 0;
+            }
+            if (formData.mainData.ParentId == "") {
+                formData.mainData.ParentId = 0;
+            }
+            //jerry 2020.09.05 编辑保存前,复制学校ID属性
+            //   rmData.mainData.forEach(x => {
+            //         if (x.SchoolId == null) {
+            //             x.SchoolId = this.$route.query.SchoolId;
+            //         }
+            //     });
             return true;
         },
         /***加载后台数据见Sys_RoleController.cs文件***/

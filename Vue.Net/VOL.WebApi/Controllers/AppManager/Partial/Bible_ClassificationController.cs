@@ -144,6 +144,7 @@ namespace VOL.AppManager.Controllers
                     s.Modifier,
                     s.ModifyDate,
                     s.OrderNo,
+                    s.Level,
                     hasChildren = true
                 }).ToListAsync();
             return JsonNormal(new { total = await query.CountAsync(), rows });
@@ -228,6 +229,7 @@ namespace VOL.AppManager.Controllers
                     s.Modifier,
                     s.ModifyDate,
                     s.OrderNo,
+                    s.Level,
                     hasChildren = roleRepository.Any(x => x.ParentId == s.ClassificationId)
                 }).ToListAsync();
             return JsonNormal(new { rows });

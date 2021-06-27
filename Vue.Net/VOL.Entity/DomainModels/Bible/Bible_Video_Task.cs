@@ -47,15 +47,6 @@ namespace VOL.Entity.DomainModels
        /// <summary>
        ///
        /// </summary>
-       [Key]
-       [Display(Name ="TasksId")]
-       [Column(TypeName="int")]
-       [Required(AllowEmptyStrings=false)]
-       public int TasksId { get; set; }
-
-       /// <summary>
-       ///
-       /// </summary>
        [Display(Name ="VideoId")]
        [Column(TypeName="int")]
        [Required(AllowEmptyStrings=false)]
@@ -92,6 +83,15 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="ModifyDate")]
        [Column(TypeName="datetime")]
        public DateTime? ModifyDate { get; set; }
+
+       /// <summary>
+       ///
+       /// </summary>
+       [Key]
+       [Display(Name ="TaskId")]
+       [Column(TypeName="int")]
+       [Required(AllowEmptyStrings=false)]
+       public int TaskId { get; set; }
 
        
     }

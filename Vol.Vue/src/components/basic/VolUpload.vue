@@ -139,6 +139,10 @@ export default {
       //图片类型  img>excel>fileTypes三种文件类型优先级
       type: Boolean,
       default: false,
+    }, 
+    isQiniu:{
+      type: Boolean,
+      default: true,
     },
     excel: {
       //excel文件
@@ -279,6 +283,7 @@ export default {
       return window.URL.createObjectURL(file);
     },
     fileOnClick (index, file) {
+      debugger
       if (!this.fileClick(index, file, this.files)) {
         return;
       }
@@ -290,14 +295,26 @@ export default {
         this.$Message.error("请先上传文件");
         return;
       }
-      this.base.dowloadFile(
-        file.path,
-        file.name,
-        {
-          Authorization: this.$store.getters.getToken(),
-        },
-        this.http.ipAddress
-      );
+      //七牛域名空间
+      if(this.isQiniu){
+        this.dataapi.playVideoFile(
+            file.path,
+            file.name,
+            {
+              Authorization: this.$store.getters.getToken(),
+            },
+            this.http.ipAddress
+        );
+      }else{
+        this.base.dowloadFile(
+          file.path,
+          file.name,
+          {
+            Authorization: this.$store.getters.getToken(),
+          },
+          this.http.ipAddress
+        );
+      }
     },
     getText () {
       if (this.img) {
