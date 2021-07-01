@@ -1,0 +1,2597 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>VOL.Entity</name>
+    </assembly>
+    <members>
+        <member name="P:VOL.Entity.EntityAttribute.TableName">
+            <summary>
+            真实表名(数据库表名，若没有填写默认实体为表名)
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.EntityAttribute.TableCnName">
+            <summary>
+            表中文名
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.EntityAttribute.DetailTable">
+            <summary>
+            子表
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.EntityAttribute.DetailTableCnName">
+            <summary>
+            子表中文名
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.EntityAttribute.DBServer">
+            <summary>
+            数据库
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.AttributeManager.PermissionTableAttribute.Name">
+            <summary>
+            需要控制权限的表名与Sys_Menu表的表名必须一致
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.ApiSys_UserInput.UserName">
+             <summary>
+            用户名
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.ApiSys_UserInput.UserPwd">
+             <summary>
+            密码
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.ApiSys_UserInput.PhoneNo">
+             <summary>
+            手机号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.ApiSys_UserOutput.UserName">
+             <summary>
+            用户名
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.ApiSys_UserOutput.DeptName">
+             <summary>
+            部门
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.ApiSys_UserOutput.Role_Id">
+             <summary>
+            角色
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Appointment.Name">
+             <summary>
+            姓名
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Appointment.Describe">
+             <summary>
+            描述
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Appointment.PhoneNo">
+             <summary>
+            电话
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Appointment.Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Appointment.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Appointment.CreateID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Appointment.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Appointment.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Appointment.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Appointment.ModifyID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.ExpertId">
+             <summary>
+            主键ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.User_Id">
+             <summary>
+            申请人帐号Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.ExpertName">
+             <summary>
+            专家名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.HeadImageUrl">
+             <summary>
+            专家头像
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.UserName">
+             <summary>
+            申请人帐号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.UserTrueName">
+             <summary>
+            申请人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.AuditStatus">
+             <summary>
+            审核状态
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.Auditor">
+             <summary>
+            审核人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.ReallyName">
+             <summary>
+            真实姓名
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.IDNumber">
+             <summary>
+            身份证号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.PhoneNo">
+             <summary>
+            电话
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.Education">
+             <summary>
+            学历
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.Professional">
+             <summary>
+            职业
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.Company">
+             <summary>
+            所在公司
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.City">
+             <summary>
+            服务地区
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.SpecialField">
+             <summary>
+            擅长领域
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.Resume">
+             <summary>
+            个人简介
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.Certificate">
+             <summary>
+            资质证书
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.AuditId">
+             <summary>
+            审核人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.AuditDate">
+             <summary>
+            审核时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.CreateID">
+             <summary>
+            创建人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.CreateDate">
+             <summary>
+            申请时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.ModifyID">
+             <summary>
+            修改人ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Expert.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.Id">
+             <summary>
+            主键ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.Variety">
+             <summary>
+            品种
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.Age">
+             <summary>
+            月龄
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.City">
+             <summary>
+            城市
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.Price">
+             <summary>
+            价格
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.Creator">
+             <summary>
+            上报人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.CreateDate">
+             <summary>
+            上报时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.AuditStatus">
+             <summary>
+            审核状态
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.AuditDate">
+             <summary>
+            审核时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.AuditId">
+             <summary>
+            审核人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.Auditor">
+             <summary>
+            审核人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.CreateID">
+             <summary>
+            创建人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.ModifyID">
+             <summary>
+            修改人ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.Modifier">
+             <summary>
+            测试
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_ReportPrice.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.Id">
+             <summary>
+            主键ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.Name">
+             <summary>
+            姓名
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.PhoneNo">
+             <summary>
+            电话
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.Quantity">
+             <summary>
+            数量
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.TransactionType">
+             <summary>
+            是否买入
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.CowType">
+             <summary>
+            购买类型
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.Describe">
+             <summary>
+            描述
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.CreateID">
+             <summary>
+            创建人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.Creator">
+             <summary>
+            提交人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.CreateDate">
+             <summary>
+            提交时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.ModifyID">
+             <summary>
+            修改人ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_Transaction.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.Id">
+             <summary>
+            主键ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.Variety">
+             <summary>
+            品种
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.AgeRange">
+             <summary>
+            月龄
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.City">
+             <summary>
+            城市
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.AvgPrice">
+             <summary>
+            成交均价
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.Date">
+             <summary>
+            成交日期
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.IsTop">
+             <summary>
+            是否推荐价格
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.CreateID">
+             <summary>
+            创建人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.ModifyID">
+             <summary>
+            修改人ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_TransactionAvgPrice.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.test2019.id">
+             <summary>
+            测试Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.test2019.testUtf8">
+             <summary>
+            测试1
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.test2019.testmb4">
+             <summary>
+            测试2
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.test2019.y">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.test2019.timepsan">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.test2019.text">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.test2019.db">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.test2019.tt">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.vProvinceCity.ProvinceId">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.vProvinceCity.ProvinceCode">
+             <summary>
+            省编号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.vProvinceCity.ProvinceName">
+             <summary>
+            省
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.vProvinceCity.CityCode">
+             <summary>
+            市编号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.vProvinceCity.CityName">
+             <summary>
+            市
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Made.MadeNo">
+             <summary>
+            签订编号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Made.Name">
+             <summary>
+            合同名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Made.Type">
+             <summary>
+            合同类别
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Made.Money">
+             <summary>
+            金额
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Made.Enable">
+             <summary>
+            是否有效
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Made.Content">
+             <summary>
+            合同内容
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Made.Contract_Id">
+             <summary>
+            主键
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Made.TypeName">
+             <summary>
+            合同类别名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Made.CreateDate">
+             <summary>
+            创建人时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Made.CreateID">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Made.Creator">
+             <summary>
+            创建者
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.SideBy">
+             <summary>
+            签订方
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.SignatoryBy">
+             <summary>
+            签署方名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.Payment">
+             <summary>
+            付款方
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.LiaisonMain">
+             <summary>
+            联系人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.Mobile">
+             <summary>
+            联系电话
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.Address">
+             <summary>
+            地址
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.BankAccount">
+             <summary>
+            银行账户
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.OpeningBank">
+             <summary>
+            开户行
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.SignatureUrl">
+             <summary>
+            签名
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.PayerId">
+             <summary>
+            付款人ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.Payer">
+             <summary>
+            付款人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.Enable">
+             <summary>
+            是否有效
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.SignatureStatus">
+             <summary>
+            签订状态
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.Made_Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.Contract_Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.SignatoryDate">
+             <summary>
+            签署时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.SignatoryID">
+             <summary>
+            甲方ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.FaceUrl">
+             <summary>
+            人脸
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_SignedDetails.FingerprintUrl">
+             <summary>
+            指纹
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.Id">
+             <summary>
+            序号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.Name">
+             <summary>
+            合同名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.Type">
+             <summary>
+            合同类型
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.No">
+             <summary>
+            编号位数
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.Creator">
+             <summary>
+            甲方(起草人)
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.AuditStatus">
+             <summary>
+            审核状态
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.Auditor">
+             <summary>
+            审核人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.Content">
+             <summary>
+            合同内容
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.CreateID">
+             <summary>
+            创建人ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.Modifier">
+             <summary>
+            最后修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.ModifyDate">
+             <summary>
+            最后修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.ModifyID">
+             <summary>
+            最后修改人ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.DetailUrl">
+             <summary>
+            合同静态页
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.AuditDate">
+             <summary>
+            审核时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Contract_Template.AuditId">
+             <summary>
+            审核人ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.PageDataOptions.Page">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.PageDataOptions.Rows">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.PageDataOptions.Total">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.PageDataOptions.TableName">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.PageDataOptions.Sort">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.PageDataOptions.Order">
+            <summary>
+            排序方式
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.PageDataOptions.Wheres">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.PageDataOptions.Export">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.PageDataOptions.Value">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SearchParameters.Name">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SearchParameters.Value">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SearchParameters.DisplayType">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.PageGridData`1.extra">
+            <summary>
+            可以在返回前，再返回一些额外的数据，比如返回其他表的信息，前台找到查询后的方法取出来
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SaveModel.MainData">
+            <summary>
+            主表信息
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SaveModel.DetailData">
+            <summary>
+            明细信息
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SaveModel.DelKeys">
+            <summary>
+            删除主键对象
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SaveModel.Extra">
+            <summary>
+            从前台传入的其他参数(自定义扩展可以使用)
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.Table_Id" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.ColumnId" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.ColumnName" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.ColumnCnName" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.ColumnType" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.TableName" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.Maxlength" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.IsNull" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.IsDisplay" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.IsKey" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.Columnformat" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.Script" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.DropNo" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.Sortable" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.ColumnWidth" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.SearchRowNo" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.SearchType" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.EditRowNo" -->
+        <member name="P:VOL.Entity.DomainModels.Sys_TableColumn.EditType">
+            <summary>
+            
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.IsReadDataset" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.Enable" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.CreateID" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.Creator" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.CreateDate" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.ModifyID" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.Modifier" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.ModifyDate" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.OrderNo" -->
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.Sys_TableColumn.IsColumnData" -->
+        <member name="P:VOL.Entity.DomainModels.Sys_TableInfo.TableName">
+            <summary>
+            数据库表名
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.Id">
+             <summary>
+            主键ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.Title">
+             <summary>
+            标题
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.Content">
+             <summary>
+            新闻内容
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.Author">
+             <summary>
+            发布人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.ReleaseDate">
+             <summary>
+            发布时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.ImageUrl">
+             <summary>
+            封面图片
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.BigImageUrls">
+             <summary>
+            图片(大图)
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.DetailUrl">
+             <summary>
+            新闻地址
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.ViewCount">
+             <summary>
+            浏览次数
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.NewsType">
+             <summary>
+            新闻类型
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.DailyRecommend">
+             <summary>
+            是否今日推荐
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.OrderNo">
+             <summary>
+            推荐排序
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.CreateID">
+             <summary>
+            创建人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.Creator">
+             <summary>
+            发布人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.CreateDate">
+             <summary>
+            发布时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.ModifyID">
+             <summary>
+            修改人ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.App_News.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.OrderList_Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.Order_Id">
+             <summary>
+            订单Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.ProductName">
+             <summary>
+            商品名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.MO">
+             <summary>
+            批次
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.Qty">
+             <summary>
+            数量
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.Weight">
+             <summary>
+            重量
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.Remark">
+             <summary>
+            备注
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.CreateID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.ModifyID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrderList.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Schools.Name">
+             <summary>
+            学校名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Schools.Icon">
+             <summary>
+            学校图标
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Schools.Description">
+             <summary>
+            描述
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Schools.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Schools.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Schools.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Schools.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Schools.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Schools.CreateId">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Schools.ModifyId">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Schools.SchoolId">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.Name">
+             <summary>
+            校区名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.IsMain">
+             <summary>
+            主校区
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.AreaId">
+             <summary>
+            所属区域
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.Street">
+             <summary>
+            详细地址
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.SchoolId">
+             <summary>
+            学校ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.CreateId">
+             <summary>
+            创建人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.ModifyId">
+             <summary>
+            修改人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Campuses.CampusId">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.Name">
+             <summary>
+            班级名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.Number">
+             <summary>
+            班级序号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.Type">
+             <summary>
+            班级类型
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.Tag">
+             <summary>
+            班级标签
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.IsFinished">
+             <summary>
+            是否毕业
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.ClassId">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.SchoolId">
+             <summary>
+            学校
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.CampusId">
+             <summary>
+            校区
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.GradeId">
+             <summary>
+            入年份(学级)
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.DepartmentId">
+             <summary>
+            学部
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.ModifyId">
+             <summary>
+            修改人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.CreateId">
+             <summary>
+            创建人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Classes.IsDeleted">
+             <summary>
+            是否删除
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Departments.Name">
+             <summary>
+            学部名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Departments.PeriodId">
+             <summary>
+            学段 
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Departments.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Departments.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Departments.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Departments.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Departments.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Departments.DepartmentId">
+             <summary>
+            学部
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Departments.SchoolId">
+             <summary>
+            学校
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Departments.CampusId">
+             <summary>
+            校区
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Departments.CreateId">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Departments.ModifyId">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.GradeId">
+             <summary>
+            年级
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.Year">
+             <summary>
+            入学年份
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.Name">
+             <summary>
+            入学级
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.SchoolId">
+             <summary>
+            学校
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.CampusId">
+             <summary>
+            校区
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.DepartmentId">
+             <summary>
+            学部
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.PeriodId">
+             <summary>
+            学段
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.IsFinished">
+             <summary>
+            毕业状态
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.IsDeleted">
+             <summary>
+            是否删除
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.CreateId">
+             <summary>
+            创建人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Grades.ModifyId">
+             <summary>
+            修改人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.SemesterId">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.Grade">
+             <summary>
+            年级
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.Type">
+             <summary>
+            学期
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.Status">
+             <summary>
+            状态
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.StartDate">
+             <summary>
+            开始时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.EndDate">
+             <summary>
+            结束时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.Number">
+             <summary>
+            学期序号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.CreateId">
+             <summary>
+            创建人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.ModifyId">
+             <summary>
+            修改人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.ModifyDate">
+             <summary>
+            最后修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.GradeId">
+             <summary>
+            年级
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.DepartmentId">
+             <summary>
+            学段
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.CampusId">
+             <summary>
+            校区
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Semesters.SchoolId">
+             <summary>
+            学校
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.StudentId">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.Name">
+             <summary>
+            学生姓名
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.AvatarUrl">
+             <summary>
+            头像
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.Sno">
+             <summary>
+            学号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.CardId">
+             <summary>
+            一卡通号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.Sex">
+             <summary>
+            性别 
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.Status">
+             <summary>
+            学籍状态
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.StudentChangeId">
+             <summary>
+            关联学籍异动
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.UserId">
+             <summary>
+            学生用户
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.EnrollmentNumber">
+             <summary>
+            学籍号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.CorrectNo">
+             <summary>
+            排序
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.ModifyId">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.CreateId">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Students.ModifyDate">
+             <summary>
+            最后修改时间
+             </summary>
+        </member>
+        <member name="T:VOL.Entity.DomainModels.School_Student_In_Class">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.Id">
+             <summary>
+            序号
+             </summary> 
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.SemesterId">
+             <summary>
+            学期
+             </summary> 
+        </member>
+        <!-- Badly formed XML comment ignored for member "P:VOL.Entity.DomainModels.School_Student_In_Class.SchoolId" -->
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.CampusId">
+             <summary>
+            校区
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.DepartmentId">
+             <summary>
+            学部
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.GradeId">
+             <summary>
+            入学级
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.StudentId">
+             <summary>
+            学生
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.Grade">
+             <summary>
+            年级
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.Year">
+             <summary>
+            年份
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.Month">
+             <summary>
+            月
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.MoldType">
+             <summary>
+            类别
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.ModifyId">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.CreateId">
+             <summary>
+            创建人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.IsDeleted">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.Enable">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.ClassId">
+             <summary>
+            班级
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Student_In_Class.ModifyDate">
+             <summary>
+            最后修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.TeacherId">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.Name">
+             <summary>
+            老师姓名
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.Sno">
+             <summary>
+            工号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.AvatarUrl">
+             <summary>
+            头像
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.UserId">
+             <summary>
+            用户id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.CardId">
+             <summary>
+            一卡通号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.Sex">
+             <summary>
+            性别
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.CreateId">
+             <summary>
+            创建人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.ModifyId">
+             <summary>
+            修改人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teachers.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.TeacherId">
+             <summary>
+            老师Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.ModifyId">
+             <summary>
+            修改人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.CreateId">
+             <summary>
+            创建人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.Year">
+             <summary>
+            年份
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.Month">
+             <summary>
+            月
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.IsDeleted">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.SubjectId">
+             <summary>
+            科目
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.SemesterId">
+             <summary>
+            学期Id
+             </summary> 
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.GradeId">
+             <summary>
+            入学级（入学叫级，毕业叫届）
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.DepartmentId">
+             <summary>
+            学部Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.CampusId">
+             <summary>
+            校区Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.SchoolId">
+             <summary>
+            学校Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.ClassId">
+             <summary>
+            班级Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.School_Teacher_In_Class.Grade">
+             <summary>
+            年级
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.Order_Id">
+             <summary>
+            Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.OrderType">
+             <summary>
+            订单类型
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.TranNo">
+             <summary>
+            运单号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.SellNo">
+             <summary>
+            销售订单号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.Qty">
+             <summary>
+            销售数量
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.AuditStatus">
+             <summary>
+            审核状态
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.AuditDate">
+             <summary>
+            审核时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.Auditor">
+             <summary>
+            审核人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.AuditId">
+             <summary>
+            审核人Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.Remark">
+             <summary>
+            备注
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.CreateID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.ModifyID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.SellOrder.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.LoginInfo.UserName">
+            <summary>
+            用户名
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.LoginInfo.PassWord">
+            <summary>
+            密码
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.LoginInfo.VerificationCode">
+            <summary>
+            验证码
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.LoginInfo.UUID">
+            <summary>
+            uuid
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Permissions.UserAuthArr">
+            <summary>
+            当前用户权限,存储的是权限的值，如:Add,Search等
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DBServer.Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DBServer.DbKey">
+             <summary>
+            数据库key
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DBServer.Name">
+             <summary>
+            数据名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DBServer.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DBServer.DbConnectionString">
+             <summary>
+            连接地址
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.Dic_ID">
+             <summary>
+            字典ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.DicNo">
+             <summary>
+            字典编号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.DicName">
+             <summary>
+            字典名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.ParentId">
+             <summary>
+            父级ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.Config">
+             <summary>
+            配置项
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.DbSql">
+             <summary>
+            sql语句
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.DBServer">
+             <summary>
+            业务库
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.OrderNo">
+             <summary>
+            排序号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.Remark">
+             <summary>
+            备注
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.CreateID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.ModifyID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Dictionary.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.DicList_ID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.Dic_ID">
+             <summary>
+            数据源ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.DicValue">
+             <summary>
+            数据源Value
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.DicName">
+             <summary>
+            数据源Text
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.OrderNo">
+             <summary>
+            排序号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.Remark">
+             <summary>
+            备注
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.Enable">
+             <summary>
+            是否可用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.CreateID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.ModifyID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_DictionaryList.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.BeginDate">
+             <summary>
+            开始时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.Url">
+             <summary>
+            请求地址
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.LogType">
+             <summary>
+            日志类型
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.Success">
+             <summary>
+            响应状态
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.ElapsedTime">
+             <summary>
+            时长(毫秒)
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.RequestParameter">
+             <summary>
+            请求参数
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.ResponseParameter">
+             <summary>
+            响应参数
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.ExceptionInfo">
+             <summary>
+            异常信息
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.UserIP">
+             <summary>
+            用户IP
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.ServiceIP">
+             <summary>
+            服务器IP
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.BrowserType">
+             <summary>
+            浏览器类型
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.User_Id">
+             <summary>
+            用户ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.UserName">
+             <summary>
+            用户名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.Role_Id">
+             <summary>
+            角色ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Log.EndDate">
+             <summary>
+            结束时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.Menu_Id">
+             <summary>
+            ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.ParentId">
+             <summary>
+            父级ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.MenuName">
+             <summary>
+            菜单名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.TableName">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.Url">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.Auth">
+             <summary>
+            权限
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.Description">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.Icon">
+             <summary>
+            图标
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.OrderNo">
+             <summary>
+            排序号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.Modifier">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.ModifyDate">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Menu.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Role.Role_Id">
+             <summary>
+            Id
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Role.ParentId">
+             <summary>
+            父级ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Role.RoleName">
+             <summary>
+            角色名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Role.Dept_Id">
+             <summary>
+            部门ID
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Role.DeptName">
+             <summary>
+            部门名称
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Role.OrderNo">
+             <summary>
+            排序
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Role.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Role.CreateDate">
+             <summary>
+            创建时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Role.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Role.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Role.DeleteBy">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_Role.Enable">
+             <summary>
+            是否启用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_RoleAuth.Auth_Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_RoleAuth.Role_Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_RoleAuth.User_Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_RoleAuth.Menu_Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_RoleAuth.AuthValue">
+             <summary>
+            用户权限
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_RoleAuth.Creator">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_RoleAuth.CreateDate">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_RoleAuth.Modifier">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_RoleAuth.ModifyDate">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.UserName">
+             <summary>
+            用户名
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.User_Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Gender">
+             <summary>
+            性别
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.HeadImageUrl">
+             <summary>
+            头像
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Dept_Id">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.DeptName">
+             <summary>
+            部门
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Role_Id">
+             <summary>
+            角色
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.RoleName">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Token">
+             <summary>
+            Token
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.AppType">
+             <summary>
+            登陆设备类型
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.UserTrueName">
+             <summary>
+            用户真实姓名
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.UserPwd">
+             <summary>
+            密码
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.CreateDate">
+             <summary>
+            注册时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.IsRegregisterPhone">
+             <summary>
+            是否手机用户
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.PhoneNo">
+             <summary>
+            手机号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Tel">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.CreateID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Creator">
+             <summary>
+            创建人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Enable">
+             <summary>
+            是否可用
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.ModifyID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Modifier">
+             <summary>
+            修改人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.ModifyDate">
+             <summary>
+            修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.AuditStatus">
+             <summary>
+            审核状态
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Auditor">
+             <summary>
+            审核人
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.AuditDate">
+             <summary>
+            审核时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.LastLoginDate">
+             <summary>
+            最后登陆时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.LastModifyPwdDate">
+             <summary>
+            最后密码修改时间
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Address">
+             <summary>
+            地址
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Mobile">
+             <summary>
+            电话
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Email">
+             <summary>
+            Email
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.Remark">
+             <summary>
+            备注
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.OrderNo">
+             <summary>
+            排序号
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.FrontOfIDCard">
+            <summary>
+            身份证正面
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.ReverseOfIDCard">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.BankAccount">
+            <summary>
+            银行账户
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.Sys_User.OpeningBank">
+             <summary>
+            开户行
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.UserInfo.Role_Id">
+            <summary>
+            多个角色ID
+            </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.vSys_Dictionary.Dic_ID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.vSys_Dictionary.DicValue">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.vSys_Dictionary.DicList_ID">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.vSys_Dictionary.DicName">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.vSys_Dictionary.Enable">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="P:VOL.Entity.DomainModels.vSys_Dictionary.DicNo">
+             <summary>
+            
+             </summary>
+        </member>
+    </members>
+</doc>

@@ -1,5 +1,5 @@
 <template>
-  <div class="ds-form-container"
+  <div class="vol-form-container"
        :class="{'small-line':smallLine,scroll:header}">
     <!-- <van-calendar v-model="showCalendar" @confirm="selectDate" /> -->
     <van-popup v-model="showCalendar"
@@ -14,7 +14,8 @@
                            :max-date="maxDate" />
     </van-popup>
 
-    <van-actionsheet :round="false"
+    <van-actionsheet class="form-actionsheet"
+                     :round="false"
                      v-model="currentSelector"
                      :title="'请选择'+currentOptions.name">
       <div class="selector-container content"
@@ -52,7 +53,7 @@
       </div>
     </van-actionsheet>
 
-    <div class="ds-from-content">
+    <div class="vol-from-content">
       <div style="display:none;">
         <van-field label-class="form-label"
                    :label-width="120"
@@ -97,25 +98,37 @@
             </van-cell>
             <!-- <van-switch 
                         :value="formatterSwitch(item,fields[item.field])" /> -->
+            <template v-else-if="item.type=='select'||item.type=='selectList'||item.type=='bool'">
+              <van-field v-if="!item.readonly"
+                         :key="item.field"
+                         :input-align="align"
+                         :required="item.required"
+                         :label-width="120"
+                         :value="formatterSelect(item,fields[item.field])"
+                         :label="item.name"
+                         :placeholder="'请选择'+item.name"
+                         @click="onSelect(item)"
+                         right-icon="arrow" />
+              <van-field label-class="form-label"
+                         :label-width="120"
+                         :value="formatterSelect(item,fields[item.field])"
+                         v-else
+                         :label="item.name"
+                         :input-align="align"
+                         :type="item.type"
+                         :readonly="true"
+                         :required="item.required" />
+            </template>
 
-            <van-field v-else-if="item.type=='select'||item.type=='selectList'||item.type=='bool'"
-                       :key="item.field"
-                       readonly
-                       :input-align="align"
-                       :required="item.required"
-                       :label-width="120"
-                       :value="formatterSelect(item,fields[item.field])"
-                       :label="item.name"
-                       :placeholder="'请选择'+item.name"
-                       @click="onSelect(item)"
-                       right-icon="arrow" />
             <van-field class="van-img-field"
                        :key="item.field"
                        v-else-if="item.type=='img'"
                        :label="item.name">
               <template #input>
-                <img :src="fields[item.field]"
-                     @click="base.previewImg(fields[item.field])" />
+                <vol-van-uploader :file-list="fields[item.field]"
+                                  :multiple="item.multiple"
+                                  :maxCount="item.maxCount"
+                                  :url="item.url"></vol-van-uploader>
               </template>
             </van-field>
 
@@ -211,6 +224,7 @@ export default {
     },
   },
   components: {
+    "vol-van-uploader": () => import("./VolVanUploader"),
     // "ds-header": header,
     "van-field": Field,
     "van-popup": Popup,
@@ -282,7 +296,7 @@ export default {
       var _isArray = this.fields[action.field] instanceof Array;
       var _arr = [];
       if (action.type == "selectList" && !_isArray) {
-        _arr = this.fields[action.field].split(',');
+        _arr = (this.fields[action.field] || '').split(',');
       } else {
         _arr = this.fields[action.field];
       }
@@ -299,6 +313,9 @@ export default {
     },
     actionSelect (action, index, isBtnClick) {
       if (isBtnClick) {
+        //自定义处理选择事件
+        this.currentOptions.onChange &&
+          this.currentOptions.onChange(this.fields[this.currentOptions.field], action, this.dicInfo);
         this.currentSelector = false;
         return;
       }
@@ -308,7 +325,7 @@ export default {
 
         var _fieldVal = this.fields[this.currentOptions.field];
         if (!(_fieldVal instanceof Array)) {
-          this.fields[this.currentOptions.field] = [..._fieldVal.split(',')];
+          this.fields[this.currentOptions.field] = [...(_fieldVal || '').split(',')];
           _fieldVal = this.fields[this.currentOptions.field]
         }
         // var _index = _fieldVal.indexOf(_selectVal);
@@ -525,7 +542,7 @@ export default {
             this.dicKeys.push(item.key);
             this.dicInfo[item.key] = item.data;
           }
-          if (!item.data || item.data.lenght == 0)
+          if (!item.data || item.data.length == 0)
             item.data = this.dicInfo[item.key];
         }
         if (!this.fields.hasOwnProperty(item.field)) {
@@ -561,7 +578,7 @@ export default {
 };
 </script>
 <style lang="less" scoped>
-.ds-form-container {
+.vol-form-container {
   background: #f7f7f7;
   .ds-from-group {
     margin-bottom: 15px;
@@ -595,9 +612,9 @@ export default {
     margin-right: -4px;
   }
 }
-.scroll .ds-from-content {
-  height: calc(100vh - 50px);
-  overflow-y: scroll;
+.scroll .vol-from-content {
+  //  height: calc(100vh - 50px);
+  // overflow-y: scroll;
 }
 .selector-container {
   overflow: scroll;
@@ -644,7 +661,7 @@ export default {
 // }
 </style>
 <style  scoped>
-.ds-form-container:not(.small-line) >>> .van-field {
+.vol-form-container:not(.small-line) >>> .van-field {
   /* margin-bottom: 10px; */
   padding-top: 13px;
 }
@@ -662,5 +679,12 @@ export default {
 }
 .vol-search >>> input {
   text-align: center;
+}
+.vol-form-container >>> .van-overlay {
+  z-index: 99998 !important;
+  top: -15% !important;
+}
+.vol-form-container >>> .van-popup {
+  z-index: 99999 !important;
 }
 </style>

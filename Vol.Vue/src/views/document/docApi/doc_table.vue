@@ -174,30 +174,8 @@
     </div>
     <br />
     <br />
-    <div class="vol-demo">
-      <VolHeader icon="md-apps" text="从api加载数据">
-        <div slot="content">还没想好..</div>
-        <slot>
-          <div style="text-align: right">
-            <Button type="info" ghost @click="remoteLoad" size="small"
-              >刷新表数据</Button
-            >
-          </div>
-        </slot>
-      </VolHeader>
-      <vol-table
-        ref="table"
-        :loadKey="true"
-        :linkView="viewRow"
-        :columns="table.columns"
-        :pagination="table.pagination"
-        :pagination-hide="false"
-        :max-height="450"
-        :url="table.url"
-        :index="true"
-        @loadBefore="loadTableBefore"
-        @loadAfter="loadTableAfter"
-      ></vol-table>
+    <div class="vol-demo" style="padding:0;">
+      <table3></table3>
     </div>
     <div>
       <docParamTable name="voltable"></docParamTable>
@@ -247,12 +225,21 @@ import VolTable from "@/components/basic/VolTable.vue";
 import VolUpload from "@/components/basic/VolUpload.vue";
 import VolHeader from "@/components/basic/VolHeader.vue";
 import docParamTable from "./doc_ParamTable.vue";
+import table3 from "../../tables/table3";
 import { editTable, remoteColumns } from "./doc_tableOptions.js";
 import sourceCode from "./sourceCode.js";
 let $doc_vue;
 let doc_options = {
+  components: { VolTable, VolBox, docParamTable, VolHeader, VolUpload, table3 },
   data() {
     return {
+      //查询条件字段
+      searchFields: {
+        CreateDate1: "",
+        CreateDate2: "",
+        UserName: "",
+      },
+      url2: "api/App_Expert/getPageData",
       url: "/api/app_news/upload", //使用后台自带的上传文件方法，也可以自定义方法上传
       uploadRow: {},
       fileInfo: [],
@@ -313,6 +300,11 @@ let doc_options = {
             type: "string",
             width: 80,
             require: true,
+            cellStyle: (row, rowIndex, columnIndex) => {
+              if (row.EventClick == "不午休的猫") {
+                return { background: "#2196F3", color: "#ffff" };
+              }
+            },
           },
           {
             field: "FormatString",
@@ -588,14 +580,73 @@ let doc_options = {
           },
         ],
       },
+      columns: [
+        //表配置
+        {
+          field: "ExpertId", //数据库表字段,必须和数据库一样，并且大小写一样
+          title: "主键ID", //表头显示的名称
+          type: "int", //数据类型
+          isKey: true, //是否为主键字段
+          hidden: true, //是否显示
+          align: "left", //文字显示位置
+        },
+        {
+          field: "HeadImageUrl",
+          title: "头像",
+          type: "img",
+          width: 160,
+        },
+        {
+          field: "UserName",
+          title: "申请人帐号",
+          width: 120,
+          sort: true,
+        },
+        {
+          field: "UserTrueName",
+          title: "申请人",
+          sort: true,
+          width: 120,
+        },
+        {
+          field: "Enable",
+          title: "是否启用",
+          sort: true,
+          bind: { key: "enable", data: [] }, //此处值为data空数据，自行从后台字典数据源加载
+          width: 80,
+        },
+        {
+          field: "ReallyName",
+          title: "真实姓名",
+          sort: true,
+          width: 120,
+          click: (row, column) => {
+            //单元格点击事亻
+            let msg =
+              "此处可以自己自定格式显示内容,此单元格原始值是:【" +
+              row.ReallyName +
+              "】";
+            this.$message.error(msg);
+          },
+          formatter: () => {
+            //对单元格的数据格式化处理
+            return "<a>点我</a>";
+          },
+        },
+        {
+          field: "CreateDate",
+          title: "申请时间",
+          sort: true,
+          width: 150,
+        },
+      ],
     };
   },
-  components: { VolTable, VolBox, docParamTable, VolHeader, VolUpload },
-  mounted(){
-          this.$refs.editTable1.summaryData[2]=10;
+
+  mounted() {
+    this.$refs.editTable1.summaryData[2] = 10;
   },
   created() {
-
     remoteColumns[5].click = (row, column) => {
       //单元格点击事亻
       let msg =
@@ -687,6 +738,61 @@ let doc_options = {
     endEditAfter(row, column, index) {
       console.log("结束编辑后" + JSON.stringify(row));
       return true;
+    },
+    //点击查询时生成查询条件
+    loadTableBefore2(param, callBack) {
+      //此处是从后台加数据前的处理，自己在此处自定义查询条件,查询数据格式自己定义或参考代码生成器查询页面请求的数据格式
+      console.log("加载数据前" + param);
+      //生成查询条件
+      param.wheres = [
+        //设置为like模糊查询
+        {
+          name: "UserName",
+          value: this.searchFields.UserName,
+          displayType: "like",
+        },
+        //设置日期查询>=、<=
+        {
+          name: "CreateDate",
+          value: this.searchFields.CreateDate1,
+          displayType: "thanorequal",
+        },
+        {
+          name: "CreateDate",
+          value: this.searchFields.CreateDate2,
+          displayType: "lessorequal",
+        },
+      ];
+      callBack(true); //此处必须进行回调，返回处理结果，如果是false，则不会执行后台查询
+    },
+    loadTableAfter2(data, callBack) {
+      //此处是从后台加数据后，你可以在渲染表格前，预先处理返回的数据
+      console.log("加载数据后" + data);
+      callBack(true); //同上
+    },
+    load2() {
+      //此处可以自定义查询条件,如果不调用的框架的查询，格式需要自己定义，
+      //如果查询的是框架getPageData方法,需要指定格式,如:
+      // let where={wheres:[{"name":"UserTrueName","value":"教兽",displayType:"text"}]};
+      let where = {};
+      this.$refs.table.load(where);
+    },
+    del2() {
+      let rows = this.$refs.table.getSelected();
+      if (rows.length == 0) {
+        return this.$message.error("请先选中行");
+      }
+      this.$refs.table.delRow();
+      //此处可以接着写删除后台的代码
+    },
+    getRows2() {
+      let rows = this.$refs.table.getSelected();
+      if (rows.length == 0) {
+        return this.$message.error("请先选中行1");
+      }
+      this.text = "当前选中的行数据：" + JSON.stringify(rows);
+      this.viewModel = true;
+      return rows;
     },
   },
 };
