@@ -53,8 +53,9 @@ namespace VOL.Entity.DomainModels
        ///手机号码
        /// </summary>
        [Display(Name ="手机号码")]
-       [Column(TypeName="bigint")]
-       public long? Tel { get; set; }
+       [MaxLength(20)]
+       [Column(TypeName="nvarchar(20)")]
+       public string Tel { get; set; }
 
        /// <summary>
        ///是否显示
@@ -85,6 +86,35 @@ namespace VOL.Entity.DomainModels
        [Column(TypeName="int")]
        [Required(AllowEmptyStrings=false)]
        public int CreateID { get; set; }
+
+       /// <summary>
+       ///
+       /// </summary>
+       [Display(Name ="OrderNo")]
+       [Column(TypeName="int")]
+       public int? OrderNo { get; set; }
+
+       /// <summary>
+       ///
+       /// </summary>
+       [Display(Name ="ModifyDate")]
+       [Column(TypeName="datetime")]
+       public DateTime? ModifyDate { get; set; }
+
+       /// <summary>
+       ///
+       /// </summary>
+       [Display(Name ="ModifyID")]
+       [Column(TypeName="int")]
+       public int? ModifyID { get; set; }
+
+       /// <summary>
+       ///
+       /// </summary>
+       [Display(Name ="Modifier")]
+       [MaxLength(255)]
+       [Column(TypeName="nvarchar(255)")]
+       public string Modifier { get; set; }
 
        
     }
