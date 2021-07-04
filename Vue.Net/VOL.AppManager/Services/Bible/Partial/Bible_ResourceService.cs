@@ -19,6 +19,7 @@ using Microsoft.AspNetCore.Http;
 using VOL.AppManager.IRepositories;
 using System.Collections.Generic;
 using VOL.Core.Enums;
+using VOL.AppManager.Repositories;
 
 namespace VOL.AppManager.Services
 {
@@ -95,6 +96,15 @@ namespace VOL.AppManager.Services
             {
                 //可对查询的结果的数据操作
                 List<Bible_Resource> resources = grid.rows;
+                var ids = resources.Select(s => s.RelationId);
+
+                //var voids = Bible_VideoRepository.Instance.FindAsIQueryable()
+                var videos = Bible_VideoRepository.Instance.FindAsIQueryable(x => ids.Contains(x.VideoId))
+                .Select(s => new { s.VideoId, s.Title, s.ClassificationId }).ToList();
+                resources.ForEach(s =>
+                {
+                    s.Title = videos.Where(w => w.VideoId == s.RelationId).FirstOrDefault().Title;
+                });
             };
 
             return base.GetPageData(options);
