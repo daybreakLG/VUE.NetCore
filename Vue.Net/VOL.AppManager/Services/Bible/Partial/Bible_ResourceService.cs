@@ -18,6 +18,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Http;
 using VOL.AppManager.IRepositories;
 using System.Collections.Generic;
+using VOL.Core.Enums;
+using VOL.AppManager.Repositories;
 
 namespace VOL.AppManager.Services
 {
@@ -36,6 +38,40 @@ namespace VOL.AppManager.Services
             //base.Init(dbRepository);
         }
 
+        //public override PageGridData<Bible_Resource> GetPageData(PageDataOptions options)
+        //{
+        //    //查询前可以自已设定查询表达式的条件
+        //    QueryRelativeExpression = (IQueryable<Bible_Resource> queryable) =>
+        //    {
+        //        return queryable;
+        //    };
+
+        //    //此处是从前台提交的原生的查询条件，这里可以自己过滤
+        //    QueryRelativeList = (List<SearchParameters> parameters) =>
+        //    {
+        //        if (parameters.Where(s => s.Name == "ResourseType").Any())
+        //        {
+
+        //        }
+        //    };
+
+        //    //QueryRelativeList.Equal<>
+        //    //指定多个字段进行排序
+        //    //OrderByExpression = x => new Dictionary<object, QueryOrderBy>() {
+        //    //    { x.CreateDate,QueryOrderBy.Desc },
+        //    //    { x.Enable,QueryOrderBy.Desc}
+        //    //};
+
+        //    //查询完成后，在返回页面前可对查询的数据进行操作
+        //    //GetPageDataOnExecuted = (PageGridData<Bible_Resource> grid) =>
+        //    //{
+        //    //    //可对查询的结果的数据操作
+        //    //    List<Bible_Resource> sellOrders = grid.rows;
+        //    //};
+
+        //    return base.GetPageData(options);
+        //}
+
         public override PageGridData<Bible_Resource> GetPageData(PageDataOptions options)
         {
             //查询前可以自已设定查询表达式的条件
@@ -47,27 +83,32 @@ namespace VOL.AppManager.Services
             //此处是从前台提交的原生的查询条件，这里可以自己过滤
             QueryRelativeList = (List<SearchParameters> parameters) =>
             {
-                if (parameters.Where(s => s.Name == "ResourseType").Any())
-                {
- 
-                }
+
+            };
+            //指定多个字段进行排序
+            OrderByExpression = x => new Dictionary<object, QueryOrderBy>() {
+                { x.CreateDate,QueryOrderBy.Desc },
+                { x.Enable,QueryOrderBy.Desc}
             };
 
-            //QueryRelativeList.Equal<>
-            //指定多个字段进行排序
-            //OrderByExpression = x => new Dictionary<object, QueryOrderBy>() {
-            //    { x.CreateDate,QueryOrderBy.Desc },
-            //    { x.Enable,QueryOrderBy.Desc}
-            //};
-
             //查询完成后，在返回页面前可对查询的数据进行操作
-            //GetPageDataOnExecuted = (PageGridData<Bible_Resource> grid) =>
-            //{
-            //    //可对查询的结果的数据操作
-            //    List<Bible_Resource> sellOrders = grid.rows;
-            //};
+            GetPageDataOnExecuted = (PageGridData<Bible_Resource> grid) =>
+            {
+                //可对查询的结果的数据操作
+                List<Bible_Resource> resources = grid.rows;
+                var ids = resources.Select(s => s.RelationId);
+
+                //var voids = Bible_VideoRepository.Instance.FindAsIQueryable()
+                var videos = Bible_VideoRepository.Instance.FindAsIQueryable(x => ids.Contains(x.VideoId))
+                .Select(s => new { s.VideoId, s.Title, s.ClassificationId }).ToList();
+                resources.ForEach(s =>
+                {
+                    s.Title = videos.Where(w => w.VideoId == s.RelationId).FirstOrDefault().Title;
+                });
+            };
 
             return base.GetPageData(options);
         }
+
     }
 }
