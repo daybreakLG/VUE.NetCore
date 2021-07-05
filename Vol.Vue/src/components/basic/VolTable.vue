@@ -1293,7 +1293,7 @@ export default {
   position: relative;
   .mask {
     opacity: 0.2;
-    position: absolute;
+    // position: absolute;
     width: 100%;
     height: 100%;
     background: #d0d0d0;
@@ -1394,11 +1394,10 @@ export default {
   border-color: none !important;
 }
 
-/* 2021.06.19判断谷歌内核浏览重新计算table高度 */
+/* 2021.06.19判断谷歌内核浏览重新计算table高度 
 .chrome >>> .el-table__fixed {
   height: calc(100% - 11px) !important;
   background: white;
-  /* box-shadow: 0px -11px 10px rgb(0 0 0 / 12%) !important; */
 }
 .chrome >>> .el-table__body-wrapper::-webkit-scrollbar {
   width: 11px;
@@ -1413,5 +1412,5 @@ export default {
 }
 .chrome >>> .el-table__fixed-footer-wrapper{
       bottom: -11.5px;
-}
+}*/
 </style>

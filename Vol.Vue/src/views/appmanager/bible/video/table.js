@@ -154,7 +154,7 @@ let extension = {
       // if (!row.VideoUrl ) {
       //     return this.$Message.error("请先发布静态页面")
       // }
-      debugger
+      // debugger
       this.http.get("/api/Qiniu/GetVideoPlay?url=" + row.VideoUrl, {})
         .then(x => {
           window.open(x.data);

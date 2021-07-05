@@ -133,7 +133,8 @@ let extension = {
       if (!row.DetailUrl || row.DetailUrl.indexOf('.html') == -1 || !this.base.isUrl(this.http.ipAddress + row.DetailUrl)) {
         return this.$Message.error("请先发布静态页面")
       }
-      window.open(this.http.ipAddress + row.DetailUrl);
+      var token = JSON.parse(window.localStorage.getItem("user")).token;
+      window.open(this.http.ipAddress + row.DetailUrl + "?token=" + token);
     },
     publish() { //生成静态页面
       if (!this.currentRow || !this.currentRow[this.table.key]) {

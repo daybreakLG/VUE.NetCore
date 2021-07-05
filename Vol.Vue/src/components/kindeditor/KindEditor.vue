@@ -5,15 +5,7 @@
         <!-- :img="true"
           :file="true"
         :excel="true"-->
-        <VolUpload
-          style="text-align: center; border: 1px dotted #FF9800;padding: 20px;"
-          :autoUpload="false"
-          :multiple="true"
-          :url="UploadImgUrl"
-          :max-file="uploadCount"
-          :upload-after="uploadAfter"
-          :upload-before="uploadBefore"
-        ></VolUpload>
+        <VolUpload style="text-align: center; border: 1px dotted #FF9800;padding: 20px;" :autoUpload="false" :multiple="true" :url="UploadImgUrl" :max-file="uploadCount" :upload-after="uploadAfter" :upload-before="uploadBefore"></VolUpload>
       </VolBox>
     </div>
     <!-- <Button type="info" @click="appendContent()">插入内容</Button> -->
@@ -32,7 +24,7 @@ import '@/../static/kindeditor/lang/zh-CN.js';
 // require('qiniu-js/dist/qiniu.min.js')
 // import GetQiniuToken from "@/api/data-api";
 
-let $this; 
+let $this;
 export default {
   components: {
     VolBox: () => import('@/components/basic/VolBox.vue'),
@@ -54,9 +46,9 @@ export default {
       type: String,
       default: '',
     },
-    upload:{ //上传方法
-      type:Function,
-      default:(file)=>{
+    upload: { //上传方法
+      type: Function,
+      default: (file) => {
 
       }
     },
@@ -182,7 +174,7 @@ export default {
           embed: ['src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', 'style', 'align', 'allowscriptaccess', '/'],
           img: ['src', 'width', 'height', 'border', 'alt', 'title', 'align', 'style', '/'],
           //video : ['src', 'type', 'width','height','autostart','loop','width', 'height', 'loop', 'autoplay', 'controls'],
-          video : ['id', 'class', 'src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', '.width', '.height', 'align', 'controls', 'autoplay'],
+          video: ['id', 'class', 'src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', '.width', '.height', 'align', 'controls', 'autoplay'],
           // video: ['src', 'width', 'height', 'loop', 'autoplay', 'controls'],
           hr: ['class', '/'],
           br: ['/'],
@@ -207,7 +199,7 @@ export default {
       type: String,
       default: 'zh-CN',
     },
-     isQiniu: {
+    isQiniu: {
       type: Boolean,
       default: true,
     },
@@ -416,7 +408,7 @@ export default {
             break;
           case 'video':
             qiniutoken = this.$store.getters.getQiniuSdresvideoToken();
-            break; 
+            break;
         }
         formdata.append('token', qiniutoken);
         if (key !== null && key !== undefined && key !== '') {
@@ -432,17 +424,13 @@ export default {
               break;
             case 'video':
               //url = 'http://video.beixuanzhijia.com/' + x.key
-                let param =  'http://video.beixuanzhijia.com/' + x.key ;
-                htmlcontrol = '<video class="ke-htmlfvideo" src="' + param + '" controls="controls" original="' + param + '" width="200" height="100" type="htmlfvideo" ></video>';
-                this.editor.insertHtml(htmlcontrol + '<br/>'); 
-                // this.http.get("/api/Qiniu/GetVideoPlay?url=" + param, {})
-                // .then(res => {
-                //     htmlcontrol = '<div style="text-align: left;z-index:999;" ><video src="' +  res.data + '" controls="controls" original="' + param + '"></video></div>';
-                //     this.editor.insertHtml(htmlcontrol + '<br/>');
-                // });
+              let param = 'http://video.beixuanzhijia.com/' + x.key;
+              htmlcontrol = '<video class="ke-htmlfvideo" src="' + param + '" controls="controls" original="' + param + '" width="200" height="100" type="htmlfvideo" />';
+              //</video>
+              this.editor.insertHtml(htmlcontrol + '<br/>');
               break;
           }
-         
+
         });
       });
       this.uploadModel = false;
@@ -460,7 +448,7 @@ export default {
           return this.formatHtml(x, i, null, result.data);
         }
       });
-     
+
       this.editor.insertHtml(urls.join('<br/>'));
       this.uploadModel = false;
     },
@@ -474,8 +462,7 @@ export default {
       }
     },
     getHtml(file, checkFileType, url) {
-      debugger 
-
+      
       let format = file.name.split('.').pop().toLocaleLowerCase() || '';
       if (checkFileType && !(checkFileType instanceof Array) && checkFileType != 'img' && checkFileType != 'excel') {
         if (checkFileType.indexOf(format) > -1) {
@@ -609,11 +596,11 @@ export default {
       fixToolBar: _this.fixToolBar,
       tabIndex: _this.tabIndex,
     });
-  
+
     //获取七牛
     this.dataapi.GetTokenVideo();
     this.dataapi.GetTokenImage();
-       
+
   }
 };
 </script>

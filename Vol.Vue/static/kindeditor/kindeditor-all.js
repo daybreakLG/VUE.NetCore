@@ -971,12 +971,11 @@ function _htmlfvideo(attrs){
 			attrs.src = playUrl[0].src;
 		}
 	}
-
 	var html = '<video ';
 	_each(attrs, function (key, val) {
 		html += key + '="' + val + '" ';
 	});
-	html += '></video>';
+	html += '/>';
 	return html;
 }
 
@@ -995,14 +994,31 @@ function _mediaClass(type) {
 function _mediaAttrs(srcTag) {
 	return _getAttrList(unescape(srcTag));
 }
+
 function _mediaEmbed(attrs) {
 	var html = '<embed ';
 	_each(attrs, function(key, val) {
 		html += key + '="' + val + '" ';
 	});
 	html += '/>';
+	if(attrs.type=="htmlfvideo"){
+		var	html = '<video ';
+		_each(attrs, function(key, val) {
+			html += key + '="' + val + '" ';
+		});
+		html += 'controls="controls"/>';
+	}
+	return html; 
+}
+function _videoEmbed(attrs) {
+	var html = '<video controls="controls"  ';
+	_each(attrs, function(key, val) {
+		html += key + '="' + val + '" ';
+	});
+	html += '/>';
 	return html;
 }
+ 
 function _mediaImg(blankPath, attrs) {
 	var width = attrs.width,
 		height = attrs.height,
@@ -1012,9 +1028,15 @@ function _mediaImg(blankPath, attrs) {
 	console.log("type-----{0}",type)
 
 	if (type == "htmlfvideo") {
-		srcTag = _htmlfvideo(attrs);
-		return srcTag;
+		srcTag = _htmlfvideo(attrs); 
+		//return srcTag;
 	}
+	if(type=="audio/mpeg" || type=="video/mp4"){
+		srcTag = _videoEmbed(attrs);
+	}else{
+		srcTag = _mediaEmbed(attrs);
+	}
+
 	if (/\D/.test(width)) {
 		style += 'width:' + width + ';';
 	} else if (width > 0) {
@@ -1025,69 +1047,12 @@ function _mediaImg(blankPath, attrs) {
 	} else if (height > 0) {
 		style += 'height:' + height + 'px;';
 	}
-	if (attrs.src.indexOf(".mp4") != -1 || attrs.src.indexOf(".webm") != -1) { 
-		// //debugger
-		//K.ajax()
-		// K.ajax(K.addParam(K.options.qiniuDomian+"/api/qiniu/", param + '&' + new Date().getTime()), function(data) {
-		// 	dialog.hideLoading();
-		// 	func(data);
-		// }); 
-		//var param = { url: attrs.original }; 
-		//var token = JSON.parse(window.localStorage.getItem("user")).token
-		//let qiniuToken = JSON.parse(window.localStorage.getItem("sdresvideo"))
-	    //if (qiniuToken == "")
-		//  {
-		// 	K.ajax(K.addParam(window.ipAddress + "api/qiniu/GetVideoPlay", "url=" + attrs.original), function (resp) {
-		// 		//	dialog.hideLoading();
-		// 		if (resp.status) {
-
-		// 		    let html = '<video class="' + _mediaClass(type) 
-		// 			if (style !== '') {
-		// 				html += 'style="' + style + '" ';
-		// 			}
-		// 			html += '" src="' + resp.data  + 'data-ke-tag="' + escape(srcTag) + '" controls="controls" original="' +  attrs.original + '"></video>';
-
-		// 			// var html = '<video controls="" width="500px;" class="' + _mediaClass(type) + '" ';
-		// 			// if (style !== '') {
-		// 			// 	html += 'style="' + style + '" ';
-		// 			// }
-		// 			// html += '><source src="' + resp.data +  'data-ke-tag="' + escape(srcTag) + '" original-src="' + attrs.original + '">'
-		// 			// html += '</video>';
-		// 			return html;
-		// 		}
-		// 	}, "get", null, "json", token,true);
-		// }
-		// else {
-		// 	var html = '<video controls="" width="500px;" class="' + _mediaClass(type) + '" ';
-		// 	html += '><source src="' + attrs.src + '" data-ke-src="' + attrs.src + '" >'
-		// 	html += '</video>';
-		// 	return html;
-		// }
-	}
-	//  else {
-	// 	var html = '<img class="' + _mediaClass(type) + '" src="' + blankPath + '" ';
-	// 	if (style !== '') {
-	// 		html += 'style="' + style + '" ';
-	// 	}
-	// 	html += 'data-ke-tag="' + escape(srcTag) + '" alt="" />';
-	// }
-	//return html;
-	// if (type == "htmlfvideo") {
-	// 	var html = '<video class="' + _mediaClass(type) + '" src="' + attrs.src + '" ';
-	// 	if (style !== '') {
-	// 		html += 'style="' + style + '" ';
-	// 	}
-	// 	html += 'data-ke-tag="' + escape(srcTag) + '" alt="" original="'+ attrs.original+'"></video>';
-	// } else {
 	var html = '<img class="' + _mediaClass(type) + '" src="' + blankPath + '" ';
 	if (style !== '') {
 		html += 'style="' + style + '" ';
 	}
-	html += 'data-ke-tag="' + escape(srcTag) + '" alt=""  />';
-	//}
-	////debugger
+	html += 'data-ke-tag="' + escape(srcTag) + '" alt="" />';
 	return html;
-
 }
 
 function _tmpl(str, data) {
@@ -3727,13 +3692,13 @@ function _getInitHtml(themesPath, bodyClass, cssPath, cssData) {
 		'	width:100px;',
 		'	height:100px;',
 		'}',
-		'img.ke-htmlfvideo {',
+		'.ke-htmlfvideo {',
 		' border:1px solid #AAA;',
 		' background-image:url(' + themesPath + 'common/media.gif);',
 		' background-position:center center;',
 		' background-repeat:no-repeat;',
-		' width:100px;',
-		' height:100px;',
+		' width:350px;',
+		' height:300px;',
 		'}',
 		'img.ke-rm {',
 		'	border:1px solid #AAA;',
@@ -3743,7 +3708,7 @@ function _getInitHtml(themesPath, bodyClass, cssPath, cssData) {
 		'	width:100px;',
 		'	height:100px;',
 		'}',
-		'img.ke-media {',
+		'img.ke-media,img.ke-video {',
 		'	border:1px solid #AAA;',
 		'	background-image:url(' + themesPath + 'common/media.gif);',
 		'	background-position:center center;',
@@ -5437,7 +5402,7 @@ KEditor.prototype = {
 	text : function(val) {
 		var self = this;
 		if (val === undefined) {
-			return _trim(self.html().replace(/<(?!img|embed).*?>/ig, '').replace(/&nbsp;/ig, ' '));
+			return _trim(self.html().replace(/<(?!img|video).*?>/ig, '').replace(/&nbsp;/ig, ' '));
 		} else {
 			return self.html(_escape(val));
 		}
@@ -5460,7 +5425,7 @@ KEditor.prototype = {
 			return self.html().length;
 		}
 		if (mode === 'text') {
-			return self.text().replace(/<(?:img|embed).*?>/ig, 'K').replace(/\r\n|\n|\r/g, '').length;
+			return self.text().replace(/<(?:img|video).*?>/ig, 'K').replace(/\r\n|\n|\r/g, '').length;
 		}
 		return 0;
 	},
@@ -6129,6 +6094,150 @@ _plugin('core', function(K) {
 			}, 0);
 		});
 	});
+	// self.beforeGetHtml(function(html) {
+	// 	if (_IE && _V <= 8) {
+	// 		html = html.replace(/<div\s+[^>]*data-ke-input-tag="([^"]*)"[^>]*>([\s\S]*?)<\/div>/ig, function(full, tag) {
+	// 			return unescape(tag);
+	// 		});
+	// 		html = html.replace(/(<input)((?:\s+[^>]*)?>)/ig, function($0, $1, $2) {
+	// 			if (!/\s+type="[^"]+"/i.test($0)) {
+	// 				return $1 + ' type="text"' + $2;
+	// 			}
+	// 			return $0;
+	// 		});
+	// 	}
+	// 	return html.replace(/(<(?:noscript|noscript\s[^>]*)>)([\s\S]*?)(<\/noscript>)/ig, function($0, $1, $2, $3) {
+	// 		return $1 + _unescape($2).replace(/\s+/g, ' ') + $3;
+	// 	})
+	// 	.replace(/<img[^>]*class="?ke-(flash|rm|media)"?[^>]*>/ig, function(full) {
+	// 		debugger
+	// 		var imgAttrs = _getAttrList(full);
+	// 		var styles = _getCssList(imgAttrs.style || '');
+	// 		var attrs = _mediaAttrs(imgAttrs['data-ke-tag']);
+	// 		var width = _undef(styles.width, '');
+	// 		var height = _undef(styles.height, '');
+	// 		if (/px/i.test(width)) {
+	// 			width = _removeUnit(width);
+	// 		}
+	// 		if (/px/i.test(height)) {
+	// 			height = _removeUnit(height);
+	// 		}
+	// 		attrs.width = _undef(imgAttrs.width, width);
+	// 		attrs.height = _undef(imgAttrs.height, height);
+	// 		if (imgAttrs.class == "ke-htmlfvideo") {
+	// 			return _htmlfvideo(attrs);
+	// 		} else {
+	// 			return _mediaEmbed(attrs);
+	// 		}
+	// 	})
+	// 	.replace(/<img[^>]*class="?ke-(video|htmlfvideo)"?[^>]*>/ig, function(full) {
+	// 		var imgAttrs = _getAttrList(full);
+	// 		var styles = _getCssList(imgAttrs.style || '');
+	// 		var attrs = _mediaAttrs(imgAttrs['data-ke-tag']);
+	// 		var width = _undef(styles.width, '');
+	// 		var height = _undef(styles.height, '');
+	// 		if (/px/i.test(width)) {
+	// 			width = _removeUnit(width);
+	// 		}
+	// 		if (/px/i.test(height)) {
+	// 			height = _removeUnit(height);
+	// 		}
+	// 		attrs.width = _undef(imgAttrs.width, width);
+	// 		attrs.height = _undef(imgAttrs.height, height);
+	// 		return _videoEmbed(attrs);
+	// 	})
+	// 	.replace(/<img[^>]*class="?ke-anchor"?[^>]*>/ig, function(full) {
+	// 		var imgAttrs = _getAttrList(full);
+	// 		return '<a name="' + unescape(imgAttrs['data-ke-name']) + '"></a>';
+	// 	})
+	// 	.replace(/<div\s+[^>]*data-ke-script-attr="([^"]*)"[^>]*>([\s\S]*?)<\/div>/ig, function(full, attr, code) {
+	// 		return '<script' + unescape(attr) + '>' + unescape(code) + '</script>';
+	// 	})
+	// 	.replace(/<div\s+[^>]*data-ke-noscript-attr="([^"]*)"[^>]*>([\s\S]*?)<\/div>/ig, function(full, attr, code) {
+	// 		return '<noscript' + unescape(attr) + '>' + unescape(code) + '</noscript>';
+	// 	})
+	// 	.replace(/(<[^>]*)data-ke-src="([^"]*)"([^>]*>)/ig, function(full, start, src, end) {
+	// 		full = full.replace(/(\s+(?:href|src)=")[^"]*(")/i, function($0, $1, $2) {
+	// 			return $1 + _unescape(src) + $2;
+	// 		});
+	// 		full = full.replace(/\s+data-ke-src="[^"]*"/i, '');
+	// 		return full;
+	// 	})
+	// 	.replace(/(<[^>]+\s)data-ke-(on\w+="[^"]*"[^>]*>)/ig, function(full, start, end) {
+	// 		return start + end;
+	// 	})
+	// 	// .replace(/<video[^>]*src="([^"]+)"[^>]*>(?:<\/video>)?/ig, function(full) {
+	// 	// 	//debugger
+	// 	// 	console.log(full)
+	// 	// 	var attrs = _getAttrList(full);
+	// 	// 	attrs.src = _undef(attrs.src, '');
+	// 	// 	attrs.width = _undef(attrs.width, 200);
+	// 	// 	attrs.height = _undef(attrs.height, 100);
+	// 	// 	var html = _mediaImg(self.themesPath + 'common/media.gif', attrs);
+	// 	// 	return html;
+	// 	// })
+	// 	;
+	// });
+	
+	// self.beforeSetHtml(function(html) {
+	// 	if (_IE && _V <= 8) {
+	// 		html = html.replace(/<input[^>]*>|<(select|button)[^>]*>[\s\S]*?<\/\1>/ig, function(full) {
+	// 			var attrs = _getAttrList(full);
+	// 			var styles = _getCssList(attrs.style || '');
+	// 			if (styles.display == 'none') {
+	// 				return '<div class="ke-display-none" data-ke-input-tag="' + escape(full) + '"></div>';
+	// 			}
+	// 			return full;
+	// 		});
+	// 	}
+	// 	return html.replace(/<video[^>]*type="([^"]+)"[^>]*>(?:<\/video>)?/ig, function(full) {
+	// 		var attrs = _getAttrList(full);
+	// 		attrs.src = _undef(attrs.src, '');
+	// 		attrs.width = _undef(attrs.width, 0);
+	// 		attrs.height = _undef(attrs.height, 0);
+	// 		return _mediaImg(self.themesPath + 'common/blank.gif', attrs);
+	// 	})
+	// 	.replace(/<a[^>]*name="([^"]+)"[^>]*>(?:<\/a>)?/ig, function(full) {
+	// 		var attrs = _getAttrList(full);
+	// 		if (attrs.href !== undefined) {
+	// 			return full;
+	// 		}
+	// 		return '<img class="ke-anchor" src="' + self.themesPath + 'common/anchor.gif" data-ke-name="' + escape(attrs.name) + '" />';
+	// 	})
+	// 	.replace(/<script([^>]*)>([\s\S]*?)<\/script>/ig, function(full, attr, code) {
+	// 		return '<div class="ke-script" data-ke-script-attr="' + escape(attr) + '">' + escape(code) + '</div>';
+	// 	})
+	// 	.replace(/<noscript([^>]*)>([\s\S]*?)<\/noscript>/ig, function(full, attr, code) {
+	// 		return '<div class="ke-noscript" data-ke-noscript-attr="' + escape(attr) + '">' + escape(code) + '</div>';
+	// 	})
+	// 	.replace(/(<[^>]*)(href|src)="([^"]*)"([^>]*>)/ig, function(full, start, key, src, end) {
+	// 		if (full.match(/\sdata-ke-src="[^"]*"/i)) {
+	// 			return full;
+	// 		}
+	// 		full = start + key + '="' + src + '"' + ' data-ke-src="' + _escape(src) + '"' + end;
+	// 		return full;
+	// 	})
+	// 	.replace(/(<[^>]+\s)(on\w+="[^"]*"[^>]*>)/ig, function(full, start, end) {
+	// 		return start + 'data-ke-' + end;
+	// 	})
+	// 	.replace(/<table[^>]*\s+border="0"[^>]*>/ig, function(full) {
+	// 		if (full.indexOf('ke-zeroborder') >= 0) {
+	// 			return full;
+	// 		}
+	// 		return _addClassToTag(full, 'ke-zeroborder');
+	// 	})
+	// 	.replace(/<video[^>]*src="([^"]+)"[^>]*>(?:<\/video>)?/ig, function(full) {
+	// 		//debugger
+	// 		console.log(full)
+	// 		var attrs = _getAttrList(full);
+	// 		attrs.src = _undef(attrs.src, '');
+	// 		attrs.width = _undef(attrs.width, 200);
+	// 		attrs.height = _undef(attrs.height, 100);
+	// 		var html = _mediaImg(self.themesPath + 'common/media.gif', attrs);
+	// 		return html;
+	// 	})
+	// 	;
+	// });
 	self.beforeGetHtml(function(html) {
 		if (_IE && _V <= 8) {
 			html = html.replace(/<div\s+[^>]*data-ke-input-tag="([^"]*)"[^>]*>([\s\S]*?)<\/div>/ig, function(full, tag) {
@@ -6144,10 +6253,7 @@ _plugin('core', function(K) {
 		return html.replace(/(<(?:noscript|noscript\s[^>]*)>)([\s\S]*?)(<\/noscript>)/ig, function($0, $1, $2, $3) {
 			return $1 + _unescape($2).replace(/\s+/g, ' ') + $3;
 		})
-		
-		.replace(/<img[^>]*class="?ke-(flash|htmlfvideo|rm|media)"?[^>]*>/ig, function(full) {
-			//debugger
-			console.log("1111"+full)
+		.replace(/<img[^>]*class="?ke-(flash|rm|media)"?[^>]*>/ig, function(full) {
 			var imgAttrs = _getAttrList(full);
 			var styles = _getCssList(imgAttrs.style || '');
 			var attrs = _mediaAttrs(imgAttrs['data-ke-tag']);
@@ -6161,13 +6267,26 @@ _plugin('core', function(K) {
 			}
 			attrs.width = _undef(imgAttrs.width, width);
 			attrs.height = _undef(imgAttrs.height, height);
-			if (imgAttrs.class == "ke-htmlfvideo") {
-				return _htmlfvideo(attrs);
-			} else {
-				return _mediaEmbed(attrs);
-			}
+			
+			return _mediaEmbed(attrs);
 		})
-	
+		.replace(/<img[^>]*class="?ke-htmlfvideo"?[^>]*>/ig, function(full) {
+			var imgAttrs = _getAttrList(full);
+			var styles = _getCssList(imgAttrs.style || '');
+			var attrs = _mediaAttrs(imgAttrs['data-ke-tag']);
+			var width = _undef(styles.width, '');
+			var height = _undef(styles.height, '');
+			if (/px/i.test(width)) {
+				width = _removeUnit(width);
+			}
+			if (/px/i.test(height)) {
+				height = _removeUnit(height);
+			}
+			attrs.width = _undef(imgAttrs.width, width);
+			attrs.height = _undef(imgAttrs.height, height);
+			
+			return _videoEmbed(attrs);
+		})
 		.replace(/<img[^>]*class="?ke-anchor"?[^>]*>/ig, function(full) {
 			var imgAttrs = _getAttrList(full);
 			return '<a name="' + unescape(imgAttrs['data-ke-name']) + '"></a>';
@@ -6187,22 +6306,12 @@ _plugin('core', function(K) {
 		})
 		.replace(/(<[^>]+\s)data-ke-(on\w+="[^"]*"[^>]*>)/ig, function(full, start, end) {
 			return start + end;
-		})	
-		.replace(/<video[^>]*src="([^"]+)"[^>]*>(?:<\/video>)?/ig, function(full) {
-			//debugger
-			console.log(full)
-			var attrs = _getAttrList(full);
-			attrs.src = _undef(attrs.src, '');
-			attrs.width = _undef(attrs.width, 200);
-			attrs.height = _undef(attrs.height, 100);
-			var html = _mediaImg(self.themesPath + 'common/media.gif', attrs);
-			return html;
 		});
 	});
-	
-	self.beforeSetHtml(function(html) {
+
+	self.beforeSetHtml(function (html) {
 		if (_IE && _V <= 8) {
-			html = html.replace(/<input[^>]*>|<(select|button)[^>]*>[\s\S]*?<\/\1>/ig, function(full) {
+			html = html.replace(/<input[^>]*>|<(select|button)[^>]*>[\s\S]*?<\/\1>/ig, function (full) {
 				var attrs = _getAttrList(full);
 				var styles = _getCssList(attrs.style || '');
 				if (styles.display == 'none') {
@@ -6211,54 +6320,52 @@ _plugin('core', function(K) {
 				return full;
 			});
 		}
-		return html.replace(/<embed[^>]*type="([^"]+)"[^>]*>(?:<\/embed>)?/ig, function(full) {
+		return html.replace(/<embed[^>]*type="([^"]+)"[^>]*>(?:<\/embed>)?/ig, function (full) {
 			var attrs = _getAttrList(full);
 			attrs.src = _undef(attrs.src, '');
 			attrs.width = _undef(attrs.width, 0);
 			attrs.height = _undef(attrs.height, 0);
 			return _mediaImg(self.themesPath + 'common/blank.gif', attrs);
 		})
-		.replace(/<a[^>]*name="([^"]+)"[^>]*>(?:<\/a>)?/ig, function(full) {
-			var attrs = _getAttrList(full);
-			if (attrs.href !== undefined) {
+			.replace(/<video[^>]*[^>]*>(?:<\/video>)?/ig, function (full) {
+				var attrs = _getAttrList(full);
+				attrs.src = _undef(attrs.src, '');
+				attrs.width = _undef(attrs.width, 0);
+				attrs.height = _undef(attrs.height, 0);
+				return _mediaImg(self.themesPath + 'common/blank.gif', attrs);
+			})
+
+			.replace(/<a[^>]*name="([^"]+)"[^>]*>(?:<\/a>)?/ig, function (full) {
+				var attrs = _getAttrList(full);
+				if (attrs.href !== undefined) {
+					return full;
+				}
+				return '<img class="ke-anchor" src="' + self.themesPath + 'common/anchor.gif" data-ke-name="' + escape(attrs.name) + '" />';
+			})
+			.replace(/<script([^>]*)>([\s\S]*?)<\/script>/ig, function (full, attr, code) {
+				return '<div class="ke-script" data-ke-script-attr="' + escape(attr) + '">' + escape(code) + '</div>';
+			})
+			.replace(/<noscript([^>]*)>([\s\S]*?)<\/noscript>/ig, function (full, attr, code) {
+				return '<div class="ke-noscript" data-ke-noscript-attr="' + escape(attr) + '">' + escape(code) + '</div>';
+			})
+			.replace(/(<[^>]*)(href|src)="([^"]*)"([^>]*>)/ig, function (full, start, key, src, end) {
+				if (full.match(/\sdata-ke-src="[^"]*"/i)) {
+					return full;
+				}
+				full = start + key + '="' + src + '"' + ' data-ke-src="' + _escape(src) + '"' + end;
 				return full;
-			}
-			return '<img class="ke-anchor" src="' + self.themesPath + 'common/anchor.gif" data-ke-name="' + escape(attrs.name) + '" />';
-		})
-		.replace(/<script([^>]*)>([\s\S]*?)<\/script>/ig, function(full, attr, code) {
-			return '<div class="ke-script" data-ke-script-attr="' + escape(attr) + '">' + escape(code) + '</div>';
-		})
-		.replace(/<noscript([^>]*)>([\s\S]*?)<\/noscript>/ig, function(full, attr, code) {
-			return '<div class="ke-noscript" data-ke-noscript-attr="' + escape(attr) + '">' + escape(code) + '</div>';
-		})
-		.replace(/(<[^>]*)(href|src)="([^"]*)"([^>]*>)/ig, function(full, start, key, src, end) {
-			if (full.match(/\sdata-ke-src="[^"]*"/i)) {
-				return full;
-			}
-			full = start + key + '="' + src + '"' + ' data-ke-src="' + _escape(src) + '"' + end;
-			return full;
-		})
-		.replace(/(<[^>]+\s)(on\w+="[^"]*"[^>]*>)/ig, function(full, start, end) {
-			return start + 'data-ke-' + end;
-		})
-		.replace(/<table[^>]*\s+border="0"[^>]*>/ig, function(full) {
-			if (full.indexOf('ke-zeroborder') >= 0) {
-				return full;
-			}
-			return _addClassToTag(full, 'ke-zeroborder');
-		})
-		.replace(/<video[^>]*src="([^"]+)"[^>]*>(?:<\/video>)?/ig, function(full) {
-			//debugger
-			console.log(full)
-			var attrs = _getAttrList(full);
-			attrs.src = _undef(attrs.src, '');
-			attrs.width = _undef(attrs.width, 200);
-			attrs.height = _undef(attrs.height, 100);
-			var html = _mediaImg(self.themesPath + 'common/media.gif', attrs);
-			return html;
-		})
-		;
+			})
+			.replace(/(<[^>]+\s)(on\w+="[^"]*"[^>]*>)/ig, function (full, start, end) {
+				return start + 'data-ke-' + end;
+			})
+			.replace(/<table[^>]*\s+border="0"[^>]*>/ig, function (full) {
+				if (full.indexOf('ke-zeroborder') >= 0) {
+					return full;
+				}
+				return _addClassToTag(full, 'ke-zeroborder');
+			});
 	});
+
 });
 
 
@@ -6841,7 +6948,7 @@ KindEditor.plugin('clearhtml', function(K) {
 		html = html.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/ig, '');
 		html = K.formatHtml(html, {
 			a : ['href', 'target'],
-			embed : ['src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', '.width', '.height', 'align', 'allowscriptaccess'],
+			video : ['src', 'width', 'height', 'type', 'loop', 'autostart', 'quality', '.width', '.height', 'align', 'allowscriptaccess'],
 			img : ['src', 'width', 'height', 'border', 'alt', 'title', '.width', '.height'],
 			table : ['border'],
 			'td,th' : ['rowspan', 'colspan'],
@@ -7262,6 +7369,7 @@ KindEditor.plugin('image', function(K) {
 		for(var k in extraParams){
 			hiddenElements.push('<input type="hidden" name="' + k + '" value="' + extraParams[k] + '" />');
 		}
+
 		var html = [
 			'<div style="padding:20px;">',
 			'<div class="tabs"></div>',
@@ -7665,7 +7773,7 @@ KindEditor.plugin('insertfile', function(K) {
 	});
 });
 
-KindEditor.plugin('htmlfvideo', function (K) {
+KindEditor.plugin('htmlfvideo', function (K) { 
     var self = this,
         name = 'htmlfvideo', 
         allowHtml5VideoUpload = K.undef(self.allowHtml5VideoUpload, true),
@@ -7676,153 +7784,161 @@ KindEditor.plugin('htmlfvideo', function (K) {
         lang = K.lang(name + '.'),
        // uploadJson = K.undef(self.uploadJson, self.basePath + 'php/upload_json.php ');
 		uploadJson = K.undef(K.QiniupDomain,"") //七牛云
-    self.plugin.htmlfvideo = {
-        edit: function () {
-            var html = [
-                '<div style="padding:20px;">',
-                //url 
-                '<div class="ke-dialog-row">',
-                '<label for="keUrl" style="width:60px;">' + lang.url + '</label>',
-                '<input class="ke-input-text" type="text" id="keUrl" name="url" va lue="" style="width:160px;" /> &nbsp;',
-                '<input type="button" class="ke-upload-button" value="' + lang.upload + '" /> &nbsp;',
-                '<span class="ke-button-common ke-button-outer">',
-                '<input type="button" class="ke-button-common ke-button" name="vie wServer" value="' + lang.viewServer + '" />',
-                '</span>',
-                '</div>',
-                //width 
-                '<div class="ke-dialog-row">', '<label for="keWidth" style="width:60px;">' + lang.width + '</labe l>',
-                '<input type="text" id="keWidth" class="ke-input-text ke-input-num ber" name="width" value="550" maxlength="4" />', '</div>',
-                //height 
-                '<div class="ke-dialog-row">', '<label for="keHeight" style="width:60px;">' + lang.height + '</la bel>',
-                '<input type="text" id="keHeight" class="ke-input-text ke-input-nu mber" name="height" value="400" maxlength="4" />', '</div>',
-                //autostart 
-                '<div class="ke-dialog-row">', '<label for="keAutostart">' + lang.autostart + '</label>', '<input type="checkbox" id="keAutostart" name="autoplay" value="" /> ', '</div>', '<div class="ke-dialog-row">',
+	 
+	self.plugin.htmlfvideo = {
+		edit: function () {
+			debugger
+			var img = self.plugin.getSelectedhtmlfvideo();
+			// lang.url = img ? img.attr('data-ke-src') : 'http://';
+			// lang.width = img ? img.width() : '';
+			// lang.height = img ? img.height() : '';
+			// lang.autostart = img ? img.attr('autostart') : '';
+ 
+			var html = [
+				'<div style="padding:20px;">',
+				//url 
+				'<div class="ke-dialog-row">',
+				'<label for="keUrl" style="width:60px;">' + lang.url + '</label>',
+				'<input class="ke-input-text" type="text" id="keUrl" name="url" va lue="" style="width:160px;" /> &nbsp;',
+				'<input type="button" class="ke-upload-button" value="' + lang.upload + '" /> &nbsp;',
+				'<span class="ke-button-common ke-button-outer">',
+				'<input type="button" class="ke-button-common ke-button" name="vie wServer" value="' + lang.viewServer + '" />',
+				'</span>',
+				'</div>',
+				//width 
+				'<div class="ke-dialog-row">', '<label for="keWidth" style="width:60px;">' + lang.width + '</labe l>',
+				'<input type="text" id="keWidth" class="ke-input-text ke-input-num ber" name="width" value="550" maxlength="4" />', '</div>',
+				//height 
+				'<div class="ke-dialog-row">', '<label for="keHeight" style="width:60px;">' + lang.height + '</la bel>',
+				'<input type="text" id="keHeight" class="ke-input-text ke-input-nu mber" name="height" value="400" maxlength="4" />', '</div>',
+				//autostart 
+				'<div class="ke-dialog-row">', '<label for="keAutostart">' + lang.autostart + '</label>', '<input type="checkbox" id="keAutostart" name="autoplay" value="" /> ', '</div>', '<div class="ke-dialog-row">',
 
-                '<label for="atention">注意：</label>',
-                '只支持mp4格式视频,转码工具<a href="http://www.pcfreetime.com/CN/dow nload.html">下载</a>,查看<a href="/lib/document/videoAttention.docx">操作说明</a>', '</div>', '</div>'
-            ].join('');
-            var dialog = self.createDialog({
-                name: name,
-                width: 450,
-                height: 230,
-                title: self.lang(name),
-                body: html,
-                yesBtn: {
-                    name: self.lang('yes'),
-                    click: function (e) {
-                        var url = K.trim(urlBox.val()),
-                            width = widthBox.val(),
-                            height = heightBox.val();
-                        if (url == 'http://' || K.invalidUrl(url)) {
-                            alert(self.lang('invalidUrl'));
-                            urlBox[0].focus();
-                            return;
-                        }
-                        if (!/^\d*$/.test(width)) {
-                            alert(self.lang('invalidWidth'));
-                            widthBox[0].focus();
-                            return;
-                        }
-                        if (!/^\d*$/.test(height)) {
-                            alert(self.lang('invalidHeight'));
-                            heightBox[0].focus();
-                            return;
-                        }
-                        var html = K.mediaImg(self.themesPath + 'common/blank.gif', {
-                            src: url,
-                            controls: 'controls', //type : K.mediaType(url), 
-                            width: width,
-                            height: height,
-                            autoplay: autostartBox[0].checked ? 'true' : 'false',
-                            loop: 'true'
-                        });
-                        self.insertHtml(html).hideDialog().focus();
-                    }
-                }
-            }),
+				'<label for="atention">注意：</label>',
+				'只支持mp4格式视频,转码工具<a href="http://www.pcfreetime.com/CN/dow nload.html">下载</a>,查看<a href="/lib/document/videoAttention.docx">操作说明</a>', '</div>', '</div>'
+			].join('');
+			var dialog = self.createDialog({
+				name: name,
+				width: 450,
+				height: 230,
+				title: self.lang(name),
+				body: html,
+				yesBtn: {
+					name: self.lang('yes'),
+					click: function (e) {
+						var url = K.trim(urlBox.val()),
+							width = widthBox.val(),
+							height = heightBox.val();
+						if (url == 'http://' || K.invalidUrl(url)) {
+							alert(self.lang('invalidUrl'));
+							urlBox[0].focus();
+							return;
+						}
+						if (!/^\d*$/.test(width)) {
+							alert(self.lang('invalidWidth'));
+							widthBox[0].focus();
+							return;
+						}
+						if (!/^\d*$/.test(height)) {
+							alert(self.lang('invalidHeight'));
+							heightBox[0].focus();
+							return;
+						}
+						var html = K.mediaImg(self.themesPath + 'common/blank.gif', {
+							src: url,
+							controls: 'controls', //type : K.mediaType(url), 
+							width: width,
+							height: height,
+							autoplay: autostartBox[0].checked ? 'true' : 'false',
+							loop: 'true'
+						});
+						self.insertHtml(html).hideDialog().focus();
+					}
+				}
+			}),
 
-                div = dialog.div,
-                urlBox = K('[name="url"]', div),
+				div = dialog.div,
+				urlBox = K('[name="url"]', div),
 
-                viewServerBtn = K('[name="viewServer"]', div),
-                widthBox = K('[name="width"]', div),
-                heightBox = K('[name="height"]', div),
-                autostartBox = K('[name="autoplay"]', div);
-            urlBox.val('http://');
+				viewServerBtn = K('[name="viewServer"]', div),
+				widthBox = K('[name="width"]', div),
+				heightBox = K('[name="height"]', div),
+				autostartBox = K('[name="autoplay"]', div);
+			urlBox.val('http://');
 
-            if (allowHtml5VideoUpload) {
-                var uploadbutton = K.uploadbutton({
-                    button: K('.ke-upload-button', div)[0],
-                    fieldName: filePostName,
-                    extraParams: extraParams,
-                    url: K.addParam(uploadJson, ''), //上传路径
-                    afterUpload: function (data) {
-                        dialog.hideLoading();
-                        if (data.error === 0) {
-                            var url = data.url;
-                            if (formatUploadUrl) {
-                                url = K.formatUrl(url, 'absolute');
-                            }
-                            urlBox.val(url);
-                            if (self.afterUpload) {
-                                self.afterUpload.call(self, url, data, name);
-                            }
-                            alert(self.lang('uploadSuccess'));
-                        } else {
-                            alert(data.message);
-                        }
-                    },
-                    afterError: function (html) {
-                        dialog.hideLoading();
-                        self.errorDialog(html);
-                    }
-                });
-                uploadbutton.fileBox.change(function (e) {
-                    dialog.showLoading(self.lang('uploadLoading'));
-                    uploadbutton.submit();
-                });
-            } else {
-                K('.ke-upload-button', div).hide();
-            }
+			if (allowHtml5VideoUpload) {
+				var uploadbutton = K.uploadbutton({
+					button: K('.ke-upload-button', div)[0],
+					fieldName: filePostName,
+					extraParams: extraParams,
+					url: K.addParam(uploadJson, ''), //上传路径
+					afterUpload: function (data) {
+						dialog.hideLoading();
+						if (data.error === 0) {
+							var url = data.url;
+							if (formatUploadUrl) {
+								url = K.formatUrl(url, 'absolute');
+							}
+							urlBox.val(url);
+							if (self.afterUpload) {
+								self.afterUpload.call(self, url, data, name);
+							}
+							alert(self.lang('uploadSuccess'));
+						} else {
+							alert(data.message);
+						}
+					},
+					afterError: function (html) {
+						dialog.hideLoading();
+						self.errorDialog(html);
+					}
+				});
+				uploadbutton.fileBox.change(function (e) {
+					dialog.showLoading(self.lang('uploadLoading'));
+					uploadbutton.submit();
+				});
+			} else {
+				K('.ke-upload-button', div).hide();
+			}
 
-            if (allowFileManager) {
-                viewServerBtn.click(function (e) {
-                    self.loadPlugin('filemanager', function () {
-                        self.plugin.filemanagerDialog({
-                            viewType: 'LIST',
-                            dirName: 'htmlfvideo',
-                            clickFn: function (url, title) {
-                                if (self.dialogs.length > 1) {
-                                    K('[name="url"]', div).val(url);
-                                    if (self.afterSelectFile) {
-                                        self.afterSelectFile.call(self, url);
-                                    }
-                                    self.hideDialog();
-                                }
-                            }
-                        });
-                    });
-                });
-            } else {
-                viewServerBtn.hide();
-            }
+			if (allowFileManager) {
+				viewServerBtn.click(function (e) {
+					self.loadPlugin('filemanager', function () {
+						self.plugin.filemanagerDialog({
+							viewType: 'LIST',
+							dirName: 'htmlfvideo',
+							clickFn: function (url, title) {
+								if (self.dialogs.length > 1) {
+									K('[name="url"]', div).val(url);
+									if (self.afterSelectFile) {
+										self.afterSelectFile.call(self, url);
+									}
+									self.hideDialog();
+								}
+							}
+						});
+					});
+				});
+			} else {
+				viewServerBtn.hide();
+			}
 
-            var img = self.plugin.getSelectedhtmlfvideo();
-            if (img) {
-                var attrs = K.mediaAttrs(img.attr('data-ke-tag'));
-                urlBox.val(attrs.src);
-                widthBox.val(K.removeUnit(img.css('width')) || attrs.width || 0);
-                heightBox.val(K.removeUnit(img.css('height')) || attrs.height || 0);
-                autostartBox[0].checked = (attrs.autoplay === 'true');
-            }
-            urlBox[0].focus();
-            urlBox[0].select();
-        },
-        'delete': function () {
-            self.plugin.getSelectedhtmlfvideo().remove(); // [IE] 删除图片后立即点击图片按钮出错 
-            self.addBookmark();
-        }
-    };
+			var img = self.plugin.getSelectedhtmlfvideo();
+			if (img) {
+				var attrs = K.mediaAttrs(img.attr('data-ke-tag'));
+				urlBox.val(attrs.src);
+				widthBox.val(K.removeUnit(img.css('width')) || attrs.width || 0);
+				heightBox.val(K.removeUnit(img.css('height')) || attrs.height || 0);
+				autostartBox[0].checked = (attrs.autoplay === 'true');
+			}
+			urlBox[0].focus();
+			urlBox[0].select();
+		},
+		'delete': function () {
+			self.plugin.getSelectedhtmlfvideo().remove(); // [IE] 删除图片后立即点击图片按钮出错 
+			self.addBookmark();
+		}
+	};
     self.clickToolbar(name, self.plugin.htmlfvideo.edit);
 });
 

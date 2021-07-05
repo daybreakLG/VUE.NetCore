@@ -283,7 +283,7 @@ export default {
       return window.URL.createObjectURL(file);
     },
     fileOnClick (index, file) {
-      debugger
+      // debugger
       if (!this.fileClick(index, file, this.files)) {
         return;
       }

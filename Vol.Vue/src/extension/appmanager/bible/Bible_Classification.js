@@ -145,7 +145,7 @@ let extension = {
             //     detailData: [{ 明细表字段1: d1 }],
             //     delKeys: null //删除明细表行数据的id
             // }
-            debugger
+            // debugger
             formData.mainData.Type = this.$route.params.Type;//还可以继续手动添加值
             formData.mainData.Type = this.$route.params.Level;//还可以继续手动添加值
             formData.mainData.IsRecommend = 0;

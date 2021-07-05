@@ -209,7 +209,11 @@
     width:16px; 
     height:16px; 
 }
-
+/* .ke-icon-video {
+	background:url("../common/video_16.png") no-repeat;
+    width: 16px;
+    height: 16px;
+} */
 .ke-icon-div {
 	background-position: 0px -544px;
 	width: 16px;
@@ -1151,4 +1155,4 @@
 	width: 30%;
 	text-align: center;
 }
-
+ 

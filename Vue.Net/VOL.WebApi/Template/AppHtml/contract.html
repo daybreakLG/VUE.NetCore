@@ -81,8 +81,10 @@
 </body>
 
 </html>
+
 <script>
     var count = 0;
+    window.ipAddress ="http://127.0.0.1:7771/"
     window.onload = function () {
         var params = window.location.href.split("?");
         if (!params || params.length <= 1) {
@@ -96,18 +98,98 @@
         })
     }
 
+    function getUrlParameter(name) {
+        name = name.replace(/[]/, "\[").replace(/[]/, "\[").replace(/[]/, "\\\]");
+        var regexS = "[\\?&]" + name + "=([^&#]*)";
+        var regex = new RegExp(regexS);
+        var results = regex.exec(window.parent.location.href);
+        if (results == null) return ""; else {
+            return results[1];
+        }
+    };
+    function _isArray(val) {
+        if (!val) {
+            return false;
+        }
+        return Object.prototype.toString.call(val) === '[object Array]';
+    }
+    function _trim(str) {
+        return str.replace(/(?:^[ \t\n\r]+)|(?:[ \t\n\r]+$)/g, '');
+    }
+    function _each(obj, fn) {
+        if (_isArray(obj)) {
+            for (var i = 0, len = obj.length; i < len; i++) {
+                if (fn.call(obj[i], i, obj[i]) === false) {
+                    break;
+                }
+            }
+        } else {
+            for (var key in obj) {
+                if (obj.hasOwnProperty(key)) {
+                    if (fn.call(obj[key], key, obj[key]) === false) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    function _json(text) {
+        var match;
+        if ((match = /\{[\s\S]*\}|\[[\s\S]*\]/.exec(text))) {
+            text = match[0];
+        }
+        var cx = /[\u0000\u00ad\u0600-\u0604\u070f\u17b4\u17b5\u200c-\u200f\u2028-\u202f\u2060-\u206f\ufeff\ufff0-\uffff]/g;
+        cx.lastIndex = 0;
+        if (cx.test(text)) {
+            text = text.replace(cx, function (a) {
+                return '\\u' + ('0000' + a.charCodeAt(0).toString(16)).slice(-4);
+            });
+        }
+        if (/^[\],:{}\s]*$/.
+            test(text.replace(/\\(?:["\\\/bfnrt]|u[0-9a-fA-F]{4})/g, '@').
+                replace(/"[^"\\\n\r]*"|true|false|null|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?/g, ']').
+                replace(/(?:^|:|,)(?:\s*\[)+/g, ''))) {
+            return eval('(' + text + ')');
+        }
+       // throw 'JSON parse error';
+    }
+    function _ajaxForm(url, fn, method, param, dataType,token) {
+        method = method || 'GET';
+        dataType = dataType || 'json';
+        var xhr = window.XMLHttpRequest ? new window.XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
+        if (token) {
+            xhr.setRequestHeader("Authorization", "Bearer " + token);
+        }
+        xhr.open(method, url, true);
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                if (fn) {
+                    var data = _trim(xhr.responseText);
+                    if (dataType == 'json') {
+                        data = _json(data);
+                    }
+                    fn(data);
+                }
+            }
+        };
+        xhr.send(param);
+    }
     function _ajax(url, fn, method, param, dataType, token, sync) {
         method = method || 'GET';
         dataType = dataType || 'json';
         var xhr = window.XMLHttpRequest ? new window.XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
-        if (!sync) {
-            xhr.open(method, url, true);
-        } else {
-            xhr.open(method, url, false);
-        }
+        //if (!sync) {
+        //    xhr.open(method, url, true);
+        //} else {
+        //    xhr.open(method, url, false);
+        //}
+        xhr.open(method, url, true);
+
         if (token) {
             xhr.setRequestHeader("Authorization", "Bearer " + token);
         }
+
         xhr.onreadystatechange = function () {
             if (xhr.readyState == 4 && xhr.status == 200) {
                 if (fn) {
@@ -152,7 +234,7 @@
     function _htmlfvideo(attrs) {
         var param = { url: attrs.original };
         //获取登录用户token
-        var token = JSON.parse(window.localStorage.getItem("user")).token
+        var token = getUrlParameter("token");
         // 获取七牛播放有效地址，存到本地sessiongStorage，再次请求前存在这不在请求正确的播放地址，直接拿缓存中的数据
         var playItems = JSON.parse(window.sessionStorage.getItem("videoPlay")) || [];
         let playUrl = playItems.filter((item) => {
@@ -162,7 +244,17 @@
         });
 
         if (playUrl.length <= 0) {
-            K.ajax(K.addParam(window.ipAddress + "api/qiniu/GetVideoPlay", "url=" + attrs.original), function (resp) {
+
+            //_ajaxForm(("/api/qiniu/GetVideoPlay?url=" + attrs.original), function (resp) {
+            //    if (resp.status) {
+            //        attrs.src = resp.data;
+            //        playItems.push({ "key": attrs.original, "src": resp.data });
+            //        sessionStorage.setItem("videoPlay", JSON.stringify(playItems));
+            //    }
+            //}, "get", null, "json", token, true);
+
+
+            _ajax(("/api/qiniu/GetVideoPlay?url=" + attrs.original), function (resp) {
                 if (resp.status) {
                     attrs.src = resp.data;
                     playItems.push({ "key": attrs.original, "src": resp.data });
@@ -188,7 +280,7 @@
         var width = attrs.width,
             height = attrs.height,
             type = attrs.type || _mediaType(attrs.src),
-            srcTag = _mediaEmbed(attrs),
+           // srcTag = _mediaEmbed(attrs),
             style = '';
         console.log("type-----{0}", type)
         if (type == "htmlfvideo") {
@@ -219,4 +311,6 @@
     var box = document.getElementsByClassName("tm-content");
     var html = box[0].innerHTML;
     beforeGetHtml(html);
+
+
 </script>

@@ -51,7 +51,7 @@ let base = {
     return src
   },
   previewImg(src, httpUrl) { 
-    debugger
+    // debugger
      //图片预览，目前只支持单图片预览 
     if (src && !this.isUrl(src) && httpUrl) {
       if (src.indexOf("http") > 0) {
@@ -106,7 +106,7 @@ let base = {
   // 下载文件 $element 标签, url完整url, fileName 文件名, header 以key/value传值
   // backGroundUrl 后台url，如果后台url直接从后台下载，其他全部通过点击a标签下载
   dowloadFile (url, fileName, header, backGroundUrl) {
-    debugger
+    // debugger
     if (!url) return alert('此文件没有url不能下载')
     if (!this.isUrl(url)) {
       url = backGroundUrl + url
