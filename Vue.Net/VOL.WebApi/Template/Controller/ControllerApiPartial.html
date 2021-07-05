@@ -20,11 +20,7 @@ namespace {Namespace}.Controllers
         private readonly IHttpContextAccessor _httpContextAccessor;
 
         [ActivatorUtilitiesConstructor]
-        public {TableName}Controller(
-            I{TableName}Service service,
-            IHttpContextAccessor httpContextAccessor
-        )
-        : base(service)
+        public {TableName}Controller(I{TableName}Service service,IHttpContextAccessor httpContextAccessor): base(service)
         {
             _service = service;
             _httpContextAccessor = httpContextAccessor;

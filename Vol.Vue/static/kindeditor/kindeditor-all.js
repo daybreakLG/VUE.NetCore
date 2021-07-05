@@ -946,7 +946,6 @@ function _mediaType(src) {
 
 function _htmlfvideo(attrs){ 
 	
-	debugger
 	var param = { url: attrs.original };
 	//获取登录用户token
 	var token = JSON.parse(window.localStorage.getItem("user")).token
@@ -6200,6 +6199,7 @@ _plugin('core', function(K) {
 			return html;
 		});
 	});
+	
 	self.beforeSetHtml(function(html) {
 		if (_IE && _V <= 8) {
 			html = html.replace(/<input[^>]*>|<(select|button)[^>]*>[\s\S]*?<\/\1>/ig, function(full) {

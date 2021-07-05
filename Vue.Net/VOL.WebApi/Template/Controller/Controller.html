@@ -19,9 +19,9 @@ namespace {Namespace}.Controllers
     [PermissionTable(Name = "{TableName}")]
     public partial class {TableName}Controller : BaseController<I{TableName}Service>
     {
-        public {TableName}Controller(I{TableName}Service service)
-        : base({BaseOptions}, service)
+        public {TableName}Controller(I{TableName}Service service) : base({BaseOptions}, service)
         {
+
         }
     }
 }
