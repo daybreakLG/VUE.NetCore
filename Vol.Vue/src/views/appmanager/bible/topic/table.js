@@ -78,7 +78,7 @@ let extension = {
       //     onClick: function () { this.setCover(); }
       // })
       //设置表的最大高度
-      this.tableMaxHeight = 400;
+      //this.tableMaxHeight = 400;
       //table内容超出后自动换行
       this.textInline = false;
 

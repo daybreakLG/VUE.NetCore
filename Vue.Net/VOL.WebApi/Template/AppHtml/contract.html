@@ -243,16 +243,7 @@
             };
         });
 
-        if (playUrl.length <= 0) {
-
-            //_ajaxForm(("/api/qiniu/GetVideoPlay?url=" + attrs.original), function (resp) {
-            //    if (resp.status) {
-            //        attrs.src = resp.data;
-            //        playItems.push({ "key": attrs.original, "src": resp.data });
-            //        sessionStorage.setItem("videoPlay", JSON.stringify(playItems));
-            //    }
-            //}, "get", null, "json", token, true);
-
+        if (playUrl.length <= 0) { 
 
             _ajax(("/api/qiniu/GetVideoPlay?url=" + attrs.original), function (resp) {
                 if (resp.status) {
@@ -268,7 +259,7 @@
             }
         }
 
-        var html = '<video ';
+        var html = '<video  autoplay="autoplay" ';
         _each(attrs, function (key, val) {
             html += key + '="' + val + '" ';
         });
@@ -293,9 +284,11 @@
         }
         html += 'data-ke-tag="' + escape(srcTag) + '" alt=""  />';
 
-        return html;
-
+        return html; 
     }
+
+
+    //function ()
 
     function beforeGetHtml(html) {
         return html.replace(/<video[^>]*src="([^"]+)"[^>]*>(?:<\/video>)?/ig, function (full) {

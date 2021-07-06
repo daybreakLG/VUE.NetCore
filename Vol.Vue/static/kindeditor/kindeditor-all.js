@@ -1024,7 +1024,7 @@ function _mediaImg(blankPath, attrs) {
 
 	if (type == "htmlfvideo") {
 		srcTag = _htmlfvideo(attrs); 
-		return srcTag;
+		//return srcTag;
 	}
 	// if (type == "audio/mpeg" || type == "video/mp4" || type == "htmlfvideo") {
 	// 	//srcTag = _videoEmbed(attrs);
@@ -3675,7 +3675,7 @@ function _getInitHtml(themesPath, bodyClass, cssPath, cssData) {
 		'<style>',
 		'html {margin:0;padding:0;}',
 		'body {margin:0;padding:5px;}',
-		'body, td {font:12px/1.5 "sans serif",tahoma,verdana,helvetica;}',
+		'body, td {font:14px/1.5 "sans serif",tahoma,verdana,helvetica;}',
 		'body, p, div {word-wrap: break-word;}',
 		'p {margin:5px 0;}',
 		'table {border-collapse:collapse;}',
@@ -5843,7 +5843,7 @@ _plugin('core', function(K) {
 				h2 : 24,
 				h3 : 18,
 				H4 : 14,
-				p : 12
+				p : 14
 			},
 			curVal = self.cmd.val('formatblock'),
 			menu = self.createMenu({
@@ -5857,7 +5857,7 @@ _plugin('core', function(K) {
 			}
 			menu.addItem({
 				title : '<span style="' + style + '" unselectable="on">' + val + '</span>',
-				height : heights[key] + 12,
+				height : heights[key] + 14,
 				checked : (curVal === key || curVal === val),
 				click : function() {
 					self.select().exec('formatblock', '<' + key + '>').hideMenu();
@@ -5890,7 +5890,7 @@ _plugin('core', function(K) {
 		_each(self.fontSizeTable, function(i, val) {
 			menu.addItem({
 				title : '<span style="font-size:' + val + ';" unselectable="on">' + val + '</span>',
-				height : _removeUnit(val) + 12,
+				height : _removeUnit(val) + 14,
 				checked : curVal === val,
 				click : function() {
 					self.exec('fontsize', val).hideMenu();
@@ -5951,7 +5951,6 @@ _plugin('core', function(K) {
 		});
 	};
 	self.plugin.getSelectedhtmlfvideo = function() { 
-		debugger
 		return _getVideoFromRange(self.edit.cmd.range, function(img) { 
 			return img[0].className == 'ke-htmlfvideo'|| img[0].className == 'ke-rm'; }); 
 	};
@@ -6353,7 +6352,6 @@ _plugin('core', function(K) {
 				//return _mediaImg(self.themesPath + 'common/media.gif', attrs);
 				return _mediaImg(self.themesPath + 'common/media.gif', attrs);
 			})
-
 			.replace(/<a[^>]*name="([^"]+)"[^>]*>(?:<\/a>)?/ig, function (full) {
 				var attrs = _getAttrList(full);
 				if (attrs.href !== undefined) {
@@ -8987,7 +8985,7 @@ KindEditor.plugin('wordpaste', function(K) {
 		}
 		doc.open();
 		doc.write('<!doctype html><html><head><title>WordPaste</title></head>');
-		doc.write('<body style="background-color:#FFF;font-size:12px;margin:2px;">');
+		doc.write('<body style="background-color:#FFF;font-size:14px;margin:2px;">');
 		if (!K.IE) {
 			doc.write('<br />');
 		}
