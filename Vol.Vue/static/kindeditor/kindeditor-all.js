@@ -227,7 +227,8 @@ function _getBasePath() {
 			return src.substring(0, src.lastIndexOf('/') + 1);
 		}
 	}
-	return '';
+ //debugger
+	return '/static/kindeditor/';
 }
 K.basePath = _getBasePath();
 
@@ -1001,15 +1002,9 @@ function _mediaEmbed(attrs) {
 		html += key + '="' + val + '" ';
 	});
 	html += '/>';
-	if(attrs.type=="htmlfvideo"){
-		var	html = '<video ';
-		_each(attrs, function(key, val) {
-			html += key + '="' + val + '" ';
-		});
-		html += 'controls="controls"/>';
-	}
 	return html; 
 }
+
 function _videoEmbed(attrs) {
 	var html = '<video controls="controls"  ';
 	_each(attrs, function(key, val) {
@@ -1029,13 +1024,14 @@ function _mediaImg(blankPath, attrs) {
 
 	if (type == "htmlfvideo") {
 		srcTag = _htmlfvideo(attrs); 
-		//return srcTag;
+		return srcTag;
 	}
-	if(type=="audio/mpeg" || type=="video/mp4"){
-		srcTag = _videoEmbed(attrs);
-	}else{
-		srcTag = _mediaEmbed(attrs);
-	}
+	// if (type == "audio/mpeg" || type == "video/mp4" || type == "htmlfvideo") {
+	// 	//srcTag = _videoEmbed(attrs);
+	// 	srcTag = _htmlfvideo(attrs);
+	// } else {
+	// 	srcTag = _mediaEmbed(attrs);
+	// }
 
 	if (/\D/.test(width)) {
 		style += 'width:' + width + ';';
@@ -1047,7 +1043,9 @@ function _mediaImg(blankPath, attrs) {
 	} else if (height > 0) {
 		style += 'height:' + height + 'px;';
 	}
-	var html = '<img class="' + _mediaClass(type) + '" src="' + blankPath + '" ';
+	debugger
+	//	var html = '<img class="' + _mediaClass(type) + '" src="' + attrs.src ? attrs.src : blankPath + '" ';
+	var html = '<img class="' + _mediaClass(type) + '" src="' + attrs.src + '" ';
 	if (style !== '') {
 		html += 'style="' + style + '" ';
 	}
@@ -4767,6 +4765,25 @@ function _getImageFromRange(range, fn) {
 		return img;
 	}
 }
+
+function _getVideoFromRange(range, fn) {
+	if (range.collapsed) {
+		return;
+	}
+	range = range.cloneRange().up();
+	var sc = range.startContainer, so = range.startOffset;
+	if (!_WEBKIT && !range.isControl()) {
+		return;
+	}
+	var img = K(sc.childNodes[so]);
+	if (!img || img.name != 'video') {
+		return;
+	}
+	if (fn(img)) {
+		return img;
+	}
+}
+
 function _bindContextmenuEvent() {
 	var self = this, doc = self.edit.doc;
 	K(doc).contextmenu(function(e) {
@@ -5934,7 +5951,8 @@ _plugin('core', function(K) {
 		});
 	};
 	self.plugin.getSelectedhtmlfvideo = function() { 
-		return _getImageFromRange(self.edit.cmd.range, function(img) { 
+		debugger
+		return _getVideoFromRange(self.edit.cmd.range, function(img) { 
 			return img[0].className == 'ke-htmlfvideo'|| img[0].className == 'ke-rm'; }); 
 	};
 	self.plugin.getSelectedAnchor = function() {
@@ -6284,8 +6302,8 @@ _plugin('core', function(K) {
 			}
 			attrs.width = _undef(imgAttrs.width, width);
 			attrs.height = _undef(imgAttrs.height, height);
-			
-			return _videoEmbed(attrs);
+			return _htmlfvideo(attrs);	
+			//return _videoEmbed(attrs);
 		})
 		.replace(/<img[^>]*class="?ke-anchor"?[^>]*>/ig, function(full) {
 			var imgAttrs = _getAttrList(full);
@@ -6325,14 +6343,15 @@ _plugin('core', function(K) {
 			attrs.src = _undef(attrs.src, '');
 			attrs.width = _undef(attrs.width, 0);
 			attrs.height = _undef(attrs.height, 0);
-			return _mediaImg(self.themesPath + 'common/blank.gif', attrs);
+			return _mediaImg(self.themesPath + 'common/media.gif', attrs);
 		})
 			.replace(/<video[^>]*[^>]*>(?:<\/video>)?/ig, function (full) {
 				var attrs = _getAttrList(full);
 				attrs.src = _undef(attrs.src, '');
 				attrs.width = _undef(attrs.width, 0);
 				attrs.height = _undef(attrs.height, 0);
-				return _mediaImg(self.themesPath + 'common/blank.gif', attrs);
+				//return _mediaImg(self.themesPath + 'common/media.gif', attrs);
+				return _mediaImg(self.themesPath + 'common/media.gif', attrs);
 			})
 
 			.replace(/<a[^>]*name="([^"]+)"[^>]*>(?:<\/a>)?/ig, function (full) {
@@ -7844,7 +7863,7 @@ KindEditor.plugin('htmlfvideo', function (K) {
 							heightBox[0].focus();
 							return;
 						}
-						var html = K.mediaImg(self.themesPath + 'common/blank.gif', {
+						var html = K.mediaImg(self.themesPath + 'common/media.gif', {
 							src: url,
 							controls: 'controls', //type : K.mediaType(url), 
 							width: width,
