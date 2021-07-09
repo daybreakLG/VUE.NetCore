@@ -56,7 +56,7 @@ const devWebpackConfig = merge(baseWebpackConfig, {
       filename: 'index.html',
       template: 'index.html',
       inject: true,
-      favicon:'src/assets/imgs/favicon.ico'
+      favicon: 'src/assets/imgs/favicon.ico'
     }),
     // copy custom static assets
     new CopyWebpackPlugin([
@@ -65,9 +65,26 @@ const devWebpackConfig = merge(baseWebpackConfig, {
         to: config.dev.assetsSubDirectory,
         ignore: ['.*']
       }
-    ])
+    ]),
+
   ]
 })
+
+if (config.dev.bundleAnalyzerReport) {
+  const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin
+  devWebpackConfig.plugins.push(new BundleAnalyzerPlugin({
+    analyzerMode: "server",
+    analyzerHost: "127.0.0.1",
+    analyzerPort: 9999, // 运行后的端口号
+    reportFilename: "report.html",
+    defaultSizes: "parsed",
+    openAnalyzer: true,// 在默认浏览器中是否自动打开报告 默认为true
+    generateStatsFile: false,
+    statsFilename: "stats.json",
+    statsOptions: null,
+    logLevel: "info"
+  }))
+}
 
 module.exports = new Promise((resolve, reject) => {
   portfinder.basePort = process.env.PORT || config.dev.port
@@ -86,8 +103,8 @@ module.exports = new Promise((resolve, reject) => {
           messages: [`Your application is running here: http://${devWebpackConfig.devServer.host}:${port}`],
         },
         onErrors: config.dev.notifyOnErrors
-        ? utils.createNotifierCallback()
-        : undefined
+          ? utils.createNotifierCallback()
+          : undefined
       }))
 
       resolve(devWebpackConfig)

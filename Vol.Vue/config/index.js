@@ -40,7 +40,9 @@ module.exports = {
     // https://vue-loader.vuejs.org/en/options.html#cachebusting
     cacheBusting: true,
 
-    cssSourceMap: true
+    cssSourceMap: true,
+    //
+    bundleAnalyzerReport: process.env.npm_config_report
   },
 
   build: {

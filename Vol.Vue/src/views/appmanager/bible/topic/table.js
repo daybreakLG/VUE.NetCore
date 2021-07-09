@@ -43,7 +43,10 @@ let extension = {
         x.forEach(item => {
           //跟指定的编辑字段加事件
           if (item.field == 'Url') {
-            item.fileTypes = ["jpg", "jpeg", "png", "bmp", "gif", "webp", "ico"];
+           // item.fileTypes = ["jpg", "jpeg", "png", "bmp", "gif", "webp", "ico"];
+           item.autoUpload = false;
+           item.isQiniu = true;
+            item.fileTypes = ['mp4', 'mkv']
             item.uploadBefore = (files) => {
               //上传七牛
               this.dataapi.uploader(files, this.editFormFileds, item.field, "img");

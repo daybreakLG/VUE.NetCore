@@ -110,7 +110,8 @@ let extension = {
           if (item.field == 'VideoUrl') {
             item.autoUpload = false;
             item.isQiniu = true;
-            item.fileTypes = ['mp4', 'm2v', 'mkv']
+          //  item.fileTypes = ['mp4', 'm2v', 'mkv']
+            item.fileTypes = ['mp4', 'mkv']
             item.uploadBefore = (files) => {
               //上传七牛
               this.dataapi.uploader(files, this.editFormFileds, item.field, "video");
