@@ -107,7 +107,12 @@ namespace VOL.AppManager.Services
                 urlPath = $"static/news/{day}/";
                 filePath = urlPath.MapPath(true);
             }
-            string content = template.Replace("{title}", contract.Title).Replace("{date}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")).Replace("{content}", contract.Content);
+            string content = template
+                .Replace("{title}", contract.Title)
+                .Replace("{date}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"))
+                .Replace("{url}", contract.Url)
+                .Replace("{content}", contract.Content)
+                ;
             FileHelper.WriteFile((filePath.IndexOf("wwwroot") == -1 ? "wwwroot/" : "") + filePath, fileName, content);
             //更新数据库的url
             contract.DetailUrl = $"{urlPath}{fileName}";//HttpContext.Current.Request.GetAbsoluteUri()+

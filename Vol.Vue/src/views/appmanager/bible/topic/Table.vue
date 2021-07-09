@@ -51,8 +51,9 @@
                        {field:'TopicId',title:'TopicId',type:'bigint',width:120,hidden:true,readonly:true,require:true,align:'left'},
                        {field:'CreateDate',title:'CreateDate',type:'datetime',width:120,hidden:true,align:'left',sortable:true},
                        {field:'Creator',title:'发起人',type:'string',width:120,align:'left'},
-                       {field:'Url',title:'视频',type:'string',width:120,align:'left'},
-                       {field:'DetailUrl',title:'文章地址',type:'string',width:120,align:'left'}],
+                       //{field:'Url',title:'视频',type:'string',width:120,align:'left'},
+                       //{field:'DetailUrl',title:'文章地址',type:'string',width:120,align:'left'}
+                       ],
                 // columns: [{field:'Title',title:'标题',type:'string',link:true,width:120,align:'left',sortable:true},
                 //     //    {field:'Content',title:'内容',type:'string',width:120,align:'left'},
                 //     //    {field:'Content',title:'内容',type:'editor',width:620,require:true,align:'left'},

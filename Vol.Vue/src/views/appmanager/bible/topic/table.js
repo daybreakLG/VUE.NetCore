@@ -49,21 +49,21 @@ let extension = {
             item.fileTypes = ['mp4', 'mkv']
             item.uploadBefore = (files) => {
               //上传七牛
-              this.dataapi.uploader(files, this.editFormFileds, item.field, "img");
+              this.dataapi.uploader(files, this.editFormFileds, item.field, "video");
               return false;
             }
           }
           //已经在上文件组件中处理,这里可以不处理了
-          this.columns.forEach(item => {
-            //设置url点击事件
-            if (item.field == 'Url') {
-              // item.title = "页面预览";
-              item.formatter = (row) => { return '<a>预览</a>' }
-              item.click = (row, column, event) => {
-                this.preview(row);
-              }
-            }
-          });
+          // this.columns.forEach(item => {
+          //   //设置url点击事件
+          //   if (item.field == 'Url') {
+          //     // item.title = "页面预览";
+          //     item.formatter = (row) => { return '<a>预览</a>' }
+          //     item.click = (row, column, event) => {
+          //       this.preview(row);
+          //     }
+          //   }
+          // });
 
         })
       })
