@@ -120,6 +120,7 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="视频地址")]
        [Column(TypeName="nvarchar(max)")]
+       [Editable(true)]
        public string VideoUrl { get; set; }
 
        /// <summary>
@@ -127,6 +128,7 @@ namespace VOL.Entity.DomainModels
        /// </summary>
        [Display(Name ="音频地址")]
        [Column(TypeName="nvarchar(max)")]
+       [Editable(true)]
        public string AudioUrl { get; set; }
 
        

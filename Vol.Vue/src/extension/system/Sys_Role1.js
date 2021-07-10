@@ -5,10 +5,11 @@ let extension = {
     //表单header、content、footer对应位置扩充的组件
     gridHeader: '',
     gridBody: {
-      template: '<Alert  type="success" show-icon>\
-        关于TreeTable使用<template slot="desc">\
-        treetable同样全部代码自动生成，页面生成后设置this.rowKe="xxx" tree主键字段,即可完成树形table配置,具体说明见Sys_Role1.js。(<a target="_blank" href="http://www.volcore.xyz/document/log">升级方式见</a>)</template>\
-       </Alert>' },
+      // template: '<Alert  type="success" show-icon>\
+      //   关于TreeTable使用<template slot="desc">\
+      //   treetable同样全部代码自动生成，页面生成后设置this.rowKe="xxx" tree主键字段,即可完成树形table配置,具体说明见Sys_Role1.js。(<a target="_blank" href="http://www.volcore.xyz/document/log">升级方式见</a>)</template>\
+      //  </Alert>' 
+    },
     gridFooter: '',
     //弹出框(修改、编辑、查看)header、content、footer对应位置扩充的组件
     modelHeader: '',

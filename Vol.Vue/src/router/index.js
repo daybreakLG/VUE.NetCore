@@ -2,31 +2,31 @@ import Vue from 'vue'
 import Router from 'vue-router'
 import store from '@/store'
 
-import exampleRouter from './example'
+//import exampleRouter from './example'
 import redirect from './redirect'
 import viewgird from './viewGird'
 import bible from './bible'
-import task from './task'
-import h5 from './h5'
+//import task from './task'
+//import h5 from './h5'
 import form from './form'
 import formsMulti from './formsMulti'
-import charts from './charts'
-import tables from './tables'
-import documents from './documents'
-import workFlow from './workFlow'
+//import charts from './charts'
+//import tables from './tables'
+//import documents from './documents'
+//import workFlow from './workFlow'
 Vue.use(Router)
 
 const router = new Router({
   mode: 'history',
   routes: [
-    ...exampleRouter,
-    ...h5,
-    ...documents,
-    {
-      path: '/bigdata',
-      name: 'bigdata',
-      component: () => import('@/views/charts/bigdata.vue')
-    },
+    // ...exampleRouter,
+    // ...h5,
+    // ...documents,
+    // {
+    //   path: '/bigdata',
+    //   name: 'bigdata',
+    //   component: () => import('@/views/charts/bigdata.vue')
+    // },
     {
       path: '*',
       component: () => import('@/views/redirect/404.vue')
@@ -38,15 +38,14 @@ const router = new Router({
       redirect: '/home',
       children: [
         ...viewgird,//代码生成的后配置菜单的路由
-        ...redirect,//401,404,500等路由
-        ...task,
-        ...form,//Demo表单路由
-        ...formsMulti,//Demo一对多表单路由
-        ...charts,//Demo图表单路由
-        ...tables, 
+        ...redirect,//401,404,500等路由  
         ...bible,
-       
-        ...workFlow,
+        //...tables, 
+        // ...task,
+        // ...form,//Demo表单路由
+        // ...formsMulti,//Demo一对多表单路由
+        // ...charts,//Demo图表单路由 
+        //...workFlow,
         {
           path: '/home',
           name: 'home',
