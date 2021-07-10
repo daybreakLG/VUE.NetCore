@@ -66,6 +66,9 @@
     <None Update="Dockerfile">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Template\AppHtml\contract - Copy.html">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Template\AppHtml\contract.html">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

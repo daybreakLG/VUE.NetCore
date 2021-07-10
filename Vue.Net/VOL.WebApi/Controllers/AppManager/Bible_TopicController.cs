@@ -12,8 +12,7 @@ namespace VOL.AppManager.Controllers
     [PermissionTable(Name = "Bible_Topic")]
     public partial class Bible_TopicController : ApiBaseController<IBible_TopicService>
     {
-        public Bible_TopicController(IBible_TopicService service)
-        : base(service)
+        public Bible_TopicController(IBible_TopicService service) : base(service)
         {
         }
     }

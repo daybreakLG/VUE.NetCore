@@ -1,0 +1,341 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+    <title> {title} </title>
+    <meta name="Generator" content="vue.netcore">
+    <meta id="viewport" name="viewport"
+          content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <meta name="Author" content="">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="Keywords" content="">
+    <meta name="Description" content="">
+    <style>
+        body {
+            position: relative;
+            height: 100%;
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        .title h2 {
+            text-align: center;
+            font-weight: 700;
+            color: #4d4f53;
+            letter-spacing: 1px;
+            line-height: 54px;
+            padding-bottom: 8px;
+            margin-bottom: 13px;
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .title .source {
+            text-align: center;
+        }
+
+        .title .date,
+        .title .author,
+        .title .count {
+            letter-spacing: 1px;
+            margin-left: 50px;
+            font-size: 14px;
+            color: #8c8b8b;
+        }
+
+        #count {
+            font-size: 14px;
+            color: #8c8b8b;
+        }
+
+        .tm-content {
+            margin-top: 40px;
+            font-size: 18px;
+            letter-spacing: 1px;
+            width: 100%;
+            position: relative;
+            padding-bottom: 56.25%; /*需要用padding来维持16:9比例,也就是9除以16*/
+            height: 0;
+        }
+        
+        .tm-content video {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        .tm-content image {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%
+        }
+
+        .tm-content img {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%
+        }
+
+
+        .fix-box {
+            position: fixed;
+            left: 50%;
+            right: 50%;
+            top: 50%;
+            bottom: 50%;
+            width: 1px;
+            height: 1px;
+        }
+        /*容器，定位于页面中心点，以便图片旋转1*/
+        .img123 {
+            position: absolute;
+        }
+
+        .rotate {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="title">
+        <h2>
+            {title}
+        </h2>
+        <!--<h3>甲方：</h3>
+        <h3>地址：</h3>
+        <h3>乙方：</h3>
+        <h3>地址</h3>
+        <h3>身份证:</h3>
+        <h3>户籍所在地:</h3>
+        <h3>现居住地址:</h3>
+        <h3>联系方式:</h3>
+        <h3>电子邮箱:</h3>-->
+        <div class="source">
+            <!--甲方：-->
+            <!--<span class="author">来源：vol-core</span>-->
+            <span class="date">发布时间：{date}</span>
+            <!--<span class="count">浏览次数：</span><span id="count">0</span>-->
+        </div>
+    </div>
+
+    <div class="tm-content">
+        <video class="ke-htmlfvideo" controls="controls" width="200" height="100" type="htmlfvideo"
+               src="{url}" original="{url}">
+        </video>
+    </div>
+
+    <div class="tm-content">
+        {content}
+    </div>
+</body>
+
+</html>
+<script src="/js/photoswipe.js"></script>
+<script src="/js/photoswipe-ui-default.min.js"></script>
+
+<script>
+
+    var count = 0;
+    window.ipAddress = "http://127.0.0.1:7771/"
+    window.onload = function () {
+        var params = window.location.href.split("?");
+        if (!params || params.length <= 1) {
+            return;
+        }
+        params[1].split("&").forEach(function (item) {
+            var query = item.split("=");
+            if (query.length > 0 && query[0] == "c") {
+                document.getElementById("count").innerText = (~~query[1]) + 1;
+            }
+        })
+    }
+
+    function getUrlParameter(name) {
+        name = name.replace(/[]/, "\[").replace(/[]/, "\[").replace(/[]/, "\\\]");
+        var regexS = "[\\?&]" + name + "=([^&#]*)";
+        var regex = new RegExp(regexS);
+        var results = regex.exec(window.parent.location.href);
+        if (results == null) return ""; else {
+            return results[1];
+        }
+    };
+    function _isArray(val) {
+        if (!val) {
+            return false;
+        }
+        return Object.prototype.toString.call(val) === '[object Array]';
+    }
+    function _trim(str) {
+        return str.replace(/(?:^[ \t\n\r]+)|(?:[ \t\n\r]+$)/g, '');
+    }
+    function _each(obj, fn) {
+        if (_isArray(obj)) {
+            for (var i = 0, len = obj.length; i < len; i++) {
+                if (fn.call(obj[i], i, obj[i]) === false) {
+                    break;
+                }
+            }
+        } else {
+            for (var key in obj) {
+                if (obj.hasOwnProperty(key)) {
+                    if (fn.call(obj[key], key, obj[key]) === false) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    function _json(text) {
+        var match;
+        if ((match = /\{[\s\S]*\}|\[[\s\S]*\]/.exec(text))) {
+            text = match[0];
+        }
+        var cx = /[\u0000\u00ad\u0600-\u0604\u070f\u17b4\u17b5\u200c-\u200f\u2028-\u202f\u2060-\u206f\ufeff\ufff0-\uffff]/g;
+        cx.lastIndex = 0;
+        if (cx.test(text)) {
+            text = text.replace(cx, function (a) {
+                return '\\u' + ('0000' + a.charCodeAt(0).toString(16)).slice(-4);
+            });
+        }
+        if (/^[\],:{}\s]*$/.
+            test(text.replace(/\\(?:["\\\/bfnrt]|u[0-9a-fA-F]{4})/g, '@').
+                replace(/"[^"\\\n\r]*"|true|false|null|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?/g, ']').
+                replace(/(?:^|:|,)(?:\s*\[)+/g, ''))) {
+            return eval('(' + text + ')');
+        }
+        // throw 'JSON parse error';
+    }
+
+    function _ajax(url, fn, method, param, dataType, token, sync) {
+        method = method || 'GET';
+        dataType = dataType || 'json';
+        var xhr = window.XMLHttpRequest ? new window.XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
+        if (!sync) {
+            xhr.open(method, url, true);
+        } else {
+            xhr.open(method, url, false);
+        }
+        //xhr.open(method, url, true);
+
+        if (token) {
+            xhr.setRequestHeader("Authorization", "Bearer " + token);
+        }
+
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                if (fn) {
+                    var data = _trim(xhr.responseText);
+                    if (dataType == 'json') {
+                        data = _json(data);
+                    }
+                    fn(data);
+                }
+            }
+        };
+        if (method == 'POST') {
+            var params = [];
+            _each(param, function (key, val) {
+                params.push(encodeURIComponent(key) + '=' + encodeURIComponent(val));
+            });
+            try {
+                xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            } catch (e) { }
+            xhr.send(params.join('&'));
+        } else {
+            xhr.send(null);
+        }
+    }
+
+    function _getAttrList(tag) {
+        var list = {},
+            reg = /\s+(?:([\w\-:]+)|(?:([\w\-:]+)=([^\s"'<>]+))|(?:([\w\-:"]+)="([^"]*)")|(?:([\w\-:"]+)='([^']*)'))(?=(?:\s|\/|>)+)/g,
+            match;
+        while ((match = reg.exec(tag))) {
+            var key = (match[1] || match[2] || match[4] || match[6]).toLowerCase(),
+                val = (match[2] ? match[3] : (match[4] ? match[5] : match[7])) || '';
+            list[key] = val;
+        }
+        return list;
+    }
+
+    function _undef(val, defaultVal) {
+        return val === undefined ? defaultVal : val;
+    }
+
+    function _htmlfvideo(attrs) {
+        var param = { url: attrs.original };
+        //获取登录用户token
+        var token = getUrlParameter("token");
+        // 获取七牛播放有效地址，存到本地sessiongStorage，再次请求前存在这不在请求正确的播放地址，直接拿缓存中的数据
+        var playItems = JSON.parse(window.sessionStorage.getItem("videoPlay")) || [];
+        let playUrl = playItems.filter((item) => {
+            if (item.key == attrs.original) {
+                return item;
+            };
+        });
+
+        if (playUrl.length <= 0) {
+
+            _ajax(("/api/qiniu/GetVideoPlay?url=" + attrs.original), function (resp) {
+                if (resp.status) {
+                    attrs.src = resp.data;
+                    playItems.push({ "key": attrs.original, "src": resp.data });
+                    sessionStorage.setItem("videoPlay", JSON.stringify(playItems));
+                }
+            }, "get", null, "json", token, true);
+        }
+        else {
+            if (attrs.original == playUrl[0].key) {
+                attrs.src = playUrl[0].src;
+            }
+        }
+
+        var html = '<video  autoplay="autoplay" ';
+        _each(attrs, function (key, val) {
+            html += key + '="' + val + '" ';
+        });
+        html += '></video>';
+        return html;
+    }
+
+    function _mediaImg(blankPath, attrs) {
+        var width = attrs.width,
+            height = attrs.height,
+            type = attrs.type || _mediaType(attrs.src),
+            // srcTag = _mediaEmbed(attrs),
+            style = '';
+        console.log("type-----{0}", type)
+        if (type == "htmlfvideo") {
+            srcTag = _htmlfvideo(attrs);
+            return srcTag;
+        }
+        var html = '<img class="' + _mediaClass(type) + '" src="' + blankPath + '" ';
+        if (style !== '') {
+            html += 'style="' + style + '" ';
+        }
+        html += 'data-ke-tag="' + escape(srcTag) + '" alt=""  />';
+
+        return html;
+    }
+
+    function beforeGetHtml(html) {
+        return html.replace(/<video[^>]*src="([^"]+)"[^>]*>(?:<\/video>)?/ig, function (full) {
+            var attrs = _getAttrList(full);
+            attrs.src = _undef(attrs.src, '');
+            attrs.width = _undef(attrs.width, 200);
+            attrs.height = _undef(attrs.height, 100);
+            var html = _mediaImg('common/media.gif', attrs);
+            return html;
+        });
+    };
+
+    var box = document.getElementsByClassName("#tm-content");
+
+    var html = box[0].innerHTML;
+
+    beforeGetHtml(html);
+
+   
+</script>

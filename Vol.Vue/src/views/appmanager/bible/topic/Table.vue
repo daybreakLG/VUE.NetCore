@@ -31,10 +31,12 @@
                     sortName: "TopicId"
                 },
                 extend: extend,
-                editFormFields: {"Title":"","ClassificationId":[],"Url":"","Content":"","Enable":"","OrderNo":""},
+                editFormFields: {"Title":"","ClassificationId":[],"Url":"","VideoUrl":"","AudioUrl":"","Enable":"","OrderNo":"","Content":""},
                 editFormOptions: [[{"title":"标题","field":"Title"},
                                {"dataKey":"classification_topic","data":[],"title":"所属类别","required":true,"field":"ClassificationId","type":"cascader"}],
-                              [{"title":"视频","field":"Url","type":"file"}],
+                              [{"title":"封面地址","field":"Url","type":"img"}],
+                              [{"title":"视频地址","field":"VideoUrl","type":"file"},
+                               {"title":"音频地址","field":"AudioUrl","type":"file"}],
                               [{"dataKey":"enable","data":[],"title":"是否启用","required":true,"field":"Enable","type":"switch"},
                                {"title":"排序","field":"OrderNo","type":"number"}]
                             //   [{"title":"内容","field":"Content","type":"editor"}]
@@ -53,6 +55,8 @@
                        {field:'Creator',title:'发起人',type:'string',width:120,align:'left'},
                        //{field:'Url',title:'视频',type:'string',width:120,align:'left'},
                        //{field:'DetailUrl',title:'文章地址',type:'string',width:120,align:'left'}
+                        //{field:'VideoUrl',title:'视频地址',type:'string',width:120,align:'left'},
+                        //{field:'AudioUrl',title:'音频地址',type:'string',width:120,align:'left'}
                        ],
                 // columns: [{field:'Title',title:'标题',type:'string',link:true,width:120,align:'left',sortable:true},
                 //     //    {field:'Content',title:'内容',type:'string',width:120,align:'left'},

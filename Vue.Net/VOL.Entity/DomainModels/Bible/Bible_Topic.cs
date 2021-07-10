@@ -112,7 +112,22 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="文章地址")]
        [MaxLength(255)]
        [Column(TypeName="nvarchar(255)")]
+       [Editable(true)]
        public string DetailUrl { get; set; }
+
+       /// <summary>
+       ///视频地址
+       /// </summary>
+       [Display(Name ="视频地址")]
+       [Column(TypeName="nvarchar(max)")]
+       public string VideoUrl { get; set; }
+
+       /// <summary>
+       ///音频地址
+       /// </summary>
+       [Display(Name ="音频地址")]
+       [Column(TypeName="nvarchar(max)")]
+       public string AudioUrl { get; set; }
 
        
     }
