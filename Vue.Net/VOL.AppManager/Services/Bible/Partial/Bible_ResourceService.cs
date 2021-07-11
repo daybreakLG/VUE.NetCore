@@ -96,14 +96,22 @@ namespace VOL.AppManager.Services
             {
                 //可对查询的结果的数据操作
                 List<Bible_Resource> resources = grid.rows;
-                var ids = resources.Select(s => s.RelationId);
+                var ids = resources.Select(s => s.RelationId).Distinct();
 
                 //var voids = Bible_VideoRepository.Instance.FindAsIQueryable()
                 var videos = Bible_VideoRepository.Instance.FindAsIQueryable(x => ids.Contains(x.VideoId))
                 .Select(s => new { s.VideoId, s.Title, s.ClassificationId }).ToList();
                 resources.ForEach(s =>
                 {
-                    s.Title = videos.Where(w => w.VideoId == s.RelationId).FirstOrDefault().Title;
+                    if (s.RelationId == 1 && s.ResourseType == 6)
+                    {
+                        s.Title = "会员直播";
+                    }
+                    if (s.RelationId == 2 && s.ResourseType == 6)
+                    {
+                        s.Title = "普通用户直播";
+                    }
+                    s.Title = videos.Where(w => w.VideoId == s.RelationId).FirstOrDefault()?.Title;
                 });
             };
 

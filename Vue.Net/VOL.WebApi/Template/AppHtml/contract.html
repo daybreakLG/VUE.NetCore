@@ -46,7 +46,21 @@
             font-size: 14px;
             color: #8c8b8b;
         }
+        .content {
+            margin-top: 40px;
+            font-size: 18px;
+            letter-spacing: 1px;
+            width: 100%;
+            position: relative;
+            /*padding-bottom: 56.25%;*/ /*需要用padding来维持16:9比例,也就是9除以16*/
+        }
 
+        .content video {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%
+        }
         .tm-content {
             margin-top: 40px;
             font-size: 18px;
@@ -54,31 +68,19 @@
             width: 100%;
             position: relative;
             padding-bottom: 56.25%; /*需要用padding来维持16:9比例,也就是9除以16*/
-            height: 0;
-        }
-        
-        .tm-content video {
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%
-        }
-
+        } 
         .tm-content image {
             top: 0;
             left: 0;
             width: 100%;
             height: 100%
         }
-
         .tm-content img {
             top: 0;
             left: 0;
             width: 100%;
             height: 100%
         }
-
-
         .fix-box {
             position: fixed;
             left: 50%;
@@ -96,6 +98,10 @@
         .rotate {
             transform: rotate(90deg);
         }
+        .spt {
+            text-align:center;
+            margin-bottom:20px;
+        }
     </style>
 </head>
 <body>
@@ -110,15 +116,21 @@
         </div>
     </div>
 
-    <div class="tm-content">
+    <div id="content" class="content">
+        <div class="spt">【视频】</div>
         <video id="content_video" class="ke-htmlfvideo" controls="controls" width="200" height="100" type="htmlfvideo"
-               src="{url}" original="{url}">
+               src="{videourl}" original="{videourl}">
         </video>
+        <hr />
+        <div class="spt">【音频】</div>
+        <audio id="content_audio" src="{audiourl}" original="{audiourl}" controls="controls" type="htmlfvideo" class="ke-htmlfvideo">
+        </audio>
     </div>
 
     <div class="tm-content">
         {content}
     </div>
+
 </body>
 
 </html>
@@ -254,24 +266,24 @@
         return val === undefined ? defaultVal : val;
     }
 
-    function _htmlfvideo(attrs) {
-        //var doc =document.getElementsByClassName("#tm-content");
-        var original = document.getElementsByClassName("#content_video");
-        var dd = original.getAttribute("original");
-        var param = { url: attrs.original };
+    function _htmlfvideo(id) {
+        var attrs = { src: "" };
+        //var doc =document.getElementsByClassName("ke-htmlfvideo");
+        var video = document.getElementById(id);
+        var original = video.getAttribute("original");
+        var param = { url: original };
         //获取登录用户token
         var token = getUrlParameter("token");
         // 获取七牛播放有效地址，存到本地sessiongStorage，再次请求前存在这不在请求正确的播放地址，直接拿缓存中的数据
         var playItems = JSON.parse(window.sessionStorage.getItem("videoPlay")) || [];
         let playUrl = playItems.filter((item) => {
-            if (item.key == attrs.original) {
+            if (item.key == original) {
                 return item;
             };
         });
 
         if (playUrl.length <= 0) {
-
-            _ajax(("/api/qiniu/GetVideoPlay?url=" + attrs.original), function (resp) {
+            _ajax(("/api/qiniu/GetVideoPlay?url=" + original), function (resp) {
                 if (resp.status) {
                     attrs.src = resp.data;
                     playItems.push({ "key": attrs.original, "src": resp.data });
@@ -284,13 +296,16 @@
                 attrs.src = playUrl[0].src;
             }
         }
-
-        var html = '<video  autoplay="autoplay" ';
-        _each(attrs, function (key, val) {
-            html += key + '="' + val + '" ';
-        });
-        html += '></video>';
-        return html;
+        if (attrs.src == "") {
+            video.style.display = "none";
+        }
+        return video.setAttribute("src", attrs.src);
+        //var html = '<video  autoplay="autoplay" ';
+        //_each(attrs, function (key, val) {
+        //    html += key + '="' + val + '" ';
+        //});
+        //html += '></video>';
+        //return html;
     }
 
     function _mediaImg(blankPath, attrs) {
@@ -324,11 +339,15 @@
         });
     };
 
-    var box = document.getElementsByClassName("#tm-content");
 
-    var html = box[0].innerHTML;
+    _htmlfvideo("content_video");
 
-    beforeGetHtml(html);
+    _htmlfvideo("content_audio");
+   // var box = document.getElementsByClassName("#tm-content");
+
+   // var html = box[0].innerHTML;
+
+   // beforeGetHtml(html);
 
    
 </script>

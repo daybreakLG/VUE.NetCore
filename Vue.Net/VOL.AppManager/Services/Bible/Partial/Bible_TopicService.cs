@@ -110,7 +110,8 @@ namespace VOL.AppManager.Services
             string content = template
                 .Replace("{title}", contract.Title)
                 .Replace("{date}", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"))
-                .Replace("{url}", contract.Url)
+                .Replace("{videourl}", contract.VideoUrl)
+                .Replace("{audiourl}", contract.AudioUrl)
                 .Replace("{content}", contract.Content)
                 ;
             FileHelper.WriteFile((filePath.IndexOf("wwwroot") == -1 ? "wwwroot/" : "") + filePath, fileName, content);

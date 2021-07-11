@@ -1035,6 +1035,7 @@ function _mediaImg(blankPath, attrs) {
 
 	if (/\D/.test(width)) {
 		style += 'width:' + width + ';';
+
 	} else if (width > 0) {
 		style += 'width:' + width + 'px;';
 	}
@@ -1466,6 +1467,10 @@ _extend(KNode, {
 		});
 		return self;
 	},
+	style: function (key,val) {
+
+
+	 },
 	removeAttr : function(key) {
 		this.each(function() {
 			_removeAttr(this, key);
@@ -7452,6 +7457,7 @@ KindEditor.plugin('image', function(K) {
 						localUrlBox.val('');
 						return;
 					}
+					debugger
 					var url = K.trim(urlBox.val()),
 						width = widthBox.val(),
 						height = heightBox.val(),
@@ -7630,8 +7636,10 @@ KindEditor.plugin('image', function(K) {
 					if (img) {
 						img.attr('src', url);
 						img.attr('data-ke-src', url);
-						img.attr('width', width);
-						img.attr('height', height);
+						img.width(width);
+						img.height(height);
+						//img.attr('width', width);
+						//img.attr('height', height);
 						img.attr('title', title);
 						img.attr('align', align);
 						img.attr('alt', title);

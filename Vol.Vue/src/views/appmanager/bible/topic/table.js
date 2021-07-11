@@ -49,6 +49,39 @@ let extension = {
             // item.fileTypes = ['mp4', 'mkv']
             item.uploadBefore = (files) => {
               //上传七牛
+              this.dataapi.uploader(files, this.editFormFileds, item.field, "img");
+              return false;
+            }
+          }
+              //跟指定的编辑字段加事件
+          // if (item.field == 'Url') {
+          //   item.fileTypes = ["jpg", "jpeg", "png", "bmp", "gif", "webp", "ico"];
+          //   // item.autoUpload = false;
+          //   item.uploadBefore = (files) => {
+          //     //上传七牛
+          //     this.dataapi.uploader(files, this.editFormFileds, item.field, "img");
+          //     return false;
+          //   }
+          // }
+           //跟指定的编辑字段加事件
+           if (item.field == 'VideoUrl') {
+            // item.autoUpload = false;
+            item.isQiniu = true;
+            item.fileTypes = ['mp4', 'mkv']
+            item.uploadBefore = (files) => {
+              //上传七牛
+              this.dataapi.uploader(files, this.editFormFileds, item.field, "video");
+              return false;
+            } 
+            item.click = (row, column, event) => {
+              this.preview(row);
+            }
+          }
+          if (item.field == 'AudioUrl') {
+            item.fileTypes = ["mp3", "wav"];
+            item.isQiniu = true;
+            item.uploadBefore = (files) => {
+              //上传七牛
               this.dataapi.uploader(files, this.editFormFileds, item.field, "video");
               return false;
             }
