@@ -109,9 +109,13 @@ namespace VOL.WebApi
                     {
                         builder.WithOrigins(corsUrls.Split(","))
                         //添加预检请求过期时间
-                        .SetPreflightMaxAge(TimeSpan.FromSeconds(2520))
+                        //.SetPreflightMaxAge(TimeSpan.FromSeconds(2520))
                         .AllowCredentials()
                         .AllowAnyHeader().AllowAnyMethod();
+
+                        //builder.WithOrigins(corsUrls.Split(","))
+                        //.AllowCredentials()
+                        //.AllowAnyHeader().AllowAnyMethod();
                     });
             });
 
