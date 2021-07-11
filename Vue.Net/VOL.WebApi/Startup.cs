@@ -102,6 +102,7 @@ namespace VOL.WebApi
             {
                 throw new Exception("ÇëÅäÖÃ¿çÇëÇóµÄÇ°¶ËUrl");
             }
+
             services.AddCors(options =>
             {
                 options.AddDefaultPolicy(
