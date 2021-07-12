@@ -46,8 +46,9 @@
             font-size: 14px;
             color: #8c8b8b;
         }
+
         .content {
-            margin-top: 40px;
+            margin-top: 20px;
             font-size: 18px;
             letter-spacing: 1px;
             width: 100%;
@@ -55,32 +56,36 @@
             /*padding-bottom: 56.25%;*/ /*需要用padding来维持16:9比例,也就是9除以16*/
         }
 
-        .content video {
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%
-        }
+            .content video {
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%
+            }
+
         .tm-content {
-            margin-top: 40px;
+            margin-top: 20px;
             font-size: 18px;
             letter-spacing: 1px;
             width: 100%;
             position: relative;
             padding-bottom: 56.25%; /*需要用padding来维持16:9比例,也就是9除以16*/
-        } 
-        .tm-content image {
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%
         }
-        .tm-content img {
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%
-        }
+
+            .tm-content image {
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%
+            }
+
+            .tm-content img {
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%
+            }
+
         .fix-box {
             position: fixed;
             left: 50%;
@@ -98,9 +103,10 @@
         .rotate {
             transform: rotate(90deg);
         }
+
         .spt {
-            text-align:center;
-            margin-bottom:20px;
+            text-align: center;
+            margin-bottom: 20px;
         }
     </style>
 </head>
@@ -117,13 +123,14 @@
     </div>
 
     <div id="content" class="content">
-        <div class="spt">【视频】</div>
-        <video id="content_video" class="ke-htmlfvideo" controls="controls" width="200" height="100" type="htmlfvideo"
+        <div id="content_video_div" class="spt ">【视频】</div>
+        <video id="content_video" class="ke-htmlfvideo" controls="controls" type="htmlfvideo"
                src="{videourl}" original="{videourl}">
         </video>
-        <hr />
-        <div class="spt">【音频】</div>
-        <audio id="content_audio" src="{audiourl}" original="{audiourl}" controls="controls" type="htmlfvideo" class="ke-htmlfvideo">
+        <br />
+        <div id="content_audio_div" class="spt">【音频】</div>
+        <audio id="content_audio" class="ke-htmlfvideo" controls="controls" type="htmlfvideo"
+               src="{audiourl}" original="{audiourl}">
         </audio>
     </div>
 
@@ -134,8 +141,6 @@
 </body>
 
 </html>
-<script src="/js/photoswipe.js"></script>
-<script src="/js/photoswipe-ui-default.min.js"></script>
 
 <script>
 
@@ -163,32 +168,32 @@
             return results[1];
         }
     };
-    function _isArray(val) {
-        if (!val) {
-            return false;
-        }
-        return Object.prototype.toString.call(val) === '[object Array]';
-    }
+    //function _isArray(val) {
+    //    if (!val) {
+    //        return false;
+    //    }
+    //    return Object.prototype.toString.call(val) === '[object Array]';
+    //}
     function _trim(str) {
         return str.replace(/(?:^[ \t\n\r]+)|(?:[ \t\n\r]+$)/g, '');
     }
-    function _each(obj, fn) {
-        if (_isArray(obj)) {
-            for (var i = 0, len = obj.length; i < len; i++) {
-                if (fn.call(obj[i], i, obj[i]) === false) {
-                    break;
-                }
-            }
-        } else {
-            for (var key in obj) {
-                if (obj.hasOwnProperty(key)) {
-                    if (fn.call(obj[key], key, obj[key]) === false) {
-                        break;
-                    }
-                }
-            }
-        }
-    }
+    //function _each(obj, fn) {
+    //    if (_isArray(obj)) {
+    //        for (var i = 0, len = obj.length; i < len; i++) {
+    //            if (fn.call(obj[i], i, obj[i]) === false) {
+    //                break;
+    //            }
+    //        }
+    //    } else {
+    //        for (var key in obj) {
+    //            if (obj.hasOwnProperty(key)) {
+    //                if (fn.call(obj[key], key, obj[key]) === false) {
+    //                    break;
+    //                }
+    //            }
+    //        }
+    //    }
+    //}
     function _json(text) {
         var match;
         if ((match = /\{[\s\S]*\}|\[[\s\S]*\]/.exec(text))) {
@@ -207,7 +212,6 @@
                 replace(/(?:^|:|,)(?:\s*\[)+/g, ''))) {
             return eval('(' + text + ')');
         }
-        // throw 'JSON parse error';
     }
 
     function _ajax(url, fn, method, param, dataType, token, sync) {
@@ -250,27 +254,28 @@
         }
     }
 
-    function _getAttrList(tag) {
-        var list = {},
-            reg = /\s+(?:([\w\-:]+)|(?:([\w\-:]+)=([^\s"'<>]+))|(?:([\w\-:"]+)="([^"]*)")|(?:([\w\-:"]+)='([^']*)'))(?=(?:\s|\/|>)+)/g,
-            match;
-        while ((match = reg.exec(tag))) {
-            var key = (match[1] || match[2] || match[4] || match[6]).toLowerCase(),
-                val = (match[2] ? match[3] : (match[4] ? match[5] : match[7])) || '';
-            list[key] = val;
-        }
-        return list;
-    }
+    //function _getAttrList(tag) {
+    //    var list = {},
+    //        reg = /\s+(?:([\w\-:]+)|(?:([\w\-:]+)=([^\s"'<>]+))|(?:([\w\-:"]+)="([^"]*)")|(?:([\w\-:"]+)='([^']*)'))(?=(?:\s|\/|>)+)/g,
+    //        match;
+    //    while ((match = reg.exec(tag))) {
+    //        var key = (match[1] || match[2] || match[4] || match[6]).toLowerCase(),
+    //            val = (match[2] ? match[3] : (match[4] ? match[5] : match[7])) || '';
+    //        list[key] = val;
+    //    }
+    //    return list;
+    //}
 
-    function _undef(val, defaultVal) {
-        return val === undefined ? defaultVal : val;
-    }
+    //function _undef(val, defaultVal) {
+    //    return val === undefined ? defaultVal : val;
+    //}
 
     function _htmlfvideo(id) {
         var attrs = { src: "" };
         //var doc =document.getElementsByClassName("ke-htmlfvideo");
         var video = document.getElementById(id);
         var original = video.getAttribute("original");
+
         var param = { url: original };
         //获取登录用户token
         var token = getUrlParameter("token");
@@ -283,7 +288,7 @@
         });
 
         if (playUrl.length <= 0) {
-            _ajax(("/api/qiniu/GetVideoPlay?url=" + original), function (resp) {
+            original && _ajax(("/api/qiniu/GetVideoPlay?url=" + original), function (resp) {
                 if (resp.status) {
                     attrs.src = resp.data;
                     playItems.push({ "key": attrs.original, "src": resp.data });
@@ -298,56 +303,13 @@
         }
         if (attrs.src == "") {
             video.style.display = "none";
+            document.getElementById(id + "_div").style.display = "none";
         }
         return video.setAttribute("src", attrs.src);
-        //var html = '<video  autoplay="autoplay" ';
-        //_each(attrs, function (key, val) {
-        //    html += key + '="' + val + '" ';
-        //});
-        //html += '></video>';
-        //return html;
     }
-
-    function _mediaImg(blankPath, attrs) {
-        var width = attrs.width,
-            height = attrs.height,
-            type = attrs.type || _mediaType(attrs.src),
-            // srcTag = _mediaEmbed(attrs),
-            style = '';
-        console.log("type-----{0}", type)
-        if (type == "htmlfvideo") {
-            srcTag = _htmlfvideo(attrs);
-            return srcTag;
-        }
-        var html = '<img class="' + _mediaClass(type) + '" src="' + blankPath + '" ';
-        if (style !== '') {
-            html += 'style="' + style + '" ';
-        }
-        html += 'data-ke-tag="' + escape(srcTag) + '" alt=""  />';
-
-        return html;
-    }
-
-    function beforeGetHtml(html) {
-        return html.replace(/<video[^>]*src="([^"]+)"[^>]*>(?:<\/video>)?/ig, function (full) {
-            var attrs = _getAttrList(full);
-            attrs.src = _undef(attrs.src, '');
-            attrs.width = _undef(attrs.width, 200);
-            attrs.height = _undef(attrs.height, 100);
-            var html = _mediaImg('common/media.gif', attrs);
-            return html;
-        });
-    };
-
 
     _htmlfvideo("content_video");
 
     _htmlfvideo("content_audio");
-   // var box = document.getElementsByClassName("#tm-content");
 
-   // var html = box[0].innerHTML;
-
-   // beforeGetHtml(html);
-
-   
 </script>

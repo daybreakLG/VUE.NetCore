@@ -10,8 +10,8 @@ let loadingInstance;
 let loadingStatus = false;
 
 if (process.env.NODE_ENV == 'development') {
-    //axios.defaults.baseURL = 'http://127.0.0.1:7771/';
-    axios.defaults.baseURL = 'http://api.beixuanzhijia.com/';
+    axios.defaults.baseURL = 'http://127.0.0.1:7771/';
+    //axios.defaults.baseURL = 'http://a.beixuanzhijia.com/';
 }
 
 else if (process.env.NODE_ENV == 'debug') {
@@ -22,7 +22,7 @@ else if (process.env.NODE_ENV == 'production') {
   //axios.defaults.baseURL = '/';
   //axios.defaults.baseURL = 'http://129.204.95.7:7771/';
   //axios.defaults.baseURL = 'http://api.volcore.xyz/';
-  axios.defaults.baseURL = 'http://b.beixuanzhijia.com/';
+  axios.defaults.baseURL = 'http://api.beixuanzhijia.com/';
 }
 let ipAddress = axios.defaults.baseURL;
 
