@@ -126,9 +126,9 @@ export default {
       default: 5,
     },
     maxSize: {
-      //文件限制大小3M
+      //文件限制大小5M
       type: Number,
-      default: 200
+      default: 500
     },
     autoUpload: {
       //选择文件后是否自动上传
@@ -567,13 +567,13 @@ export default {
           });
           return false;
         }
-        if (file.size > (this.maxSize || 3) * 1024 * 1024) {
+        if (file.size > (this.maxSize || 5) * 1024 * 1024) {
           this.$Message.error({
             duration: 5,
             content:              "选择的文件【" +
               file.name +
               "】不能超过:" +
-              (this.maxSize || 3) +
+              (this.maxSize || 5) +
               "M",
           });
           return false;
