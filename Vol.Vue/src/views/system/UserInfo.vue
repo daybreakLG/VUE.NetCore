@@ -18,7 +18,7 @@
               size="small"
               ghost
             >修改头像</Button>-->
-            <VolUpload
+            <!-- <VolUpload
               :fileList="false"
               :img="true"
               :maxFile="1"
@@ -27,7 +27,7 @@
               :upload-before="uploadBefore"
               :upload-after="uploadAfter"
               :on-change="onChange"
-            ></VolUpload>
+            ></VolUpload> -->
           </p>
         </div>
       </div>
@@ -98,10 +98,11 @@
 </template>
 <script>
 import VolForm from "@/components/basic/VolForm.vue";
-import VolUpload from "@/components/basic/VolUpload.vue";
+// import VolUpload from "@/components/basic/VolUpload.vue";
 export default {
   components: {
     VolForm: VolForm,
+    // VolUpload,
     VolBox: () => import("@/components/basic/VolBox.vue"),
   },
   methods: {

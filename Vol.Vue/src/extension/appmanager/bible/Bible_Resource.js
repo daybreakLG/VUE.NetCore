@@ -14,7 +14,10 @@ let extension = {
     buttons: { view: [], box: [], detail: [] },//扩展的按钮
     methods: {//事件扩展
         onInit() {
-            
+            if (this.$route.params.ResourseType == 5) {
+                this.table.cnName = "提问管理";
+            }
+           
         },
         loadBefore: (param, callBack) => {
           //  param.wheres = [{ name: "ResourseType", value: "1234567890" }];
@@ -30,6 +33,7 @@ let extension = {
                 name: "ResourseType",
                 value: this.$route.params.ResourseType
             });
+            param.value=this.$route.params.ResourseType;
             return true;
         }
     }

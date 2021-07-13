@@ -149,6 +149,9 @@ let extension = {
             formData.mainData.Type = this.$route.params.Type;//还可以继续手动添加值
             formData.mainData.Level = this.$route.params.Level;//还可以继续手动添加值
             formData.mainData.IsRecommend = 0;
+            if (formData.mainData.ParentId == "") {
+                formData.mainData.ParentId = 0;
+            }
             //var selection = this.getFormOption('Type');
             //this.editFormFields[selection.field] = this.$route.params.Type;
             //this.editFormFileds[selection.field]=this.$route.params.Type;
@@ -182,6 +185,8 @@ let extension = {
             }
             formData.mainData.Type = this.$route.params.Type;//还可以继续手动添加值
             formData.mainData.Level = this.$route.params.Level;//还可以继续手动添加值
+
+          
             //jerry 2020.09.05 编辑保存前,复制学校ID属性
             //   rmData.mainData.forEach(x => {
             //         if (x.SchoolId == null) {

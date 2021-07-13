@@ -20,6 +20,7 @@ using VOL.AppManager.IRepositories;
 using System.Collections.Generic;
 using VOL.Core.Enums;
 using VOL.AppManager.Repositories;
+using VOL.Entity;
 
 namespace VOL.AppManager.Services
 {
@@ -90,29 +91,46 @@ namespace VOL.AppManager.Services
                 { x.CreateDate,QueryOrderBy.Desc },
                 { x.Enable,QueryOrderBy.Desc}
             };
-
+     
             //查询完成后，在返回页面前可对查询的数据进行操作
             GetPageDataOnExecuted = (PageGridData<Bible_Resource> grid) =>
             {
                 //可对查询的结果的数据操作
                 List<Bible_Resource> resources = grid.rows;
                 var ids = resources.Select(s => s.RelationId).Distinct();
-
-                //var voids = Bible_VideoRepository.Instance.FindAsIQueryable()
-                var videos = Bible_VideoRepository.Instance.FindAsIQueryable(x => ids.Contains(x.VideoId))
-                .Select(s => new { s.VideoId, s.Title, s.ClassificationId }).ToList();
-                resources.ForEach(s =>
+                var titles = Enumerable.Empty<Snapshot>();
+                if (options.Value.ToInt() == 5)
                 {
-                    if (s.RelationId == 1 && s.ResourseType == 6)
+                    //var voids = Bible_VideoRepository.Instance.FindAsIQueryable()
+                    titles = Bible_VideoRepository.Instance.FindAsIQueryable(x => ids.Contains(x.VideoId)).Select(s => new Snapshot { Id = s.VideoId, Name = s.Title }).ToList();
+                }
+
+                if (options.Value.ToInt() == 4)
+                {
+                    if (ids.Count() > 0)
                     {
-                        s.Title = "会员直播";
+                        //查询任务关联视频的Name
+                        var sql = $"select t1.TaskId as 'Id',t2.Title 'Name' from  bible_video_task t1  LEFT JOIN bible_video t2 on t1.VideoId = t2.VideoId where 1=1 and  t1.TaskId in(" + string.Join(",", ids) + ")";
+
+                        titles = Bible_Video_TaskRepository.Instance.DapperContext.QueryList<Snapshot>(sql, null);
+
                     }
-                    if (s.RelationId == 2 && s.ResourseType == 6)
+                }
+
+                resources.ForEach(s =>
                     {
-                        s.Title = "普通用户直播";
-                    }
-                    s.Title = videos.Where(w => w.VideoId == s.RelationId).FirstOrDefault()?.Title;
-                });
+                        if (s.RelationId == 1 && s.ResourseType == 6)
+                        {
+                            s.Title = "会员直播";
+                        }
+                        if (s.RelationId == 2 && s.ResourseType == 6)
+                        {
+                            s.Title = "普通用户直播";
+                        }
+
+                        s.Title = titles.Where(w => w.Id == s.RelationId).FirstOrDefault()?.Name;
+                    });
+
             };
 
             return base.GetPageData(options);
