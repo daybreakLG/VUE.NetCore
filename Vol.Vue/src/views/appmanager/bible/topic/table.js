@@ -22,6 +22,7 @@ let extension = {
   methods: {
     //事件扩展
     onInit() {
+
       //缓存当前table页面，点击左边树形菜单时，直接刷新此页面
       this.$store.getters.data().viewGridDemo = this;
       //初始化预览与弹出框大小
