@@ -53,7 +53,7 @@
                        {field:'TopicId',title:'TopicId',type:'bigint',width:120,hidden:true,readonly:true,require:true,align:'left'},
                        {field:'CreateDate',title:'CreateDate',type:'datetime',width:120,hidden:true,align:'left',sortable:true},
                        {field:'Creator',title:'发起人',type:'string',width:120,align:'left'},
-                       {field:'Url',title:'封面地址',type:'string',width:120,hidden:true,align:'left'},
+                       {field:'Url',title:'封面地址',type:'img',width:120,hidden:true,align:'left'},
                        {field:'DetailUrl',title:'文章地址',type:'string',width:120,hidden:true,align:'left'},
                        {field:'VideoUrl',title:'视频地址',type:'string',width:120,hidden:true,align:'left'},
                        {field:'AudioUrl',title:'音频地址',type:'string',width:120,hidden:true,align:'left'}],

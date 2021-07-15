@@ -44,7 +44,7 @@
                 editFormOptions: [[{"title":"名称","field":"Name","type":"text"}],
                               [{"title":"直播地址","field":"VideoUrl","type":"text"}],
                               [{"title":"海报地址","field":"Url","type":"img"}],
-                              [{"dataKey":"roles","data":[],"title":"角色","field":"RoleId","type":"select"}],
+                              [{"dataKey":"roles","data":[],"title":"角色","field":"RoleId","type":"select",readonly:true}],
                               [{"title":"排序","field":"OrderNo","type":"number"}],
                               [{"dataKey":"enable","data":[],"title":"是否启用","required":true,"field":"Enable","type":"switch"}]],
                 searchFormFields: {},

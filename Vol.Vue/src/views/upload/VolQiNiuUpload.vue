@@ -36,9 +36,14 @@
 // import GetQiniuToken from './/data-api'
 // import GetQiniu from '@data-api.js'
 
-require('qiniu-js/dist/qiniu.min.js')
+// require('qiniu-js/dist/qiniu.min.js')
 
+import * as qiniu from 'qiniu-js'
+import { Toast } from 'vant'
 export default {
+  components: {
+    qiniu
+  },
   data() {
     return {
       fileSize: 0,
@@ -46,10 +51,7 @@ export default {
       fileSpeed: 0,
       filePercent: 0,
       uploader: null,
-      token:'',
-      //token: 'FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:rWuXAJpwlsX4yVEilKqN2Rca02Y=:eyJzY29wZSI6InNkLXBhY2thZ2UiLCJkZWFkbGluZSI6MTYxOTcwODI4M30=',
-      //token: '111FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:OqYNo0VITmtVcYJ4qdeLYqXS7bc=:eyJzY29wZSI6InNkLXBhY2thZ2UiLCJkZWFkbGluZSI6MTYyMDM5NzQyOX0=',
-      //token: 'FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:QNshIbHph3v-8B462GeF6rN2EZc=:eyJzY29wZSI6InNkcmVzLXZpZGVvMTAiLCJkZWFkbGluZSI6MTYyMDI2MTM3MX0=',
+      token: '',
       filename: '',
       hash: '',
       resFileName: '',
@@ -95,13 +97,13 @@ export default {
         uptoken: this.token, // uptoken是上传凭证，由其他程序生成
         get_new_uptoken: true, // 设置上传文件的时候是否每次都重新获取新的uptoken
         //bucket_name: 'common-web', // 空间名    //
-        bucket_name: 'bible-sdres-video', // 空间名  
+        bucket_name: 'bible-sdres-image', // 空间名  
         unique_names: false, // 默认false，key为文件名。若开启该选项，JS-SDK会为每个文件自动生成key（文件名）
         save_key: false, // 默认false。若在服务端生成uptoken的上传策略中指定了sava_key，则开启，SDK在前端将不对key进行任何处理
         //domain: 'http://v10.shenduxuetang.com',
-        domain: 'https://video.beixuanzhijia.com/', // bucket domain eg:http://qiniu-plupload.qiniudn.com/
+        domain: 'https://img.beixuanzhijia.com/', // bucket domain eg:http://qiniu-plupload.qiniudn.com/
         container: 'video_container', // 上传区域DOM ID，默认是browser_button的父元素
-        max_file_size: '100mb', // 最大文件体积限制
+        max_file_size: '1024mb', // 最大文件体积限制
         dragdrop: false, // 开启可拖曳上传
         drop_element: 'video_container', // 拖曳上传区域元素的ID，拖曳文件或文件夹后可触发上传
         chunk_size: '4mb', // 分块上传时，每块的体积
@@ -121,9 +123,9 @@ export default {
             })
           },
           BeforeUpload: function (up, file) {
-           // console.log('BeforeUpload')
+            // console.log('BeforeUpload')
             //this.filename= file.name;
-            this.filename = new Date().getTime()+"/"+file.name;
+            this.filename = new Date().getTime() + "/" + file.name;
             let params = {
               filename: this.filename
             }
@@ -146,20 +148,25 @@ export default {
           },
           Error: function (up, err, errTip) {
             // 上传出错时，处理相关的事情
-            _this.$toast('Error =')
-            _this.$toast(err)
+            this.$Message.error('Error =');
+            this.$Message.error(err);
+            this.$Message.error('errTip =');
+            this.$Message.error(errTip);
+            // _this.$toast('Error =')
+            // _this.$toast(err)
             _this.$toast('errTip =')
             _this.$toast(errTip)
           },
           UploadComplete: function () {
             // 队列文件处理完毕后，处理相关的事情
-            // _this.$toast('UploadComplete')
+
+            _this.$toast('UploadComplete')
           }
         }
       })
     },
     getToken(callback) {
-      this.http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-video', {}, "")
+      this.http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-image', {}, "")
         .then(x => {
           if (x.status) {
             this.token = x.data;

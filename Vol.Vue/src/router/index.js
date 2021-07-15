@@ -42,7 +42,7 @@ const router = new Router({
         ...bible,
         //...tables, 
         // ...task,
-        // ...form,//Demo表单路由
+        //...form,//Demo表单路由
         // ...formsMulti,//Demo一对多表单路由
         // ...charts,//Demo图表单路由 
         //...workFlow,
@@ -86,10 +86,10 @@ const router = new Router({
         anonymous: true
       }
     }, 
-
+    ...form,//Demo表单路由 
   ]
 })
-
+ 
 
 router.beforeEach((to, from, next) => {
   if (to.matched.length == 0) return next({ path: '/404' });
