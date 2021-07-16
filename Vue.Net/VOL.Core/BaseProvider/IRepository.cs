@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Query;
+using Microsoft.EntityFrameworkCore.Query;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -214,6 +214,20 @@ namespace VOL.Core.BaseProvider
         int UpdateRange<TSource>(IEnumerable<TSource> models, Expression<Func<TSource, object>> properties, bool saveChanges = false) where TSource : class;
 
         int UpdateRange<TSource>(IEnumerable<TSource> entities, string[] properties, bool saveChanges = false) where TSource : class;
+
+         /// <summary>
+        /// 更新多条
+        /// </summary>
+        /// <param name="entities"></param>
+        /// <returns></returns>
+        Task Update(params TEntity[] entities);
+
+        /// <summary>
+        /// 更新多条
+        /// </summary>
+        /// <param name="entities"></param>
+        /// <returns></returns>
+        Task Update(List<TEntity> entities);
 
 
         /// <summary>

@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
 using Microsoft.EntityFrameworkCore.Storage;
 using System;
@@ -321,6 +321,20 @@ namespace VOL.Core.BaseProvider
         public virtual int UpdateRange<TSource>(IEnumerable<TSource> entities, bool saveChanges = false) where TSource : class
         {
             return UpdateRange<TSource>(entities, new string[0], saveChanges);
+        }
+
+        public Task Update(params TEntity[] entities) 
+        {
+            BaseDbContext.UpdateRange(entities);
+            BaseDbContext.SaveChanges();
+            return Task.CompletedTask;
+        }
+
+        public Task Update(List<TEntity> entities) 
+        {
+            BaseDbContext.UpdateRange(entities);
+            BaseDbContext.SaveChanges();
+            return Task.CompletedTask;
         }
 
         /// <summary>
