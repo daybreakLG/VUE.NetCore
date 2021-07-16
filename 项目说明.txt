@@ -1,10 +1,10 @@
-Vol.Vue：为前端项目
-Vol.Net：为后台项目
+Vol.Vue锛氫负鍓嶇椤圭洰
+Vol.Net锛氫负鍚庡彴椤圭洰
 
-DB提供了mysql与sqlserver数据库脚本，脚本里包括表结构与Insert数据
-执行脚本时，先提前创建一个数据库，数据库名：netcoredev
+DB鎻愪緵浜唌ysql涓巗qlserver鏁版嵁搴撹剼鏈紝鑴氭湰閲屽寘鎷〃缁撴瀯涓嶪nsert鏁版嵁
+鎵ц鑴氭湰鏃讹紝鍏堟彁鍓嶅垱寤轰竴涓暟鎹簱锛屾暟鎹簱鍚嶏細netcoredev
 
-EntityFramework Core3.1不再支持 Sqlserver2008，请使用2008以上的数据库或使用mysql
+EntityFramework Core3.1涓嶅啀鏀寔 Sqlserver2008锛岃浣跨敤2008浠ヤ笂鐨勬暟鎹簱鎴栦娇鐢╩ysql
 
-
+master鐨刢onfig
 
