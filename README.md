@@ -25,7 +25,11 @@
 ## 项目启动与上手
  - http://www.volcore.xyz/document/guide
 
-## 框架2.0已更新(部分新增功能截图)
+## vue3.x版本开发中
+![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/v3_01.png)  
+![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/v3_02.png)  
+
+## 框架2.0已更新
 增加切换皮肤功能
 ![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/h.png)  
 ![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/home_them.png)  
