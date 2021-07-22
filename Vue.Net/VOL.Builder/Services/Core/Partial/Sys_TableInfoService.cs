@@ -1,4 +1,4 @@
-﻿using VOL.Builder.Utility;
+using VOL.Builder.Utility;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyModel;
 using Newtonsoft.Json;
@@ -1695,7 +1695,7 @@ DISTINCT
                 //2019.12.20增加明细表属性的ForeignKey配置(EF Core 3.1配项)
                 AttributeBuilder.Append("[ForeignKey(\"" + sysColumn.Where(x => x.IsKey == 1).FirstOrDefault().ColumnName + "\")]");
                 AttributeBuilder.Append("\r\n       ");
-                AttributeBuilder.Append("public List<" + tableInfo.DetailName + "> " + tableInfo.DetailName + " { get; set; }");
+                AttributeBuilder.Append("public virtual List<" + tableInfo.DetailName + "> " + tableInfo.DetailName + " { get; set; }");
                 AttributeBuilder.Append("\r\n");
             }
             if (addIgnore && createType == 1)
