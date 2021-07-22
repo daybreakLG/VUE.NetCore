@@ -37,3 +37,4 @@
 /Vol.Vue/.cache
 /Vue.Net/VOL.WebApi/wwwroot/static/news
 /Vue.Net/VOL.WebApi/wwwroot/static
+*.cache
