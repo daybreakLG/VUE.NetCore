@@ -1,7 +1,4 @@
 
-//require('qiniu-js/dist/qiniu.min.js')
-//import  qiniu from 'qiniu-js'
-//import 'qiniu-js/dist/qiniu.min.js';
 import AsyncLoading from "@/components/basic/AsyncLoading.vue";
 let extension = {
   components: {//动态扩充组件或组件路径
