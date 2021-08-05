@@ -23,6 +23,7 @@ networks:
 
 services:
   web:
+    restart: always
     container_name: bible_vol
     build:
       context: ./publish/
