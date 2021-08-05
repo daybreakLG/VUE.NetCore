@@ -1,27 +1,36 @@
 ﻿version: '3' 
 
 networks:  
-  bible_default: 
+  docker_default: # 加入指定网络
     external: true 
-    name: bible_default   
+    name: docker_default  
+  bible_default: # 加入指定网络
+    external: true 
+    name: bible_default  
   #docker_default:
-  docker_default:
-    driver: bridge ## 网络的模式
-    ipam:
-      driver: default
-      config:
-        - subnet: 172.19.0.0/16
+  # docker_default: 
+  #   driver: bridge ## 网络的模式
+  #   ipam:
+  #    #driver: default
+  #     config:
+  #       - subnet: 172.19.0.0/16
+  #default: # 创建默认网络
+  #  driver: bridge ## 网络的模式
+  #  ipam:
+  #    driver: default
+  #    config:
+  #      - subnet: 172.19.0.0/16   
 
 services:
   web:
     container_name: bible_vol
     build:
       context: ./publish/
-      dockerfile: /data/docker/netcore/bible_vol/publish/Dockerfile
+      dockerfile: /data/docker/netcore/vol_bible/publish/Dockerfile
     ports:
       - "7771:7771"
     volumes:
-      - /data/docker/netcore/bible_vol/publish:/app/
+      - /data/docker/netcore/vol_bible/publish:/app/
     networks: 
       docker_default:
         ipv4_address: "172.19.0.5" 
