@@ -39,7 +39,7 @@
 // require('qiniu-js/dist/qiniu.min.js')
 
 import * as qiniu from 'qiniu-js'
-// import { Toast } from 'vant'
+ 
 export default {
   components: {
     qiniu
