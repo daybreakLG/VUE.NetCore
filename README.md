@@ -33,7 +33,11 @@
 ## 框架已支持Vue3版本
 ![Home](/imgs/v3.png)  
 
-## 框架2.0已更新(部分新增功能截图)
+## vue3.x版本开发中
+![Home](/imgs/v3_01.png)  
+![Home](/imgs/v3_02.png)  
+
+## 框架2.0已更新
 增加切换皮肤功能
 ![Home](/imgs/h.png)  
 ![Home](/imgs/home_them.png)  
