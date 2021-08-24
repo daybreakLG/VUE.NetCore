@@ -1,16 +1,42 @@
-﻿version: '3'                                                                                                                                                                                                                                 services:                                                                                                                                                                                                                                      web:                                                                                                                                                                                                                                           container_name: volcore                                                                                                                                                                                                                      build:                                                                                                                                                                                                                                         context: ./publish/                                                                                                                                                                                                                          dockerfile: /home/docker/netcore/publish/Dockerfile                                                                                                                                                                                        ports:                                                                                                                                                                                                                                         - "9991:9991"                                                                                                                                                                                                                              #volumes:                                                                                                                                                                                                                                      ##- /home/docker/netcorevol/appsettings.json:/app/appsettings.json                                                                                                                                                                           #docker run -p 8001:80 -v c:/temp/coreweb1:/wwwroot -w /wwwroot/ microsoft/aspnetcore dotnet /wwwroot/coreweb1.dll                                                                                                                     #docker run -d -t --rm -p 9991:9991 ccr.ccs.tencentyun.com/volcore/vol:v1  --net mybridge  --name user_api01                                                                                                                                 #docker exec -it  3ca5906e8da1 /bin/bash                                                                                                                                                                                                     # v=/netcore/appsettings_dir/UserAPI/appsettings.json:/app/appsettings.json shitong/user_api:pord                                                        version: '3'
+﻿version: '3' 
+
+networks:  
+  docker_default: # 加入指定网络
+    external: true 
+    name: docker_default  
+  bible_default: # 加入指定网络
+    external: true 
+    name: bible_default  
+  #docker_default:
+  # docker_default: 
+  #   driver: bridge ## 网络的模式
+  #   ipam:
+  #    #driver: default
+  #     config:
+  #       - subnet: 172.19.0.0/16
+  #default: # 创建默认网络
+  #  driver: bridge ## 网络的模式
+  #  ipam:
+  #    driver: default
+  #    config:
+  #      - subnet: 172.19.0.0/16   
 
 services:
   web:
+    restart: always
     container_name: bible_vol
     build:
       context: ./publish/
-      dockerfile: /home/docker/netcore/bible/publish/Dockerfile
+      dockerfile: /data/docker/netcore/vol_bible/publish/Dockerfile
     ports:
       - "7771:7771"
-#    volumes:
- #      - /home/docker/netcorevol/appsettings.json:/app/appsettings.json
- #      - /home/docker/netcorevol/appsettings.json:/app/appsettings.json
+    volumes:
+      - /data/docker/netcore/vol_bible/publish:/app/
+    networks: 
+      docker_default:
+        ipv4_address: "172.19.0.5" 
+      bible_default:
+        ipv4_address: "172.21.0.3"  
 
 
 #docker run -p 8001:80 -v c:/temp/coreweb1:/wwwroot -w /wwwroot/ microsoft/aspnetcore dotnet /wwwroot/coreweb1.dll

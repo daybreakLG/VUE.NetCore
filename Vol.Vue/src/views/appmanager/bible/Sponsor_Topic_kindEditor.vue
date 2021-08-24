@@ -17,7 +17,7 @@
 </template>
 <script>
 import VolBox from "@/components/basic/VolBox.vue";
- import VolHeader from "@/components/basic/VolHeader.vue";
+import VolHeader from "@/components/basic/VolHeader.vue";
 import VolForm from "@/components/basic/VolForm.vue";
 import KindEditor from "@/components/kindeditor/KindEditor.vue";
 export default {
