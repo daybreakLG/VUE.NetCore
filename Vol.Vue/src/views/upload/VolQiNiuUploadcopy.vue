@@ -1,17 +1,23 @@
 <template>
   <div class="upload-info">
-    <div>
-      <el-upload class="upload-pic" :action="domain" :data="QiniuData" :on-remove="handleRemove" :on-error="uploadError" :on-success="uploadSuccess" :before-remove="beforeRemove" :before-upload="beforeAvatarUpload" :limit="3" multiple :on-exceed="handleExceed" :file-list="fileList">
-        <el-button size="small" type="primary">选择图片</el-button>
-      </el-upload>
-      <div>
+    <div> 
+       <div>
         <img class="pic-box" :src="uploadPicUrl" v-if="uploadPicUrl">
       </div>
-    </div>
-    <div>
-      <el-button type="primary" :loading="loading" @click="handleSubmit">提交</el-button>
-      <el-button type="info" plain>取消</el-button>
-    </div>
+      <el-upload class="upload-pic" 
+       :action="domain"
+       :data="QiniuData" 
+       :on-remove="handleRemove" 
+       :on-error="uploadError" 
+       :on-success="uploadSuccess"
+       :before-remove="beforeRemove" 
+       :before-upload="beforeAvatarUpload" 
+       :limit="3" multiple 
+       :on-exceed="handleExceed" 
+       :file-list="fileList">
+        <el-button size="small" type="primary">选择图片</el-button>
+      </el-upload> 
+    </div> 
   </div>
 </template>
 
@@ -22,10 +28,10 @@ export default {
       loading: false,
       QiniuData: {
         key: "", //图片名字处理
-        token: "FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:r0_yl1NsEZ8yRpTLjf66eQCTTpk=:eyJzY29wZSI6InNkLXBhY2thZ2UiLCJkZWFkbGluZSI6MTYyMDI2NzMwM30=" //七牛云token
+        token: "Fns2wy6XA4wLwO4xnkBBUHe0NLAVH7bZ4kzgbCz4:hoYQyej-JA9SELJFLSDbwjDZXIM=:eyJzY29wZSI6ImJpYmxlLXNkcmVzLXZpZGVvIiwiZGVhZGxpbmUiOjE2MjY4NzA2MDd9" //七牛云token
       },
       domain: "http://upload-z2.qiniup.com/", // 七牛云的上传地址（华南区）
-      qiniuaddr: "https://package.shenduxuetang.com", // 七牛云的图片外链地址
+      qiniuaddr: "https://img.beixuanzhijia.com/", // 七牛云的图片外链地址
       uploadPicUrl: "", //提交到后台图片地址
       fileList: []
     };
@@ -48,14 +54,14 @@ export default {
       const isJPG = file.type === "image/jpg";
       const isLt2M = file.size / 1024 / 1024 < 2;
 
-      if (!isPNG && !isJPEG && !isJPG) {
-        this.$message.error("上传头像图片只能是 jpg、png、jpeg 格式!");
-        return false;
-      }
-      if (!isLt2M) {
-        this.$message.error("上传头像图片大小不能超过 2MB!");
-        return false;
-      }
+      // if (!isPNG && !isJPEG && !isJPG) {
+      //   this.$message.error("上传头像图片只能是 jpg、png、jpeg 格式!");
+      //   return false;
+      // }
+      // if (!isLt2M) {
+      //   this.$message.error("上传头像图片大小不能超过 2MB!");
+      //   return false;
+      // }
       this.QiniuData.key = `upload_pic_${file.name}`;
     },
     uploadSuccess(response, file, fileList) {
@@ -77,36 +83,10 @@ export default {
       let ajaxData = {
         receipt_img: this.uploadPicUrl //图片地址
       };
-      // this.$http.put("/xxx", ajaxData)
-      //   .then(response => {
-      //     let { code, data } = response.data;
-      //     if (code == "0") {
-      //       this.$message({
-      //         message: "提交成功！",
-      //         type: "success",
-      //         center: true
-      //       });
-      //     }
-      //   })
-      //   .catch(error => {
-      //     this.$message({
-      //       message: error.msg,
-      //       type: "error",
-      //       center: true
-      //     });
-      //   });
     },
     //请求后台拿七牛云token
     getQiniuToken() {
       return 'FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:rWuXAJpwlsX4yVEilKqN2Rca02Y=:eyJzY29wZSI6InNkLXBhY2thZ2UiLCJkZWFkbGluZSI6MTYxOTcwODI4M30='
-      // this.$http.get("/xxx")
-      //   .then(response => {
-      //     let { code, data } = response.data;
-      //     if (code == "0") {
-      //       this.QiniuData.token = data;
-      //     }
-      //   })
-      //   .catch(error => { });
     }
   }
 };

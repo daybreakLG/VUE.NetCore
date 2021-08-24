@@ -1,9 +1,6 @@
 <template>
   <div class="upload">
     <div id="video_container">
-      <div id="pickfiles">
-        <el-button style="margin-top: 5px" type="primary" @click="initUploader">上传视频</el-button>
-      </div>
       <div>
         <div class="upload_info">
           <b>共{{ fileSize }}MB | 已上传{{ fileLoaded }} | 上传速度{{ fileSpeed }}/s</b>
@@ -11,10 +8,13 @@
         <div>
           <b>上传进度：{{ filePercent }}%</b>
         </div>
-        <button @click="pauseUpload">暂停上传</button>
-        <button @click="continueUpload">继续上传</button>
       </div>
+      <div id="pickfiles">
+        <el-button style="margin-top: 5px" type="primary" @click="initUploader">上传视频</el-button>
+      </div>
+
     </div>
+
     <div class="cover-pic" v-if='coverPic'>
       <img :src="coverPic" alt="">
     </div>
@@ -22,28 +22,13 @@
 </template>
 
 <script>
-// import { apis, chttp } from '@/libs/interfaces'
-//import {		registerUser,getEmailCode	} from '../../asset/js/data-api.js'
 //import GetQiniuToken from 'src/api/data-api.js'
 //import GetQiniuToken from '@/src/api/data-api'
-//import  GetQiniuToken from "@/../src/api/data-api.js";
-//import extend from "@/extension/appmanager/game/Game_Currency_Record.js";
-// import extend from "./data-api.js";
-//import GetQiniuToken from '../..src/api/data-api.js'
-//import http from './../../api/http'
 //import GetQiniuToken from './../../api/data-api.js'
-//import http from '@/../src/api/http.js'
-// import GetQiniuToken from './/data-api'
-// import GetQiniu from '@data-api.js'
-
 // require('qiniu-js/dist/qiniu.min.js')
-
-import * as qiniu from 'qiniu-js'
-import { Toast } from 'vant'
+// import { Toast } from 'vant'
+import qiniu from 'qiniu-js'
 export default {
-  components: {
-    qiniu
-  },
   data() {
     return {
       fileSize: 0,
@@ -97,22 +82,23 @@ export default {
         uptoken: this.token, // uptoken是上传凭证，由其他程序生成
         get_new_uptoken: true, // 设置上传文件的时候是否每次都重新获取新的uptoken
         //bucket_name: 'common-web', // 空间名    //
-        bucket_name: 'bible-sdres-image', // 空间名  
+        bucket_name: 'bible-sdres-image', // 空间名
         unique_names: false, // 默认false，key为文件名。若开启该选项，JS-SDK会为每个文件自动生成key（文件名）
         save_key: false, // 默认false。若在服务端生成uptoken的上传策略中指定了sava_key，则开启，SDK在前端将不对key进行任何处理
         //domain: 'http://v10.shenduxuetang.com',
         domain: 'https://img.beixuanzhijia.com/', // bucket domain eg:http://qiniu-plupload.qiniudn.com/
-        container: 'video_container', // 上传区域DOM ID，默认是browser_button的父元素
+        container: '', // 上传区域DOM ID，默认是browser_button的父元素
         max_file_size: '1024mb', // 最大文件体积限制
         dragdrop: false, // 开启可拖曳上传
-        drop_element: 'video_container', // 拖曳上传区域元素的ID，拖曳文件或文件夹后可触发上传
+        drop_element: '', // 拖曳上传区域元素的ID，拖曳文件或文件夹后可触发上传
         chunk_size: '4mb', // 分块上传时，每块的体积
         max_retries: 3, // 上传失败最大重试次数
         auto_start: true, // 选择文件后自动上传，若关闭需要自己绑定事件触发上传
         multi_selection: !isIphone5,
         init: {
           Key: function (up, files) {
-            _this.filename = files.name;//new Date().getTime() + "/" + 
+            _this.filename = files.name;//new Date().getTime() + "/" +
+            console.log(_this.filename);
             return _this.filename
           },
           FilesAdded: function (up, files) {
@@ -154,17 +140,20 @@ export default {
             this.$Message.error(errTip);
             // _this.$toast('Error =')
             // _this.$toast(err)
-            _this.$toast('errTip =')
-            _this.$toast(errTip)
+            // _this.$toast('errTip =')
+            // _this.$toast(errTip)
           },
           UploadComplete: function () {
             // 队列文件处理完毕后，处理相关的事情
 
-            _this.$toast('UploadComplete')
+            // _this.$toast('UploadComplete')
           }
         }
       })
-    },
+
+       console.log("111111  ",_this.uploader)
+
+   },
     getToken(callback) {
       this.http.get('/api/Qiniu/GetUploadToken?bucket=bible-sdres-image', {}, "")
         .then(x => {

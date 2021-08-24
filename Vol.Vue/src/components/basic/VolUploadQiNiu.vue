@@ -1,18 +1,14 @@
 <template>
   <div class="upload">
     <div id="video_container">
-      <div id="pickfiles">
-        <el-button style="margin-top: 5px" type="primary" @click="initUploader">上传视频</el-button>
-      </div>
-      <div>
-        <div class="upload_info">
+      <div class="upload_info">
           <b>共{{ fileSize }}MB | 已上传{{ fileLoaded }} | 上传速度{{ fileSpeed }}/s</b>
         </div>
         <div>
           <b>上传进度：{{ filePercent }}%</b>
         </div>
-        <button @click="pauseUpload">暂停上传</button>
-        <button @click="continueUpload">继续上传</button>
+      <div id="pickfiles">
+        <el-button style="margin-top: 5px" type="primary" @click="initUploader">上传视频</el-button>
       </div>
     </div>
     <div class="cover-pic" v-if='coverPic'>
@@ -22,8 +18,8 @@
 </template>
 
 <script>
-// import { apis, chttp } from '@/libs/interfaces'
-require('qiniu-js/dist/qiniu.min.js')
+import qiniu from 'qiniu-js'
+ 
 export default {
   data() {
     return {
@@ -31,10 +27,8 @@ export default {
       fileLoaded: 0,
       fileSpeed: 0,
       filePercent: 0,
-      uploader: null,
-      //token: 'FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:rWuXAJpwlsX4yVEilKqN2Rca02Y=:eyJzY29wZSI6InNkLXBhY2thZ2UiLCJkZWFkbGluZSI6MTYxOTcwODI4M30=',
-       token:'FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:OqYNo0VITmtVcYJ4qdeLYqXS7bc=:eyJzY29wZSI6InNkLXBhY2thZ2UiLCJkZWFkbGluZSI6MTYyMDM5NzQyOX0=',
-      //token: 'FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:QNshIbHph3v-8B462GeF6rN2EZc=:eyJzY29wZSI6InNkcmVzLXZpZGVvMTAiLCJkZWFkbGluZSI6MTYyMDI2MTM3MX0=',
+      uploader: null,   
+      token: 'FlOuHhYOGakSvFFka9eBRf5emNuGpEcCEZmtNsLd:OqYNo0VITmtVcYJ4qdeLYqXS7bc=:eyJzY29wZSI6InNkLXBhY2thZ2UiLCJkZWFkbGluZSI6MTYyMDM5NzQyOX0=',
       filename: '',
       hash: '',
       resFileName: '',
@@ -43,12 +37,6 @@ export default {
     }
   },
   methods: {
-    pauseUpload() {
-      this.uploader.stop()
-    },
-    continueUpload() {
-      this.uploader.start()
-    },
     toDecimal(size) {
       size = size / 1024 / 1024
       var f = parseFloat(size)
@@ -125,14 +113,14 @@ export default {
           },
           Error: function (up, err, errTip) {
             // 上传出错时，处理相关的事情
-            _this.$toast('Error =')
-            _this.$toast(err)
-            _this.$toast('errTip =')
-            _this.$toast(errTip)
+            // _this.$toast('Error =')
+            // _this.$toast(err)
+            // _this.$toast('errTip =')
+            // _this.$toast(errTip)
           },
           UploadComplete: function () {
             // 队列文件处理完毕后，处理相关的事情
-           // _this.$toast('UploadComplete')
+            // _this.$toast('UploadComplete')
           }
         }
       })
@@ -142,11 +130,6 @@ export default {
       let params = {
         filename: this.filename
       }
-      // chttp.get(apis.qiniuToken, { params: params })
-      //   .then(res => {
-      //     this.token = res.token
-      //     callback()
-      //   })
     },
     getPhoneType() {
       // 正则,忽略大小写
@@ -180,7 +163,7 @@ export default {
     }
   },
   mounted() {
-    this.phoneType = this.getPhoneType()
+    //this.phoneType = this.getPhoneType()
     this.getToken(() => {
       this.initUploader()
     })

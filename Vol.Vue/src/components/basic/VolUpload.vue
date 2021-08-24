@@ -1,57 +1,34 @@
 <template>
-  <div class="upload-container" id="video_container">
+  <div>
     <div>
       <div class="input-btns" style="margin-bottom: 10px">
-        <input
-          ref="input"
-          type="file"
-          style="display: none"
-          @change="handleChange"
-          :multiple="multiple"
-        />
+        <input ref="input" type="file" style="display: none" @change="handleChange" :multiple="multiple" />
         <div v-if="img" class="upload-img">
           <!-- v-for="(file,index) in fileInfo.length>0?fileInfo: files" -->
           <div v-for="(file, index) in files" :key="index" class="img-item">
             <div class="operation">
               <div class="action">
-                <Icon
-                  type="md-eye"
-                  @click="previewImg(index)"
-                  class="view"
-                ></Icon>
-                <Icon
-                  type="md-close"
-                  @click="removeFile(index)"
-                  class="remove"
-                ></Icon>
+                <Icon type="md-eye" @click="previewImg(index)" class="view"></Icon>
+                <Icon type="md-close" @click="removeFile(index)" class="remove"></Icon>
               </div>
               <div class="mask"></div>
             </div>
 
             <img :src="getImgSrc(file, index)" :onerror="errorImg" />
           </div>
-          <div
-            v-show="!autoUpload || (autoUpload && files.length < maxFile)"
-            class="img-selector"
-            :class="getSelector()"
-          >
+          <div v-show="!autoUpload || (autoUpload && files.length < maxFile)" class="img-selector" :class="getSelector()">
             <div class="selector" @click="handleClick">
               <Icon type="ios-camera"></Icon>
             </div>
-            <div
-              v-if="!autoUpload"
-              class="s-btn"
-              :class="{ readonly: changed }"
-              @click="upload"
-            >
+
+            <div v-if="!autoUpload" class="s-btn" :class="{ readonly: changed }" @click="upload">
+
               <div>{{ loadText }}</div>
             </div>
           </div>
         </div>
-        <Button v-else @click="handleClick" icon="ios-cloud-upload-outline"
-          >选择{{ img ? "图片" : "文件" }}</Button
-        >
-
+        <Button v-else @click="handleClick" icon="ios-cloud-upload-outline">选择{{ img ? "图片" : "文件" }}</Button>
+        <!--
         <Button
           v-if="!autoUpload && !img"
           type="info"
@@ -60,13 +37,23 @@
           @click="upload(true)"
           :loading="loadingStatus"
           >上传文件</Button
-        >
+        > -->
+        <div id="video_container">
+          <div class="upload_info">
+            <b>共{{ fileSize }}MB | 已上传{{ fileLoaded }} | 上传速度{{ fileSpeed }}/s</b>
+          </div>
+          <div>
+            <b>上传进度：{{ filePercent }}%</b>
+          </div>
+          <div id="pickfiles">
+            <el-button style="margin-top: 5px" type="primary" @click="initUploader">上传视频</el-button>
+          </div>
+        </div>
+
       </div>
       <slot></slot>
       <div v-if="desc">
-        <Alert show-icon
-          >{{ getText() }}文件大小不超过{{ maxSize || 3 }}M</Alert
-        >
+        <Alert show-icon>{{ getText() }}文件大小不超过{{ maxSize || 3 }}M</Alert>
       </div>
       <slot name="content"></slot>
       <div v-if="!img">
@@ -82,8 +69,7 @@
               style="margin-left:15px;"
               >大小{{(file.size / 1024).toFixed(2)}}KB</span>-->
             </a>
-            <span @click="removeFile(index)"
-                  class="file-remove">
+            <span @click="removeFile(index)" class="file-remove">
               <Icon type="md-close"></Icon>
             </span>
           </li>
@@ -94,8 +80,11 @@
   </div>
 </template>
 <script>
+import qiniu from 'qiniu-js'
 export default {
-  components: {},
+  components: {
+
+  },
   props: {
     desc: {
       //是否显示默认介绍
@@ -139,8 +128,8 @@ export default {
       //图片类型  img>excel>fileTypes三种文件类型优先级
       type: Boolean,
       default: false,
-    }, 
-    isQiniu:{
+    },
+    isQiniu: {
       type: Boolean,
       default: true,
     },
@@ -228,9 +217,21 @@ export default {
       bigImg: "",
       loadingStatus: false,
       loadText: "上传文件",
+
+      fileSize: 0,
+      fileLoaded: 0,
+      fileSpeed: 0,
+      filePercent: 0,
+      uploader: null,
+      token: 'Fns2wy6XA4wLwO4xnkBBUHe0NLAVH7bZ4kzgbCz4:jYc20DtlTF0VsFsgSp-K6345uTs=:eyJzY29wZSI6ImJpYmxlLXNkcmVzLXZpZGVvIiwiZGVhZGxpbmUiOjE2Mjk4OTYxNDN9',
+      filename: '',
+      hash: '',
+      resFileName: '',
+      coverPic: '',
+      phoneType: null
     };
   },
-  created () {
+  created() {
     //默认有图片的禁止上传操作
     if (this.fileInfo) {
       this.changed = true;
@@ -245,7 +246,117 @@ export default {
       deep: true,
     },
   },
+  // mounted() {
+  //   //this.initUploader()
+  // },
   methods: {
+    toDecimal(size) {
+      size = size / 1024 / 1024
+      var f = parseFloat(size)
+      if (isNaN(f)) {
+        return
+      }
+      f = Math.round(size * 10) / 10
+      var s = f.toString()
+      var rs = s.indexOf('.')
+      if (rs < 0) {
+        rs = s.length
+        s += '.'
+      }
+      while (s.length <= rs + 1) {
+        s += '0'
+      }
+      return s
+    },
+    initUploader() {
+      let plupload = window.plupload
+      let Qiniu = global.Qiniu
+      let _this = this
+      // domain为七牛空间对应的域名，选择某个空间后，可通过 空间设置->基本设置->域名设置 查看获取
+      let isIphone5 = this.phoneType === '5'
+      // uploader为一个plupload对象，继承了所有plupload的方法
+      _this.uploader = Qiniu.uploader({
+        runtimes: 'html5,flash,html4', // 上传模式，依次退化
+        browse_button: 'pickfiles', // 上传选择的点选按钮，必需
+        uptoken: this.token, // uptoken是上传凭证，由其他程序生成
+        get_new_uptoken: false, // 设置上传文件的时候是否每次都重新获取新的uptoken
+        //bucket_name: 'common-web', // 空间名    //
+        bucket_name: 'bible-sdres-video', // 空间名
+        unique_names: false, // 默认false，key为文件名。若开启该选项，JS-SDK会为每个文件自动生成key（文件名）
+        save_key: false, // 默认false。若在服务端生成uptoken的上传策略中指定了sava_key，则开启，SDK在前端将不对key进行任何处理
+        //domain: 'http://v10.shenduxuetang.com',
+        domain: 'https://video.beixuanzhijia.com/', // bucket domain eg:http://qiniu-plupload.qiniudn.com/
+        container: 'video_container', // 上传区域DOM ID，默认是browser_button的父元素
+        max_file_size: '1024mb', // 最大文件体积限制
+        dragdrop: false, // 开启可拖曳上传
+        drop_element: 'video_container', // 拖曳上传区域元素的ID，拖曳文件或文件夹后可触发上传
+        chunk_size: '4mb', // 分块上传时，每块的体积
+        max_retries: 3, // 上传失败最大重试次数
+        auto_start: true, // 选择文件后自动上传，若关闭需要自己绑定事件触发上传
+        //multi_selection: !isIphone5,
+        init: {
+          Key: function (up, files) {
+            return _this.filename
+          },
+          FilesAdded: function (up, files) {
+            plupload.each(files, function (file) {
+              // 文件添加进队列后，处理相关的事情
+              console.log('FilesAdded')
+              _this.fileSize = _this.toDecimal(file.size)
+            })
+          },
+          BeforeUpload: function (up, file) {
+            console.log('BeforeUpload')
+          },
+          ChunkUploaded: function (up, file, info) {
+            console.log('ChunkUploaded')
+          },
+          UploadProgress: function (up, file) {
+            // 每个文件上传时，处理相关的事情
+            _this.filePercent = parseInt(file.percent)
+            _this.fileLoaded = plupload.formatSize(file.loaded).toUpperCase()
+            _this.fileSpeed = plupload.formatSize(file.speed).toUpperCase()
+          },
+          FileUploaded: function (up, file, info) {
+            console.log('FileUploaded')
+            let response = JSON.parse(info.response)
+            _this.hash = response.hash
+            _this.resFileName = response.key
+            _this.coverPic = 'http://video.beixuanzhijia.com/' + response.key;
+
+            //单选清除以前的数据
+            //  if (!this.multiple) {
+            this.fileInfo.splice(0);
+            // }
+            this.fileInfo.push(
+              ...this.files.map((file) => {
+                return {
+                  name: file.name,
+                  path: file.path || x.data + file.name,
+                };
+              })
+            );
+            
+          },
+          Error: function (up, err, errTip) {
+             //上传出错时，处理相关的事情
+             var d=err;
+
+            // _this.$toast('Error =')
+            // _this.$toast(err)
+            // _this.$toast('errTip =')
+            // _this.$toast(errTip)
+          },
+          UploadComplete: function () {
+            // 队列文件处理完毕后，处理相关的事情
+            // _this.$toast('UploadComplete')
+          }
+        }
+      })
+
+      console.log("111111  ",_this.uploader)
+
+    },
     cloneFile(files) {
       this.files = files.map((x) => {
         return {
@@ -259,7 +370,7 @@ export default {
       this.base.previewImg(this.getImgSrc(this.files[index]));
       //  window.open(this.getImgSrc((this.files.length>0?this.files:this.fileInfo)[index]));
     },
-    getSelector () {
+    getSelector() {
       if (this.autoUpload) {
         return "auto-selector";
       }
@@ -282,7 +393,7 @@ export default {
       }
       return window.URL.createObjectURL(file);
     },
-    fileOnClick (index, file) {
+    fileOnClick(index, file) {
       // debugger
       if (!this.fileClick(index, file, this.files)) {
         return;
@@ -296,16 +407,16 @@ export default {
         return;
       }
       //七牛域名空间
-      if(this.isQiniu){
+      if (this.isQiniu) {
         this.dataapi.playVideoFile(
-            file.path,
-            file.name,
-            {
-              Authorization: this.$store.getters.getToken(),
-            },
-            this.http.ipAddress
+          file.path,
+          file.name,
+          {
+            Authorization: this.$store.getters.getToken(),
+          },
+          this.http.ipAddress
         );
-      }else{
+      } else {
         this.base.dowloadFile(
           file.path,
           file.name,
@@ -316,14 +427,14 @@ export default {
         );
       }
     },
-    getText () {
+    getText() {
       if (this.img) {
         return "只能上传图片,";
       } else if (this.excel) {
         return "只能上传excel文件,";
       }
     },
-    handleClick () {
+    handleClick() {
       this.$refs.input.click();
     },
     handleChange(e) {
@@ -353,7 +464,7 @@ export default {
         this.upload(false);
       }
     },
-    removeFile (index) {
+    removeFile(index) {
       //如果传入了FileInfo需要自行处理移除FileInfo
       //t移除文件
       let removeFile = this.files[index];
@@ -367,13 +478,14 @@ export default {
         return;
       }
     },
-    clearFiles () {
+    clearFiles() {
       this.files.splice(0);
     },
-    getFiles () {
+    getFiles() {
       return this.files;
     },
     upload(vail) {
+      debugger;
       if (vail && !this.checkFile()) return false;
       if (!this.url) {
         return this.$Message.error({ duration: 5, content: "没有配置好Url" });
@@ -506,10 +618,9 @@ export default {
 
       return fileIcon;
     },
-    beforeUpload() {},
+    beforeUpload() { },
     checkFile(inputFiles) {
       const files = this.files;
-
       if (
         this.multiple &&
         files.length + (inputFiles || []).length > (this.maxFile || 5)
@@ -570,7 +681,7 @@ export default {
         if (file.size > (this.maxSize || 5) * 1024 * 1024) {
           this.$Message.error({
             duration: 5,
-            content:              "选择的文件【" +
+            content: "选择的文件【" +
               file.name +
               "】不能超过:" +
               (this.maxSize || 5) +
@@ -580,8 +691,11 @@ export default {
         }
       }
       return true;
-    },
+    }
   },
+  mounted() {
+    this.initUploader()
+  }
 };
 </script>
 <style lang="less" scoped>
@@ -729,8 +843,8 @@ export default {
   width: 100%;
   height: 100%;
   position: relative;
-  .m-img {
-  }
+  // .m-img {
+  // }
   .mask {
     position: absolute;
     opacity: 0.6;

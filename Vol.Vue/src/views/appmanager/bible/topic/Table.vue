@@ -37,7 +37,8 @@
                                {"dataKey":"enable","data":[],"title":"是否启用","required":true,"field":"Enable","type":"switch"}],
                               [{"title":"封面地址","field":"Url","type":"img"},
                                {"title":"视频地址","field":"VideoUrl","type":"file"},
-                               {"title":"音频地址","field":"AudioUrl","type":"file"}],
+                            //    {"title":"音频地址","field":"AudioUrl","type":"file"}
+                               ],
                               [{"title":"排序","field":"OrderNo","type":"number"}]
                               //[{"title":"内容","field":"Content","type":"editor"}]
                               ],
