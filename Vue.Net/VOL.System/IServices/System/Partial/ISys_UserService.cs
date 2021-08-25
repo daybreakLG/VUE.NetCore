@@ -35,6 +35,13 @@ namespace VOL.System.IServices
         /// <returns></returns>
         Task<WebResponseContent> SetUserRole(int id, int roleId);
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        Task<WebResponseContent> SetEnable(int id,int enable);
+
         // bool SendEmailDefault(string ToEmail, string f_username, string f_pass, string f_times);
 
         // bool SendEmailDefault(string ToEmail, string f_username, string f_pass, string f_times);

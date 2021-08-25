@@ -746,6 +746,45 @@ namespace VOL.System.Services
 
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="roleId"></param>
+        /// <returns></returns>
+        public async Task<WebResponseContent> SetEnable(int id,int enable)
+        {
+            UserInfo userInfo = UserContext.Current.UserInfo;
+            return await Task.Run(() =>
+            {
+                WebResponseContent webResponse = repository.DbContextBeginTransaction(() =>
+                {
+                    var userInfo = repository.FindAsIQueryable(x => x.User_Id == id).FirstOrDefault();
+
+                    if (userInfo != null)
+                    {
+                        userInfo.Enable = enable;
+                        repository.Update(userInfo, true);
+                    }
+                    return new WebResponseContent().OK("操作成功!");
+                });
+                //判断事务是否执行成功
+                if (webResponse.Status)
+                {
+                    webResponse.Message = "操作成功！";
+                    webResponse.OK();
+                    return webResponse;
+                }
+                else
+                {
+                    webResponse.Message = "操作失败！";
+                    webResponse.Error();
+                    return webResponse;
+                }
+            });
+
+        }
+
     }
 
     public class VerificationCodeExtra

@@ -107,6 +107,7 @@ let extension = {
           if (item.field == 'VideoUrl') {
             item.autoUpload = false;
             item.isQiniu = true;
+            item.video=true;
           //  item.fileTypes = ['mp4', 'm2v', 'mkv']
             item.fileTypes = ['mp4', 'mkv']
             item.uploadBefore = (files) => {

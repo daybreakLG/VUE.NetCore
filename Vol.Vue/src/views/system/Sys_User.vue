@@ -83,7 +83,7 @@
                     //    {field:'Tel',title:'Tel',type:'string',width:90,hidden:true,align:'left'},
                     //    {field:'CreateID',title:'CreateID',type:'int',width:90,hidden:true,align:'left'},
                     //    {field:'Creator',title:'创建人',type:'string',width:130,hidden:true,readonly:true,align:'left'},
-                    //    {field:'Enable',title:'是否可用',type:'sbyte',bind:{ key:'enable',data:[]},width:90,hidden:true,require:true,align:'left'},
+                       {field:'Enable',title:'是否可用',type:'sbyte',bind:{ key:'enable',data:[]},width:90,hidden:true,require:true,align:'left'},
                     //    {field:'ModifyID',title:'ModifyID',type:'int',width:90,hidden:true,align:'left'},
                     //    {field:'Modifier',title:'修改人',type:'string',width:130,hidden:true,readonly:true,align:'left'},
                     //    {field:'ModifyDate',title:'修改时间',type:'datetime',width:90,hidden:true,readonly:true,align:'left',sortable:true},

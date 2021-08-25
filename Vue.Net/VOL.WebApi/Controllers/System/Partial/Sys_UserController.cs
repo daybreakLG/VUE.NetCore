@@ -217,16 +217,41 @@ namespace VOL.System.Controllers
         //    return Json(await Service.ModifyEmailPwd(newpassword, passWord, u, v));
         //}
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userId"></param>
+        /// <returns></returns>
         [HttpPost, Route("ModifyResetPwd"), ApiActionPermission(ActionRolePermission.Admin)]
         public async Task<IActionResult> ModifyUserPwdAsync(int userId)
         {
             return Json(await Service.ModifyUserPwd("12345678", userId));
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="roleId"></param>
+        /// <returns></returns>
         [HttpGet, Route("Settlement"), AllowAnonymous]
         public async Task<IActionResult> Settlement(int id, int roleId)
         {
             return Json(await Service.SetUserRole(id, roleId));
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="enable"></param>
+        /// <returns></returns>
+
+        [HttpGet, Route("SetEnable"), AllowAnonymous]
+        public async Task<IActionResult> SetEnable(int id,int enable)
+        {
+            return Json(await Service.SetEnable(id, enable));
+
         }
 
     }

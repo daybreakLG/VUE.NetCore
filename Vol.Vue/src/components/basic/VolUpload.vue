@@ -22,23 +22,16 @@
             </div>
 
             <div v-if="!autoUpload" class="s-btn" :class="{ readonly: changed }" @click="upload">
-
               <div>{{ loadText }}</div>
             </div>
           </div>
         </div>
-        <Button v-else @click="handleClick" icon="ios-cloud-upload-outline">选择{{ img ? "图片" : "文件" }}</Button>
-        <!--
-        <Button
-          v-if="!autoUpload && !img"
-          type="info"
-          :disabled="changed"
-          icon="md-arrow-round-up"
-          @click="upload(true)"
-          :loading="loadingStatus"
-          >上传文件</Button
-        > -->
-        <div id="video_container">
+        <!-- v-else -->
+        <Button v-else-if="!isQiniu" @click="handleClick" icon="ios-cloud-upload-outline">选择{{ img ? "图片" : "文件" }}</Button>
+
+        <Button v-if="!autoUpload && !img && !isQiniu" type="info" :disabled="changed" icon="md-arrow-round-up" @click="upload(true)" :loading="loadingStatus">上传文件</Button>
+
+        <div v-if="isQiniu" id="video_container">
           <div class="upload_info">
             <b>共{{ fileSize }}MB | 已上传{{ fileLoaded }} | 上传速度{{ fileSpeed }}/s</b>
           </div>
@@ -133,6 +126,11 @@ export default {
       type: Boolean,
       default: true,
     },
+    video: {
+      //excel文件
+      type: Boolean,
+      default: false,
+    },
     excel: {
       //excel文件
       type: Boolean,
@@ -223,12 +221,13 @@ export default {
       fileSpeed: 0,
       filePercent: 0,
       uploader: null,
-      token: 'Fns2wy6XA4wLwO4xnkBBUHe0NLAVH7bZ4kzgbCz4:jYc20DtlTF0VsFsgSp-K6345uTs=:eyJzY29wZSI6ImJpYmxlLXNkcmVzLXZpZGVvIiwiZGVhZGxpbmUiOjE2Mjk4OTYxNDN9',
+      token: '',
       filename: '',
       hash: '',
       resFileName: '',
       coverPic: '',
       phoneType: null
+
     };
   },
   created() {
@@ -268,17 +267,19 @@ export default {
       }
       return s
     },
-    initUploader() {
-      let plupload = window.plupload
-      let Qiniu = global.Qiniu
-      let _this = this
+    initUploader(data) {
+      this.token = this.$store.getters.getQiniuSdresvideoToken();
+       
+      let plupload = window.plupload;
+      let Qiniu = global.Qiniu;
+      let _this = this;
       // domain为七牛空间对应的域名，选择某个空间后，可通过 空间设置->基本设置->域名设置 查看获取
       let isIphone5 = this.phoneType === '5'
       // uploader为一个plupload对象，继承了所有plupload的方法
       _this.uploader = Qiniu.uploader({
         runtimes: 'html5,flash,html4', // 上传模式，依次退化
         browse_button: 'pickfiles', // 上传选择的点选按钮，必需
-        uptoken: this.token, // uptoken是上传凭证，由其他程序生成
+        uptoken: _this.token, // uptoken是上传凭证，由其他程序生成
         get_new_uptoken: false, // 设置上传文件的时候是否每次都重新获取新的uptoken
         //bucket_name: 'common-web', // 空间名    //
         bucket_name: 'bible-sdres-video', // 空间名
@@ -290,13 +291,13 @@ export default {
         max_file_size: '1024mb', // 最大文件体积限制
         dragdrop: false, // 开启可拖曳上传
         drop_element: 'video_container', // 拖曳上传区域元素的ID，拖曳文件或文件夹后可触发上传
-        chunk_size: '4mb', // 分块上传时，每块的体积
+        chunk_size: '10mb', // 分块上传时，每块的体积
         max_retries: 3, // 上传失败最大重试次数
-        auto_start: true, // 选择文件后自动上传，若关闭需要自己绑定事件触发上传
+        auto_start: true, // 选择文件后自动上传，若关闭需要自己绑定事件触发上传/autoUpload
         //multi_selection: !isIphone5,
         init: {
           Key: function (up, files) {
-            return _this.filename
+            return files.name;
           },
           FilesAdded: function (up, files) {
             plupload.each(files, function (file) {
@@ -326,22 +327,17 @@ export default {
 
             //单选清除以前的数据
             //  if (!this.multiple) {
-            this.fileInfo.splice(0);
+            _this.fileInfo.splice(0);
             // }
-            this.fileInfo.push(
-              ...this.files.map((file) => {
-                return {
-                  name: file.name,
-                  path: file.path || x.data + file.name,
-                };
-              })
-            );
-            
+            _this.fileInfo.push({
+              name: file.name,
+              path: _this.coverPic|| x.data + file.name,
+            });
+
           },
           Error: function (up, err, errTip) {
-             //上传出错时，处理相关的事情
-             var d=err;
-
+            //上传出错时，处理相关的事情
+            _this.$Message.error(errTip);
             // _this.$toast('Error =')
             // _this.$toast(err)
             // _this.$toast('errTip =')
@@ -354,7 +350,7 @@ export default {
         }
       })
 
-      console.log("111111  ",_this.uploader)
+      // console.log("111111  ",_this.uploader)
 
     },
     cloneFile(files) {
@@ -694,7 +690,12 @@ export default {
     }
   },
   mounted() {
-    this.initUploader()
+    // this.initUploader()
+    // if (this.isQiniu) {
+    
+    //   console.log(token)
+    // }
+    //this.dataapi.GetTokenVideo();
   }
 };
 </script>
