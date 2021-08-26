@@ -222,6 +222,8 @@
               :max-file="item.maxFile"
               :max-size="item.maxSize"
               :autoUpload="item.autoUpload"
+              :isQiniu="item.isQiniu"
+              :video="item.video"
               :fileInfo="_formFields[item.field]"
               :url="item.url"
               :img="item.type == 'img' || item.columnType == 'img'"
@@ -754,6 +756,12 @@ export default {
         // 只是没设置是否自动上传的，默认都是选择文件后自动上传
         if (!item.hasOwnProperty("autoUpload")) {
           item.autoUpload = true;
+        }
+        if (!item.hasOwnProperty("isQiniu")) {
+          item.isQiniu = true;
+        }
+        if (!item.hasOwnProperty("video")) {
+          item.video = true;
         }
         if (!item.hasOwnProperty('fileList')) {
           item.fileList = true

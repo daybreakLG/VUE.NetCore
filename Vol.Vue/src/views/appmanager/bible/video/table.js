@@ -107,14 +107,13 @@ let extension = {
           if (item.field == 'VideoUrl') {
             item.autoUpload = false;
             item.isQiniu = true;
-            item.video=true;
-          //  item.fileTypes = ['mp4', 'm2v', 'mkv']
+            item.video = true;
             item.fileTypes = ['mp4', 'mkv']
             item.uploadBefore = (files) => {
               //上传七牛
               this.dataapi.uploader(files, this.editFormFileds, item.field, "video");
               return false;
-            } 
+            }
             item.click = (row, column, event) => {
               this.preview(row);
             }
@@ -122,6 +121,7 @@ let extension = {
           if (item.field == 'AudioUrl') {
             item.fileTypes = ["mp3", "wav"];
             item.isQiniu = true;
+            item.video = false;
             item.uploadBefore = (files) => {
               //上传七牛
               this.dataapi.uploader(files, this.editFormFileds, item.field, "video");

@@ -232,7 +232,7 @@
                   column
                 )"
                 :key="vIndex"
-                @click="dowloadFile(file)"
+                @click="dowloadFile(file,column.isqiniu)"
                 >{{ file.name }}</a
               >
               <Tag v-else-if="column.type == 'date'">{{
@@ -610,6 +610,7 @@ export default {
       this.$emit("row-dbclick", { row, column, event });
     },
     rowClick(row, column, event) {
+       //debugger
       // 点击行事件(2020.11.07)
       this.$emit("rowClick", { row, column, event });
       if (!this.doubleEdit) {
@@ -643,17 +644,40 @@ export default {
       //this.$refs.table.toggleRowSelection(row)
 
     },
-    dowloadFile(file) {
-      this.base.dowloadFile(
-        file.path,
-        file.name,
-        {
-          Authorization: this.$store.getters.getToken(),
-        },
-        this.http.ipAddress
-      );
+    dowloadFile(file,isqiiniu) {
+      debugger
+      //七牛域名空间
+      if (isqiiniu) {
+        this.dataapi.playVideoFile(
+          file.path,
+          file.name,
+          {
+            Authorization: this.$store.getters.getToken(),
+          },
+          this.http.ipAddress
+        );
+      } else {
+        this.base.dowloadFile(
+          file.path,
+          file.name,
+          {
+            Authorization: this.$store.getters.getToken(),
+          },
+          this.http.ipAddress
+        );
+      }
+
+      // this.base.dowloadFile(
+      //   file.path,
+      //   file.name,
+      //   {
+      //     Authorization: this.$store.getters.getToken(),
+      //   },
+      //   this.http.ipAddress
+      // );
     },
     getFilePath(pathSring, column) {
+      console.log(column);
       // 获取表的图片与文件显示
       if (!pathSring) return [];
       // 增加图片自定义操作
@@ -981,11 +1005,13 @@ export default {
       this.rowData.push(row);
     },
     viewImg(row, column, url) {
-    
+      console.log(row);
+      alert ("1")
       this.base.previewImg(url);
       // window.open(row[column.field]);
     },
     link(row, column, $e) {
+
       $e.stopPropagation();
       this.$props.linkView(row, column);
     },
@@ -1150,11 +1176,11 @@ export default {
         this.$emit("rowChange", row);
       }
       // this.rowChange(row)
-      // 清除 所有勾选项 
+      // 清除 所有勾选项
       //this.$refs.multipleTable.clearSelection()
       // 当表格数据都没有被勾选的时候 就返回
       // 主要用于将当前勾选的表格状态清除
-      //if(selection.length == 0) return 
+      //if(selection.length == 0) return
       //this.$refs.multipleTable.toggleRowSelection(row, true);
     },
     selectionChange(selection) {
@@ -1286,8 +1312,8 @@ export default {
   },
 };
 </script>
- 
- 
+
+
 <style lang="less" scoped>
 .vol-table {
   position: relative;
@@ -1394,7 +1420,7 @@ export default {
   border-color: none !important;
 }
 
-/* 2021.06.19判断谷歌内核浏览重新计算table高度 
+/* 2021.06.19判断谷歌内核浏览重新计算table高度
 .chrome >>> .el-table__fixed {
   height: calc(100% - 11px) !important;
   background: white;

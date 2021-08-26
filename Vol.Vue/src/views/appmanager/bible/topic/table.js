@@ -1,7 +1,6 @@
-
 import AsyncLoading from "@/components/basic/AsyncLoading.vue";
 let extension = {
-  components: {//动态扩充组件或组件路径
+  components: { //动态扩充组件或组件路径
     //表单header、content、footer对应位置扩充的组件
     gridHeader: '',
     gridBody: '',
@@ -14,11 +13,14 @@ let extension = {
     gridFooter: '',
     //弹出框(修改、编辑、查看)header、content、footer对应位置扩充的组件
     modelHeader: '',
-    modelBody: () => ({ component: import("@/extension/appmanager/bible/Bible_Sponsor_Topic/SponsorTopicModelBody.vue"), loading: AsyncLoading }),
+    modelBody: () => ({
+      component: import("@/extension/appmanager/bible/Bible_Sponsor_Topic/SponsorTopicModelBody.vue"),
+      loading: AsyncLoading
+    }),
     modelFooter: ''
   },
-  text: "",//只能看到当前角色下的所有帐号
-  buttons: [],//扩展的按钮
+  text: "", //只能看到当前角色下的所有帐号
+  buttons: [], //扩展的按钮
   methods: {
     //事件扩展
     onInit() {
@@ -54,7 +56,7 @@ let extension = {
               return false;
             }
           }
-              //跟指定的编辑字段加事件
+          //跟指定的编辑字段加事件
           // if (item.field == 'Url') {
           //   item.fileTypes = ["jpg", "jpeg", "png", "bmp", "gif", "webp", "ico"];
           //   // item.autoUpload = false;
@@ -64,16 +66,17 @@ let extension = {
           //     return false;
           //   }
           // }
-           //跟指定的编辑字段加事件
-           if (item.field == 'VideoUrl') {
-            // item.autoUpload = false;
+          //跟指定的编辑字段加事件
+          if (item.field == 'VideoUrl') {
+            item.autoUpload = true;
             item.isQiniu = true;
+            item.video = true;
             item.fileTypes = ['mp4', 'mkv']
             item.uploadBefore = (files) => {
               //上传七牛
               this.dataapi.uploader(files, this.editFormFileds, item.field, "video");
               return false;
-            } 
+            }
             item.click = (row, column, event) => {
               this.preview(row);
             }
@@ -81,6 +84,9 @@ let extension = {
           if (item.field == 'AudioUrl') {
             item.fileTypes = ["mp3", "wav"];
             item.isQiniu = true;
+            item.autoUpload = true;
+            item.isQiniu = true;
+            item.video = true;
             item.uploadBefore = (files) => {
               //上传七牛
               this.dataapi.uploader(files, this.editFormFileds, item.field, "video");
@@ -109,7 +115,9 @@ let extension = {
       //或者读取当前用户的按钮权限:
       //1、 this.permission.getButtons('App_News')//App_News为菜单配置的url表名
       //或者2、 this.$store.state.system.permission获取用户的所有权限信息
-      if (this.currentReadonly) { return; }
+      if (this.currentReadonly) {
+        return;
+      }
       // this.buttons.splice(2, 0, {
       //     name: "设置封面", icon: 'md-create', value: 'Edit', type: 'info',
       //     onClick: function () { this.setCover(); }
@@ -121,23 +129,29 @@ let extension = {
 
       //添加弹出框生成静态页面的按钮
       this.boxButtons.splice(0, 0, ...[{
-        name: "生成静态页面", icon: 'ios-cart', type: 'info',
-        onClick: function () { this.publish(); }
-      },
-      {
-        name: "预览页面", icon: 'ios-globe', type: 'info',
-        onClick: function () {
-          if (!this.currentRow || !this.currentRow.Content || !this.currentRow.DetailUrl) {
-            return this.$Message.error("请先【保存】,再点击【生成静态页面】")
+          name: "生成静态页面",
+          icon: 'ios-cart',
+          type: 'info',
+          onClick: function() {
+            this.publish();
           }
-          this.preview(this.currentRow);
+        },
+        {
+          name: "预览页面",
+          icon: 'ios-globe',
+          type: 'info',
+          onClick: function() {
+            if (!this.currentRow || !this.currentRow.Content || !this.currentRow.DetailUrl) {
+              return this.$Message.error("请先【保存】,再点击【生成静态页面】")
+            }
+            this.preview(this.currentRow);
+          }
         }
-      }
       ])
     },
 
-    modelOpenAfter(row) { }, //点击编辑/新建按钮弹出框后，可以在此处写逻辑，如，从后台获取数据
-    addBefore(formData) {//新建前验证
+    modelOpenAfter(row) {}, //点击编辑/新建按钮弹出框后，可以在此处写逻辑，如，从后台获取数据
+    addBefore(formData) { //新建前验证
       return this.validContent(formData);
     },
     updateBefore(formData) { //修改前验证
@@ -167,7 +181,8 @@ let extension = {
       return true;
     },
     preview(row) { //预览html页面
-      if (!row.DetailUrl || row.DetailUrl.indexOf('.html') == -1 || !this.base.isUrl(this.http.ipAddress + row.DetailUrl)) {
+      if (!row.DetailUrl || row.DetailUrl.indexOf('.html') == -1 || !this.base.isUrl(this.http.ipAddress + row
+          .DetailUrl)) {
         return this.$Message.error("请先发布静态页面")
       }
       var token = JSON.parse(window.localStorage.getItem("user")).token;
@@ -197,15 +212,20 @@ let extension = {
     //     this.$refs.gridHeader.fileInfo = this.getFilePath(rows[0].ImageUrl) || [];
     //     this.$refs.gridHeader.model = true;
     // },
-    getFilePath(pathSring) {//拆分url并初始化图片到上传组件中
+    getFilePath(pathSring) { //拆分url并初始化图片到上传组件中
       //获取表的图片与文件显示
       if (!pathSring) return "";
-      let fileInfo = [], filePath = pathSring.replace(/\\/g, "/").split(",");
+      let fileInfo = [],
+        filePath = pathSring.replace(/\\/g, "/").split(",");
       for (let index = 0; index < filePath.length; index++) {
         let file = filePath[index];
-        if (file.indexOf(".") == -1) { continue; }
+        if (file.indexOf(".") == -1) {
+          continue;
+        }
         let splitFile = file.split("/");
-        if (splitFile.length == 0) { continue; }
+        if (splitFile.length == 0) {
+          continue;
+        }
         fileInfo.push({
           name: splitFile[splitFile.length - 1],
           path: this.base.isUrl(file) ? file : this.http.ipAddress + file

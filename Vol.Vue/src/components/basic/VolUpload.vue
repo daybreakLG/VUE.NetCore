@@ -30,8 +30,9 @@
         <Button v-else-if="!isQiniu" @click="handleClick" icon="ios-cloud-upload-outline">选择{{ img ? "图片" : "文件" }}</Button>
 
         <Button v-if="!autoUpload && !img && !isQiniu" type="info" :disabled="changed" icon="md-arrow-round-up" @click="upload(true)" :loading="loadingStatus">上传文件</Button>
+         <!-- {{img}} --0 {{isQiniu}} -111-- {{ video }} -22  {{autoUpload}} -->
 
-        <div v-if="isQiniu" id="video_container">
+        <div v-if="isQiniu && video" id="video_container">
           <div class="upload_info">
             <b>共{{ fileSize }}MB | 已上传{{ fileLoaded }} | 上传速度{{ fileSpeed }}/s</b>
           </div>
@@ -110,7 +111,7 @@ export default {
     maxSize: {
       //文件限制大小5M
       type: Number,
-      default: 500
+      default: 1024
     },
     autoUpload: {
       //选择文件后是否自动上传
@@ -124,7 +125,7 @@ export default {
     },
     isQiniu: {
       type: Boolean,
-      default: true,
+      default: false,
     },
     video: {
       //excel文件
@@ -269,7 +270,7 @@ export default {
     },
     initUploader(data) {
       this.token = this.$store.getters.getQiniuSdresvideoToken();
-       
+
       let plupload = window.plupload;
       let Qiniu = global.Qiniu;
       let _this = this;
@@ -614,7 +615,9 @@ export default {
 
       return fileIcon;
     },
-    beforeUpload() { },
+    beforeUpload() {
+
+    },
     checkFile(inputFiles) {
       const files = this.files;
       if (
@@ -692,7 +695,7 @@ export default {
   mounted() {
     // this.initUploader()
     // if (this.isQiniu) {
-    
+
     //   console.log(token)
     // }
     //this.dataapi.GetTokenVideo();
