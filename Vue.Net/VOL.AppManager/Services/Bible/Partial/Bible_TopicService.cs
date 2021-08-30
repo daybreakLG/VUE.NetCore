@@ -67,13 +67,47 @@ namespace VOL.AppManager.Services
                 return queryable.Where(x => classificationId == x.ClassificationId);
             };
             base.OrderByExpression = x => new Dictionary<object, Core.Enums.QueryOrderBy>() {
-                { x.CreateDate, Core.Enums.QueryOrderBy.Desc },
+                { x.OrderNo, Core.Enums.QueryOrderBy.Desc },
+                { x.CreateDate, Core.Enums.QueryOrderBy.Desc }, 
                 { x.Enable,Core.Enums.QueryOrderBy.Desc}
             };
             return base.GetPageData(pageData);
         }
 
+        //public override WebResponseContent Add(SaveModel saveDataModel)
+        //{
+        //    //AddOnExecuted = (Bible_Topic topic, object obj) =>
+        //    //{
+        //    //    //处理生成静态页
+        //    //    CreatePage(topic);
 
+        //    //    //在此操作tableExtra从表信息
+        //    //    return WebResponseContent.Instance.OK();
+
+        //    //};
+
+        //    return base.Add(saveDataModel);
+        //}
+
+        //public override WebResponseContent Update(SaveModel saveModel)
+        //{
+        //    //Bible_Topic 此处已经提交了数据库，处于事务中
+        //    //UpdateOnExecuted = (Bible_Topic topic, object obj, object obj2, List<object> list) =>
+        //    //{
+        //    //    //处理生成静态页
+        //    //    CreatePage(topic);
+
+        //    //    return WebResponseContent.Instance.OK();
+        //    //};
+
+        //    return base.Update(saveModel);
+        //}
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="contract"></param>
+        /// <returns></returns>
         public async Task<WebResponseContent> CreatePage(Bible_Topic contract)
         {
             WebResponseContent webResponseContent = WebResponseContent.Instance;

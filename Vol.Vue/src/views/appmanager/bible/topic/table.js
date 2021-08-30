@@ -33,8 +33,8 @@ let extension = {
       //将当前vue对象写入vuex来操作kindeditor
       //或者使用 this.$emit("parentCall", $vue => {})在子组件中操作父组件
       this.$store.getters.data().editor = this;
-      //设置保存成功后，不关闭弹出框
-      this.boxOptions.saveClose = false;
+      //设置保存成功后，不关闭弹出框,保存后关闭
+      //this.boxOptions.saveClose = false;
       //设置查询表格只能单选
       //this.single = true;
 
@@ -150,12 +150,28 @@ let extension = {
       ])
     },
 
-    modelOpenAfter(row) {}, //点击编辑/新建按钮弹出框后，可以在此处写逻辑，如，从后台获取数据
-    addBefore(formData) { //新建前验证
-      return this.validContent(formData);
+    modelOpenAfter(row) {
+
+    }, //点击编辑/新建按钮弹出框后，可以在此处写逻辑，如，从后台获取数据
+    // addBefore(formData) { //新建前验证
+    //   return this.validContent(formData);
+    // },
+    // updateBefore(formData) { //修改前验证
+    //   return this.validContent(formData);
+    // },
+    addBefore(formData) { //新建或编辑功能点保存时可以将从表1，从表2的数据提到后台
+      debugger
+      // this.setFormData(formData);
+      this.validContent(formData);
+      this.publish();
+      return true;
     },
-    updateBefore(formData) { //修改前验证
-      return this.validContent(formData);
+    updateBefore(formData) { //编辑时功能点保存时可以将从表1，从表2的数据提到后台
+      debugger
+      // this.setFormData(formData);
+      this.validContent(formData);
+      this.publish();
+      return true;
     },
     validContent(formData) {
       if (!this.currentRow.Content) {
@@ -181,8 +197,7 @@ let extension = {
       return true;
     },
     preview(row) { //预览html页面
-      if (!row.DetailUrl || row.DetailUrl.indexOf('.html') == -1 || !this.base.isUrl(this.http.ipAddress + row
-          .DetailUrl)) {
+      if (!row.DetailUrl || row.DetailUrl.indexOf('.html') == -1 || !this.base.isUrl(this.http.ipAddress + row.DetailUrl)) {
         return this.$Message.error("请先发布静态页面")
       }
       var token = JSON.parse(window.localStorage.getItem("user")).token;

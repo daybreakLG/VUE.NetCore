@@ -43,7 +43,8 @@ let extension = {
     addBefore(formData) { //新建或编辑功能点保存时可以将从表1，从表2的数据提到后台
       this.setFormData(formData);
       return true;
-    }, updateBefore(formData) { //编辑时功能点保存时可以将从表1，从表2的数据提到后台
+    }, 
+    updateBefore(formData) { //编辑时功能点保存时可以将从表1，从表2的数据提到后台
       this.setFormData(formData);
       return true;
     },
