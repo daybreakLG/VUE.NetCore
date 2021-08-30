@@ -105,7 +105,7 @@ let extension = {
         x.forEach(item => {
           //跟指定的编辑字段加事件
           if (item.field == 'VideoUrl') {
-            item.autoUpload = false;
+            //item.autoUpload = false;
             item.isQiniu = true;
             item.video = true;
             item.fileTypes = ['mp4', 'mkv']

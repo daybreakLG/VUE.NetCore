@@ -51,7 +51,7 @@ let base = {
     return src
   },
   previewImg(src, httpUrl) { 
-    // debugger
+    debugger
      //图片预览，目前只支持单图片预览 
     if (src && !this.isUrl(src) && httpUrl) {
       if (src.indexOf("http") > 0) {

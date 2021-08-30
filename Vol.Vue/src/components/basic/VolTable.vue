@@ -211,18 +211,22 @@
                 v-if="column.link"
                 v-text="scope.row[column.field]"
               ></a>
-              <img
+             <img
                 v-else-if="column.type == 'img'"
-                v-for="(file, vIndex) in getFilePath(
-                  scope.row[column.field],
-                  column
-                )"
+                v-for="(file, vIndex) in getFilePath(scope.row[column.field],column)"
                 :key="vIndex"
                 :onerror="defaultImg"
                 @click="viewImg(scope.row, column, file.path)"
                 class="table-img"
                 :src="file.path"
               />
+            <!-- <img
+                v-else-if="column.type == 'img'"
+                v-for="(file, vIndex) in getFilePath(scope.row[column.field],column)"
+                :key="vIndex"
+                :src="file.path"
+              /> -->
+              <!-- <img src="{{file.path}}" alt=""> -->
               <a
                 style="margin-right: 15px"
                 v-else-if="column.type == 'file' || column.type == 'excel'"
@@ -678,6 +682,7 @@ export default {
     },
     getFilePath(pathSring, column) {
       console.log(column);
+       
       // 获取表的图片与文件显示
       if (!pathSring) return [];
       // 增加图片自定义操作
@@ -1006,7 +1011,6 @@ export default {
     },
     viewImg(row, column, url) {
       console.log(row);
-      alert ("1")
       this.base.previewImg(url);
       // window.open(row[column.field]);
     },

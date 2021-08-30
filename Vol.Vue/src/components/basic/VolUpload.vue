@@ -27,18 +27,19 @@
           </div>
         </div>
         <!-- v-else -->
-        <Button v-else-if="!isQiniu" @click="handleClick" icon="ios-cloud-upload-outline">选择{{ img ? "图片" : "文件" }}</Button>
+        <Button v-else-if="isQiniu && !video" @click="handleClick" icon="ios-cloud-upload-outline">选择{{ img ? "图片" : "文件" }}</Button>
 
-        <Button v-if="!autoUpload && !img && !isQiniu" type="info" :disabled="changed" icon="md-arrow-round-up" @click="upload(true)" :loading="loadingStatus">上传文件</Button>
+        <Button v-if="!autoUpload && !img && isQiniu && !video" type="info" :disabled="changed" icon="md-arrow-round-up" @click="upload(true)" :loading="loadingStatus">上传文件</Button>
          <!-- {{img}} --0 {{isQiniu}} -111-- {{ video }} -22  {{autoUpload}} -->
 
-        <div v-if="isQiniu && video" id="video_container">
+        <div v-if="!img && isQiniu && video" id="video_container">
           <div class="upload_info">
             <b>共{{ fileSize }}MB | 已上传{{ fileLoaded }} | 上传速度{{ fileSpeed }}/s</b>
-          </div>
-          <div>
             <b>上传进度：{{ filePercent }}%</b>
           </div>
+          <!-- <div>
+
+          </div> -->
           <div id="pickfiles">
             <el-button style="margin-top: 5px" type="primary" @click="initUploader">上传视频</el-button>
           </div>

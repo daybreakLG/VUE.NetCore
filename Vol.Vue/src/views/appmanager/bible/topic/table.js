@@ -48,7 +48,8 @@ let extension = {
           if (item.field == 'Url') {
             item.fileTypes = ["jpg", "jpeg", "png", "bmp", "gif", "webp", "ico"];
             // item.autoUpload = false;
-            item.isQiniu = true;
+            item.img = true;
+            item.video = false;
             // item.fileTypes = ['mp4', 'mkv']
             item.uploadBefore = (files) => {
               //上传七牛
@@ -84,9 +85,8 @@ let extension = {
           if (item.field == 'AudioUrl') {
             item.fileTypes = ["mp3", "wav"];
             item.isQiniu = true;
-            item.autoUpload = true;
-            item.isQiniu = true;
-            item.video = true;
+            item.video = false;
+            //item.video = true;
             item.uploadBefore = (files) => {
               //上传七牛
               this.dataapi.uploader(files, this.editFormFileds, item.field, "video");

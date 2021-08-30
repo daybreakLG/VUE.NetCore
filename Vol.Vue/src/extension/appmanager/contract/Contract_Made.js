@@ -56,7 +56,7 @@ let extension = {
       this.editFormFiled.Name=val;
     }, 
     rowDetailed(row){
-      alert (row);
+      //alert (row);
     },
     rowChange(row) {//选中行事件
       console.log('选中行：' + JSON.stringify(row));
