@@ -252,7 +252,7 @@ namespace VOL.System.Controllers
         [HttpGet, Route("SetEnable"), AllowAnonymous]
         public async Task<IActionResult> SetEnable(int id,int enable)
         {
-            return Json(await Service.SetEnable(id, enable),);
+            return Json(await Service.SetEnable(id, enable));
 
         }
 
