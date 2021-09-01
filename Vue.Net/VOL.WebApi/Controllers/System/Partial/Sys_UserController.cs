@@ -36,14 +36,16 @@ namespace VOL.System.Controllers
     [Route("api/User")]
     public partial class Sys_UserController
     {
-        private ISys_UserRepository _userRepository;
-        private ICacheService _cache;
+        private readonly ISys_UserRepository _userRepository;
+        private readonly ICacheService _cache;
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="userService"></param>
+        /// <param name="userRepository"></param>
+        /// <param name="cahce"></param>
         [ActivatorUtilitiesConstructor]
-        public Sys_UserController(
-               ISys_UserService userService,
-               ISys_UserRepository userRepository,
-               ICacheService cahce
-              )
+        public Sys_UserController(ISys_UserService userService, ISys_UserRepository userRepository, ICacheService cahce)
           : base(userService)
         {
             _userRepository = userRepository;
@@ -250,7 +252,7 @@ namespace VOL.System.Controllers
         [HttpGet, Route("SetEnable"), AllowAnonymous]
         public async Task<IActionResult> SetEnable(int id,int enable)
         {
-            return Json(await Service.SetEnable(id, enable));
+            return Json(await Service.SetEnable(id, enable),);
 
         }
 

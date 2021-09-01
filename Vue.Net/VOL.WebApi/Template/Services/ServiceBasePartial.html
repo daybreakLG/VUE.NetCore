@@ -26,10 +26,7 @@ namespace {Namespace}.Services
         private readonly I{TableName}Repository _repository;//访问数据库
 
         [ActivatorUtilitiesConstructor]
-        public {TableName}Service(
-            I{TableName}Repository dbRepository,
-            IHttpContextAccessor httpContextAccessor
-            )
+        public {TableName}Service(I{TableName}Repository dbRepository,IHttpContextAccessor httpContextAccessor)
         : base(dbRepository)
         {
             _httpContextAccessor = httpContextAccessor;
