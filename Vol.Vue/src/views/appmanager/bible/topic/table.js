@@ -201,7 +201,7 @@ let extension = {
         return this.$Message.error("请先发布静态页面")
       }
       var token = JSON.parse(window.localStorage.getItem("user")).token;
-      window.open(this.http.ipAddress + row.DetailUrl + "?token=" + token);
+      window.open(this.http.ipAddress + row.DetailUrl + "?token=" + token +"&type=1");
     },
     publish() { //生成静态页面
       if (!this.currentRow || !this.currentRow[this.table.key]) {
