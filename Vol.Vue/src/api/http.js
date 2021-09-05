@@ -3,22 +3,21 @@ import store from '../store/index'
 axios.defaults.timeout = 50000;
 axios.defaults.headers.post['Content-Type'] = 'application/x-www-form-urlencoded;charset=UTF-8';
 
-import { Loading, Message } from 'element-ui';
+import {
+  Loading,
+  Message
+} from 'element-ui';
 
 
 let loadingInstance;
 let loadingStatus = false;
 
 if (process.env.NODE_ENV == 'development') {
-    axios.defaults.baseURL = 'http://127.0.0.1:7771/';
-    //axios.defaults.baseURL = 'http://a.beixuanzhijia.com/';
-}
-
-else if (process.env.NODE_ENV == 'debug') {
+  axios.defaults.baseURL = 'http://127.0.0.1:7771/';
+  //axios.defaults.baseURL = 'http://175.27.255.90/';
+} else if (process.env.NODE_ENV == 'debug') {
   axios.defaults.baseURL = 'http://127.0.0.1:9991/';
-}
-
-else if (process.env.NODE_ENV == 'production') {
+} else if (process.env.NODE_ENV == 'production') {
   //axios.defaults.baseURL = '/';
   //axios.defaults.baseURL = 'http://129.204.95.7:7771/';
   //axios.defaults.baseURL = 'http://api.volcore.xyz/';
@@ -27,81 +26,82 @@ else if (process.env.NODE_ENV == 'production') {
 }
 let ipAddress = axios.defaults.baseURL;
 
-window.ipAddress=ipAddress;
+window.ipAddress = ipAddress;
 
 axios.interceptors.request.use((config) => {
-    return config;
+  return config;
 }, (error) => {
-    return Promise.reject(error);
+  return Promise.reject(error);
 });
 
 axios.interceptors.response.use((res) => {
 
-    closeLoading();
+  closeLoading();
 
-    checkResponse(res);
+  checkResponse(res);
 
-    return Promise.resolve(res);
+  return Promise.resolve(res);
 }, (error) => {
-    closeLoading();
-    let httpMessage = '';
-    if (error.response) {
-        if (error.response.data && error.response.data.message) {
-            httpMessage = error.response.data.message;
-        } else if (error.response.status == '404') {
-            httpMessage = "未找到请求地址";
-        }
+  closeLoading();
+  let httpMessage = '';
+  if (error.response) {
+    if (error.response.data && error.response.data.message) {
+      httpMessage = error.response.data.message;
+    } else if (error.response.status == '404') {
+      httpMessage = "未找到请求地址";
     }
-    else {
-        httpMessage = '服务器处理异常'
-    }
-    redirect(error.response || {}, httpMessage);
-    return Promise.reject(error.response);
+  } else {
+    httpMessage = '服务器处理异常'
+  }
+  redirect(error.response || {}, httpMessage);
+  return Promise.reject(error.response);
 });
-function closeLoading () {
+
+function closeLoading() {
+  if (loadingInstance) {
+    loadingInstance.close();
+  }
+  if (loadingStatus) {
+    loadingStatus = false;
     if (loadingInstance) {
-        loadingInstance.close();
+      loadingInstance.close();
     }
-    if (loadingStatus) {
-        loadingStatus = false;
-        if (loadingInstance) {
-            loadingInstance.close();
-        }
-    }
+  }
 
 }
-function checkResponse (res) {
-    //刷新token
-    if (!res.headers) {
-        if (res.getResponseHeader("vol_exp") == "1") {
-            replaceToken();
-        }
+
+function checkResponse(res) {
+  //刷新token
+  if (!res.headers) {
+    if (res.getResponseHeader("vol_exp") == "1") {
+      replaceToken();
     }
-    else if (res.headers.vol_exp == "1") {
-        replaceToken();
-    }
+  } else if (res.headers.vol_exp == "1") {
+    replaceToken();
+  }
 }
 let _vue = null
 const _Authorization = 'Authorization';
-function init (vue) {
-    _vue = vue;
+
+function init(vue) {
+  _vue = vue;
 }
 
-function showLoading (loading) {
-    if (!loading || loadingStatus) {
-        return;
-    }
-    loadingInstance = Loading.service({
-        target: '#loading-container',
-        customClass: "el-loading",
-        text: typeof loading == "string" ? loading : '正在处理.....',
-        spinner: 'el-icon-loading',
-        background: 'rgba(58, 61, 63, 0.32)'
-    });
+function showLoading(loading) {
+  if (!loading || loadingStatus) {
+    return;
+  }
+  loadingInstance = Loading.service({
+    target: '#loading-container',
+    customClass: "el-loading",
+    text: typeof loading == "string" ? loading : '正在处理.....',
+    spinner: 'el-icon-loading',
+    background: 'rgba(58, 61, 63, 0.32)'
+  });
 }
 
-function getToken () {
-    return store.getters.getToken();
+function getToken() {
+  return store.getters.getToken();
 }
 
 /*
@@ -110,174 +110,202 @@ function getToken () {
   loading是否显示遮罩层,可以传入true.false.及提示文本
   config配置信息,如{timeout:3000,headers:{token:123}}
 */
-function post (url, params, loading, config) {
-    showLoading(loading);
-    axios.defaults.headers[_Authorization] = getToken();
-    return new Promise((resolve, reject) => {
-        axios.post(url, params, config)
-            .then(response => {
-                resolve(response.data);
-            }, err => {
-                reject(err && err.data && err.data.message ? err.data.message : '服务器处理异常');
-            })
-            .catch((error) => {
-                reject(error)
-            })
-    })
+function post(url, params, loading, config) {
+  showLoading(loading);
+  axios.defaults.headers[_Authorization] = getToken();
+  return new Promise((resolve, reject) => {
+    axios.post(url, params, config)
+      .then(response => {
+        resolve(response.data);
+      }, err => {
+        reject(err && err.data && err.data.message ? err.data.message : '服务器处理异常');
+      })
+      .catch((error) => {
+        reject(error)
+      })
+  })
 }
 
 //=true异步请求时会显示遮罩层,=字符串，异步请求时遮罩层显示当前字符串
-function get (url, param, loading, config) {
-    showLoading(loading);
-    axios.defaults.headers[_Authorization] = getToken();
-    return new Promise((resolve, reject) => {
-        axios.get(url, { params: param }, config)
-            .then(response => {
-                resolve(response.data)
-            }, err => {
-                reject(err)
-            })
-            .catch((error) => {
-                reject(error)
-            })
-    })
+function get(url, param, loading, config) {
+  showLoading(loading);
+  axios.defaults.headers[_Authorization] = getToken();
+  return new Promise((resolve, reject) => {
+    axios.get(url, {
+        params: param
+      }, config)
+      .then(response => {
+        resolve(response.data)
+      }, err => {
+        reject(err)
+      })
+      .catch((error) => {
+        reject(error)
+      })
+  })
 }
 
 
 
 
-function createXHR () {
-    if (XMLHttpRequest) {
-        return new XMLHttpRequest();
-    }
-    if (ActiveXObject) {
-        if (typeof arguments.callee.activeXString != "string") {
-            var versions = [
-                "MSXML2.XMLHttp.6.0",
-                "MSXML2.XMLHttp",
-                "MSXML2.XMLHttp.3.0"
-            ];
-            for (var i = 0; i < versions.length; i++) {
-                try {
-                    new ActiveXObject(versions[i]);
-                    arguments.callee.activeXString = versions[i];
-                    break;
-                } catch (e) {
-                    console.log(e);
-                }
-            }
+function createXHR() {
+  if (XMLHttpRequest) {
+    return new XMLHttpRequest();
+  }
+  if (ActiveXObject) {
+    if (typeof arguments.callee.activeXString != "string") {
+      var versions = [
+        "MSXML2.XMLHttp.6.0",
+        "MSXML2.XMLHttp",
+        "MSXML2.XMLHttp.3.0"
+      ];
+      for (var i = 0; i < versions.length; i++) {
+        try {
+          new ActiveXObject(versions[i]);
+          arguments.callee.activeXString = versions[i];
+          break;
+        } catch (e) {
+          console.log(e);
         }
-        return new ActiveXObject(arguments.callee.activeXString);
+      }
     }
+    return new ActiveXObject(arguments.callee.activeXString);
+  }
 }
 
-function redirect (responseText, message) {
-    try {
-        let responseData = typeof responseText == 'string' ? JSON.parse(responseText) : responseText;
-        if ((responseData.hasOwnProperty('code') && responseData.code == 401)
-            || (responseData.data && responseData.data.code == 401)) {
-            closeLoading();
-            toLogin();
-        } else {
-            Message.error({
-                showClose: true,
-                message: message,
-                type: 'error'
-            });
-        }
-    } catch (error) {
-        console.log(error);
-        Message.error({
-            showClose: true,
-            message: responseText,
-            type: 'error'
-        });
+function redirect(responseText, message) {
+  try {
+    let responseData = typeof responseText == 'string' ? JSON.parse(responseText) : responseText;
+    if ((responseData.hasOwnProperty('code') && responseData.code == 401) ||
+      (responseData.data && responseData.data.code == 401)) {
+      closeLoading();
+      toLogin();
+    } else {
+      Message.error({
+        showClose: true,
+        message: message,
+        type: 'error'
+      });
     }
+  } catch (error) {
+    console.log(error);
+    Message.error({
+      showClose: true,
+      message: responseText,
+      type: 'error'
+    });
+  }
 }
-function toLogin () {
-    _vue.$router.push({ path: '/login', params: { r: Math.random() } });
+
+function toLogin() {
+  _vue.$router.push({
+    path: '/login',
+    params: {
+      r: Math.random()
+    }
+  });
 }
 //动态刷新token
-function replaceToken () {
-    ajax({
-        url: "/api/User/replaceToken",
-        param: {},
-        json: true,
-        success: function (x) {
-            if (x.status) {
-                let userInfo = _vue.$store.getters.getUserInfo();
-                userInfo.token = x.data;
-                console.log(x.data);
-                _vue.$store.commit('setUserInfo', userInfo);
-            } else {
-                console.log(x.message);
-                toLogin();
-            }
-        },
-        errror: function (ex) {
-            console.log(ex);
-            toLogin();
-        },
-        type: "post",
-        async: false
-    });
-
-
-}
-
-function ajax (param) {
-    let httpParam =
-        Object.assign({
-            url: '', headers: {},
-            param: {}, json: true,
-            success: function () { },
-            errror: function () { },
-            type: 'post',
-            async: true
-        }, param);
-
-    httpParam.url = axios.defaults.baseURL + httpParam.url.replace(/\/?/, '');
-    httpParam.headers[_Authorization] = getToken();
-    var xhr = createXHR();
-    xhr.onreadystatechange = function () {
-        if (xhr.status == 403 || xhr.status == 401) {
-            redirect(xhr.responseText);
-            return;
-        }
-        checkResponse(xhr);
-        if (xhr.readyState == 4 && xhr.status == 200) {
-            httpParam.success(httpParam.json ? JSON.parse(xhr.responseText) : xhr.responseText);
-            return;
-        }
-        if (xhr.status != 0 && xhr.readyState != 1) {
-            httpParam.errror(xhr);
-        }
-    };
-    //初始化请求
-    xhr.open(
-        httpParam.type,
-        httpParam.url,
-        httpParam.async
-    );
-    xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-    for (const key in httpParam.headers) {
-        xhr.setRequestHeader(key, httpParam.headers[key]);
-    }
-    let dataStr = '';
-    for (const key in httpParam.param) {
-        dataStr += key + "=" + httpParam.param[key];
-    }
-    try {
-        xhr.send(dataStr);
-    } catch (error) {
+function replaceToken() {
+  ajax({
+    url: "/api/User/replaceToken",
+    param: {},
+    json: true,
+    success: function(x) {
+      if (x.status) {
+        let userInfo = _vue.$store.getters.getUserInfo();
+        userInfo.token = x.data;
+        console.log(x.data);
+        _vue.$store.commit('setUserInfo', userInfo);
+      } else {
+        console.log(x.message);
         toLogin();
-    }
+      }
+    },
+    errror: function(ex) {
+      console.log(ex);
+      toLogin();
+    },
+    type: "post",
+    async: false
+  });
+
+
 }
 
-ajax.post = function (url, param, success, errror) {
-    ajax({ url: url, param: param, success: success, error: errror, type: 'post' })
+function ajax(param) {
+  let httpParam =
+    Object.assign({
+      url: '',
+      headers: {},
+      param: {},
+      json: true,
+      success: function() {},
+      errror: function() {},
+      type: 'post',
+      async: true
+    }, param);
+
+  httpParam.url = axios.defaults.baseURL + httpParam.url.replace(/\/?/, '');
+  httpParam.headers[_Authorization] = getToken();
+  var xhr = createXHR();
+  xhr.onreadystatechange = function() {
+    if (xhr.status == 403 || xhr.status == 401) {
+      redirect(xhr.responseText);
+      return;
+    }
+    checkResponse(xhr);
+    if (xhr.readyState == 4 && xhr.status == 200) {
+      httpParam.success(httpParam.json ? JSON.parse(xhr.responseText) : xhr.responseText);
+      return;
+    }
+    if (xhr.status != 0 && xhr.readyState != 1) {
+      httpParam.errror(xhr);
+    }
+  };
+  //初始化请求
+  xhr.open(
+    httpParam.type,
+    httpParam.url,
+    httpParam.async
+  );
+  xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+  for (const key in httpParam.headers) {
+    xhr.setRequestHeader(key, httpParam.headers[key]);
+  }
+  let dataStr = '';
+  for (const key in httpParam.param) {
+    dataStr += key + "=" + httpParam.param[key];
+  }
+  try {
+    xhr.send(dataStr);
+  } catch (error) {
+    toLogin();
+  }
 }
-ajax.get = function (url, param, success, errror) {
-    ajax({ url: url, param: param, success: success, error: errror, type: 'get' })
+
+ajax.post = function(url, param, success, errror) {
+  ajax({
+    url: url,
+    param: param,
+    success: success,
+    error: errror,
+    type: 'post'
+  })
 }
-export default { post, get, ajax, init, ipAddress }
+ajax.get = function(url, param, success, errror) {
+  ajax({
+    url: url,
+    param: param,
+    success: success,
+    error: errror,
+    type: 'get'
+  })
+}
+export default {
+  post,
+  get,
+  ajax,
+  init,
+  ipAddress
+}

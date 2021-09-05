@@ -7,6 +7,7 @@
       <kind-editor
         ref="editor"
         :UploadImgUrl="uploadUrl"
+        
         :content.sync="$store.getters.data().editor.currentRow.Content"   height="360px"
       ></kind-editor>
     </div>
