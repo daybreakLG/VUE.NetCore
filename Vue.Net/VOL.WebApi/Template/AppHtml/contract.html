@@ -229,7 +229,7 @@
             if (type != "") {
                 xhr.setRequestHeader("Authorization", "Bearer " + token);
             } else {
-                xhr.setRequestHeader("token", + token);
+                xhr.setRequestHeader("token", token);
             }
         }
 
@@ -293,6 +293,7 @@
                 return item;
             };
         });
+        ///apibible/Qiniu/GetUploadToken
         let url = (type == 1 ? "/api/qiniu/GetVideoPlay?url=" : "/apibible/qiniu/GetVideoPlay?url=");
 
         if (playUrl.length <= 0) {
