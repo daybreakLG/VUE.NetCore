@@ -29,16 +29,11 @@ import '@/../static/kindeditor/themes/default/default.css';
 import '@/../static/kindeditor/kindeditor-all.js';
 import '@/../static/kindeditor/lang/zh-CN.js';
 
-// import { apis, chttp } from '@/libs/interfaces'
-// require('qiniu-js/dist/qiniu.min.js')
-// import GetQiniuToken from "@/api/data-api";
-
 let $this;
 export default {
   components: {
     VolBox: () => import('@/components/basic/VolBox.vue'),
     VolUpload: () => import('@/components/basic/VolUpload.vue'),
-    //GetQiniuToken
   },
   name: 'kindeditor',
   data() {

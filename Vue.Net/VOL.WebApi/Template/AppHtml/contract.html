@@ -214,7 +214,7 @@
         }
     }
 
-    function _ajax(url, fn, method, param, dataType, token, sync) {
+    function _ajax(url, fn, method, param, dataType, token, sync, type) {
         method = method || 'GET';
         dataType = dataType || 'json';
         var xhr = window.XMLHttpRequest ? new window.XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
@@ -226,7 +226,11 @@
         //xhr.open(method, url, true);
 
         if (token) {
-            xhr.setRequestHeader("Authorization", "Bearer " + token);
+            if (type != "") {
+                xhr.setRequestHeader("Authorization", "Bearer " + token);
+            } else {
+                xhr.setRequestHeader("token", token);
+            }
         }
 
         xhr.onreadystatechange = function () {
@@ -290,15 +294,17 @@
                 return item;
             };
         });
+        ///apibible/Qiniu/GetUploadToken
+        let url = (type == 1 ? "/api/qiniu/GetVideoPlay?url=" : "/apibible/qiniu/GetVideoPlay?url=");
 
         if (playUrl.length <= 0) {
-            original && _ajax(("/api/qiniu/GetVideoPlay?url=" + original), function (resp) {
+            original && _ajax((url + original), function (resp) {
                 if (resp.status) {
                     attrs.src = resp.data;
                     playItems.push({ "key": attrs.original, "src": resp.data });
                     sessionStorage.setItem("videoPlay", JSON.stringify(playItems));
                 }
-            }, "get", null, "json", token, true);
+            }, "get", null, "json", token, true, type);
         }
         else {
             if (attrs.original == playUrl[0].key) {
