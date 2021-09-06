@@ -5,7 +5,16 @@
         <!-- :img="true"
           :file="true"
         :excel="true"-->
-        <VolUpload style="text-align: center; border: 1px dotted #FF9800;padding: 20px;" :autoUpload="false" :multiple="true" :url="UploadImgUrl" :max-file="uploadCount" :upload-after="uploadAfter" :upload-before="uploadBefore"></VolUpload>
+        <VolUpload style="text-align: center; border: 1px dotted #FF9800;padding: 20px;"
+          :autoUpload="false"
+          :multiple="true"
+          :url="UploadImgUrl"
+          :max-file="uploadCount"
+          :upload-after="uploadAfter"
+          :upload-before="uploadBefore"
+          :isQiniu="true"
+          >
+        </VolUpload>
       </VolBox>
     </div>
     <!-- <Button type="info" @click="appendContent()">插入内容</Button> -->
@@ -462,7 +471,7 @@ export default {
       }
     },
     getHtml(file, checkFileType, url) {
-      
+
       let format = file.name.split('.').pop().toLocaleLowerCase() || '';
       if (checkFileType && !(checkFileType instanceof Array) && checkFileType != 'img' && checkFileType != 'excel') {
         if (checkFileType.indexOf(format) > -1) {

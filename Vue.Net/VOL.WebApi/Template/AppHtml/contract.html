@@ -278,7 +278,11 @@
 
         var param = { url: original };
         //获取登录用户token
+      
         var token = getUrlParameter("token");
+
+        var type = getUrlParameter("type");
+
         // 获取七牛播放有效地址，存到本地sessiongStorage，再次请求前存在这不在请求正确的播放地址，直接拿缓存中的数据
         var playItems = JSON.parse(window.sessionStorage.getItem("videoPlay")) || [];
         let playUrl = playItems.filter((item) => {

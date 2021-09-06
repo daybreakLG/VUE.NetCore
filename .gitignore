@@ -38,3 +38,6 @@
 /Vue.Net/VOL.WebApi/wwwroot/static/news
 /Vue.Net/VOL.WebApi/wwwroot/static
 *.cache
+/Vol.Vue/.vs/slnx.sqlite
+/Vol.Vue/.vs/ProjectSettings.json
+/Vol.Vue/.vs
