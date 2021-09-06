@@ -298,7 +298,7 @@
 
         if (playUrl.length <= 0) {
             original && _ajax((url + original), function (resp) {
-                if (resp.status) {
+                if (resp.status || resp.code == 200) {
                     attrs.src = resp.data;
                     playItems.push({ "key": attrs.original, "src": resp.data });
                     sessionStorage.setItem("videoPlay", JSON.stringify(playItems));
