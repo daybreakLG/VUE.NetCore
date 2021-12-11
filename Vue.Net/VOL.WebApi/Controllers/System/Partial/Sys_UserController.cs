@@ -33,6 +33,9 @@ using VOL.System.IServices;
 
 namespace VOL.System.Controllers
 {
+    /// <summary>
+    /// 
+    /// </summary>
     [Route("api/User")]
     public partial class Sys_UserController
     {
@@ -60,6 +63,10 @@ namespace VOL.System.Controllers
         }
 
         private readonly ConcurrentDictionary<int, object> _lockCurrent = new ConcurrentDictionary<int, object>();
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         [HttpPost, Route("replaceToken")]
         public IActionResult ReplaceToken()
         {
@@ -236,7 +243,7 @@ namespace VOL.System.Controllers
         /// <param name="id"></param>
         /// <param name="roleId"></param>
         /// <returns></returns>
-        [HttpGet, Route("Settlement"), AllowAnonymous]
+        [HttpGet, Route("Settlement")]//, AllowAnonymous]
         public async Task<IActionResult> Settlement(int id, int roleId)
         {
             return Json(await Service.SetUserRole(id, roleId));

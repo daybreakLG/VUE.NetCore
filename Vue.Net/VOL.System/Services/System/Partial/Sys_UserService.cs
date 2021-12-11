@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
-
+using VOL.Core;
 using VOL.Core.BaseProvider;
 using VOL.Core.Configuration;
 using VOL.Core.Enums;
@@ -721,6 +721,12 @@ namespace VOL.System.Services
                 WebResponseContent webResponse = repository.DbContextBeginTransaction(() =>
                 {
                     var userInfo = repository.FindAsIQueryable(x => x.User_Id == id).FirstOrDefault();
+
+                    //切换角色,是缓存失效
+                    string field = $"{userInfo.User_Id}-{userInfo.UserName}-{userInfo.AppType}";
+                    RedisHelper.HDelAsync(CacheKeys.UserLoginTokenHashKey, field);
+                   
+                    //await RedisHelper.HDelAsync(CacheKeys.WeiXinTokenHashKey, "weixinToken", dto);
 
                     if (userInfo != null)
                     {
