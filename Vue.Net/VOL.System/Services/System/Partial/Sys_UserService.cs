@@ -722,6 +722,9 @@ namespace VOL.System.Services
                 {
                     var userInfo = repository.FindAsIQueryable(x => x.User_Id == id).FirstOrDefault();
 
+                    //切换角色,是缓存失效
+                    string field = $"{userInfo.User_Id}-{userInfo.UserName}-{userInfo.AppType}";
+                    RedisHelper.HDelAsync(CacheKeys.UserLoginTokenHashKey, field);
                    
                     //await RedisHelper.HDelAsync(CacheKeys.WeiXinTokenHashKey, "weixinToken", dto);
 
@@ -735,6 +738,8 @@ namespace VOL.System.Services
                         RedisHelper.HDelAsync(CacheKeys.UserLoginTokenHashKey, field);
 
                     }
+                    var isdel = RedisHelper.HDel(CacheKeys.UserLoginTokenHashKey, field);
+
                     return new WebResponseContent().OK("设置成功!");
                 });
                 //判断事务是否执行成功
