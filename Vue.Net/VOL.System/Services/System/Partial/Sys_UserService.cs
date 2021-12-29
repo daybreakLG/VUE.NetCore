@@ -20,7 +20,6 @@ namespace VOL.System.Services
 {
     public partial class Sys_UserService
     {
-
         protected override void Init(IRepository<Sys_User> repository)
         {
             //2020.08.15
@@ -164,7 +163,7 @@ namespace VOL.System.Services
 
                 string _newPwd = newPwd.EncryptDES(AppSetting.Secret.User);
                 if (userCurrentPwd == _newPwd) return webResponse.Error("新密码不能与旧密码相同");
-                
+
                 repository.Update(new Sys_User
                 {
                     User_Id = userId,
@@ -672,6 +671,7 @@ namespace VOL.System.Services
             return base.Update(saveModel);
         }
 
+
         /// <summary>
         /// 导出处理
         /// </summary>
@@ -705,8 +705,6 @@ namespace VOL.System.Services
             return base.Export(pageData);
         }
 
-
-
         /// <summary>
         /// 
         /// </summary>
@@ -723,9 +721,9 @@ namespace VOL.System.Services
                     var userInfo = repository.FindAsIQueryable(x => x.User_Id == id).FirstOrDefault();
 
                     //切换角色,是缓存失效
-                    string field = $"{userInfo.User_Id}-{userInfo.UserName}-{userInfo.AppType}";
-                    RedisHelper.HDelAsync(CacheKeys.UserLoginTokenHashKey, field);
-                   
+                    //string field = $"{userInfo.User_Id}-{userInfo.UserName}-{userInfo.AppType}";
+                    //RedisHelper.HDelAsync(CacheKeys.UserLoginTokenHashKey, field);
+
                     //await RedisHelper.HDelAsync(CacheKeys.WeiXinTokenHashKey, "weixinToken", dto);
 
                     if (userInfo != null)
@@ -738,10 +736,12 @@ namespace VOL.System.Services
                         RedisHelper.HDelAsync(CacheKeys.UserLoginTokenHashKey, field);
 
                     }
-                    var isdel = RedisHelper.HDel(CacheKeys.UserLoginTokenHashKey, field);
+
+                    //var isdel = RedisHelper.HDel(CacheKeys.UserLoginTokenHashKey, field);
 
                     return new WebResponseContent().OK("设置成功!");
                 });
+
                 //判断事务是否执行成功
                 if (webResponse.Status)
                 {
@@ -765,7 +765,7 @@ namespace VOL.System.Services
         /// <param name="id"></param>
         /// <param name="roleId"></param>
         /// <returns></returns>
-        public async Task<WebResponseContent> SetEnable(int id,int enable)
+        public async Task<WebResponseContent> SetEnable(int id, int enable)
         {
             UserInfo userInfo = UserContext.Current.UserInfo;
             return await Task.Run(() =>
