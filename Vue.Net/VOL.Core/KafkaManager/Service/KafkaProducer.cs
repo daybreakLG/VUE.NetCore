@@ -17,14 +17,6 @@ namespace VOL.Core.KafkaManager.Service
     public class KafkaProducer<TKey, TValue> : KafkaConfig, IKafkaProducer<TKey, TValue>
     {
         /// <summary>
-        /// 构造生产者
-        /// </summary>
-        protected KafkaProducer()
-        {
-
-        }
-
-        /// <summary>
         ///  Kafka地址(包含端口号)
         /// </summary>
         public string Servers
