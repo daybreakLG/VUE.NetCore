@@ -825,7 +825,10 @@ let methods = {
     }
     if (rows.length == 0) {
       return this.$error("请选择要编辑的行!");
+    }else if(rows.length > 1){
+      return this.$error("有且只能选择一行!");
     }
+	
     //记录当前编辑的行
     this.currentRow = rows[0];
     //初始化弹出框
