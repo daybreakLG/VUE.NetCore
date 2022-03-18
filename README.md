@@ -31,7 +31,7 @@
 ## App/H5开发
  - http://v2.volcore.xyz/app/guide
 ## 框架已支持Vue3版本
-![Home](/imgs/v3.png)  
+![Home](https://github.com/cq-panda/Vue.NetCore/blob/master/imgs/v3.png)
 ## 框架已增加低代码设计器
 ![Home](/imgs/fd01.png)  
 ![Home](/imgs/fd02.png)  
