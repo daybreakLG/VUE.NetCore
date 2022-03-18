@@ -306,7 +306,9 @@ export default defineComponent({
       let _userInfo = store.getters.getUserInfo();
       if (_userInfo) {
         userName.value = _userInfo.userName;
-        userImg.value = _config.base.getImgSrc(_userInfo.img, http.ipAddress);
+		if(_userInfo.img!=null){
+          userImg.value = _config.base.getImgSrc(_userInfo.img, http.ipAddress);
+        }
       }
       Object.assign(_config.$tabs, { open: open, close: close });
 
