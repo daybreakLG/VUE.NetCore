@@ -13,6 +13,7 @@
       </div>
       <el-scrollbar style="flex: 1">
         <el-tree
+		  ref="menuTreePermission"
           @check-change="leftCheckChange"
           @check="nodeCheck"
           :data="tree"
@@ -89,6 +90,8 @@ export default {
     getUserRole(item, selectIndex) {
       this.selectIndex = item.id;
       this.data.forEach((x) => {
+		// 清空菜单权限的复选框选中状态
+        this.$refs.menuTreePermission.setChecked(x.id,false,false);
         x.actions.forEach((a) => {
           a.checked = false;
         });
@@ -100,6 +103,12 @@ export default {
           result.data.forEach((item) => {
             if (item.actions.length == 0) return;
             let sourceItem = this.data.find((f) => f.id == item.id);
+			
+			// 设置菜单复选框的选中状态为选中
+            this.$nextTick(()=> {
+                this.$refs.menuTreePermission.setChecked(item.id,true,false);
+            });
+			
             if (!sourceItem) return;
             item.actions.forEach((actions) => {
               sourceItem.actions.forEach((soure) => {
