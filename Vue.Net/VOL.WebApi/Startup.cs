@@ -1,10 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks; 
-using Autofac; 
+using Autofac;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -17,10 +11,14 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using StackExchange.Profiling; 
-using Swashbuckle.AspNetCore.SwaggerUI; 
-using Newtonsoft.Json;
+using StackExchange.Profiling;
 using Swashbuckle.AspNetCore.SwaggerUI;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using VOL.Core.Configuration;
 using VOL.Core.Extensions;
 using VOL.Core.Filters;
@@ -78,7 +76,7 @@ namespace VOL.WebApi
             }).SetCompatibilityVersion(CompatibilityVersion.Latest);
 
 
-           // services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
+            // services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Latest);
 
             //services.AddMiniProfiler(options => options.RouteBasePath = "/profiler").AddEntityFramework();
             // 首先添加一个配置选项，用于访问分析结果：
@@ -305,7 +303,7 @@ namespace VOL.WebApi
             defaultFilesOptions.DefaultFileNames.Add("index.html");
 
             app.UseDefaultFiles(defaultFilesOptions);
-            
+
             //vue 项目部署刷新找不到页码问题
             app.Run(async (context) =>
             {
@@ -313,15 +311,7 @@ namespace VOL.WebApi
                 await context.Response.SendFileAsync(Path.Combine(env.WebRootPath, "index.html"));
             });
 
-        }
 
-
-            //
-            DefaultFilesOptions defaultFilesOptions = new DefaultFilesOptions();
-            defaultFilesOptions.DefaultFileNames.Clear();
-            defaultFilesOptions.DefaultFileNames.Add("index.html");
-
-            app.UseDefaultFiles(defaultFilesOptions);
         }
 
 
@@ -336,7 +326,7 @@ namespace VOL.WebApi
             RoutePrefix = "swagger",
             AddSwaggerGenAction = c =>
             {
-                 
+
                 // c.SwaggerDoc("v1", new OpenApiInfo { Title = "P.Core后台Api", Version = "v1" });
                 //  c.OperationFilter<HttpHeaderOperationFilter>();
                 // c.OperationFilter<AssignOperationVendorFilter>();
