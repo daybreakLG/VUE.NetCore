@@ -1,0 +1,150 @@
+﻿<script async="async" id="mini-profiler" src="/profiler/includes.min.js?v=4.0.138+gcc91adf599"
+        data-version="4.0.138+gcc91adf599" data-path="/profiler/"
+        data-current-id="4ec7c742-49d4-4eaf-8281-3c1e0efa748a" data-ids="" data-position="Right"
+        data-authorized="true" data-max-traces="15" data-toggle-shortcut="Alt+P"
+        data-trivial-milliseconds="2.0" data-ignored-duplicate-execute-types="Open,OpenAsync,Close,CloseAsync">
+</script>
+
+<!-- HTML for static distribution bundle build -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>%(DocumentTitle)</title>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700|Source+Code+Pro:300,600|Titillium+Web:400,600,700" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="./swagger-ui.css">
+    <link rel="icon" type="image/png" href="./favicon-32x32.png" sizes="32x32"   />
+    <link rel="icon" type="image/png" href="./favicon-16x16.png" sizes="16x16" />
+    <style>
+        html {
+            box-sizing: border-box;
+            overflow: -moz-scrollbars-vertical;
+            overflow-y: scroll;
+        }
+
+        *,
+        *:before,
+        *:after {
+            box-sizing: inherit;
+        }
+
+        body {
+            margin: 0;
+            background: #fafafa;
+        }
+
+        .btn {
+            margin-top: -26px;
+        }
+
+        .tp {
+            margin-top: -26px;
+        }
+
+        .menu-ui {
+            position: absolute;
+            margin-top: 360px;
+            width: 185px;
+            list-style: none;
+            line-height: 2;
+        }
+
+        .menu-ui ul {
+             list-style: none;
+         }
+            .menu-ui ul li {
+                border: 1px double rgb(194, 198, 199);
+                width: 100%;
+                height: 100%;
+                float: left;
+                display: inline;
+            }
+            .menu-ui ul li:hover {
+                background-color: #428bca;
+                border-color: #428bca;
+            }
+
+                .menu-ui ul li a {
+/*                    border: 1px double rgb(194, 198, 199);*/
+                    text-decoration: none;
+                    display:block;
+                    height: 100%
+                }
+            .menu-ui:first-child {
+                border-top-right-radius: 4px;
+                border-top-left-radius: 4px;
+            }
+            .menu-ui ul li a:hover {
+                z-index: 2;
+                color: #fff; 
+            }
+        .cuer {
+            background-color: #428bca;
+            border-color: #428bca;
+        }
+    </style>
+    %(HeadContent)
+
+    
+</head>
+<body>
+    <div id="menu-ui" class="menu-ui" > </div>
+    <div id="swagger-ui"></div>
+    <!-- Workaround for https://github.com/swagger-api/swagger-editor/issues/1371 -->
+    <script>
+        if (window.navigator.userAgent.indexOf("Edge") > -1) {
+            console.log("Removing native Edge fetch in favor of swagger-ui's polyfill")
+            window.fetch = undefined;
+        }
+    </script>
+    <!--<script src="./jquery-1.10.2.min.js"></script>
+    <script src="./swagger_lang.js"></script>-->
+
+    <script src="./swagger-ui-bundle.js"></script>
+    <script src="./swagger-ui-standalone-preset.js"></script>
+    <script>
+        window.onload = function () {
+            var configObject = JSON.parse('%(ConfigObject)');
+            var oauthConfigObject = JSON.parse('%(OAuthConfigObject)');
+            // Apply mandatory parameters
+            configObject.dom_id = "#swagger-ui";
+            configObject.presets = [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset];
+            configObject.layout = "StandaloneLayout";
+            // If oauth2RedirectUrl isn't specified, use the built-in default
+            if (!configObject.hasOwnProperty("oauth2RedirectUrl"))
+                configObject.oauth2RedirectUrl = window.location.href.replace("index.html", "oauth2-redirect.html");
+            // Build a system
+            const ui = SwaggerUIBundle(configObject);
+            // Apply OAuth config
+            ui.initOAuth(oauthConfigObject);
+            custom_translate(configObject);
+        }
+        function custom_translate(configObject) {
+            window.swagger_config = configObject;
+            document.getElementsByTagName('span')[0].innerText = document.getElementsByTagName('span')[0].innerText.replace('swagger', '项目接口文档')
+            //  document.getElementsByTagName('span')[1].innerText = document.getElementsByTagName('span')[1].innerText.replace('Select a spec', '版本选择')
+            if (configObject.deepLinking) {
+                var logOutEle = document.createElement('button');
+                logOutEle.className = "btn";
+                logOutEle.style = "margin-top: -16px"
+                logOutEle.innerText = "退出";
+                logOutEle.onclick = function () {
+                    location.href = configObject.oauth2RedirectUrl;
+                }
+                document.getElementsByClassName('topbar-wrapper')[0].appendChild(logOutEle)
+
+                var ul = document.createElement('ul');
+                
+                for (i = 0; i < configObject.urls.length; i++) {
+                    var li = document.createElement('li');
+                    li.innerHTML = "<a href='/swagger/index.html?urls.primaryName=" + configObject.urls[i].name + "'>" + configObject.urls[i].name + "</a>" + " ";
+                    ul.appendChild(li);
+                }
+                document.getElementById('menu-ui').appendChild(ul);
+            }
+        }
+     
+    </script>
+
+</body>
+</html>

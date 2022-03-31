@@ -9,11 +9,11 @@ const CopyWebpackPlugin = require('copy-webpack-plugin')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const ExtractTextPlugin = require('extract-text-webpack-plugin')
 const OptimizeCSSPlugin = require('optimize-css-assets-webpack-plugin')
-// 默认情况下 webpack 使用 UglifyJS 插件进行代码压缩，但由于其采用单线程压缩，速度很慢。
-const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
-// 我们可以改用 webpack-parallel-uglify-plugin 插件，它可以并行运行 UglifyJS 插件，从而更加充分、合理的使用 CPU 资源，从而大大减少构建时间
-// const ParallelUglifyPlugin = require('webpack-parallel-uglify-plugin');
+ const UglifyJsPlugin = require('uglifyjs-webpack-plugin')
 
+// 默认情况下 webpack 使用 UglifyJS 插件进行代码压缩，但由于其采用单线程压缩，速度很慢。
+// 我们可以改用 webpack-parallel-uglify-plugin 插件，它可以并行运行 UglifyJS 插件，从而更加充分、合理的使用 CPU 资源，从而大大减少构建时间。
+// const ParallelUglifyPlugin = require('webpack-parallel-uglify-plugin');
 const prod_version = new Date().getTime(); 
 const env = process.env.NODE_ENV === 'testing'
   ? require('../config/test.env')
@@ -56,20 +56,46 @@ const webpackConfig = merge(baseWebpackConfig, {
       sourceMap: false,//config.build.productionSourceMap,
       parallel: true
     }),
-    // 增加 webpack-parallel-uglify-plugin来替换
-    // new ParallelUglifyPlugin({
+
+     // 使用 ParallelUglifyPlugin 并行压缩输出JS代码
+    //  new ParallelUglifyPlugin({
     //   cacheDir: '.cache/',
+    //   // 传递给 UglifyJS的参数如下：
     //   uglifyJS: {
     //     output: {
+    //       /*
+    //        是否输出可读性较强的代码，即会保留空格和制表符，默认为输出，为了达到更好的压缩效果，
+    //        可以设置为false
+    //       */
+    //       beautify: false,
+    //       /*
+    //        是否保留代码中的注释，默认为保留，为了达到更好的压缩效果，可以设置为false
+    //       */
     //       comments: false
     //     },
+    //      /*
+    //        是否在UglifyJS删除没有用到的代码时输出警告信息，默认为输出，可以设置为false关闭这些作用
+    //        不大的警告
+    //       */
     //     warnings: false,
     //     compress: {
-    //       drop_debugger: true,
-    //       drop_console: true,
-    //       pure_funcs: ['console.log']
+    //       /*
+    //        是否删除代码中所有的console语句，默认为不删除，开启后，会删除所有的console语句
+    //       */
+    //       drop_console: true, 
+    //       /*
+    //        是否内嵌虽然已经定义了，但是只用到一次的变量，比如将 var x = 1; y = x, 转换成 y = 5, 默认为不
+    //        转换，为了达到更好的压缩效果，可以设置为false
+    //       */
+    //       collapse_vars: true,
+
+    //       /*
+    //        是否提取出现了多次但是没有定义成变量去引用的静态值，比如将 x = 'xxx'; y = 'xxx'  转换成
+    //        var a = 'xxxx'; x = a; y = a; 默认为不转换，为了达到更好的压缩效果，可以设置为false
+    //       */
+    //       reduce_vars: true
     //     }
-    //   } 
+    //   }
     // }),
     // extract css into its own file
     new ExtractTextPlugin({

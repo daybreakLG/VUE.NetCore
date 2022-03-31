@@ -33,6 +33,14 @@
     <None Remove="Services\API\**" />
     <None Remove="Services\Base\**" />
   </ItemGroup>
+  <ItemGroup>
+    <None Remove="Swagger\index.html" />
+    <None Remove="Swagger\login.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Swagger\index.html" />
+    <EmbeddedResource Include="Swagger\login.html" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Autofac" Version="4.9.4" />
@@ -53,6 +61,9 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="3.1.0" />
     <!--<PackageReference Include="MySql.Data" Version="8.0.13" />-->
     <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="3.1.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="5.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="5.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUi" Version="5.0.0" />
     <PackageReference Include="Qiniu.Shared" Version="7.2.15" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="5.6.0" />
     <PackageReference Include="ZKWeb.System.Drawing" Version="4.0.1" />

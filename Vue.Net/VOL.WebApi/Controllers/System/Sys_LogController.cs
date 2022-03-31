@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 using VOL.Core.Controllers.Basic;
 using VOL.Core.DBManager;
-//using VOL.Core.Swagger;
+using VOL.Core.Swagger;
 using VOL.Entity.DomainModels;
 using VOL.System.IServices;
 
@@ -16,7 +16,7 @@ namespace VOL.System.Controllers
     /// 
     /// </summary>
     [Route("api/Sys_Log")]
-    //[ApiGroup(ApiGroupNames.Sys)] //接口分组
+    [ApiGroup(ApiGroupNames.Sys)] //接口分组
     public partial class Sys_LogController : ApiBaseController<ISys_LogService>
     {
         /// <summary>

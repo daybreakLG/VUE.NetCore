@@ -3,12 +3,17 @@ using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Threading.Tasks;
 using VOL.Core.Filters;
+using VOL.Core.Swagger;
 using VOL.Entity.DomainModels;
 
 namespace VOL.WebApi.Controllers.Builder
 {
+  
     [JWTAuthorize]
     [Route("/api/Builder")]
+    
+    //[HiddenApi]  //隐藏接口
+    [ApiGroup(ApiGroupNames.Builder)] //接口分组
     public class BuilderController : Controller
     {
         private ISys_TableInfoService Service;

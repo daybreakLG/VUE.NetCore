@@ -1,15 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
+
 using VOL.Core.Controllers.Basic;
-using VOL.Core.Enums;
 using VOL.Core.Filters;
-using VOL.Entity.DomainModels;
+using VOL.Core.Swagger;
 using VOL.System.IServices;
 
 namespace VOL.System.Controllers
 {
     [Route("api/menu")]
     [ApiController, JWTAuthorize()]
+    [ApiGroup(ApiGroupNames.Sys)] //接口分组
     public partial class Sys_MenuController : ApiBaseController<ISys_MenuService>
     {
         private ISys_MenuService _service { get; set; }
