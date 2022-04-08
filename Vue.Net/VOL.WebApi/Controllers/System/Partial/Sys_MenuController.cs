@@ -64,5 +64,22 @@ namespace VOL.System.Controllers
             return Json(webResponse.OK("删除成功"));
         }
 
+        [HttpPost, Route("getButtons"), AllowAnonymous]
+        public async Task<IActionResult> GetButtons()
+        {
+            var result = await Task.Run(() =>
+            {
+                List<dynamic> objList = new List<dynamic>();
+                //遍历枚举
+                foreach (ActionPermissionOptions suit in Enum.GetValues(typeof(ActionPermissionOptions)))
+                {
+                    //Console.WriteLine((int)suit + " " + suit.GetDisplayName() + ":" + suit.ToString());
+                    var obj = new { text = suit.GetDisplayName(), value = suit.ToString() };
+                    objList.Add(obj);
+                }
+                return objList;
+            });
+            return Json(result);
+        }
     }
 }

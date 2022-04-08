@@ -288,28 +288,28 @@ export default defineComponent({
   setup () {
     const tree = ref([]);
     const actionValues = ref([]);
-    const action = ref([
-      { text: "查询", value: "Search" },
-      { text: "新建", value: "Add" },
-      { text: "删除", value: "Delete" },
-      { text: "编辑", value: "Update" },
-      { text: "导入", value: "Import" },
-      { text: "导出", value: "Export" },
-      { text: "上传", value: "Upload" },
-      { text: "审核", value: "Audit" },
-    ]);
+    const action = ref([]);
     const actions = ref([]);
-    actionValues.value = action.value.map((x) => {
-      return x.value;
-    });
+    // actionValues.value = action.value.map((x) => {
+    //   return x.value;
+    // });
     const initTree = () => {
       http.post("/api/menu/getMenu", {}, true).then((x) => {
         x.forEach(item=>{item.icon='el-icon-menu'})
         tree.value = x;
       });
     };
+    const initButtons = () => {
+      http.post("/api/menu/getButtons", {}, true).then((x) => {
+        //x.forEach(item => { item.icon = 'el-icon-menu' })
+        action.value = x;
+        //console.log(x);
+         actionValues.value = action.value.map((x) => {
+      return x.value;
+    });
     onMounted(() => {
       initTree();
+      initButtons();
     });
     const actionModel = ref(false);
     const checkAll = ref(false);
@@ -463,7 +463,7 @@ export default defineComponent({
           fields.value.icon = x.icon;
           if (x.auth) {
             x.auth = JSON.parse(x.auth);
-            action.value.splice(8, action.value.length);
+            //action.value.splice(8, action.value.length);
 
             actions.value = x.auth.map((element) => {
               if (actionValues.value.indexOf(element.value) == -1) {
@@ -472,7 +472,7 @@ export default defineComponent({
               return element.value;
             });
           } else {
-            action.value.splice(8, action.value.length);
+            //action.value.splice(8, action.value.length);
             x.auth = [];
             fields.value.icon = "";
             actions.value = [];
