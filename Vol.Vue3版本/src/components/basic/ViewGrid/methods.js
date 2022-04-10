@@ -878,6 +878,23 @@ let methods = {
   modelOpenProcess(row) {
     this.$nextTick(() => {
       this.modelOpenAfter(row);
+        //新建弹出框时，如果有是否用字段 ，统一设置 是否可用默认为 “是” 
+        // 1.字典数据   字典编号 用 “Enable”
+        // 2.代码生成器 编辑类型用 Radio
+        if (this.currentAction == "Add") {
+          this.editFormOptions.forEach((item) => {
+            item.forEach((x) => {
+              //如果是编辑帐号设置为只读
+              if (x.field == "Enable") {
+                //新建时默认选择中第一个下拉框的值，如果要选中其他的值，请遍历x.data获取key
+                /*注意:如果下拉框的数据源是自定义sql，并且key是数字，请将（x.data[0].key*1）转换成数字*/
+                this.editFormFields.Enable = x.data[0].key;
+                //可以指定其他input标签的默认值
+                // this.editFormFields.DelYn=1
+              }
+            });
+          });
+        }
     });
     return;
     // if (!this.$refs.form) {
