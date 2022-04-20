@@ -689,7 +689,7 @@ export default defineComponent({
       //2021.08.30增加动态计算表单宽度
       let _span = 0;
       this.formRules.forEach((row, xIndex) => {
-		//2022.04.20追加隐藏的元素不参与动态计算表单宽度
+        //2022.04.20追加表单中隐藏的元素不参与动态计算表单宽度
         let rowLength = 0; // 初始化表单元素的数量
         row.forEach((item) => {
           if (item.hidden != true) {
@@ -1269,5 +1269,8 @@ export default defineComponent({
 }
 .el-form-item ::v-deep(.el-checkbox .el-checkbox__label) {
   padding-left: 5px;
+}
+.el-form-item ::v-deep(textarea) {
+  font-family: "Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","微软雅黑",Arial,sans-serif !important;
 }
 </style>
