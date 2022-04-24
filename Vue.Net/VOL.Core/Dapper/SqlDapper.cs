@@ -1,6 +1,6 @@
 ﻿
 using Dapper;
-using MySql.Data.MySqlClient;
+using MySqlConnector;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -82,10 +82,10 @@ namespace VOL.Core.Dapper
                     dbTransaction.Commit();
                     return reslutT;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     dbTransaction?.Rollback();
-                    throw ex;
+                    throw;
                 }
                 finally
                 {
@@ -130,10 +130,10 @@ namespace VOL.Core.Dapper
                     }
                     return reslutT;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     dbTransaction?.Rollback();
-                    throw ex;
+                    throw;
                 }
             }
         }
@@ -800,9 +800,9 @@ namespace VOL.Core.Dapper
                 }
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                throw;
             }
             return insertCount;
             //   File.Delete(path);

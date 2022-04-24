@@ -56,7 +56,7 @@ namespace VOL.Core.Extensions
                     rowList.Add(row);
                 }
             }
-            catch (Exception ex) { throw ex; }
+            catch (Exception ) { throw; }
             finally
             {
                 Reader.Close();
@@ -125,10 +125,9 @@ namespace VOL.Core.Extensions
                     objectList.Add(model);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-
-                throw ex;
+                throw;
             }
             finally
             {

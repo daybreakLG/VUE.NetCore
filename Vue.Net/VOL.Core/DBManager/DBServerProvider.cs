@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using MySqlConnector;
 using Npgsql;
 using System;
 using System.Collections.Generic;
@@ -60,19 +61,19 @@ namespace VOL.Core.DBManager
         }
         public static IDbConnection GetDbConnection(string connString = null)
         {
-            if (connString==null)
+            if (connString == null)
             {
                 connString = ConnectionPool[DefaultConnName];
-            }  
+            }
             if (DBType.Name == DbCurrentType.MySql.ToString())
             {
-                return new MySql.Data.MySqlClient.MySqlConnection(connString);
+                return new MySqlConnection(connString);
             }
             if (DBType.Name == DbCurrentType.PgSql.ToString())
             {
                 return new NpgsqlConnection(connString);
             }
-            return new SqlConnection(connString); 
+            return new SqlConnection(connString);
         }
 
 
@@ -82,16 +83,16 @@ namespace VOL.Core.DBManager
         /// <param name="connString">如果connString为null 执行重载GetDbConnection(string connString = null)</param>
         /// <param name="dapperType">指定连接数据库的类型：MySql/MsSql/PgSql</param>
         /// <returns></returns>
-        public static IDbConnection GetDbConnection(string connString = null, DbCurrentType dbCurrentType=DbCurrentType.Default)
+        public static IDbConnection GetDbConnection(string connString = null, DbCurrentType dbCurrentType = DbCurrentType.Default)
         {
             //默认获取DbConnection
-            if (connString.IsNullOrEmpty()|| DbCurrentType.Default== dbCurrentType)
+            if (connString.IsNullOrEmpty() || DbCurrentType.Default == dbCurrentType)
             {
                 return GetDbConnection(connString);
             }
-            if (dbCurrentType==DbCurrentType.MySql)
+            if (dbCurrentType == DbCurrentType.MySql)
             {
-                return new MySql.Data.MySqlClient.MySqlConnection(connString);
+                return new MySqlConnection(connString);
             }
             if (dbCurrentType == DbCurrentType.PgSql)
             {
