@@ -894,8 +894,8 @@ export default defineComponent({
     validateRow(row, option1) {
       if (!this.validateColum(option1, row)) {
         this.errorFiled = option1.field;
-        _errMsg = option1.title + _errMsg;
-        this.$message.error(_errMsg);
+		let errMsg = option1.title + _errMsg;
+        this.$message.error(errMsg);
         return false;
       }
       this.errorFiled = '';
