@@ -689,7 +689,16 @@ export default defineComponent({
       //2021.08.30增加动态计算表单宽度
       let _span = 0;
       this.formRules.forEach((row, xIndex) => {
-        if (row.length > _span) _span = row.length;
+        //2022.04.20追加表单中隐藏的元素不参与动态计算表单宽度
+        let rowLength = 0; // 初始化表单元素的数量
+        row.forEach((item) => {
+          if (item.hidden != true) {
+            // 计算宽度是，不计隐藏的元素
+            rowLength++;
+          }
+        });
+
+        if (rowLength > _span) _span = row.length;
       });
       let rete =
         Math.round(((item.colSize || 12 / _span) / 0.12) * colPow, 10.0) /

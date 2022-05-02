@@ -735,16 +735,13 @@ namespace VOL.Core.BaseProvider
                 if (CheckResponseResult())
                     return Response;
             }
-            mainEnity.SetModifyDefaultVal();
+            
             //主表修改
             //不修改!CreateFields.Contains创建人信息
             repository.Update(mainEnity, typeof(T).GetEditField()
                 .Where(c => saveModel.MainData.Keys.Contains(c) && !CreateFields.Contains(c))
                 .ToArray());
-            foreach (var item in saveModel.DetailData)
-            {
-                item.SetModifyDefaultVal();
-            }
+            
             //明细修改
             editList.ForEach(x =>
             {
@@ -756,8 +753,7 @@ namespace VOL.Core.BaseProvider
                     .Keys.Where(k => k != detailKeyInfo.Name)
                     .Where(r => !CreateFields.Contains(r))
                     .ToArray();
-                //設置默認值
-                x.SetModifyDefaultVal();
+                
                 //添加修改字段
                 repository.Update<DetailT>(x, updateField);
             });
@@ -865,7 +861,6 @@ namespace VOL.Core.BaseProvider
             //设置修改时间,修改人的默认值
             UserInfo userInfo = UserContext.Current.UserInfo;
             saveModel.SetDefaultVal(AppSetting.ModifyMember, userInfo);
-
 
             //判断提交的数据与实体格式是否一致
             string result = type.ValidateDicInEntity(saveModel.MainData, true, false, UserIgnoreFields);
@@ -981,6 +976,9 @@ namespace VOL.Core.BaseProvider
             string deatilDefaultVal = detailKeyInfo.PropertyType.Assembly.CreateInstance(detailKeyInfo.PropertyType.FullName).ToString();
             foreach (Dictionary<string, object> dic in saveModel.DetailData)
             {
+				 // 设置修改时间,修改人Id的默认值
+                saveModel.SetDefaultVal(AppSetting.ModifyMember, userInfo);
+				
                 //不包含主键的默认添加主键默认值，用于后面判断是否为新增数据
                 if (!dic.ContainsKey(detailKeyInfo.Name))
                 {
