@@ -691,7 +691,7 @@ export default defineComponent({
   },
   methods: {
     getColWidth(item) {
-      //2021.08.31 增加动态计算表单宽度
+      //2021.08.30 增加动态计算表单宽度
       let _span = 0;
       this.formRules.forEach((row, xIndex) => {
         //2022.05.06 追加表单中隐藏的元素不参与动态计算表单宽度
