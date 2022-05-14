@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -116,7 +117,7 @@ namespace VOL.System.Services
         public object GetTableDictionary(Dictionary<string, object[]> keyData)
         {
             // 2020.08.06增加pgsql获取数据源
-            if (DBType.Name == DbCurrentType.PgSql.ToString())
+            if (DBType.Name.Equals(nameof(DbCurrentType.PgSql),StringComparison.OrdinalIgnoreCase))
             {
                 return GetPgSqlTableDictionary(keyData);
             }
@@ -124,7 +125,7 @@ namespace VOL.System.Services
                 .Select(x => new { x.DicNo, x.DbSql })
                 .ToList();
             List<object> list = new List<object>();
-            string keySql = DBType.Name == DbCurrentType.MySql.ToString() ? "t.key" : "t.[key]";
+            string keySql = DBType.Name.Equals(nameof(DbCurrentType.MySql),StringComparison.OrdinalIgnoreCase) ? "t.key" : "t.[key]";
             dicInfo.ForEach(x =>
             {
                 if (keyData.TryGetValue(x.DicNo, out object[] data))

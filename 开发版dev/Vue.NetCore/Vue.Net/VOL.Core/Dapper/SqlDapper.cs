@@ -580,13 +580,13 @@ namespace VOL.Core.Dapper
                 columns = properties.Select(x => x.Name).ToArray();
             }
             string sql = null;
-            if (DBType.Name == DbCurrentType.MySql.ToString())
+            if (DBType.Name.Equals(nameof(DbCurrentType.MySql),StringComparison.OrdinalIgnoreCase))
             {
                 //mysql批量写入待优化
                 sql = $"insert into {entityType.GetEntityTableName()}({string.Join(",", columns)})" +
                  $"values(@{string.Join(",@", columns)});";
             }
-            else if (DBType.Name == DbCurrentType.PgSql.ToString())
+            else if (DBType.Name.Equals(nameof(DbCurrentType.PgSql),StringComparison.OrdinalIgnoreCase))
             {
                 //todo pgsql批量写入 待检查是否正确
                 sql = $"insert into {entityType.GetEntityTableName()}({"\"" + string.Join("\",\"", columns) + "\""})" +
@@ -603,7 +603,7 @@ namespace VOL.Core.Dapper
             return Execute<int>((conn, dbTransaction) =>
             {
                 //todo pgsql待实现
-                return conn.Execute(sql, (DBType.Name == DbCurrentType.MySql.ToString() || DBType.Name == DbCurrentType.PgSql.ToString()) ? entities.ToList() : null, dbTransaction);
+                return conn.Execute(sql, (DBType.Name.Equals(nameof(DbCurrentType.MySql),StringComparison.OrdinalIgnoreCase) || DBType.Name.Equals(nameof(DbCurrentType.PgSql),StringComparison.OrdinalIgnoreCase)) ? entities.ToList() : null, dbTransaction);
             }, beginTransaction);
         }
 
@@ -645,7 +645,7 @@ namespace VOL.Core.Dapper
                 properties = properties.Where(x => updateFileds.GetExpressionToArray().Contains(x.Name));
             }
 
-            if (DBType.Name == DbCurrentType.MySql.ToString())
+            if (DBType.Name.Equals(nameof(DbCurrentType.MySql),StringComparison.OrdinalIgnoreCase))
             {
                 List<string> paramsList = new List<string>();
                 foreach (var item in properties)
@@ -681,7 +681,7 @@ namespace VOL.Core.Dapper
                  : $"'{string.Join("','", keys)}'";
             string sql;
             // 2020.08.06增加pgsql删除功能
-            if (DBType.Name == DbCurrentType.PgSql.ToString())
+            if (DBType.Name.Equals(nameof(DbCurrentType.PgSql),StringComparison.OrdinalIgnoreCase))
             {
                 sql = $"DELETE FROM \"public\".\"{entityType.GetEntityTableName()}\" where \"{tKey}\" in ({joinKeys});";
             }

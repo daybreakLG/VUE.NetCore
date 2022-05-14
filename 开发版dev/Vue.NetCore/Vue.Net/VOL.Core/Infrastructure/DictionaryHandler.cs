@@ -45,7 +45,7 @@ namespace VOL.Core.Infrastructure
         /// <returns></returns>
         public static string GetRolesSql()
         {
-            if (DBType.Name == DbCurrentType.PgSql.ToString())
+            if (DBType.Name.Equals(nameof(DbCurrentType.PgSql),StringComparison.OrdinalIgnoreCase))
             {
                 return "SELECT \"Role_Id\" as key,\"RoleName\" as value from Sys_Role";
             }

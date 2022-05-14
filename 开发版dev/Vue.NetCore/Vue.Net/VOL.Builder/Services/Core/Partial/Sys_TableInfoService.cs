@@ -1261,7 +1261,7 @@ DISTINCT
             tableId = repository.Find(x => x.TableName == tableName, s => s.Table_Id).FirstOrDefault();
             if (tableId > 0)
                 return tableId;
-            bool isMySql = DBType.Name == DbCurrentType.MySql.ToString();
+            bool isMySql = DBType.Name.Equals(nameof(DbCurrentType.MySql),StringComparison.OrdinalIgnoreCase);
             Sys_TableInfo tableInfo = new Sys_TableInfo()
             {
                 ParentId = parentId,
@@ -1738,7 +1738,7 @@ DISTINCT
             {
                 string tableTrueName = tableInfo.TableTrueName;
                 //2020.06.14 pgsql数据库，设置表名为小写(数据库创建表的时候也要使用小写)
-                if (DBType.Name == DbCurrentType.PgSql.ToString())
+                if (DBType.Name.Equals(nameof(DbCurrentType.PgSql),StringComparison.OrdinalIgnoreCase))
                 {
                     tableTrueName = tableTrueName.ToLower();
                 }

@@ -64,11 +64,11 @@ namespace VOL.Core.DBManager
             {
                 connString = ConnectionPool[DefaultConnName];
             }  
-            if (DBType.Name == DbCurrentType.MySql.ToString())
+            if (DBType.Name.Equals(nameof(DbCurrentType.MySql),StringComparison.OrdinalIgnoreCase))
             {
                 return new MySql.Data.MySqlClient.MySqlConnection(connString);
             }
-            if (DBType.Name == DbCurrentType.PgSql.ToString())
+            if (DBType.Name.Equals(nameof(DbCurrentType.PgSql),StringComparison.OrdinalIgnoreCase))
             {
                 return new NpgsqlConnection(connString);
             }
