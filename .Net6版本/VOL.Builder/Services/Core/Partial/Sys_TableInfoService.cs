@@ -1543,17 +1543,22 @@ DISTINCT
             StringBuilder AttributeBuilder = new StringBuilder();
             sysColumn = sysColumn.OrderByDescending(c => c.OrderNo).ToList();
             bool addIgnore = false;
+            int SpaceLenOfIndented = 7;
             foreach (Sys_TableColumn column in sysColumn)
             {
                 column.ColumnType = (column.ColumnType ?? "").Trim();
                 AttributeBuilder.Append("/// <summary>");
                 AttributeBuilder.Append("\r\n");
-                AttributeBuilder.Append("       ///" + column.ColumnCnName + "");
+                AttributeBuilder.Append(' ',SpaceLenOfIndented);
+                AttributeBuilder.Append("///" + column.ColumnCnName + "");
                 AttributeBuilder.Append("\r\n");
-                AttributeBuilder.Append("       /// </summary>");
+                AttributeBuilder.Append(' ',SpaceLenOfIndented);
+                AttributeBuilder.Append("/// </summary>");
                 AttributeBuilder.Append("\r\n");
-                if (column.IsKey == 1) { AttributeBuilder.Append(@"       [Key]" + ""); AttributeBuilder.Append("\r\n"); }
-                AttributeBuilder.Append("       [Display(Name =\"" + (
+                if (column.IsKey == 1) { AttributeBuilder.Append(' ',SpaceLenOfIndented);
+ AttributeBuilder.Append(@"[Key]" + ""); AttributeBuilder.Append("\r\n"); }
+                AttributeBuilder.Append(' ',SpaceLenOfIndented);
+                AttributeBuilder.Append("[Display(Name =\"" + (
                     string.IsNullOrEmpty(column.ColumnCnName) ? column.ColumnName : column.ColumnCnName
                     ) + "\")]");
                 AttributeBuilder.Append("\r\n");
@@ -1568,14 +1573,16 @@ DISTINCT
                 if (column.ColumnType == "string" && column.Maxlength > 0 && column.Maxlength < 8000)
                 {
 
-                    AttributeBuilder.Append("       [MaxLength(" + column.Maxlength + ")]");
+                    AttributeBuilder.Append(' ',SpaceLenOfIndented);
+                    AttributeBuilder.Append("[MaxLength(" + column.Maxlength + ")]");
                     AttributeBuilder.Append("\r\n");
                 }
                 //不是数据列的，返回页面数据前不包含此列的数据
                 if (column.IsColumnData == 0 && createType == 1)
                 {
                     addIgnore = true;
-                    AttributeBuilder.Append("       [JsonIgnore]");
+                    AttributeBuilder.Append(' ',SpaceLenOfIndented);
+                    AttributeBuilder.Append("[JsonIgnore]");
                     AttributeBuilder.Append("\r\n");
                 }
                 //[Column(TypeName="bigint")]如果与字段类型不同会产生异常
@@ -1584,7 +1591,8 @@ DISTINCT
                 {
                     if (!string.IsNullOrEmpty(tableColumnInfo.Prec_Scale) && !tableColumnInfo.Prec_Scale.EndsWith(",0"))
                     {
-                        AttributeBuilder.Append("       [DisplayFormat(DataFormatString=\"" + tableColumnInfo.Prec_Scale + "\")]");
+                        AttributeBuilder.Append(' ',SpaceLenOfIndented);
+                        AttributeBuilder.Append("[DisplayFormat(DataFormatString=\"" + tableColumnInfo.Prec_Scale + "\")]");
                         AttributeBuilder.Append("\r\n");
                     }
 
@@ -1614,7 +1622,8 @@ DISTINCT
 
                         }
                     }
-                    AttributeBuilder.Append("       [Column(TypeName=\"" + tableColumnInfo.ColumnType + maxLength + "\")]");
+                    AttributeBuilder.Append(' ',SpaceLenOfIndented);
+                    AttributeBuilder.Append("[Column(TypeName=\"" + tableColumnInfo.ColumnType + maxLength + "\")]");
                     AttributeBuilder.Append("\r\n");
 
 
@@ -1631,13 +1640,15 @@ DISTINCT
 
                 if (column.EditRowNo != null)
                 {
-                    AttributeBuilder.Append("       [Editable(true)]");
+                    AttributeBuilder.Append(' ',SpaceLenOfIndented);
+                    AttributeBuilder.Append("[Editable(true)]");
                     AttributeBuilder.Append("\r\n");
                 }
                 // && column.ColumnType.ToLower() == "string"
                 if (column.IsNull == 0 || (createType == 2 && column.ApiIsNull == 0))
                 {
-                    AttributeBuilder.Append("       [Required(AllowEmptyStrings=false)]");
+                    AttributeBuilder.Append(' ',SpaceLenOfIndented);
+                    AttributeBuilder.Append("[Required(AllowEmptyStrings=false)]");
                     AttributeBuilder.Append("\r\n");
                 }
                 string columnType = (column.ColumnType == "Date" ? "DateTime" : column.ColumnType).Trim();
@@ -1658,7 +1669,8 @@ DISTINCT
                 {
                     columnType = "Guid" + (column.IsNull == 1 ? "?" : "");
                 }
-                AttributeBuilder.Append("       public " + columnType + " " + column.ColumnName + " { get; set; }");
+                AttributeBuilder.Append(' ',SpaceLenOfIndented);
+                AttributeBuilder.Append("public " + columnType + " " + column.ColumnName + " { get; set; }");
                 AttributeBuilder.Append("\r\n\r\n       ");
             }
             if (!string.IsNullOrEmpty(tableInfo.DetailName) && createType == 1)
