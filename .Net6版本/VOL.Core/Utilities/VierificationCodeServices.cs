@@ -2,6 +2,7 @@
 using System.DrawingCore;
 using System.DrawingCore.Imaging;
 using System.IO;
+using System.Runtime.Versioning;
 
 namespace DotNet.Utilities
 {
@@ -45,7 +46,8 @@ namespace DotNet.Utilities
         /// 该方法是将生成的随机数写入图像文件  
         /// </summary>  
         /// <param name="code">code是一个随机数</param>
-        /// <param name="numbers">生成位数（默认4位）</param>  
+        /// <param name="numbers">生成位数（默认4位）</param>
+        [SupportedOSPlatform("Windows")]
         public static MemoryStream Create(out string code, int numbers = 4)
         {
             code = RndNum(numbers);
