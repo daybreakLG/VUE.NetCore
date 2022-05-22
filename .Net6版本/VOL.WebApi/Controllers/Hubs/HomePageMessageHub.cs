@@ -14,8 +14,8 @@ using VOL.System.IServices;
 namespace VOL.WebApi.Controllers.Hubs
 {
     /// <summary>
-    /// https://docs.microsoft.com/zh-cn/aspnet/core/signalr/introduction?view=aspnetcore-3.1
-    /// https://docs.microsoft.com/zh-cn/aspnet/core/signalr/javascript-client?view=aspnetcore-6.0&tabs=visual-studio
+    /// <![CDATA[https://docs.microsoft.com/zh-cn/aspnet/core/signalr/introduction?view=aspnetcore-3.1]]>
+    /// <![CDATA[https://docs.microsoft.com/zh-cn/aspnet/core/signalr/javascript-client?view=aspnetcore-6.0&tabs=visual-studio]]>
     /// </summary>
     public class HomePageMessageHub : Hub
     {
@@ -52,7 +52,7 @@ namespace VOL.WebApi.Controllers.Hubs
         /// </summary>
         /// <param name="ex"></param>
         /// <returns></returns>
-        public override async Task OnDisconnectedAsync(Exception ex)
+        public override async Task OnDisconnectedAsync(Exception? ex)
         {
             //Console.WriteLine($"断开连接{Context.ConnectionId}");
             //从组中删除

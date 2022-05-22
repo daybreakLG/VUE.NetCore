@@ -298,7 +298,7 @@ namespace VOL.System.Services
                 //标识缓存已更新
                 base.CacheContext.Add(roleId.GetRoleIdKey(), _version);
 
-                _responseContent.OK($"保存成功：新增加配菜单权限{addCount}条,更新菜单{updateCount}条,删除权限{delAuths.Count()}条");
+                _responseContent.OK($"保存成功：新增加配菜单权限{addCount}条,更新菜单{updateCount}条,删除权限{delAuths.Count}条");
             }
             catch (Exception ex)
             {

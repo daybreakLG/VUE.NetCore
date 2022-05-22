@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -33,7 +34,7 @@ namespace VOL.System.Services
 
         public object GetVueDictionary(string[] dicNos)
         {
-            if (dicNos == null || dicNos.Count() == 0) return new string[] { };
+            if (dicNos == null || dicNos.Length == 0) return Array.Empty<string>();
             var dicConfig = DictionaryManager.GetDictionaries(dicNos, false).Select(s => new
             {
                 dicNo = s.DicNo,
