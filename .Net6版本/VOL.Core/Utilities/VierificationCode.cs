@@ -1,9 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
-using System.Text;
+using System.Runtime.Versioning;
 
 namespace VOL.Core.Utilities
 {
@@ -31,6 +30,8 @@ namespace VOL.Core.Utilities
             }
             return code;
         }
+        [SupportedOSPlatform("Windows")]
+        [Obsolete("仅在 Windows 上支持 System.Drawing.Common,具体请参考：https://docs.microsoft.com/zh-cn/dotnet/core/compatibility/core-libraries/6.0/system-drawing-common-windows-only")]
         public static string CreateBase64Imgage(string code)
         {
             Random random = new Random();
@@ -64,12 +65,11 @@ namespace VOL.Core.Utilities
                 }
                 g.DrawString(code.Substring(i, 1), f, b, 3 + (i * 12), ii);//绘制一个验证字符
             }
-            using (MemoryStream stream = new MemoryStream())
-            {
-                img.Save(stream, ImageFormat.Jpeg);
-                byte[] b = stream.ToArray();
-                return Convert.ToBase64String(stream.ToArray());
-            }
+
+            using var stream = new MemoryStream();
+            img.Save(stream, ImageFormat.Jpeg);
+            stream.TryGetBuffer(out ArraySegment<byte> buffer);
+            return Convert.ToBase64String(buffer.Array);
         }
     }
 }

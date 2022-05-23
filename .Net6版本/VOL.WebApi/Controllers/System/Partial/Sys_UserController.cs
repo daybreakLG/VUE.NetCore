@@ -1,27 +1,21 @@
 ﻿
+using System;
+using System.Collections.Concurrent;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Concurrent;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Threading.Tasks;
 using VOL.Core.CacheManager;
 using VOL.Core.Configuration;
-using VOL.Core.Controllers.Basic;
-using VOL.Core.DBManager;
-using VOL.Core.EFDbContext;
 using VOL.Core.Enums;
 using VOL.Core.Extensions;
 using VOL.Core.Filters;
-using VOL.Core.Infrastructure;
 using VOL.Core.ManageUser;
 using VOL.Core.ObjectActionValidator;
 using VOL.Core.Services;
 using VOL.Core.Utilities;
-using VOL.Entity.AttributeManager;
 using VOL.Entity.DomainModels;
 using VOL.System.IRepositories;
 using VOL.System.IServices;
@@ -169,7 +163,7 @@ namespace VOL.System.Controllers
             string code = VierificationCode.RandomText();
             var data = new
             {
-                img = VierificationCode.CreateBase64Imgage(code),
+                img = VierificationCodeHelpers.CreateBase64Image(code),
                 uuid = Guid.NewGuid()
             };
             HttpContext.GetService<IMemoryCache>().Set(data.uuid.ToString(), code, new TimeSpan(0, 5, 0));

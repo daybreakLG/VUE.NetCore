@@ -64,7 +64,7 @@ namespace VOL.Core.Extensions
             builder.RegisterType<ObjectModelValidatorState>().InstancePerLifetimeScope();
             string connectionString = DBServerProvider.GetConnectionString(null);
 
-            if (DBType.Name == DbCurrentType.MySql.ToString())
+            if (DBType.Name.Equals(nameof(DbCurrentType.MySql),StringComparison.OrdinalIgnoreCase))
             {
                 //2020.03.31增加dapper对mysql字段Guid映射
                 SqlMapper.AddTypeHandler(new DapperParseGuidTypeHandler());
@@ -74,7 +74,7 @@ namespace VOL.Core.Extensions
                 //mysql8.x的版本使用Pomelo.EntityFrameworkCore.MySql 3.1会产生异常，需要在字符串连接上添加allowPublicKeyRetrieval=true
                 services.AddDbContextPool<VOLContext>(optionsBuilder => { optionsBuilder.UseMySql(connectionString); }, 64);
             }
-            else if (DBType.Name == DbCurrentType.PgSql.ToString())
+            else if (DBType.Name.Equals(nameof(DbCurrentType.PgSql),StringComparison.OrdinalIgnoreCase))
             {
                 services.AddDbContextPool<VOLContext>(optionsBuilder => { optionsBuilder.UseNpgsql(connectionString); }, 64);
             }

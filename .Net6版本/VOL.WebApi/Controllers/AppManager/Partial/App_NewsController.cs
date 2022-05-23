@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
 using VOL.AppManager.IRepositories;
@@ -76,7 +77,7 @@ namespace VOL.AppManager.Controllers
                  ?.ToList();
             if (data == null)
             {
-                return Json(new object[] { });
+                return Json(Array.Empty<object>());
             }
             return Json(data);
         }

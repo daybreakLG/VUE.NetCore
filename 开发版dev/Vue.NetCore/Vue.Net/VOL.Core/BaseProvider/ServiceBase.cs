@@ -1066,7 +1066,7 @@ namespace VOL.Core.BaseProvider
 
             string sql = $"DELETE FROM {entityType.GetEntityTableName() } where {tKey} in ({joinKeys});";
             // 2020.08.06增加pgsql删除功能
-            if (DBType.Name == DbCurrentType.PgSql.ToString())
+            if (DBType.Name.Equals(nameof(DbCurrentType.PgSql),StringComparison.OrdinalIgnoreCase))
             {
                 sql = $"DELETE FROM \"public\".\"{entityType.GetEntityTableName() }\" where \"{tKey}\" in ({joinKeys});";
             }
@@ -1075,7 +1075,7 @@ namespace VOL.Core.BaseProvider
                 Type detailType = GetRealDetailType();
                 if (detailType != null)
                 {
-                    if (DBType.Name == DbCurrentType.PgSql.ToString())
+                    if (DBType.Name.Equals(nameof(DbCurrentType.PgSql),StringComparison.OrdinalIgnoreCase))
                     {
                         sql += $"DELETE FROM \"public\".\"{detailType.GetEntityTableName()}\" where \"{tKey}\" in ({joinKeys});";
                     }
