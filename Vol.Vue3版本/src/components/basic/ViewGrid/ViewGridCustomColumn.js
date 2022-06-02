@@ -105,6 +105,7 @@ export default {
     this.viewModel = true;
   },
   closeCustomModel() {
+    this.viewModel = false;//2022.06.02 追加关闭弹出框
     if (this.checkColumnChanged()) {
       this.viewColumns = JSON.parse(JSON.stringify(this.viewColumnsClone));
     }
