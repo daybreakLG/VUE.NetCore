@@ -83,7 +83,7 @@ namespace VOL.System.Services
                     return webResponse.Error("获取表单出错");
                 }
                 webResponse.Code = "-1";
-                return webResponse.OK(null, path.EncryptDES(AppSetting.Secret.ExportFile));
+                return webResponse.OK(null, AppSetting.Secret.ExportFile);
             };
             return base.Export(pageData);
         } 
