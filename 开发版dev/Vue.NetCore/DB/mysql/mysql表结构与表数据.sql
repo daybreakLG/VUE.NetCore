@@ -8,25 +8,25 @@
  Source Schema         : dev1
 
  Target Server Type    : MySQL
- Target Server Version : 50729
+ Target Server Version : 50799
  File Encoding         : 65001
 
- Date: 14/11/2020 14:59:17
+ Date: 15/08/2022 12:07:14
 */
 
-SET NAMES utf8mb4;
+SET NAMES utf8;
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- ----------------------------
 -- Table structure for Sys_City
 -- ----------------------------
-DROP TABLE IF EXISTS `Sys_City`;
 CREATE TABLE `Sys_City`  (
-  `CityId` int(11) NOT NULL,
-  `CityCode` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `CityName` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ProvinceCode` varchar(20) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+  `CityId` int NOT NULL,
+  `CityCode` varchar(20) NULL,
+  `CityName` varchar(30) NULL,
+  `ProvinceCode` varchar(20) NULL,
+  PRIMARY KEY (`CityId`)
+);
 
 -- ----------------------------
 -- Records of Sys_City
@@ -380,161 +380,119 @@ INSERT INTO `Sys_City` VALUES (345, '659000', '省直辖行政单位', '650000')
 -- ----------------------------
 -- Table structure for Sys_Dictionary
 -- ----------------------------
-DROP TABLE IF EXISTS `Sys_Dictionary`;
 CREATE TABLE `Sys_Dictionary`  (
-  `Dic_ID` int(11) NOT NULL AUTO_INCREMENT,
-  `Config` varchar(4000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `CreateDate` datetime(0) NULL DEFAULT NULL,
-  `CreateID` int(11) NULL DEFAULT NULL,
-  `Creator` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DBServer` varchar(4000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DbSql` varchar(4000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DicName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
-  `DicNo` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
-  `Enable` tinyint(4) NOT NULL,
-  `Modifier` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ModifyDate` datetime(0) NULL DEFAULT NULL,
-  `ModifyID` int(11) NULL DEFAULT NULL,
-  `OrderNo` int(11) NULL DEFAULT NULL,
-  `ParentId` int(11) NOT NULL,
-  `Remark` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  PRIMARY KEY (`Dic_ID`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 69 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+  `Dic_ID` int NOT NULL,
+  `Config` text NULL,
+  `CreateDate` datetime NULL,
+  `CreateID` int NULL,
+  `Creator` varchar(30) NULL,
+  `DBServer` text NULL,
+  `DbSql` text NULL,
+  `DicName` varchar(100) NOT NULL,
+  `DicNo` varchar(100) NOT NULL,
+  `Enable` tinyint NOT NULL,
+  `Modifier` varchar(30) NULL,
+  `ModifyDate` datetime NULL,
+  `ModifyID` int NULL,
+  `OrderNo` int NULL,
+  `ParentId` int NOT NULL,
+  `Remark` text NULL,
+  PRIMARY KEY (`Dic_ID`)
+);
 
 -- ----------------------------
 -- Records of Sys_Dictionary
 -- ----------------------------
-INSERT INTO `Sys_Dictionary` VALUES (3, '{valueField: \'Enable\',\ntextField: \'Enable\',\n containField: null,\n  handler: null }', '2019-07-05 17:36:23', NULL, 'admin', '1', NULL, '是否值', 'enable', 1, '测试超级管理员', '2018-07-10 16:38:51', 1, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (30, '{valueField: \'Success\',\n textField: \'Success\', \n containField: null,\n handler: null }\n', '2018-06-11 18:26:05', 0, '测试超级管理员', NULL, NULL, '响应状态', 'restatus', 1, '测试超级管理员', '2018-06-12 10:21:48', 1, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (31, '{valueField: \'LogType\',\n textField: \'LogType\', \n containField: null,\n handler: null }\n', '2018-06-12 14:46:07', NULL, '测试超级管理员', NULL, NULL, '日志类型', 'log', 1, '超级管理员', '2019-11-25 09:26:09', 1, NULL, 1, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (32, '{valueField: \'Role_Id\',\n textField: \'RoleName\', \n containField: [\'Role_Id\',\'RoleName\'],\n handler: null }\n', '2018-06-14 16:48:35', NULL, '测试超级管理员', NULL, 'SELECT Role_Id as \'key\',RoleName as \'value\' FROM Sys_Role WHERE Enable=1\n', '角色列表', 'roles', 1, '测试超级管理员', '2018-07-13 15:03:53', 1, 123, 0, 'sql语句需要key,value列，界面才能绑定数据源');
-INSERT INTO `Sys_Dictionary` VALUES (35, '{\n valueField: \'AuditStatus\',\n textField: \'AuditStatus\',\n  containField:null \n}', '2018-07-10 10:51:37', NULL, '测试超级管理员', NULL, NULL, '审核状态', 'audit', 1, '测试超级管理员', '2018-07-10 11:02:59', 1, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (36, '{\n valueField: \'Variety\',\n textField: \'Variety\',\n  containField:null \n}', '2018-07-10 14:06:12', 1, '测试超级管理员', NULL, NULL, '品种', 'pz', 1, NULL, NULL, NULL, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (37, '{\n valueField: \'AgeRange\',\n textField: \'AgeRange\',\n  containField:null \n}', '2018-07-10 14:07:46', NULL, '测试超级管理员', NULL, NULL, '月龄', 'age', 1, '测试超级管理员', '2018-07-10 14:14:49', 1, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (38, '{\n valueField: \'City\',\n textField: \'City\',\n  containField:null \n}', '2018-07-10 14:18:25', NULL, '测试超级管理员', NULL, 'SELECT  CASE WHEN  CityName=\'市辖区\' THEN  ProvinceName ELSE CityName end  as  \'key\',CASE WHEN  CityName=\'市辖区\' THEN  ProvinceName ELSE CityName end  as  \'value\'  FROM Sys_City AS a \nINNER JOIN Sys_Province AS b \nON a.ProvinceCode=b.ProvinceCode\nWHERE a.CityName<> \'县\'', '城市', 'city', 1, '测试超级管理员', '2018-07-16 17:03:50', 1, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (44, '{\n valueField: \'NewsType\',\n textField: \'NewsType\',\n  containField:null \n}', '2018-07-10 16:15:59', 1, '测试超级管理员', NULL, NULL, '新闻类型', 'news', 1, NULL, NULL, NULL, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (45, '{\n valueField: \'Expire\',\n textField: \'Expire\',\n  containField:null \n}', '2018-07-10 16:38:40', 1, '测试超级管理员', NULL, NULL, '是否过期', 'expire', 1, NULL, NULL, NULL, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (46, '{\n valueField: \'ProvinceName\',\n textField: \'ProvinceName\',\n  containField:null \n}', '2018-07-16 13:27:34', NULL, '测试超级管理员', NULL, 'SELECT  CASE WHEN  CityName=\'市辖区\' THEN  ProvinceName ELSE CityName end  as  \'key\',CASE WHEN  CityName=\'市辖区\' THEN  ProvinceName ELSE CityName end  as  \'value\'  FROM Sys_City AS a \nINNER JOIN Sys_Province AS b \nON a.ProvinceCode=b.ProvinceCode\nWHERE a.CityName<> \'县\'', '省列表', 'pro', 1, '测试超级管理员', '2018-07-23 15:23:21', 1, NULL, 0, 'sql语句需要key,value列，界面才能绑定数据源');
-INSERT INTO `Sys_Dictionary` VALUES (48, '{\n valueField: \'ClassifyId\',\n textField: \'ClassifyTitle\',\n  containField:null \n}', '2018-07-18 10:16:22', NULL, '测试超级管理员', NULL, NULL, '是否买入', 'nav', 1, '超级管理员', '2019-09-18 18:09:42', 1, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (49, '{\n valueField: \'Gender\',\n textField: \'Gender\',\n  containField:null \n}', '2018-07-23 10:04:45', NULL, '测试超级管理员', NULL, NULL, '性别', 'gender', 1, '测试超级管理员', '2018-07-23 11:10:28', 1, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (50, '{\n valueField: \'Enable\',\n textField: \'Enable\',\n  containField:null \n}', '2018-07-23 15:36:43', 1, '测试超级管理员', NULL, NULL, '启用状态', 'status', 1, NULL, NULL, NULL, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (52, '{\n valueField: \'Choiceness\',\n textField: \'Choiceness\',\n  containField:null \n}', '2018-07-24 15:45:47', 1, '测试超级管理员', NULL, NULL, '是否买入', 'cq', 1, '超级管理员', '2019-09-18 17:32:36', 1, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (59, '{\n valueField: \'IsRegregisterPhone\',\n textField: \'IsRegregisterPhone\',\n  containField:null \n}', '2018-08-29 15:54:21', 1, '测试超级管理员', NULL, NULL, '是否手机用户', 'isphone', 1, '超级管理员', '2019-09-17 11:22:03', 1, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (62, '{\n valueField: \'IsTop\',\n textField: \'IsTop\',\n  containField:null \n}', '2019-08-20 09:57:54', 1, '超级管理员', NULL, NULL, '推荐价格', 'top', 1, '超级管理员', '2019-09-18 15:23:10', 1, NULL, 1, 'dddd');
-INSERT INTO `Sys_Dictionary` VALUES (64, NULL, '2019-09-18 19:25:47', 1, '超级管理员', NULL, NULL, '订单类型', 'ordertype', 1, NULL, NULL, NULL, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (65, NULL, '2019-09-19 10:07:23', 1, '超级管理员', NULL, NULL, '商品名称', 'pn', 1, NULL, NULL, NULL, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (66, NULL, '2020-05-08 09:42:50', 1, '超级管理员', NULL, NULL, 'dr', 'dr', 1, NULL, NULL, NULL, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (67, NULL, '2020-05-30 19:48:29', 1, '超级管理员', NULL, NULL, '获取所有角色Table显示用', 't_roles', 1, '超级管理员', '2020-05-30 19:48:36', 1, NULL, 0, NULL);
-INSERT INTO `Sys_Dictionary` VALUES (68, NULL, '2020-11-14 14:58:45', 1, '超级管理员', NULL, 'SELECT Role_Id AS id,parentId,Role_Id AS `key`,RoleName AS value FROM Sys_Role', '级联角色', 'tree_roles', 1, NULL, NULL, NULL, NULL, 0, NULL);
+INSERT INTO `Sys_Dictionary` VALUES (3, '{valueField: \'Enable\',\r\ntextField: \'Enable\',\r\n containField: null,\r\n  handler: null }', '2019-07-05 17:36:23.000', NULL, 'admin', '1', NULL, '是否值', 'enable', 1, '超级管理员', '2020-01-05 18:58:01.300', 1, NULL, 0, NULL);
+INSERT INTO `Sys_Dictionary` VALUES (30, '{valueField: \'Success\',\r\n textField: \'Success\', \r\n containField: null,\r\n handler: null }\r\n', '2018-06-11 18:26:05.000', 0, '测试超级管理员', NULL, NULL, '响应状态', 'restatus', 1, '测试超级管理员', '2018-06-12 10:21:48.000', 1, NULL, 0, NULL);
+INSERT INTO `Sys_Dictionary` VALUES (31, '{valueField: \'LogType\',\r\n textField: \'LogType\', \r\n containField: null,\r\n handler: null }\r\n', '2018-06-12 14:46:07.000', NULL, '测试超级管理员', NULL, NULL, '日志类型', 'log', 1, '测试超级管理员', '2018-08-01 14:41:48.000', 1, NULL, 0, NULL);
+INSERT INTO `Sys_Dictionary` VALUES (32, '{valueField: \'Role_Id\',\r\n textField: \'RoleName\', \r\n containField: [\'Role_Id\',\'RoleName\'],\r\n handler: null }\r\n', '2018-06-14 16:48:35.000', NULL, '测试超级管理员', NULL, 'SELECT Role_Id as \'key\',RoleName as \'value\' FROM Sys_Role WHERE Enable=1\r\n', '角色列表', 'roles', 1, '测试超级管理员', '2018-07-13 15:03:53.000', 1, 123, 0, 'sql语句需要key,value列，界面才能绑定数据源');
+INSERT INTO `Sys_Dictionary` VALUES (35, '{\r\n valueField: \'AuditStatus\',\r\n textField: \'AuditStatus\',\r\n  containField:null \r\n}', '2018-07-10 10:51:37.000', NULL, '测试超级管理员', NULL, NULL, '审核状态', 'audit', 1, '测试超级管理员', '2018-07-10 11:02:59.000', 1, NULL, 0, NULL);
+INSERT INTO `Sys_Dictionary` VALUES (38, '{\r\n valueField: \'City\',\r\n textField: \'City\',\r\n  containField:null \r\n}', '2018-07-10 14:18:25.000', NULL, '测试超级管理员', NULL, '\r\nSELECT  CASE WHEN  CityName=\'市辖区\' THEN  ProvinceName ELSE CityName end  as  \'key\',CASE WHEN  CityName=\'市辖区\' THEN  ProvinceName ELSE CityName end  as  \'value\'  FROM Sys_City AS a \r\nINNER JOIN Sys_Province AS b \r\nON a.ProvinceCode=b.ProvinceCode\r\nWHERE a.CityName<> \'县\'', '城市', 'city', 1, '超级管理员', '2020-02-01 22:27:08.157', 1, NULL, 0, NULL);
+INSERT INTO `Sys_Dictionary` VALUES (46, '{\r\n valueField: \'ProvinceName\',\r\n textField: \'ProvinceName\',\r\n  containField:null \r\n}', '2018-07-16 13:27:34.000', NULL, '测试超级管理员', NULL, '\r\nSELECT  CASE WHEN  CityName=\'市辖区\' THEN  ProvinceName ELSE CityName end  as  \'key\',CASE WHEN  CityName=\'市辖区\' THEN  ProvinceName ELSE CityName end  as  \'value\'  FROM Sys_City AS a \r\nINNER JOIN Sys_Province AS b \r\nON a.ProvinceCode=b.ProvinceCode\r\nWHERE a.CityName<> \'县\'', '省列表', 'pro', 1, '超级管理员', '2020-02-01 22:26:59.223', 1, NULL, 0, 'sql语句需要key,value列，界面才能绑定数据源');
+INSERT INTO `Sys_Dictionary` VALUES (49, '{\r\n valueField: \'Gender\',\r\n textField: \'Gender\',\r\n  containField:null \r\n}', '2018-07-23 10:04:45.000', NULL, '测试超级管理员', NULL, NULL, '性别', 'gender', 1, '测试超级管理员', '2018-07-23 11:10:28.000', 1, NULL, 0, NULL);
+INSERT INTO `Sys_Dictionary` VALUES (50, '{\r\n valueField: \'Enable\',\r\n textField: \'Enable\',\r\n  containField:null \r\n}', '2018-07-23 15:36:43.000', 1, '测试超级管理员', NULL, NULL, '启用状态', 'status', 1, NULL, NULL, NULL, NULL, 0, NULL);
+INSERT INTO `Sys_Dictionary` VALUES (59, '{\r\n valueField: \'IsRegregisterPhone\',\r\n textField: \'IsRegregisterPhone\',\r\n  containField:null \r\n}', '2018-08-29 15:54:21.000', 1, '测试超级管理员', NULL, NULL, '是否手机用户', 'isphone', 1, '超级管理员', '2019-11-01 10:05:12.673', 1, NULL, 0, NULL);
+INSERT INTO `Sys_Dictionary` VALUES (66, NULL, '2020-12-29 21:50:16.000', 1, '超级管理员', NULL, 'SELECT Role_Id AS id,parentId,Role_Id AS [key],RoleName AS value FROM Sys_Role\r\n', '级联角色', 'tree_roles', 1, NULL, NULL, NULL, NULL, 0, NULL);
 
 -- ----------------------------
 -- Table structure for Sys_DictionaryList
 -- ----------------------------
-DROP TABLE IF EXISTS `Sys_DictionaryList`;
 CREATE TABLE `Sys_DictionaryList`  (
-  `DicList_ID` int(11) NOT NULL AUTO_INCREMENT,
-  `CreateDate` datetime(0) NULL DEFAULT NULL,
-  `CreateID` int(11) NULL DEFAULT NULL,
-  `Creator` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DicName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DicValue` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Dic_ID` int(11) NULL DEFAULT NULL,
-  `Enable` tinyint(4) NULL DEFAULT NULL,
-  `Modifier` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ModifyDate` datetime(0) NULL DEFAULT NULL,
-  `ModifyID` int(11) NULL DEFAULT NULL,
-  `OrderNo` int(11) NULL DEFAULT NULL,
-  `Remark` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  PRIMARY KEY (`DicList_ID`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 160 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+  `DicList_ID` int NOT NULL,
+  `CreateDate` datetime NULL,
+  `CreateID` int NULL,
+  `Creator` varchar(30) NULL,
+  `DicName` varchar(100) NULL,
+  `DicValue` varchar(100) NULL,
+  `Dic_ID` int NULL,
+  `Enable` tinyint NULL,
+  `Modifier` varchar(30) NULL,
+  `ModifyDate` datetime NULL,
+  `ModifyID` int NULL,
+  `OrderNo` int NULL,
+  `Remark` text NULL,
+  PRIMARY KEY (`DicList_ID`)
+);
 
 -- ----------------------------
 -- Records of Sys_DictionaryList
 -- ----------------------------
-INSERT INTO `Sys_DictionaryList` VALUES (3, NULL, 1, 'admin', '否', '0', 3, NULL, '超级管理员', '2019-08-23 10:45:47', 1, 2, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (4, NULL, 1, 'xxx', '是', '1', 3, NULL, '超级管理员', '2019-08-23 10:45:47', 1, 1, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (22, '2018-06-11 18:26:05', 1, '测试超级管理员', '其他', '0', 30, NULL, '超级管理员', '2019-08-21 16:49:43', 1, 10, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (23, '2018-06-11 18:26:05', 1, '测试超级管理员', '成功', '1', 30, NULL, '超级管理员', '2019-08-21 16:49:43', 1, 100, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (24, '2018-06-12 09:41:58', 1, '测试超级管理员', '异常', '2', 30, NULL, '超级管理员', '2019-08-21 16:49:43', 1, 50, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (25, '2018-06-12 14:46:08', 1, '测试超级管理员', '系统', 'System', 31, NULL, '超级管理员', '2019-11-25 09:26:09', 1, 100, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (26, '2018-06-12 14:47:32', 1, '测试超级管理员', '登陆', 'Login', 31, NULL, '超级管理员', '2019-11-25 09:26:09', 1, 90, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (27, '2018-06-15 15:29:58', 1, '测试超级管理员', '新建', 'Add', 31, NULL, '超级管理员', '2019-11-25 09:26:09', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (28, '2018-06-15 15:29:58', 1, '测试超级管理员', '删除', 'Del', 31, 1, '超级管理员', '2019-11-25 09:26:09', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (29, '2018-06-15 15:30:34', 1, '测试超级管理员', '编辑', 'Edit', 31, 1, '超级管理员', '2019-11-25 09:26:09', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (37, '2018-07-10 10:51:38', 1, '测试超级管理员', '审核中', '0', 35, NULL, '测试超级管理员', '2018-07-10 11:02:59', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (38, '2018-07-10 10:51:38', 1, '测试超级管理员', '审核通过', '1', 35, NULL, '测试超级管理员', '2018-07-10 11:02:59', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (39, '2018-07-10 10:51:38', 1, '测试超级管理员', '审核未通过', '2', 35, NULL, '测试超级管理员', '2018-07-10 11:02:59', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (40, '2018-07-10 14:06:13', 1, '测试超级管理员', '西门塔尔', '西门塔尔', 36, NULL, '测试超级管理员', '2018-09-04 16:13:57', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (41, '2018-07-10 14:06:13', 1, '测试超级管理员', '利木赞牛', '利木赞牛', 36, NULL, '测试超级管理员', '2018-09-04 16:13:57', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (42, '2018-07-10 14:06:13', 1, '测试超级管理员', '夏洛莱牛', '夏洛莱牛', 36, NULL, '测试超级管理员', '2018-09-04 16:13:57', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (43, '2018-07-10 14:06:13', 1, '测试超级管理员', '鲁西黄牛', '鲁西黄牛', 36, NULL, '测试超级管理员', '2018-09-04 16:13:57', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (44, '2018-07-10 14:06:13', 1, '测试超级管理员', '神户肉牛', '神户肉牛', 36, NULL, '测试超级管理员', '2018-09-04 16:13:57', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (45, '2018-07-10 14:06:13', 1, '测试超级管理员', '南阳牛', '南阳牛', 36, NULL, '测试超级管理员', '2018-09-04 16:13:58', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (46, '2018-07-10 14:06:13', 1, '测试超级管理员', '秦川牛', '秦川牛', 36, NULL, '测试超级管理员', '2018-09-04 16:13:58', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (47, '2018-07-10 14:07:46', 1, '测试超级管理员', '0-2月龄', '0-2月龄', 37, NULL, '测试超级管理员', '2018-09-06 15:57:29', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (48, '2018-07-10 14:07:46', 1, '测试超级管理员', '2-6月龄', '2-6月龄', 37, NULL, '测试超级管理员', '2018-09-06 15:57:29', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (49, '2018-07-10 14:07:46', 1, '测试超级管理员', '7-12月龄', '7-12月龄', 37, NULL, '测试超级管理员', '2018-09-06 15:57:29', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (50, '2018-07-10 14:07:46', 1, '测试超级管理员', '12-16月龄', '12-16月龄', 37, NULL, '测试超级管理员', '2018-09-06 15:57:29', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (51, '2018-07-10 14:07:46', 1, '测试超级管理员', '16月龄以上', '16月龄以上', 37, NULL, '测试超级管理员', '2018-09-06 15:57:29', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (64, '2018-07-10 16:15:59', 1, '测试超级管理员', '行业新闻', '1', 44, NULL, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (65, '2018-07-10 16:15:59', 1, '测试超级管理员', '行情资讯', '2', 44, NULL, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (66, '2018-07-10 16:38:40', 1, '测试超级管理员', '否', '0', 45, NULL, '超级管理员', '2019-09-03 13:20:46', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (67, '2018-07-10 16:38:40', 1, '测试超级管理员', '是', '1', 45, NULL, '超级管理员', '2019-09-03 13:20:46', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (70, '2018-07-11 17:11:18', 1, '测试超级管理员', 'App请求异常', 'ApiException', 31, NULL, '超级管理员', '2019-11-25 09:26:09', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (71, '2018-07-11 17:11:19', 1, '测试超级管理员', 'PC请求异常', 'Exception', 31, NULL, '超级管理员', '2019-11-25 09:26:09', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (77, '2018-07-18 10:16:22', 1, '测试超级管理员', '现金', '1', 48, NULL, '超级管理员', '2019-09-18 18:09:42', 1, 120, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (78, '2018-07-18 10:16:23', 1, '测试超级管理员', '赊账', '2', 48, NULL, '超级管理员', '2019-09-18 18:09:42', 1, 70, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (79, '2018-07-18 10:16:23', 1, '测试超级管理员', '抵扣', '3', 48, NULL, '超级管理员', '2019-09-18 18:09:42', 1, 100, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (90, '2018-07-23 10:04:45', 1, '测试超级管理员', '男', '0', 49, NULL, '测试超级管理员', '2018-07-23 11:10:28', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (91, '2018-07-23 10:04:45', 1, '测试超级管理员', '女', '1', 49, NULL, '测试超级管理员', '2018-07-23 11:10:28', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (92, '2018-07-23 10:44:14', 1, '测试超级管理员', '修改密码', 'ApiModifyPwd', 31, 0, '超级管理员', '2019-11-25 09:26:09', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (96, '2018-07-23 15:36:43', 1, '测试超级管理员', '未启用', '0', 50, 1, '超级管理员', '2019-08-16 18:17:47', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (97, '2018-07-23 15:36:43', 1, '测试超级管理员', '已启用', '1', 50, 1, '超级管理员', '2019-08-16 18:17:47', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (98, '2018-07-23 15:36:43', 1, '测试超级管理员', '已删除', '2', 50, 1, '超级管理员', '2019-08-16 18:17:47', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (101, '2018-07-24 15:45:47', 1, '测试超级管理员', '否', '0', 52, 0, '超级管理员', '2019-09-18 17:32:36', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (102, '2018-07-24 15:45:47', 1, '测试超级管理员', '是', '1', 52, 0, '超级管理员', '2019-09-18 17:32:36', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (128, '2018-08-29 15:54:21', 1, '测试超级管理员', '是', '1', 59, 0, '超级管理员', '2019-09-17 11:22:03', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (129, '2018-08-29 15:54:21', 1, '测试超级管理员', '否', '0', 59, 1, '超级管理员', '2019-09-17 11:22:03', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (130, '2018-09-04 16:13:47', 1, '测试超级管理员', '安格斯', '安格斯', 36, 1, '测试超级管理员', '2018-09-04 16:13:58', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (142, '2019-08-20 09:57:54', 1, '超级管理员', '是', '1', 62, 1, '超级管理员', '2019-09-18 15:23:10', 1, NULL, '1');
-INSERT INTO `Sys_DictionaryList` VALUES (143, '2019-08-20 09:57:54', 1, '超级管理员', '否', '0', 62, 1, '超级管理员', '2019-09-18 15:23:10', 1, NULL, '测试');
-INSERT INTO `Sys_DictionaryList` VALUES (144, '2019-08-21 16:40:50', 1, '超级管理员', '刷新Token', 'ReplaceToeken', 31, NULL, '超级管理员', '2019-11-25 09:26:09', 1, 110, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (145, '2019-08-21 16:49:43', 1, '超级管理员', 'Info', '3', 30, NULL, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (147, '2019-08-28 14:54:11', 1, '超级管理员', 'xx', '2', 62, 1, '超级管理员', '2019-09-18 15:23:10', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (149, '2019-09-18 19:25:47', 1, '超级管理员', '发货', '1', 64, 1, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (150, '2019-09-18 19:25:47', 1, '超级管理员', '退货', '2', 64, 1, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (151, '2019-09-18 19:25:47', 1, '超级管理员', '返单', '3', 64, 1, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (152, '2019-09-19 10:07:23', 1, '超级管理员', '家居', '家居', 65, 1, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (153, '2019-09-19 10:07:23', 1, '超级管理员', '男装', '男装', 65, 1, NULL, NULL, NULL, 4, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (154, '2019-09-19 10:07:23', 1, '超级管理员', '女装', '女装', 65, NULL, NULL, NULL, NULL, 6, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (155, '2019-09-19 10:07:23', 1, '超级管理员', '食品', '食品', 65, NULL, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (156, '2019-10-11 10:41:32', 1, '超级管理员', '登陆已过期', 'ApiAuthorize', 31, NULL, '超级管理员', '2019-11-25 09:26:09', 1, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (157, '2020-05-08 09:42:50', 1, '超级管理员', '否', '0', 66, 0, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO `Sys_DictionaryList` VALUES (158, '2020-05-08 09:42:50', 1, '超级管理员', '是', '1', 66, 0, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (3, NULL, 1, 'admin', '否', '0', 3, NULL, '超级管理员', '2020-01-05 18:58:01.430', 1, 2, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (4, NULL, 1, 'xxx', '是', '1', 3, NULL, '超级管理员', '2020-01-05 18:58:01.383', 1, 1, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (22, '2018-06-11 18:26:05.000', 1, '测试超级管理员', '其他', '0', 30, NULL, '超级管理员', '2019-08-21 16:49:43.000', 1, 10, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (23, '2018-06-11 18:26:05.000', 1, '测试超级管理员', '成功', '1', 30, NULL, '超级管理员', '2019-08-21 16:49:43.000', 1, 100, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (24, '2018-06-12 09:41:58.000', 1, '测试超级管理员', '异常', '2', 30, NULL, '超级管理员', '2019-08-21 16:49:43.000', 1, 50, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (25, '2018-06-12 14:46:08.000', 1, '测试超级管理员', '系统', 'System', 31, NULL, '超级管理员', '2019-08-21 16:44:10.000', 1, 100, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (26, '2018-06-12 14:47:32.000', 1, '测试超级管理员', '登陆', 'Login', 31, NULL, '超级管理员', '2019-08-21 16:44:10.000', 1, 90, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (27, '2018-06-15 15:29:58.000', 1, '测试超级管理员', '新建', 'Add', 31, NULL, '超级管理员', '2019-08-21 16:44:10.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (28, '2018-06-15 15:29:58.000', 1, '测试超级管理员', '删除', 'Del', 31, 1, '超级管理员', '2019-08-21 16:44:10.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (29, '2018-06-15 15:30:34.000', 1, '测试超级管理员', '编辑', 'Edit', 31, 1, '超级管理员', '2019-08-21 16:44:10.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (37, '2018-07-10 10:51:38.000', 1, '测试超级管理员', '审核中', '0', 35, NULL, '测试超级管理员', '2018-07-10 11:02:59.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (38, '2018-07-10 10:51:38.000', 1, '测试超级管理员', '审核通过', '1', 35, NULL, '测试超级管理员', '2018-07-10 11:02:59.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (39, '2018-07-10 10:51:38.000', 1, '测试超级管理员', '审核未通过', '2', 35, NULL, '测试超级管理员', '2018-07-10 11:02:59.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (68, '2018-07-11 13:20:11.000', 1, '测试超级管理员', 'App登陆', 'ApiLogin', 31, NULL, '超级管理员', '2019-08-21 16:44:10.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (69, '2018-07-11 15:57:03.000', 1, '测试超级管理员', 'App发送验证码', 'ApiSendPIN', 31, NULL, '超级管理员', '2019-08-21 16:44:10.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (70, '2018-07-11 17:11:18.000', 1, '测试超级管理员', 'App请求异常', 'ApiException', 31, NULL, '超级管理员', '2019-08-21 16:44:10.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (71, '2018-07-11 17:11:19.000', 1, '测试超级管理员', 'PC请求异常', 'Exception', 31, NULL, '超级管理员', '2019-08-21 16:44:10.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (86, '2018-07-19 11:34:35.000', 1, '测试超级管理员', 'App首页', 'AppHome', 31, NULL, '超级管理员', '2019-08-21 16:44:10.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (89, '2018-07-20 17:35:36.000', 1, '测试超级管理员', '加入会议', 'JoinMeeting', 31, NULL, '超级管理员', '2019-08-21 16:44:10.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (90, '2018-07-23 10:04:45.000', 1, '测试超级管理员', '男', '0', 49, NULL, '测试超级管理员', '2018-07-23 11:10:28.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (91, '2018-07-23 10:04:45.000', 1, '测试超级管理员', '女', '1', 49, NULL, '测试超级管理员', '2018-07-23 11:10:28.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (92, '2018-07-23 10:44:14.000', 1, '测试超级管理员', '修改密码', 'ApiModifyPwd', 31, 0, '超级管理员', '2019-08-21 16:44:10.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (93, '2018-07-23 13:51:27.000', 1, '测试超级管理员', '加入我们', 'JoinUs', 31, 0, '超级管理员', '2019-08-21 16:44:10.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (96, '2018-07-23 15:36:43.000', 1, '测试超级管理员', '未启用', '0', 50, 1, '超级管理员', '2019-08-16 18:17:47.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (97, '2018-07-23 15:36:43.000', 1, '测试超级管理员', '已启用', '1', 50, 1, '超级管理员', '2019-08-16 18:17:47.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (98, '2018-07-23 15:36:43.000', 1, '测试超级管理员', '已删除', '2', 50, 1, '超级管理员', '2019-08-16 18:17:47.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (104, '2018-07-25 18:51:07.000', 1, '测试超级管理员', 'iPhone测试', 'IPhoneTest', 31, 0, '超级管理员', '2019-08-21 16:44:10.000', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (128, '2018-08-29 15:54:21.000', 1, '测试超级管理员', '是', '1', 59, 0, '超级管理员', '2019-11-01 10:05:12.677', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (129, '2018-08-29 15:54:21.000', 1, '测试超级管理员', '否', '0', 59, 1, '超级管理员', '2019-11-01 10:05:12.673', 1, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (144, '2019-08-21 16:40:50.000', 1, '超级管理员', '刷新Token', 'ReplaceToeken', 31, NULL, '超级管理员', '2019-08-21 16:44:10.000', 1, 110, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (145, '2019-08-21 16:49:43.000', 1, '超级管理员', 'Info', '3', 30, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `Sys_DictionaryList` VALUES (422, '2020-01-05 18:58:01.433', 1, '超级管理员', 'xx11', '2', 3, 0, NULL, NULL, NULL, 2, NULL);
 
 -- ----------------------------
 -- Table structure for Sys_Log
 -- ----------------------------
-DROP TABLE IF EXISTS `Sys_Log`;
 CREATE TABLE `Sys_Log`  (
-  `Id` int(11) NOT NULL AUTO_INCREMENT,
-  `BeginDate` datetime(0) NULL DEFAULT NULL,
-  `BrowserType` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ElapsedTime` int(11) NULL DEFAULT NULL,
-  `EndDate` datetime(0) NULL DEFAULT NULL,
-  `ExceptionInfo` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `LogType` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `RequestParameter` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `ResponseParameter` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `Role_Id` int(11) NULL DEFAULT NULL,
-  `ServiceIP` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Success` int(11) NULL DEFAULT NULL,
-  `Url` varchar(4000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `UserIP` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `UserName` varchar(4000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `User_Id` int(11) NULL DEFAULT NULL,
-  PRIMARY KEY (`Id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 249520 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+  `Id` int NOT NULL,
+  `BeginDate` datetime NULL,
+  `BrowserType` varchar(200) NULL,
+  `ElapsedTime` int NULL,
+  `EndDate` datetime NULL,
+  `ExceptionInfo` longtext NULL,
+  `LogType` varchar(50) NULL,
+  `RequestParameter` longtext NULL,
+  `ResponseParameter` longtext NULL,
+  `Role_Id` int NULL,
+  `ServiceIP` varchar(100) NULL,
+  `Success` int NULL,
+  `Url` text NULL,
+  `UserIP` varchar(100) NULL,
+  `UserName` text NULL,
+  `User_Id` int NULL,
+  PRIMARY KEY (`Id`)
+);
 
 -- ----------------------------
 -- Records of Sys_Log
@@ -543,55 +501,56 @@ CREATE TABLE `Sys_Log`  (
 -- ----------------------------
 -- Table structure for Sys_Menu
 -- ----------------------------
-DROP TABLE IF EXISTS `Sys_Menu`;
 CREATE TABLE `Sys_Menu`  (
-  `Menu_Id` int(11) NOT NULL AUTO_INCREMENT,
-  `MenuName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
-  `Auth` varchar(4000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Icon` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Description` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Enable` tinyint(4) NULL DEFAULT NULL,
-  `OrderNo` int(11) NULL DEFAULT NULL,
-  `TableName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ParentId` int(11) NOT NULL,
-  `Url` varchar(4000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `CreateDate` datetime(0) NULL DEFAULT NULL,
-  `Creator` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ModifyDate` datetime(0) NULL DEFAULT NULL,
-  `Modifier` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  PRIMARY KEY (`Menu_Id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 88 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+  `Menu_Id` int NOT NULL,
+  `MenuName` varchar(50) NOT NULL,
+  `Auth` text NULL,
+  `Icon` varchar(50) NULL,
+  `Description` varchar(200) NULL,
+  `Enable` tinyint NULL,
+  `OrderNo` int NULL,
+  `TableName` varchar(200) NULL,
+  `ParentId` int NOT NULL,
+  `Url` text NULL,
+  `CreateDate` datetime NULL,
+  `Creator` varchar(50) NULL,
+  `ModifyDate` datetime NULL,
+  `Modifier` varchar(50) NULL,
+  `MenuType` int NULL,
+  PRIMARY KEY (`Menu_Id`)
+);
 
 -- ----------------------------
 -- Records of Sys_Menu
 -- ----------------------------
-INSERT INTO `Sys_Menu` VALUES (2, '用户基础信息', '[{\"text\":\"查询\",\"value\":\"Search\"}]', 'ivu-icon ivu-icon-md-contact', NULL, 1, 1600, '.', 0, NULL, '2017-08-28 12:21:13', '2017-08-28 11:12:45', '2019-10-11 14:33:29', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (3, '角色管理', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"编辑\",\"value\":\"Update\"},{\"text\":\"导出\",\"value\":\"Export\"}]', '', NULL, 1, 900, 'Sys_Role', 2, '/Sys_Role/Manager', '2017-09-12 16:20:02', '2017-08-28 14:19:13', '2019-08-15 10:27:41', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (5, '日志管理', '[{\"text\":\"查询\",\"value\":\"Search\"}]', 'ivu-icon ivu-icon-ios-create', NULL, 1, 1300, 'xxx', 0, '/', '2017-09-22 17:59:37', '2017-09-22 17:59:37', '2019-10-11 14:34:00', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (6, '系统日志', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"导出\",\"value\":\"Export\"}]', '', NULL, 1, 0, 'Sys_Log', 5, '/Sys_Log/Manager', '2017-09-22 18:00:25', '2017-09-22 18:0:25', '2019-08-14 16:20:35', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (9, '用户管理', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"编辑\",\"value\":\"Update\"},{\"text\":\"导入\",\"value\":\"Import\"},{\"text\":\"导出\",\"value\":\"Export\"},{\"text\":\"上传\",\"value\":\"Upload\"},{\"text\":\"审核\",\"value\":\"Audit\"}]', '', NULL, 1, 11110, 'Sys_User', 2, '/Sys_User/Manager', NULL, NULL, '2019-08-14 14:28:43', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (16, '首页轮播图片', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"编辑\",\"value\":\"Update\"},{\"text\":\"导入\",\"value\":\"Import\"},{\"text\":\"导出\",\"value\":\"Export\"},{\"text\":\"上传\",\"value\":\"Upload\"},{\"text\":\"审核\",\"value\":\"Audit\"}]', '', NULL, 0, 2000, 'App_HomeHeadImages', 15, '/App_HomeHeadImages/Manager', NULL, NULL, '2019-08-12 16:26:44', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (38, '省市列表', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"编辑\",\"value\":\"Update\"},{\"text\":\"导出\",\"value\":\"Export\"}]', '', NULL, 1, 1000, 'vProvinceCity', 15, '/vProvinceCity', NULL, NULL, '2019-08-20 09:30:04', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (46, '产业联盟', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"编辑\",\"value\":\"Update\"},{\"text\":\"导出\",\"value\":\"Export\"},{\"text\":\"审核\",\"value\":\"Audit\"}]', '', NULL, 1, 10, 'App_Alliance', 15, '/App_Alliance/Manager', NULL, NULL, '2019-08-13 13:12:42', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (47, 'test2019', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"编辑\",\"value\":\"Update\"},{\"text\":\"导出\",\"value\":\"Export\"}]', '', NULL, 1, 0, 'test2019', 15, '/test2019', '2019-04-30 15:16:23', '超级管理员', '2019-08-13 13:12:50', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (61, '系统', '[{\"text\":\"查询\",\"value\":\"Search\"}]', 'ivu-icon ivu-icon-md-settings', NULL, 1, 1350, '系统', 0, '/', '2019-07-12 14:04:04', '超级管理员', '2019-11-27 13:30:08', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (62, '菜单设置', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"编辑\",\"value\":\"Update\"}]', '', NULL, 1, 10, 'Sys_Menu', 61, '/sysmenu', '2019-07-12 14:04:35', '超级管理员', '2019-10-31 13:23:09', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (63, '下拉框绑定设置', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"编辑\",\"value\":\"Update\"},{\"text\":\"导出\",\"value\":\"Export\"}]', '', NULL, 1, 10, 'Sys_Dictionary', 61, '/Sys_Dictionary', '2019-07-12 14:05:58', '超级管理员', '2019-08-16 17:41:15', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (64, '代码在线生成器', '[{\"text\":\"查询\",\"value\":\"Search\"}]', 'ivu-icon ivu-icon-ios-construct', NULL, 1, 1500, '代码在线生成器', 0, '/coding', '2019-07-12 14:07:55', '超级管理员', '2020-01-08 13:54:50', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (65, 'Vue+后台代码生成', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"编辑\",\"value\":\"Update\"}]', '', NULL, 1, 10, '/', 64, '/coder', '2019-07-12 14:08:58', '超级管理员', '2019-09-22 23:27:54', '超级管理员');
-INSERT INTO `Sys_Menu` VALUES (71, 'vue权限管理', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"编辑\",\"value\":\"Update\"}]', 'ivu-icon ivu-icon-ios-boat', NULL, 1, 1000, 'Sys_Role2', 2, '/permission', '2019-08-10 10:25:36', '超级管理员', NULL, NULL);
+INSERT INTO `Sys_Menu` VALUES (2, '用户管理', '[{\"text\":\"查询\",\"value\":\"Search\"}]', 'el-icon-user', NULL, 1, 1600, '.', 0, NULL, '2017-08-28 12:21:13.000', '2017-08-28 11:12:45', '2022-04-22 20:02:36.353', '超级管理员', 0);
+INSERT INTO `Sys_Menu` VALUES (3, '角色管理', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"编辑\",\"value\":\"Update\"},{\"text\":\"导出\",\"value\":\"Export\"}]', '', NULL, 1, 900, 'Sys_Role', 2, '/Sys_Role', '2017-09-12 16:20:02.000', '2017-08-28 14:19:13', '2020-12-29 21:48:16.780', '超级管理员', NULL);
+INSERT INTO `Sys_Menu` VALUES (9, '用户管理', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"编辑\",\"value\":\"Update\"},{\"text\":\"导入\",\"value\":\"Import\"},{\"text\":\"导出\",\"value\":\"Export\"},{\"text\":\"上传\",\"value\":\"Upload\"},{\"text\":\"审核\",\"value\":\"Audit\"}]', '', NULL, 1, 11110, 'Sys_User', 2, '/Sys_User', NULL, NULL, '2020-12-29 21:48:21.513', '超级管理员', NULL);
+INSERT INTO `Sys_Menu` VALUES (61, '系统设置', '[{\"text\":\"查询\",\"value\":\"Search\"}]', 'el-icon-setting', NULL, 1, 1000, '系统', 0, '/', '2019-07-12 14:04:04.000', '超级管理员', '2022-04-22 20:03:03.783', '超级管理员', 0);
+INSERT INTO `Sys_Menu` VALUES (62, '菜单设置', '[{\"text\":\"查询\",\"value\":\"Search\"}]', '', NULL, 1, 10, 'Sys_Menu', 61, '/sysmenu', '2019-07-12 14:04:35.000', '超级管理员', '2019-10-24 12:00:38.507', '超级管理员', NULL);
+INSERT INTO `Sys_Menu` VALUES (63, '下拉框绑定设置', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"编辑\",\"value\":\"Update\"},{\"text\":\"导出\",\"value\":\"Export\"}]', '', NULL, 1, 10, 'Sys_Dictionary', 61, '/Sys_Dictionary', '2019-07-12 14:05:58.000', '超级管理员', '2019-08-16 17:41:15.000', '超级管理员', NULL);
+INSERT INTO `Sys_Menu` VALUES (64, '代码生成', '[{\"text\":\"查询\",\"value\":\"Search\"}]', 'el-icon-document', NULL, 1, 1500, '代码在线生成器', 0, '/coding', '2019-07-12 14:07:55.000', '超级管理员', '2022-04-22 20:02:56.890', '超级管理员', 0);
+INSERT INTO `Sys_Menu` VALUES (65, '代码生成', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"新建\",\"value\":\"Add\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"编辑\",\"value\":\"Update\"}]', '', NULL, 1, 10, '/', 64, '/coder', '2019-07-12 14:08:58.000', '超级管理员', '2022-04-22 20:02:27.427', '超级管理员', 0);
+INSERT INTO `Sys_Menu` VALUES (71, 'vue权限管理', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"编辑\",\"value\":\"Update\"}]', 'ivu-icon ivu-icon-ios-boat', NULL, 1, 1000, 'Sys_Role1', 2, '/permission', '2019-08-10 10:25:36.000', '超级管理员', NULL, NULL, NULL);
+INSERT INTO `Sys_Menu` VALUES (95, '放此节点下', '', '', NULL, 1, 1, '/', 45, '', '2020-05-05 13:20:30.740', '超级管理员', '2019-09-20 09:54:26.000', NULL, NULL);
+INSERT INTO `Sys_Menu` VALUES (96, '日志管理', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"导出\",\"value\":\"Export\"}]', 'el-icon-set-up', NULL, 1, 0, '.', 0, '', '2020-11-08 21:55:27.603', '超级管理员', '2022-04-22 20:03:33.430', '超级管理员', 0);
+INSERT INTO `Sys_Menu` VALUES (97, '日志管理', '[{\"text\":\"查询\",\"value\":\"Search\"},{\"text\":\"删除\",\"value\":\"Delete\"},{\"text\":\"导出\",\"value\":\"Export\"}]', '', NULL, 1, 0, 'Sys_Log', 96, '/Sys_Log', '2020-11-08 21:56:01.110', '超级管理员', '2020-11-08 21:57:03.867', '超级管理员', NULL);
+INSERT INTO `Sys_Menu` VALUES (98, '消息推送', '{\"text\":\"查询\",\"value\":\"Search\"}', 'el-icon-chat-line-round', NULL, 1, 1700, '.', 0, '/signalR', '2022-05-04 12:00:00.000', '超级管理员', NULL, '超级管理员', 0);
+INSERT INTO `Sys_Menu` VALUES (99, '消息推送', '{\"text\":\"查询\",\"value\":\"Search\"}', 'el-icon-chat-line-round', NULL, 1, 1700, '.', 0, '/signalR', '2022-05-04 12:00:00.000', '超级管理员', NULL, '超级管理员', 0);
+INSERT INTO `Sys_Menu` VALUES (100, '消息推送', '{\"text\":\"查询\",\"value\":\"Search\"}', 'el-icon-chat-line-round', NULL, 1, 1700, '.', 0, '/signalR', '2022-05-04 12:00:00.000', '超级管理员', NULL, '超级管理员', 0);
+INSERT INTO `Sys_Menu` VALUES (101, '消息推送', '{\"text\":\"查询\",\"value\":\"Search\"}', 'el-icon-chat-line-round', NULL, 1, 1700, '.', 0, '/signalR', '2022-05-04 12:00:00.000', '超级管理员', NULL, '超级管理员', 0);
+INSERT INTO `Sys_Menu` VALUES (102, '消息推送', '{\"text\":\"查询\",\"value\":\"Search\"}', 'el-icon-chat-line-round', NULL, 1, 1700, '.', 0, '/signalR', '2022-05-04 12:00:00.000', '超级管理员', NULL, '超级管理员', 0);
 
 -- ----------------------------
 -- Table structure for Sys_Province
 -- ----------------------------
-DROP TABLE IF EXISTS `Sys_Province`;
 CREATE TABLE `Sys_Province`  (
-  `ProvinceId` int(11) NOT NULL,
-  `ProvinceCode` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
-  `ProvinceName` varchar(30) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
-  `RegionCode` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  PRIMARY KEY (`ProvinceId`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+  `ProvinceId` int NOT NULL,
+  `ProvinceCode` varchar(20) NOT NULL,
+  `ProvinceName` varchar(30) NOT NULL,
+  `RegionCode` varchar(20) NULL,
+  PRIMARY KEY (`ProvinceId`)
+);
 
 -- ----------------------------
 -- Records of Sys_Province
@@ -636,72 +595,133 @@ INSERT INTO `Sys_Province` VALUES (43, '测试1', '测试1', '港澳台');
 -- ----------------------------
 -- Table structure for Sys_Role
 -- ----------------------------
-DROP TABLE IF EXISTS `Sys_Role`;
 CREATE TABLE `Sys_Role`  (
-  `Role_Id` int(11) NOT NULL AUTO_INCREMENT,
-  `CreateDate` datetime(0) NULL DEFAULT NULL,
-  `Creator` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DeleteBy` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DeptName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Dept_Id` int(11) NULL DEFAULT NULL,
-  `Enable` tinyint(4) NULL DEFAULT NULL,
-  `Modifier` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ModifyDate` datetime(0) NULL DEFAULT NULL,
-  `OrderNo` int(11) NULL DEFAULT NULL,
-  `ParentId` int(11) NOT NULL,
-  `RoleName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  PRIMARY KEY (`Role_Id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+  `Role_Id` int NOT NULL,
+  `CreateDate` datetime NULL,
+  `Creator` varchar(50) NULL,
+  `DeleteBy` varchar(50) NULL,
+  `DeptName` varchar(50) NULL,
+  `Dept_Id` int NULL,
+  `Enable` tinyint NULL,
+  `Modifier` varchar(50) NULL,
+  `ModifyDate` datetime NULL,
+  `OrderNo` int NULL,
+  `ParentId` int NOT NULL,
+  `RoleName` varchar(50) NULL,
+  PRIMARY KEY (`Role_Id`)
+);
 
 -- ----------------------------
 -- Records of Sys_Role
 -- ----------------------------
-INSERT INTO `Sys_Role` VALUES (1, '2018-08-23 11:46:06', ' ', NULL, '无', 0, 1, '测试超级管理员', '2018-09-06 17:08:35', 1000, 0, '超级管理员');
-INSERT INTO `Sys_Role` VALUES (2, '2018-08-23 11:46:52', ' 小编', NULL, '1', 0, 1, '超级管理员', '2019-12-08 20:15:46', NULL, 1, '测试管理员');
-INSERT INTO `Sys_Role` VALUES (3, '2018-08-23 11:47:10', '小编', NULL, '无', 0, 1, '超级管理员', '2019-12-08 20:15:45', NULL, 1, '小编');
-INSERT INTO `Sys_Role` VALUES (4, '2018-08-23 11:47:41', '测试超级管理员', NULL, '无  ', 0, 1, '超级管理员', '2019-12-11 17:16:28', NULL, 1, '信息员');
-INSERT INTO `Sys_Role` VALUES (5, '2019-05-30 10:59:13', '超级管理员', NULL, '还没想好', NULL, 1, '超级管理员', '2019-12-08 20:16:43', NULL, 1, '主管');
-INSERT INTO `Sys_Role` VALUES (6, '2020-04-26 20:22:17', '超级管理员', NULL, NULL, NULL, 1, '', NULL, NULL, 2, '测试003');
+INSERT INTO `Sys_Role` VALUES (1, '2018-08-23 11:46:06.000', '超级管理员', NULL, '无', 0, 1, '测试超级管理员', '2018-09-06 17:08:35.000', 1000, 0, '超级管理员');
+INSERT INTO `Sys_Role` VALUES (2, '2018-08-23 11:46:52.000', '超级管理员', NULL, '1', 0, 1, '超级管理员', '2019-12-08 21:30:10.000', NULL, 1, '测试管理员');
+INSERT INTO `Sys_Role` VALUES (3, '2018-08-23 11:47:10.000', '超级管理员', NULL, '无', 0, 0, '超级管理员', '2019-12-08 22:03:31.000', NULL, 2, '小编x');
+INSERT INTO `Sys_Role` VALUES (4, '2018-08-23 11:47:41.000', '超级管理员', NULL, '无  ', 0, 1, '超级管理员', '2019-12-08 21:11:11.000', NULL, 2, '信息员');
+INSERT INTO `Sys_Role` VALUES (5, '2019-05-30 10:59:13.000', '超级管理员', NULL, '还没想好', NULL, 1, '超级管理员', '2019-12-08 21:14:23.000', NULL, 1, '主管');
+INSERT INTO `Sys_Role` VALUES (7, '2019-11-20 18:00:18.000', '超级管理员', NULL, NULL, NULL, 1, '超级管理员', '2019-12-08 21:29:38.000', NULL, 1, '测试');
+INSERT INTO `Sys_Role` VALUES (13, '2020-01-12 19:11:10.000', '超级管理员', NULL, NULL, NULL, 1, '超级管理员', '2020-04-26 17:26:35.000', NULL, 2, '测试1');
+INSERT INTO `Sys_Role` VALUES (14, '2020-01-12 19:11:17.000', '超级管理员', NULL, NULL, NULL, 1, '超级管理员', '2020-04-26 17:24:57.000', NULL, 2, '测试2');
+INSERT INTO `Sys_Role` VALUES (15, '2020-01-12 19:11:23.000', '超级管理员', NULL, NULL, NULL, 1, '', NULL, NULL, 1, '测试3');
+INSERT INTO `Sys_Role` VALUES (16, '2020-01-12 19:11:30.000', '超级管理员', NULL, NULL, NULL, 1, '超级管理员', '2020-04-26 17:26:28.000', NULL, 2, '测试4');
+INSERT INTO `Sys_Role` VALUES (17, '2020-01-12 19:11:37.000', '超级管理员', NULL, NULL, NULL, 1, '超级管理员', '2020-04-26 17:41:01.000', NULL, 13, '测试5');
 
 -- ----------------------------
 -- Table structure for Sys_RoleAuth
 -- ----------------------------
-DROP TABLE IF EXISTS `Sys_RoleAuth`;
 CREATE TABLE `Sys_RoleAuth`  (
-  `Auth_Id` int(11) NOT NULL AUTO_INCREMENT,
-  `AuthValue` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
-  `CreateDate` datetime(0) NULL DEFAULT NULL,
-  `Creator` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Menu_Id` int(11) NOT NULL,
-  `Modifier` varchar(1000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ModifyDate` datetime(0) NULL DEFAULT NULL,
-  `Role_Id` int(11) NULL DEFAULT NULL,
-  `User_Id` int(11) NULL DEFAULT NULL,
-  PRIMARY KEY (`Auth_Id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 213 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+  `Auth_Id` int NOT NULL,
+  `AuthValue` text NOT NULL,
+  `CreateDate` datetime NULL,
+  `Creator` text NULL,
+  `Menu_Id` int NOT NULL,
+  `Modifier` text NULL,
+  `ModifyDate` datetime NULL,
+  `Role_Id` int NULL,
+  `User_Id` int NULL,
+  PRIMARY KEY (`Auth_Id`)
+);
 
 -- ----------------------------
 -- Records of Sys_RoleAuth
 -- ----------------------------
+INSERT INTO `Sys_RoleAuth` VALUES (1, 'Search,Add,Delete,Update,Import,Export,Upload,Audit', '2020-05-05 13:23:11.197', '超级管理员', 9, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (2, 'Search,Add,Delete,Update,Import,Export', '2020-05-05 13:23:11.197', '超级管理员', 53, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (3, 'Search,Add,Delete,Update,Import,Export,Upload,Audit', '2020-05-05 13:23:11.197', '超级管理员', 50, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (4, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 40, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (5, 'Search,Add,Delete,Update,Export', '2020-05-05 13:23:11.197', '超级管理员', 3, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (6, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 37, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (7, 'Search,Add,Delete,Update,Export,Audit', '2020-05-05 13:23:11.197', '超级管理员', 51, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (8, 'Search,Add,Delete,Update,Import,Export,Upload,Audit', '2020-05-05 13:23:11.197', '超级管理员', 59, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (9, 'Search,Add,Delete,Update', '2020-05-05 13:23:11.197', '超级管理员', 13, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (10, 'Search,Add,Delete,Update,Import,Export', '2020-05-05 13:23:11.197', '超级管理员', 44, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (11, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 24, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (12, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 35, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (13, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 60, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (14, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 58, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (15, 'Search,Add,Delete,Update,Export,Audit', '2020-05-05 13:23:11.197', '超级管理员', 68, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (16, 'Search,Add,Delete,Update,Import,Export', '2020-05-05 13:23:11.197', '超级管理员', 52, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (17, 'Search,Add,Delete,Update', '2020-05-05 13:23:11.197', '超级管理员', 65, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (18, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 62, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (19, 'Search,Add,Delete,Update,Export', '2020-05-05 13:23:11.197', '超级管理员', 63, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (20, 'Search,Add,Delete,Update,Export', '2020-05-05 13:23:11.197', '超级管理员', 54, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (21, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 94, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (22, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 42, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (23, 'Search,Add,Delete,Update,Import,Export,Upload,Audit', '2020-05-05 13:23:11.197', '超级管理员', 34, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (24, 'Search,Add,Delete,Update,Export', '2020-05-05 13:23:11.197', '超级管理员', 90, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (25, 'Search,Add,Delete,Update,Export', '2020-05-05 13:23:11.197', '超级管理员', 67, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (26, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 91, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (27, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 36, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (28, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 77, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (29, 'Search,Delete,Export', '2020-05-05 13:23:11.197', '超级管理员', 6, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (30, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 88, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (31, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 61, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (32, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 8, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (33, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 48, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (34, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 74, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (35, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 56, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (36, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 55, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (37, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 32, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (38, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 33, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (39, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 92, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (40, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 89, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (41, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 86, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (42, 'Search,Add,Delete,Update,Import,Export,Upload,Audit', '2020-05-05 13:23:11.197', '超级管理员', 84, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (43, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 29, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (44, 'Search,Add,Delete,Update,Import,Export', '2020-05-05 13:23:11.197', '超级管理员', 31, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (45, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 72, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (46, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 66, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (47, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 28, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (48, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 64, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (49, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 5, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (50, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 25, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (51, 'Search,Add,Delete,Update', '2020-05-05 13:23:11.197', '超级管理员', 93, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (52, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 85, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (53, 'Search,Add,Delete,Update,Import,Export,Upload,Audit', '2020-05-05 13:23:11.197', '超级管理员', 75, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (54, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 87, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (55, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 57, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (56, 'Search,Export,test', '2020-05-05 13:23:11.197', '超级管理员', 49, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (57, 'Search,Update', '2020-05-05 13:23:11.197', '超级管理员', 71, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (58, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 2, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
+INSERT INTO `Sys_RoleAuth` VALUES (59, 'Search', '2020-05-05 13:23:11.197', '超级管理员', 73, '超级管理员', '2020-05-05 13:23:11.197', 2, NULL);
 
 -- ----------------------------
 -- Table structure for Sys_RoleAuthData
 -- ----------------------------
-DROP TABLE IF EXISTS `Sys_RoleAuthData`;
 CREATE TABLE `Sys_RoleAuthData`  (
-  `Auth_Id` int(11) NOT NULL,
-  `DataType_Id` int(11) NULL DEFAULT NULL,
-  `Role_Id` int(11) NULL DEFAULT NULL,
-  `User_Id` int(11) NULL DEFAULT NULL,
-  `Node_Id` varchar(50) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
-  `LevelID` int(11) NULL DEFAULT NULL,
-  `AuthValue` varchar(4000) CHARACTER SET latin1 COLLATE latin1_swedish_ci NULL DEFAULT NULL,
-  `Creator` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `CreateDate` timestamp(0) NULL DEFAULT NULL,
-  `Modifier` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ModifyDate` timestamp(0) NULL DEFAULT NULL,
-  PRIMARY KEY (`Auth_Id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+  `Auth_Id` int NOT NULL,
+  `DataType_Id` int NULL,
+  `Role_Id` int NULL,
+  `User_Id` int NULL,
+  `Node_Id` varchar(50) NULL,
+  `LevelID` int NULL,
+  `AuthValue` text NULL,
+  `Creator` varchar(50) NULL,
+  `CreateDate` datetime NULL,
+  `Modifier` varchar(50) NULL,
+  `ModifyDate` datetime NULL,
+  PRIMARY KEY (`Auth_Id`)
+);
 
 -- ----------------------------
 -- Records of Sys_RoleAuthData
@@ -710,237 +730,335 @@ CREATE TABLE `Sys_RoleAuthData`  (
 -- ----------------------------
 -- Table structure for Sys_TableColumn
 -- ----------------------------
-DROP TABLE IF EXISTS `Sys_TableColumn`;
 CREATE TABLE `Sys_TableColumn`  (
-  `ColumnId` int(11) NOT NULL AUTO_INCREMENT,
-  `ApiInPut` int(11) NULL DEFAULT NULL,
-  `ApiIsNull` int(11) NULL DEFAULT NULL,
-  `ApiOutPut` int(11) NULL DEFAULT NULL,
-  `ColSize` int(11) NULL DEFAULT NULL,
-  `ColumnCNName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ColumnName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ColumnType` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `ColumnWidth` int(11) NULL DEFAULT NULL,
-  `Columnformat` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `CreateDate` datetime(0) NULL DEFAULT NULL,
-  `CreateID` int(11) NULL DEFAULT NULL,
-  `Creator` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DropNo` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `EditColNo` int(11) NULL DEFAULT NULL,
-  `EditRowNo` int(11) NULL DEFAULT NULL,
-  `EditType` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Enable` int(11) NULL DEFAULT NULL,
-  `IsColumnData` int(11) NULL DEFAULT NULL,
-  `IsDisplay` int(11) NULL DEFAULT NULL,
-  `IsImage` int(11) NULL DEFAULT NULL,
-  `IsKey` int(11) NULL DEFAULT NULL,
-  `IsNull` int(11) NULL DEFAULT NULL,
-  `IsReadDataset` int(11) NULL DEFAULT NULL,
-  `Maxlength` int(11) NULL DEFAULT NULL,
-  `Modifier` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `ModifyDate` datetime(0) NULL DEFAULT NULL,
-  `ModifyID` int(11) NULL DEFAULT NULL,
-  `OrderNo` int(11) NULL DEFAULT NULL,
-  `Script` text CHARACTER SET utf8 COLLATE utf8_general_ci NULL,
-  `SearchColNo` int(11) NULL DEFAULT NULL,
-  `SearchRowNo` int(11) NULL DEFAULT NULL,
-  `SearchType` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Sortable` int(11) NULL DEFAULT NULL,
-  `TableName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Table_Id` int(11) NULL DEFAULT NULL,
-  PRIMARY KEY (`ColumnId`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 764 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+  `ColumnId` int NOT NULL,
+  `ApiInPut` int NULL,
+  `ApiIsNull` int NULL,
+  `ApiOutPut` int NULL,
+  `ColSize` int NULL,
+  `ColumnCNName` varchar(100) NULL,
+  `ColumnName` varchar(100) NULL,
+  `ColumnType` longtext NULL,
+  `ColumnWidth` int NULL,
+  `Columnformat` longtext NULL,
+  `CreateDate` datetime NULL,
+  `CreateID` int NULL,
+  `Creator` varchar(200) NULL,
+  `DropNo` varchar(50) NULL,
+  `EditColNo` int NULL,
+  `EditRowNo` int NULL,
+  `EditType` varchar(200) NULL,
+  `Enable` int NULL,
+  `IsColumnData` int NULL,
+  `IsDisplay` int NULL,
+  `IsImage` int NULL,
+  `IsKey` int NULL,
+  `IsNull` int NULL,
+  `IsReadDataset` int NULL,
+  `Maxlength` int NULL,
+  `Modifier` longtext NULL,
+  `ModifyDate` datetime NULL,
+  `ModifyID` int NULL,
+  `OrderNo` int NULL,
+  `Script` longtext NULL,
+  `SearchColNo` int NULL,
+  `SearchRowNo` int NULL,
+  `SearchType` varchar(200) NULL,
+  `Sortable` int NULL,
+  `TableName` varchar(200) NULL,
+  `Table_Id` int NULL,
+  PRIMARY KEY (`ColumnId`)
+);
 
 -- ----------------------------
 -- Records of Sys_TableColumn
 -- ----------------------------
-INSERT INTO `Sys_TableColumn` VALUES (20, NULL, NULL, NULL, NULL, '角色ID', 'Role_Id', 'int', 70, '', '2018-06-04 10:14:21', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 1, 0, 1, NULL, '超级管理员', '2020-11-14 14:55:06', 1, 1420, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
-INSERT INTO `Sys_TableColumn` VALUES (21, NULL, NULL, NULL, NULL, '父级ID', 'ParentId', 'int', 70, '', '2018-06-04 10:14:21', NULL, NULL, 'roles', NULL, 1, 'cascader', NULL, 1, 1, NULL, 0, 0, 0, NULL, '超级管理员', '2020-11-14 14:55:06', 1, 1410, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
-INSERT INTO `Sys_TableColumn` VALUES (22, NULL, NULL, NULL, NULL, '角色名称', 'RoleName', 'string', 90, '', '2018-06-04 10:14:21', NULL, NULL, '', NULL, 1, '', NULL, 1, 1, NULL, 0, 1, 0, 50, '超级管理员', '2020-11-14 14:55:06', 1, 1400, '', NULL, 1, 'text', NULL, 'Sys_Role', 2);
-INSERT INTO `Sys_TableColumn` VALUES (23, NULL, NULL, NULL, NULL, '部门ID', 'Dept_Id', 'int', 90, '', '2018-06-04 10:14:21', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:55:06', 1, 1390, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
-INSERT INTO `Sys_TableColumn` VALUES (24, NULL, NULL, NULL, NULL, '部门名称', 'DeptName', 'string', 90, '', '2018-06-04 10:14:21', NULL, NULL, '', NULL, 2, '', NULL, 1, 1, NULL, 0, 1, 0, 50, '超级管理员', '2020-11-14 14:55:06', 1, 1380, '', NULL, 1, 'text', NULL, 'Sys_Role', 2);
-INSERT INTO `Sys_TableColumn` VALUES (25, NULL, NULL, NULL, NULL, '排序', 'OrderNo', 'int', 90, '', '2018-06-04 10:14:21', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:55:06', 1, 1370, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
-INSERT INTO `Sys_TableColumn` VALUES (26, NULL, NULL, NULL, NULL, '创建人', 'Creator', 'string', 130, '', '2018-06-04 10:14:21', NULL, NULL, '', NULL, 4, '', NULL, 1, 1, NULL, 0, 1, 1, 50, '超级管理员', '2020-11-14 14:55:06', 1, 1360, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
-INSERT INTO `Sys_TableColumn` VALUES (27, NULL, NULL, NULL, NULL, '创建时间', 'CreateDate', 'DateTime', 90, '', '2018-06-04 10:14:21', NULL, NULL, '', NULL, 4, 'datetime', NULL, 1, 1, NULL, 0, 1, 1, NULL, '超级管理员', '2020-11-14 14:55:06', 1, 1350, '', NULL, 2, 'datetime', NULL, 'Sys_Role', 2);
-INSERT INTO `Sys_TableColumn` VALUES (28, NULL, NULL, NULL, NULL, '修改人', 'Modifier', 'string', 130, '', '2018-06-04 10:14:21', NULL, NULL, '', NULL, 5, '', NULL, 1, 1, NULL, 0, 1, 1, 50, '超级管理员', '2020-11-14 14:55:06', 1, 1340, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
-INSERT INTO `Sys_TableColumn` VALUES (29, NULL, NULL, NULL, NULL, '修改时间', 'ModifyDate', 'DateTime', 90, '', '2018-06-04 10:14:21', NULL, NULL, '', NULL, 5, '', NULL, 1, 1, NULL, 0, 1, 1, NULL, '超级管理员', '2020-11-14 14:55:06', 1, 1330, '', NULL, 2, 'datetime', NULL, 'Sys_Role', 2);
-INSERT INTO `Sys_TableColumn` VALUES (30, NULL, NULL, NULL, NULL, '', 'DeleteBy', 'string', 90, '', '2018-06-04 10:14:21', NULL, NULL, '', NULL, NULL, '', NULL, 0, 0, NULL, 0, 1, 0, 50, '超级管理员', '2020-11-14 14:55:06', 1, 1320, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
-INSERT INTO `Sys_TableColumn` VALUES (31, NULL, NULL, NULL, NULL, '是否启用', 'Enable', 'sbyte', 90, '', '2018-06-04 10:14:21', NULL, NULL, 'enable', NULL, 2, 'switch', NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:55:06', 1, 1375, '', NULL, 1, 'select', NULL, 'Sys_Role', 2);
-INSERT INTO `Sys_TableColumn` VALUES (32, NULL, NULL, NULL, NULL, '字典ID', 'Dic_ID', 'int', 90, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 1, 0, 1, NULL, '超级管理员', '2019-08-23 10:17:27', 1, 1300, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (33, NULL, NULL, NULL, NULL, '字典名称', 'DicName', 'string', 140, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, 1, NULL, NULL, 1, 1, NULL, 0, 0, 0, 100, '超级管理员', '2019-08-23 10:17:27', 1, 1290, NULL, NULL, 1, 'textarea', NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (34, NULL, NULL, NULL, NULL, '父级ID', 'ParentId', 'int', 90, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, 1, NULL, NULL, 1, 1, NULL, 0, 0, 0, NULL, '超级管理员', '2019-08-23 10:17:27', 1, 1280, NULL, NULL, 1, NULL, NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (35, NULL, NULL, NULL, NULL, '配置项', 'Config', 'string', 300, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 0, 4000, '超级管理员', '2019-08-23 10:17:27', 1, 1270, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (36, NULL, NULL, NULL, 8, 'sql语句', 'DbSql', 'string', 200, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, 6, 'textarea', NULL, 1, 1, NULL, 0, 1, 0, 4000, '超级管理员', '2019-08-23 10:17:27', 1, 1260, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (37, NULL, NULL, NULL, NULL, 'DBServer', 'DBServer', 'string', 90, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 0, 4000, '超级管理员', '2019-08-23 10:17:27', 1, 1250, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (38, NULL, NULL, NULL, NULL, '排序号', 'OrderNo', 'int', 90, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, 2, NULL, NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2019-08-23 10:17:27', 1, 1240, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (39, NULL, NULL, NULL, NULL, '字典编号', 'DicNo', 'string', 90, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, 1, NULL, NULL, 1, 1, NULL, 0, 0, 0, 100, '超级管理员', '2019-08-23 10:17:27', 1, 1295, NULL, NULL, 1, NULL, NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (40, NULL, NULL, NULL, NULL, '备注', 'Remark', 'string', 90, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, 6, 'textarea', NULL, 1, 1, NULL, 0, 1, 0, 2000, '超级管理员', '2019-08-23 10:17:27', 1, 1220, NULL, NULL, NULL, '无', NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (41, NULL, NULL, NULL, NULL, '是否启用', 'Enable', 'sbyte', 90, NULL, '2018-06-06 14:05:43', NULL, NULL, 'enable', NULL, 2, 'select', NULL, 1, 1, NULL, 0, 0, 0, NULL, '超级管理员', '2019-08-23 10:17:27', 1, 1210, NULL, NULL, 2, 'drop', NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (42, NULL, NULL, NULL, NULL, NULL, 'CreateID', 'int', 90, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 0, NULL, '超级管理员', '2019-08-23 10:17:27', 1, 1200, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (43, NULL, NULL, NULL, NULL, '创建人', 'Creator', 'string', 130, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 1, 30, '超级管理员', '2019-08-23 10:17:27', 1, 1190, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (44, NULL, NULL, NULL, NULL, '创建时间', 'CreateDate', 'DateTime', 150, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, 2, 'datetime', NULL, 1, 1, NULL, 0, 1, 1, NULL, '超级管理员', '2019-08-23 10:17:27', 1, 1180, NULL, NULL, 2, 'datetime', NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (45, NULL, NULL, NULL, NULL, NULL, 'ModifyID', 'int', 90, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 0, NULL, '超级管理员', '2019-08-23 10:17:27', 1, 1170, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (46, NULL, NULL, NULL, NULL, '修改人', 'Modifier', 'string', 130, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 1, 30, '超级管理员', '2019-08-23 10:17:27', 1, 1160, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (47, NULL, NULL, NULL, NULL, '修改时间', 'ModifyDate', 'DateTime', 150, NULL, '2018-06-06 14:05:43', NULL, NULL, NULL, NULL, NULL, 'datetime', NULL, 1, 1, NULL, 0, 1, 1, NULL, '超级管理员', '2019-08-23 10:17:27', 1, 1150, NULL, NULL, 2, 'datetime', NULL, 'Sys_Dictionary', 3);
-INSERT INTO `Sys_TableColumn` VALUES (48, NULL, NULL, NULL, NULL, '', 'DicList_ID', 'int', 90, '', '2018-06-06 14:12:18', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 1, 0, 1, NULL, '超级管理员', '2019-08-20 10:08:56', 1, 1140, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (49, NULL, NULL, NULL, NULL, '数据源ID', 'Dic_ID', 'int', 90, '', '2018-06-06 14:12:18', NULL, NULL, '', NULL, 0, '', NULL, 1, 1, NULL, 0, 1, 1, NULL, '超级管理员', '2019-08-20 10:08:56', 1, 1130, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (50, NULL, NULL, NULL, NULL, '数据源Value', 'DicValue', 'string', 90, '', '2018-06-06 14:12:18', NULL, NULL, '', NULL, 1, 'text', NULL, 1, 1, NULL, 0, 1, 0, 100, '超级管理员', '2019-08-20 10:08:56', 1, 1120, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (51, NULL, NULL, NULL, NULL, '数据源Text', 'DicName', 'string', 90, '', '2018-06-06 14:12:18', NULL, NULL, '', NULL, 1, 'text', NULL, 1, 1, NULL, 0, 1, 0, 100, '超级管理员', '2019-08-20 10:08:56', 1, 1110, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (52, NULL, NULL, NULL, NULL, '排序号', 'OrderNo', 'int', 90, '', '2018-06-06 14:12:18', NULL, NULL, '', NULL, 1, 'text', NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2019-08-20 10:08:56', 1, 1100, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (53, NULL, NULL, NULL, NULL, '备注', 'Remark', 'string', 90, '', '2018-06-06 14:12:18', NULL, NULL, '', NULL, 1, 'text', NULL, 1, 1, NULL, 0, 1, 0, 2000, '超级管理员', '2019-08-20 10:08:56', 1, 1090, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (54, NULL, NULL, NULL, NULL, '是否可用', 'Enable', 'sbyte', 90, '', '2018-06-06 14:12:18', NULL, NULL, 'enable', NULL, 1, 'switch', NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2019-08-20 10:08:56', 1, 1080, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (55, NULL, NULL, NULL, NULL, '', 'CreateID', 'int', 90, '', '2018-06-06 14:12:18', NULL, NULL, '', NULL, NULL, '无', NULL, 1, 0, NULL, 0, 1, 0, NULL, '超级管理员', '2019-08-20 10:08:56', 1, 1070, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (56, NULL, NULL, NULL, NULL, '创建人', 'Creator', 'string', 130, '', '2018-06-06 14:12:18', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 1, 30, '超级管理员', '2019-08-20 10:08:56', 1, 1060, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (57, NULL, NULL, NULL, NULL, '创建时间', 'CreateDate', 'DateTime', 90, '', '2018-06-06 14:12:18', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 1, NULL, '超级管理员', '2019-08-20 10:08:56', 1, 1050, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (58, NULL, NULL, NULL, NULL, '', 'ModifyID', 'int', 90, '', '2018-06-06 14:12:18', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, NULL, '超级管理员', '2019-08-20 10:08:56', 1, 1040, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (59, NULL, NULL, NULL, NULL, '修改人', 'Modifier', 'string', 130, '', '2018-06-06 14:12:18', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 0, 30, '超级管理员', '2019-08-20 10:08:56', 1, 1030, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (60, NULL, NULL, NULL, NULL, '修改时间', 'ModifyDate', 'DateTime', 90, '', '2018-06-06 14:12:18', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2019-08-20 10:08:56', 1, 1020, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
-INSERT INTO `Sys_TableColumn` VALUES (61, NULL, NULL, NULL, NULL, NULL, 'Id', 'int', 90, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 1, 0, 1, NULL, '超级管理员', '2020-11-14 14:51:27', 1, 10000, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (62, NULL, NULL, NULL, 12, '日志类型', 'LogType', 'string', 120, NULL, '2018-06-11 18:22:16', NULL, NULL, 'log', NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 50, '超级管理员', '2020-11-14 14:51:27', 1, 8888, NULL, NULL, 3, 'checkbox', NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (63, NULL, NULL, NULL, NULL, '请求参数', 'RequestParameter', 'string', 300, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 0, '超级管理员', '2020-11-14 14:51:27', 1, 7990, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (64, NULL, NULL, NULL, NULL, '响应参数', 'ResponseParameter', 'string', 250, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 0, '超级管理员', '2020-11-14 14:51:27', 1, 7980, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (65, NULL, NULL, NULL, NULL, '异常信息', 'ExceptionInfo', 'string', 280, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 0, '超级管理员', '2020-11-14 14:51:27', 1, 7970, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (66, NULL, NULL, NULL, NULL, '响应状态', 'Success', 'int', 90, NULL, '2018-06-11 18:22:16', NULL, NULL, 'restatus', NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:27', 1, 8700, NULL, NULL, 2, 'dropList', NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (67, NULL, NULL, NULL, NULL, '开始时间', 'BeginDate', 'DateTime', 150, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:27', 1, 9999, NULL, NULL, 2, 'datetime', NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (68, NULL, NULL, NULL, NULL, '结束时间', 'EndDate', 'DateTime', 150, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:27', 1, 880, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (69, NULL, NULL, NULL, NULL, '时长(毫秒)', 'ElapsedTime', 'int', 90, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:27', 1, 8600, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (70, NULL, NULL, NULL, NULL, '用户IP', 'UserIP', 'string', 90, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 100, '超级管理员', '2020-11-14 14:51:27', 1, 7920, NULL, NULL, 1, 'text', NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (71, NULL, NULL, NULL, NULL, '服务器IP', 'ServiceIP', 'string', 90, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 100, '超级管理员', '2020-11-14 14:51:27', 1, 7910, NULL, NULL, 1, 'text', NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (72, NULL, NULL, NULL, NULL, '浏览器类型', 'BrowserType', 'string', 90, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 200, '超级管理员', '2020-11-14 14:51:27', 1, 7900, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (73, NULL, NULL, NULL, NULL, '请求地址', 'Url', 'string', 300, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 4000, '超级管理员', '2020-11-14 14:51:27', 1, 9000, NULL, NULL, 1, 'text', NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (74, NULL, NULL, NULL, NULL, '用户ID', 'User_Id', 'int', 90, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:27', 1, 7880, NULL, NULL, NULL, '无', NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (75, NULL, NULL, NULL, NULL, '用户名称', 'UserName', 'string', 90, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 4000, '超级管理员', '2020-11-14 14:51:27', 1, 7870, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (76, NULL, NULL, NULL, NULL, '角色ID', 'Role_Id', 'int', 90, NULL, '2018-06-11 18:22:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:27', 1, 7860, NULL, NULL, 2, 'text', NULL, 'Sys_Log', 5);
-INSERT INTO `Sys_TableColumn` VALUES (77, NULL, NULL, NULL, NULL, '', 'User_Id', 'int', 90, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 1, 0, 1, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7850, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (78, NULL, NULL, NULL, NULL, '', 'Dept_Id', 'int', 90, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7840, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (79, 0, NULL, 1, NULL, '部门', 'DeptName', 'string', 150, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, 0, 'text', NULL, 1, 0, NULL, 0, 1, 0, 150, '超级管理员', '2020-11-14 14:51:11', 1, 7830, '', NULL, 2, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (80, 0, 0, 1, NULL, '角色', 'Role_Id', 'int', 150, '', '2018-06-14 16:44:15', NULL, NULL, 'roles', NULL, 2, 'select', NULL, 1, 1, NULL, 0, 0, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7820, '', NULL, 2, 'drop', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (81, NULL, NULL, NULL, NULL, '', 'RoleName', 'string', 90, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, 0, '', NULL, 1, 0, NULL, 0, 0, 0, 150, '超级管理员', '2020-11-14 14:51:11', 1, 7810, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (82, 1, 0, 1, NULL, '用户名', 'UserName', 'string', 120, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, 1, '', NULL, 1, 1, NULL, 0, 0, 1, 100, '超级管理员', '2020-11-14 14:51:11', 1, 7945, '', NULL, 1, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (83, 1, 0, NULL, NULL, '密码', 'UserPwd', 'string', 90, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, NULL, '', NULL, 0, 0, NULL, 0, 1, 0, 200, '超级管理员', '2020-11-14 14:51:11', 1, 7790, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (84, NULL, NULL, NULL, NULL, '用户真实姓名', 'UserTrueName', 'string', 150, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, 1, 'text', NULL, 1, 1, NULL, 0, 0, 0, 20, '超级管理员', '2020-11-14 14:51:11', 1, 7792, '', NULL, 1, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (85, NULL, NULL, NULL, NULL, '地址', 'Address', 'string', 190, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, 3, 'text', NULL, 1, 1, NULL, 0, 1, 0, 200, '超级管理员', '2020-11-14 14:51:11', 1, 7270, '', NULL, 4, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (86, NULL, NULL, NULL, NULL, '电话', 'Mobile', 'string', 140, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, 3, 'text', NULL, 1, 1, NULL, 0, 1, 0, 100, '超级管理员', '2020-11-14 14:51:11', 1, 7260, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (87, NULL, NULL, NULL, NULL, 'Email', 'Email', 'string', 140, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, 5, 'text', NULL, 1, 1, NULL, 0, 1, 0, 100, '超级管理员', '2020-11-14 14:51:11', 1, 7250, '', NULL, 4, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (88, NULL, NULL, NULL, NULL, '', 'Tel', 'string', 90, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 20, '超级管理员', '2020-11-14 14:51:11', 1, 7740, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (89, NULL, NULL, NULL, 12, '备注', 'Remark', 'string', 180, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, 7, 'textarea', NULL, 1, 1, NULL, 0, 1, 0, 200, '超级管理员', '2020-11-14 14:51:11', 1, 7230, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (90, NULL, NULL, NULL, NULL, '排序号', 'OrderNo', 'int', 90, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, 0, 'text', NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7220, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (91, NULL, NULL, NULL, NULL, '是否可用', 'Enable', 'sbyte', 90, '', '2018-06-14 16:44:15', NULL, NULL, 'enable', NULL, 5, 'select', NULL, 1, 1, NULL, 0, 0, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7670, '', NULL, 4, 'drop', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (92, NULL, NULL, NULL, NULL, '', 'CreateID', 'int', 90, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7700, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (93, NULL, NULL, NULL, NULL, '创建人', 'Creator', 'string', 130, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, 6, '', NULL, 1, 1, NULL, 0, 1, 1, 200, '超级管理员', '2020-11-14 14:51:11', 1, 7690, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (94, NULL, NULL, NULL, NULL, '注册时间', 'CreateDate', 'DateTime', 150, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, 6, '', NULL, 1, 1, NULL, 0, 1, 1, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7780, '', NULL, 5, 'datetime', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (95, NULL, NULL, NULL, NULL, '', 'ModifyID', 'int', 90, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7670, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (96, NULL, NULL, NULL, NULL, '修改人', 'Modifier', 'string', 130, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 1, 200, '超级管理员', '2020-11-14 14:51:11', 1, 7660, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (97, NULL, NULL, NULL, NULL, '修改时间', 'ModifyDate', 'DateTime', 90, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, NULL, 'datetime', NULL, 1, 1, NULL, 0, 1, 1, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7650, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (98, NULL, NULL, NULL, NULL, '审核状态', 'AuditStatus', 'int', 90, '', '2018-06-14 16:44:15', NULL, NULL, 'audit', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7640, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (99, NULL, NULL, NULL, NULL, '审核人', 'Auditor', 'string', 90, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 0, 200, '超级管理员', '2020-11-14 14:51:11', 1, 7630, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (100, NULL, NULL, NULL, NULL, '审核时间', 'AuditDate', 'DateTime', 150, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7620, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (101, NULL, NULL, NULL, NULL, '最后登陆时间', 'LastLoginDate', 'DateTime', 150, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7610, '', NULL, 5, 'datetime', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (102, NULL, NULL, NULL, NULL, '最后密码修改时间', 'LastModifyPwdDate', 'DateTime', 150, '', '2018-06-14 16:44:15', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7600, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (114, NULL, NULL, NULL, NULL, '头像', 'HeadImageUrl', 'string', 150, '', NULL, NULL, NULL, '', NULL, 9, 'img', NULL, 1, 1, 1, NULL, 1, 0, 200, '超级管理员', '2020-11-14 14:51:11', 1, 7842, '', NULL, NULL, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (429, 1, 0, NULL, NULL, '手机号', 'PhoneNo', 'string', 150, '', NULL, NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, NULL, 1, 0, 11, '超级管理员', '2020-11-14 14:51:11', 1, 7760, '', NULL, 3, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (431, NULL, NULL, NULL, NULL, 'Token', 'Token', 'string', 180, '', NULL, NULL, NULL, '', NULL, 4, '', NULL, 1, 1, NULL, NULL, 1, 0, 500, '超级管理员', '2020-11-14 14:51:11', 1, 7810, '', NULL, 2, '', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (506, NULL, NULL, NULL, NULL, '性别', 'Gender', 'int', 100, '', NULL, NULL, NULL, 'gender', NULL, 4, 'select', NULL, 1, 1, NULL, NULL, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7843, '', NULL, 1, 'drop', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (654, NULL, NULL, NULL, NULL, '登陆设备类型', 'AppType', 'int', 150, '', NULL, NULL, NULL, 'ut', NULL, 0, '', NULL, 1, 1, NULL, NULL, 1, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7809, '', NULL, 3, 'dropList', NULL, 'Sys_User', 6);
-INSERT INTO `Sys_TableColumn` VALUES (659, NULL, NULL, NULL, NULL, '是否手机用户', 'IsRegregisterPhone', 'int', 120, '', NULL, NULL, NULL, 'isphone', NULL, 2, 'select', NULL, 1, 0, NULL, NULL, 0, 0, NULL, '超级管理员', '2020-11-14 14:51:11', 1, 7771, '', NULL, 3, 'drop', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (20, NULL, NULL, NULL, NULL, '角色ID', 'Role_Id', 'int', 70, '', '2018-06-04 10:14:21.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 1, 0, 1, 4, '超级管理员', '2019-12-22 14:16:42.287', 1, 1420, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
+INSERT INTO `Sys_TableColumn` VALUES (21, NULL, NULL, NULL, NULL, '父级ID', 'ParentId', 'int', 70, '', '2018-06-04 10:14:21.000', NULL, NULL, '', NULL, 1, '', NULL, 1, 1, NULL, 0, 0, 0, 4, '超级管理员', '2019-12-22 14:16:42.287', 1, 1410, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
+INSERT INTO `Sys_TableColumn` VALUES (22, NULL, NULL, NULL, NULL, '角色名称', 'RoleName', 'string', 90, '', '2018-06-04 10:14:21.000', NULL, NULL, '', NULL, 1, '', NULL, 1, 1, NULL, 0, 0, 0, 100, '超级管理员', '2019-12-22 14:16:42.287', 1, 1400, '', NULL, 1, 'text', NULL, 'Sys_Role', 2);
+INSERT INTO `Sys_TableColumn` VALUES (23, NULL, NULL, NULL, NULL, '部门ID', 'Dept_Id', 'int', 90, '', '2018-06-04 10:14:21.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 4, '超级管理员', '2019-12-22 14:16:42.287', 1, 1390, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
+INSERT INTO `Sys_TableColumn` VALUES (24, NULL, NULL, NULL, NULL, '部门名称', 'DeptName', 'string', 90, '', '2018-06-04 10:14:21.000', NULL, NULL, '', NULL, 2, '', NULL, 1, 1, NULL, 0, 1, 0, 100, '超级管理员', '2019-12-22 14:16:42.287', 1, 1380, '', NULL, 1, 'text', NULL, 'Sys_Role', 2);
+INSERT INTO `Sys_TableColumn` VALUES (25, NULL, NULL, NULL, NULL, '排序', 'OrderNo', 'int', 90, '', '2018-06-04 10:14:21.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 4, '超级管理员', '2019-12-22 14:16:42.290', 1, 1370, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
+INSERT INTO `Sys_TableColumn` VALUES (26, NULL, NULL, NULL, NULL, '创建人', 'Creator', 'string', 130, '', '2018-06-04 10:14:21.000', NULL, NULL, '', NULL, 4, '', NULL, 1, 1, NULL, 0, 1, 1, 100, '超级管理员', '2019-12-22 14:16:42.290', 1, 1360, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
+INSERT INTO `Sys_TableColumn` VALUES (27, NULL, NULL, NULL, NULL, '创建时间', 'CreateDate', 'DateTime', 90, '', '2018-06-04 10:14:21.000', NULL, NULL, '', NULL, 4, 'datetime', NULL, 1, 1, NULL, 0, 1, 1, 8, '超级管理员', '2019-12-22 14:16:42.290', 1, 1350, '', NULL, 2, 'datetime', NULL, 'Sys_Role', 2);
+INSERT INTO `Sys_TableColumn` VALUES (28, NULL, NULL, NULL, NULL, '修改人', 'Modifier', 'string', 130, '', '2018-06-04 10:14:21.000', NULL, NULL, '', NULL, 5, '', NULL, 1, 1, NULL, 0, 1, 1, 100, '超级管理员', '2019-12-22 14:16:42.290', 1, 1340, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
+INSERT INTO `Sys_TableColumn` VALUES (29, NULL, NULL, NULL, NULL, '修改时间', 'ModifyDate', 'DateTime', 90, '', '2018-06-04 10:14:21.000', NULL, NULL, '', NULL, 5, '', NULL, 1, 1, NULL, 0, 1, 1, 8, '超级管理员', '2019-12-22 14:16:42.290', 1, 1330, '', NULL, 2, 'datetime', NULL, 'Sys_Role', 2);
+INSERT INTO `Sys_TableColumn` VALUES (30, NULL, NULL, NULL, NULL, '', 'DeleteBy', 'string', 90, '', '2018-06-04 10:14:21.000', NULL, NULL, '', NULL, NULL, '', NULL, 0, 0, NULL, 0, 1, 0, 100, '超级管理员', '2019-12-22 14:16:42.290', 1, 1320, '', NULL, NULL, '', NULL, 'Sys_Role', 2);
+INSERT INTO `Sys_TableColumn` VALUES (31, NULL, NULL, NULL, NULL, '是否启用', 'Enable', 'byte', 90, '', '2018-06-04 10:14:21.000', NULL, NULL, 'enable', NULL, 2, 'switch', NULL, 1, 1, NULL, 0, 1, 0, 1, '超级管理员', '2019-12-22 14:16:42.290', 1, 1375, '', NULL, 1, 'select', NULL, 'Sys_Role', 2);
+INSERT INTO `Sys_TableColumn` VALUES (32, NULL, NULL, NULL, NULL, '字典ID', 'Dic_ID', 'int', 90, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 1, 0, 1, 4, '超级管理员', '2020-04-25 11:15:33.197', 1, 1300, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (33, NULL, NULL, NULL, NULL, '字典名称', 'DicName', 'string', 140, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, 1, NULL, NULL, 1, 1, NULL, 0, 0, 0, 200, '超级管理员', '2020-04-25 11:15:33.263', 1, 1290, NULL, NULL, 1, 'textarea', NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (34, NULL, NULL, NULL, NULL, '父级ID', 'ParentId', 'int', 90, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, 1, NULL, NULL, 1, 1, NULL, 0, 0, 0, 4, '超级管理员', '2020-04-25 11:15:33.263', 1, 1280, NULL, NULL, 1, NULL, NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (35, NULL, NULL, NULL, NULL, '配置项', 'Config', 'string', 300, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 0, 8000, '超级管理员', '2020-04-25 11:15:33.263', 1, 1270, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (36, NULL, NULL, NULL, 8, 'sql语句', 'DbSql', 'string', 200, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, 6, 'textarea', NULL, 1, 1, NULL, 0, 1, 0, 8000, '超级管理员', '2020-04-25 11:15:33.263', 1, 1260, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (37, NULL, NULL, NULL, NULL, 'DBServer', 'DBServer', 'string', 90, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 0, 8000, '超级管理员', '2020-04-25 11:15:33.263', 1, 1250, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (38, NULL, NULL, NULL, NULL, '排序号', 'OrderNo', 'int', 90, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, 2, NULL, NULL, 1, 1, NULL, 0, 1, 0, 4, '超级管理员', '2020-04-25 11:15:33.263', 1, 1240, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (39, NULL, NULL, NULL, NULL, '字典编号', 'DicNo', 'string', 90, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, 1, NULL, NULL, 1, 1, NULL, 0, 0, 0, 200, '超级管理员', '2020-04-25 11:15:33.260', 1, 1295, NULL, NULL, 1, NULL, NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (40, NULL, NULL, NULL, NULL, '备注', 'Remark', 'string', 90, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, 6, 'textarea', NULL, 1, 1, NULL, 0, 1, 0, 4000, '超级管理员', '2020-04-25 11:15:33.263', 1, 1220, NULL, NULL, NULL, '无', NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (41, NULL, NULL, NULL, NULL, '是否启用', 'Enable', 'byte', 90, NULL, '2018-06-06 14:05:43.000', NULL, NULL, 'enable', NULL, 2, 'select', NULL, 1, 1, NULL, 0, 0, 0, 1, '超级管理员', '2020-04-25 11:15:33.263', 1, 1210, NULL, NULL, 2, 'select', NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (42, NULL, NULL, NULL, NULL, NULL, 'CreateID', 'int', 90, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 0, 4, '超级管理员', '2020-04-25 11:15:33.263', 1, 1200, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (43, NULL, NULL, NULL, NULL, '创建人', 'Creator', 'string', 130, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 1, 60, '超级管理员', '2020-04-25 11:15:33.263', 1, 1190, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (44, NULL, NULL, NULL, NULL, '创建时间', 'CreateDate', 'DateTime', 150, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, 2, 'datetime', NULL, 1, 1, NULL, 0, 1, 1, 8, '超级管理员', '2020-04-25 11:15:33.263', 1, 1180, NULL, NULL, 2, 'datetime', NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (45, NULL, NULL, NULL, NULL, NULL, 'ModifyID', 'int', 90, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 0, 4, '超级管理员', '2020-04-25 11:15:33.263', 1, 1170, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (46, NULL, NULL, NULL, NULL, '修改人', 'Modifier', 'string', 130, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 1, 60, '超级管理员', '2020-04-25 11:15:33.263', 1, 1160, NULL, NULL, NULL, NULL, NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (47, NULL, NULL, NULL, NULL, '修改时间', 'ModifyDate', 'DateTime', 150, NULL, '2018-06-06 14:05:43.000', NULL, NULL, NULL, NULL, NULL, 'datetime', NULL, 1, 1, NULL, 0, 1, 1, 8, '超级管理员', '2020-04-25 11:15:33.263', 1, 1150, NULL, NULL, 2, 'datetime', NULL, 'Sys_Dictionary', 3);
+INSERT INTO `Sys_TableColumn` VALUES (48, NULL, NULL, NULL, NULL, '', 'DicList_ID', 'int', 90, '', '2018-06-06 14:12:18.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 1, 0, 1, 4, '超级管理员', '2019-08-20 10:08:56.000', 1, 1140, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (49, NULL, NULL, NULL, NULL, '数据源ID', 'Dic_ID', 'int', 90, '', '2018-06-06 14:12:18.000', NULL, NULL, '', NULL, 0, '', NULL, 1, 1, NULL, 0, 1, 1, 4, '超级管理员', '2019-08-20 10:08:56.000', 1, 1130, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (50, NULL, NULL, NULL, NULL, '数据源Value', 'DicValue', 'string', 90, '', '2018-06-06 14:12:18.000', NULL, NULL, '', NULL, 1, 'text', NULL, 1, 1, NULL, 0, 1, 0, 100, '超级管理员', '2019-08-20 10:08:56.000', 1, 1120, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (51, NULL, NULL, NULL, NULL, '数据源Text', 'DicName', 'string', 90, '', '2018-06-06 14:12:18.000', NULL, NULL, '', NULL, 1, 'text', NULL, 1, 1, NULL, 0, 1, 0, 100, '超级管理员', '2019-08-20 10:08:56.000', 1, 1110, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (52, NULL, NULL, NULL, NULL, '排序号', 'OrderNo', 'int', 90, '', '2018-06-06 14:12:18.000', NULL, NULL, '', NULL, 1, 'text', NULL, 1, 1, NULL, 0, 1, 0, 4, '超级管理员', '2019-08-20 10:08:56.000', 1, 1100, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (53, NULL, NULL, NULL, NULL, '备注', 'Remark', 'string', 90, '', '2018-06-06 14:12:18.000', NULL, NULL, '', NULL, 1, 'text', NULL, 1, 1, NULL, 0, 1, 0, 2000, '超级管理员', '2019-08-20 10:08:56.000', 1, 1090, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (54, NULL, NULL, NULL, NULL, '是否可用', 'Enable', 'byte', 90, '', '2018-06-06 14:12:18.000', NULL, NULL, 'enable', NULL, 1, 'switch', NULL, 1, 1, NULL, 0, 1, 0, 4, '超级管理员', '2019-08-20 10:08:56.000', 1, 1080, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (55, NULL, NULL, NULL, NULL, '', 'CreateID', 'int', 90, '', '2018-06-06 14:12:18.000', NULL, NULL, '', NULL, NULL, '无', NULL, 1, 0, NULL, 0, 1, 0, 4, '超级管理员', '2019-08-20 10:08:56.000', 1, 1070, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (56, NULL, NULL, NULL, NULL, '创建人', 'Creator', 'string', 130, '', '2018-06-06 14:12:18.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 1, 30, '超级管理员', '2019-08-20 10:08:56.000', 1, 1060, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (57, NULL, NULL, NULL, NULL, '创建时间', 'CreateDate', 'DateTime', 90, '', '2018-06-06 14:12:18.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 1, 8, '超级管理员', '2019-08-20 10:08:56.000', 1, 1050, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (58, NULL, NULL, NULL, NULL, '', 'ModifyID', 'int', 90, '', '2018-06-06 14:12:18.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 4, '超级管理员', '2019-08-20 10:08:56.000', 1, 1040, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (59, NULL, NULL, NULL, NULL, '修改人', 'Modifier', 'string', 130, '', '2018-06-06 14:12:18.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 0, 30, '超级管理员', '2019-08-20 10:08:56.000', 1, 1030, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (60, NULL, NULL, NULL, NULL, '修改时间', 'ModifyDate', 'DateTime', 90, '', '2018-06-06 14:12:18.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 1, NULL, 0, 1, 0, 8, '超级管理员', '2019-08-20 10:08:56.000', 1, 1020, '', NULL, NULL, '', NULL, 'Sys_DictionaryList', 4);
+INSERT INTO `Sys_TableColumn` VALUES (61, NULL, NULL, NULL, NULL, NULL, 'Id', 'int', 90, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 1, 0, 1, 4, '超级管理员', '2020-03-02 20:10:13.143', 1, 10000, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (62, NULL, NULL, NULL, 12, '日志类型', 'LogType', 'string', 80, NULL, '2018-06-11 18:22:16.000', NULL, NULL, 'log', NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 100, '超级管理员', '2020-03-02 20:10:13.143', 1, 8888, NULL, NULL, 3, 'checkbox', NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (63, NULL, NULL, NULL, NULL, '请求参数', 'RequestParameter', 'string', 70, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 20000, '超级管理员', '2020-03-02 20:10:13.147', 1, 7990, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (64, NULL, NULL, NULL, NULL, '响应参数', 'ResponseParameter', 'string', 70, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 20000, '超级管理员', '2020-03-02 20:10:13.147', 1, 7980, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (65, NULL, NULL, NULL, NULL, '异常信息', 'ExceptionInfo', 'string', 70, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 20000, '超级管理员', '2020-03-02 20:10:13.147', 1, 7970, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (66, NULL, NULL, NULL, NULL, '响应状态', 'Success', 'int', 80, NULL, '2018-06-11 18:22:16.000', NULL, NULL, 'restatus', NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 4, '超级管理员', '2020-03-02 20:10:13.147', 1, 8700, NULL, NULL, 2, 'selectList', NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (67, NULL, NULL, NULL, NULL, '开始时间', 'BeginDate', 'DateTime', 140, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 8, '超级管理员', '2020-03-02 20:10:13.143', 1, 9999, NULL, NULL, 2, 'datetime', NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (68, NULL, NULL, NULL, NULL, '结束时间', 'EndDate', 'DateTime', 150, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 0, 8, '超级管理员', '2020-03-02 20:10:13.147', 1, 880, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (69, NULL, NULL, NULL, NULL, '时长', 'ElapsedTime', 'int', 60, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 4, '超级管理员', '2020-03-02 20:10:13.147', 1, 8600, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (70, NULL, NULL, NULL, NULL, '用户IP', 'UserIP', 'string', 90, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 200, '超级管理员', '2020-03-02 20:10:13.147', 1, 7920, NULL, NULL, 1, 'text', NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (71, NULL, NULL, NULL, NULL, '服务器IP', 'ServiceIP', 'string', 90, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 0, 200, '超级管理员', '2020-03-02 20:10:13.147', 1, 7910, NULL, NULL, 1, 'text', NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (72, NULL, NULL, NULL, NULL, '浏览器类型', 'BrowserType', 'string', 90, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 400, '超级管理员', '2020-03-02 20:10:13.147', 1, 7900, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (73, NULL, NULL, NULL, NULL, '请求地址', 'Url', 'string', 110, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 8000, '超级管理员', '2020-03-02 20:10:13.143', 1, 9000, NULL, NULL, 1, 'text', NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (74, NULL, NULL, NULL, NULL, '用户ID', 'User_Id', 'int', 90, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 0, 4, '超级管理员', '2020-03-02 20:10:13.147', 1, 7880, NULL, NULL, NULL, 'text', NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (75, NULL, NULL, NULL, NULL, '用户名称', 'UserName', 'string', 90, NULL, '2018-06-11 18:22:16.000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, 1, NULL, 0, 1, 0, 8000, '超级管理员', '2020-03-02 20:10:13.143', 1, 9100, NULL, NULL, NULL, NULL, NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (76, NULL, NULL, NULL, NULL, '角色ID', 'Role_Id', 'int', 90, NULL, '2018-06-11 18:22:16.000', NULL, NULL, 'roles', NULL, NULL, NULL, NULL, 1, 0, NULL, 0, 1, 0, 4, '超级管理员', '2020-03-02 20:10:13.147', 1, 7860, NULL, NULL, 2, 'select', NULL, 'Sys_Log', 5);
+INSERT INTO `Sys_TableColumn` VALUES (77, NULL, NULL, NULL, NULL, '', 'User_Id', 'int', 90, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 1, 0, 1, 4, 'zs', '2020-05-01 16:36:53.830', 3362, 7850, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (78, NULL, NULL, NULL, NULL, '', 'Dept_Id', 'int', 90, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 4, 'zs', '2020-05-01 16:36:53.833', 3362, 7840, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (79, 0, NULL, 1, NULL, '部门', 'DeptName', 'string', 150, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, 0, 'text', NULL, 1, 0, NULL, 0, 1, 0, 300, 'zs', '2020-05-01 16:36:53.833', 3362, 7830, '', NULL, 2, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (80, 0, 0, 1, NULL, '角色', 'Role_Id', 'int', 150, '', '2018-06-14 16:44:15.000', NULL, NULL, 'roles', NULL, 2, 'select', NULL, 1, 1, NULL, 0, 0, 0, 4, 'zs', '2020-05-01 16:36:53.833', 3362, 7820, '', NULL, 2, 'select', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (81, NULL, NULL, NULL, NULL, '', 'RoleName', 'string', 90, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, 0, '', NULL, 1, 0, NULL, 0, 0, 0, 300, 'zs', '2020-05-01 16:36:53.833', 3362, 7810, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (82, 1, 0, 1, NULL, '帐号', 'UserName', 'string', 120, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, 1, '', NULL, 1, 1, NULL, 0, 0, 1, 200, 'zs', '2020-05-01 16:36:53.767', 3362, 7945, '', NULL, 1, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (83, 1, 0, NULL, NULL, '密码', 'UserPwd', 'string', 90, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, NULL, '', NULL, 0, 0, NULL, 0, 1, 0, 400, 'zs', '2020-05-01 16:36:53.833', 3362, 7790, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (84, NULL, NULL, NULL, NULL, '真实姓名', 'UserTrueName', 'string', 150, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, 1, 'text', NULL, 1, 1, NULL, 0, 0, 0, 40, 'zs', '2020-05-01 16:36:53.833', 3362, 7792, '', NULL, 1, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (85, NULL, NULL, NULL, NULL, '地址', 'Address', 'string', 190, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, 0, 'text', NULL, 1, 0, NULL, 0, 1, 0, 400, 'zs', '2020-05-01 16:36:53.837', 3362, 7270, '', NULL, 4, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (86, NULL, NULL, NULL, NULL, '电话', 'Mobile', 'string', 140, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, 0, 'text', NULL, 1, 0, NULL, 0, 1, 0, 200, 'zs', '2020-05-01 16:36:53.837', 3362, 7260, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (87, NULL, NULL, NULL, NULL, 'Email', 'Email', 'string', 140, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, 0, 'mail', NULL, 1, 0, NULL, 0, 1, 0, 200, 'zs', '2020-05-01 16:36:53.837', 3362, 7250, '', NULL, 4, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (88, NULL, NULL, NULL, NULL, '', 'Tel', 'string', 90, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 40, 'zs', '2020-05-01 16:36:53.833', 3362, 7740, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (89, NULL, NULL, NULL, 12, '备注', 'Remark', 'string', 180, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, 7, 'textarea', NULL, 1, 0, NULL, 0, 1, 0, 400, 'zs', '2020-05-01 16:36:53.837', 3362, 7230, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (90, NULL, NULL, NULL, NULL, '排序号', 'OrderNo', 'int', 90, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, 0, 'text', NULL, 1, 0, NULL, 0, 1, 0, 4, 'zs', '2020-05-01 16:36:53.837', 3362, 7220, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (91, NULL, NULL, NULL, NULL, '是否可用', 'Enable', 'byte', 90, '', '2018-06-14 16:44:15.000', NULL, NULL, 'enable', NULL, 4, 'select', NULL, 1, 1, NULL, 0, 0, 0, 1, 'zs', '2020-05-01 16:36:53.833', 3362, 7670, '', NULL, 4, 'select', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (92, NULL, NULL, NULL, NULL, '', 'CreateID', 'int', 90, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 4, 'zs', '2020-05-01 16:36:53.833', 3362, 7700, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (93, NULL, NULL, NULL, NULL, '创建人', 'Creator', 'string', 130, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, 6, '', NULL, 1, 1, NULL, 0, 1, 1, 400, 'zs', '2020-05-01 16:36:53.833', 3362, 7690, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (94, NULL, NULL, NULL, NULL, '注册时间', 'CreateDate', 'DateTime', 150, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, 6, '', NULL, 1, 1, NULL, 0, 1, 1, 8, 'zs', '2020-05-01 16:36:53.833', 3362, 7780, '', NULL, 5, 'datetime', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (95, NULL, NULL, NULL, NULL, '', 'ModifyID', 'int', 90, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 4, 'zs', '2020-05-01 16:36:53.833', 3362, 7670, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (96, NULL, NULL, NULL, NULL, '修改人', 'Modifier', 'string', 130, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 1, 400, 'zs', '2020-05-01 16:36:53.837', 3362, 7660, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (97, NULL, NULL, NULL, NULL, '修改时间', 'ModifyDate', 'DateTime', 90, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, NULL, 'datetime', NULL, 1, 1, NULL, 0, 1, 1, 8, 'zs', '2020-05-01 16:36:53.837', 3362, 7650, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (98, NULL, NULL, NULL, NULL, '审核状态', 'AuditStatus', 'int', 90, '', '2018-06-14 16:44:15.000', NULL, NULL, 'audit', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 4, 'zs', '2020-05-01 16:36:53.837', 3362, 7640, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (99, NULL, NULL, NULL, NULL, '审核人', 'Auditor', 'string', 90, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 400, 'zs', '2020-05-01 16:36:53.837', 3362, 7630, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (100, NULL, NULL, NULL, NULL, '审核时间', 'AuditDate', 'DateTime', 150, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 8, 'zs', '2020-05-01 16:36:53.837', 3362, 7620, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (101, NULL, NULL, NULL, NULL, '最后登陆时间', 'LastLoginDate', 'DateTime', 150, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 8, 'zs', '2020-05-01 16:36:53.837', 3362, 7610, '', NULL, 5, 'datetime', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (102, NULL, NULL, NULL, NULL, '最后密码修改时间', 'LastModifyPwdDate', 'DateTime', 150, '', '2018-06-14 16:44:15.000', NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, 0, 1, 0, 8, 'zs', '2020-05-01 16:36:53.837', 3362, 7600, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (114, NULL, NULL, NULL, NULL, '头像', 'HeadImageUrl', 'string', 150, '', NULL, NULL, NULL, '', NULL, 9, 'img', NULL, 1, 1, 1, NULL, NULL, 0, 400, 'zs', '2020-05-01 16:36:53.833', 3362, 7842, '', NULL, NULL, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (429, 1, 0, NULL, NULL, '手机号', 'PhoneNo', 'string', 150, '', NULL, NULL, NULL, '', NULL, NULL, '', NULL, 1, 0, NULL, NULL, NULL, 0, 22, 'zs', '2020-05-01 16:36:53.833', 3362, 7760, '', NULL, 3, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (431, NULL, NULL, NULL, NULL, 'Token', 'Token', 'string', 180, '', NULL, NULL, NULL, '', NULL, 0, '', NULL, 1, 0, NULL, NULL, 1, 0, 1000, 'zs', '2020-05-01 16:36:53.833', 3362, 7810, '', NULL, 2, '', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (506, NULL, NULL, NULL, NULL, '性别', 'Gender', 'int', 100, '', NULL, NULL, NULL, 'gender', NULL, 4, 'select', NULL, 1, 1, NULL, NULL, 1, 0, 4, 'zs', '2020-05-01 16:36:53.830', 3362, 7843, '', NULL, 1, 'select', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (654, NULL, NULL, NULL, NULL, '登陆设备类型', 'AppType', 'int', 150, '', NULL, NULL, NULL, 'ut', NULL, 0, '', NULL, 1, 0, NULL, NULL, 1, 0, 4, 'zs', '2020-05-01 16:36:53.833', 3362, 7809, '', NULL, 3, 'selectList', NULL, 'Sys_User', 6);
+INSERT INTO `Sys_TableColumn` VALUES (659, NULL, NULL, NULL, NULL, '手机用户', 'IsRegregisterPhone', 'int', 120, '', NULL, NULL, NULL, 'isphone', NULL, 2, 'select', NULL, 1, 0, NULL, NULL, 0, 0, 4, 'zs', '2020-05-01 16:36:53.833', 3362, 7771, '', NULL, 3, 'select', NULL, 'Sys_User', 6);
 
 -- ----------------------------
 -- Table structure for Sys_TableInfo
 -- ----------------------------
-DROP TABLE IF EXISTS `Sys_TableInfo`;
 CREATE TABLE `Sys_TableInfo`  (
-  `Table_Id` int(11) NOT NULL AUTO_INCREMENT,
-  `CnName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ColumnCNName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DBServer` varchar(2000) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DataTableType` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DetailCnName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DetailName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `EditorType` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Enable` int(11) NULL DEFAULT NULL,
-  `ExpressField` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `FolderName` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Namespace` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `OrderNo` int(11) NULL DEFAULT NULL,
-  `ParentId` int(11) NULL DEFAULT NULL,
-  `RichText` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `SortName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `TableName` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `TableTrueName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `UploadField` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `UploadMaxCount` int(11) NULL DEFAULT NULL,
-  PRIMARY KEY (`Table_Id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 81 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+  `Table_Id` int NOT NULL,
+  `CnName` varchar(50) NULL,
+  `ColumnCNName` varchar(100) NULL,
+  `DBServer` text NULL,
+  `DataTableType` varchar(200) NULL,
+  `DetailCnName` varchar(200) NULL,
+  `DetailName` varchar(200) NULL,
+  `EditorType` varchar(100) NULL,
+  `Enable` int NULL,
+  `ExpressField` varchar(200) NULL,
+  `FolderName` varchar(200) NULL,
+  `Namespace` varchar(200) NULL,
+  `OrderNo` int NULL,
+  `ParentId` int NULL,
+  `RichText` varchar(100) NULL,
+  `SortName` varchar(50) NULL,
+  `TableName` varchar(50) NULL,
+  `TableTrueName` varchar(100) NULL,
+  `UploadField` varchar(100) NULL,
+  `UploadMaxCount` int NULL,
+  PRIMARY KEY (`Table_Id`)
+);
 
 -- ----------------------------
 -- Records of Sys_TableInfo
 -- ----------------------------
-INSERT INTO `Sys_TableInfo` VALUES (2, '角色管理', '角色管理', NULL, NULL, NULL, NULL, NULL, 1, 'RoleName', 'System', 'VOL.System', NULL, 8, NULL, NULL, 'Sys_Role', 'Sys_Role', NULL, NULL);
-INSERT INTO `Sys_TableInfo` VALUES (3, '字典数据', '字典数据', NULL, NULL, '字典明细', 'Sys_DictionaryList', NULL, 1, 'DicName', 'System', 'VOL.System', NULL, 11, NULL, NULL, 'Sys_Dictionary', NULL, NULL, NULL);
-INSERT INTO `Sys_TableInfo` VALUES (4, '字典明细', '字典明细', NULL, NULL, NULL, NULL, NULL, 1, NULL, 'System', 'VOL.System', NULL, 11, NULL, NULL, 'Sys_DictionaryList', NULL, NULL, NULL);
-INSERT INTO `Sys_TableInfo` VALUES (5, '系统日志', '系统日志', NULL, NULL, NULL, NULL, NULL, 1, NULL, 'System', 'VOL.System', NULL, 10, NULL, NULL, 'Sys_Log', 'Sys_Log', NULL, NULL);
-INSERT INTO `Sys_TableInfo` VALUES (6, NULL, '用户管理', NULL, NULL, NULL, NULL, NULL, 1, 'UserName', 'System', 'VOL.System', NULL, 8, NULL, '', 'Sys_User', 'Sys_User', 'HeadImageUrl', 1);
-INSERT INTO `Sys_TableInfo` VALUES (8, '用户基础信息', '用户基础信息', NULL, NULL, NULL, NULL, NULL, 1, NULL, 'System', 'VOL.System', 200, 0, NULL, NULL, '无', NULL, NULL, NULL);
-INSERT INTO `Sys_TableInfo` VALUES (10, '日志管理', '日志管理', NULL, NULL, NULL, NULL, NULL, 1, NULL, 'System', 'VOL.System', NULL, 0, NULL, '170', '日志管理', NULL, NULL, NULL);
-INSERT INTO `Sys_TableInfo` VALUES (11, '配置管理', '配置管理', NULL, NULL, NULL, NULL, NULL, 1, NULL, 'System', 'VOL.System', NULL, 0, NULL, '250', '配置管理', NULL, NULL, NULL);
+INSERT INTO `Sys_TableInfo` VALUES (2, '角色管理', '角色管理', NULL, NULL, NULL, NULL, NULL, 0, 'RoleName', 'System', 'VOL.System', NULL, 8, NULL, NULL, 'Sys_Role', 'Sys_Role', NULL, NULL);
+INSERT INTO `Sys_TableInfo` VALUES (3, '字典数据', '字典数据', NULL, NULL, '字典明细', 'Sys_DictionaryList', NULL, 0, 'DicName', 'System', 'VOL.System', NULL, 11, NULL, NULL, 'Sys_Dictionary', 'Sys_Dictionary', NULL, NULL);
+INSERT INTO `Sys_TableInfo` VALUES (4, '字典明细', '字典明细', NULL, NULL, NULL, NULL, NULL, 0, NULL, 'System', 'VOL.System', NULL, 11, NULL, NULL, 'Sys_DictionaryList', NULL, NULL, NULL);
+INSERT INTO `Sys_TableInfo` VALUES (5, '系统日志', '系统日志', NULL, NULL, NULL, NULL, NULL, 0, NULL, 'System', 'VOL.System', NULL, 10, NULL, NULL, 'Sys_Log', 'Sys_Log', NULL, NULL);
+INSERT INTO `Sys_TableInfo` VALUES (6, NULL, '用户管理', NULL, NULL, NULL, NULL, NULL, 0, 'UserName', 'System', 'VOL.System', NULL, 8, NULL, '', 'Sys_User', 'Sys_User', 'HeadImageUrl', 1);
+INSERT INTO `Sys_TableInfo` VALUES (8, '用户基础信息', '用户基础信息', NULL, NULL, NULL, NULL, NULL, 0, NULL, 'System', 'VOL.System', 200, 0, NULL, NULL, '无', NULL, NULL, NULL);
+INSERT INTO `Sys_TableInfo` VALUES (10, '日志管理', '日志管理', NULL, NULL, NULL, NULL, NULL, 0, NULL, 'System', 'VOL.System', NULL, 0, NULL, '170', '日志管理', NULL, NULL, NULL);
+INSERT INTO `Sys_TableInfo` VALUES (11, '配置管理', '配置管理', NULL, NULL, NULL, NULL, NULL, 0, NULL, 'System', 'VOL.System', NULL, 0, NULL, '250', '配置管理', NULL, NULL, NULL);
 
 -- ----------------------------
 -- Table structure for Sys_User
 -- ----------------------------
-DROP TABLE IF EXISTS `Sys_User`;
 CREATE TABLE `Sys_User`  (
-  `User_Id` int(11) NOT NULL AUTO_INCREMENT,
-  `Address` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `AppType` int(11) NULL DEFAULT NULL,
-  `AuditDate` datetime(0) NULL DEFAULT NULL,
-  `AuditStatus` int(11) NULL DEFAULT NULL,
-  `Auditor` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `CreateDate` datetime(0) NULL DEFAULT NULL,
-  `CreateID` int(11) NULL DEFAULT NULL,
-  `Creator` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `DeptName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Dept_Id` int(11) NULL DEFAULT NULL,
-  `Email` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Enable` tinyint(4) NOT NULL,
-  `Gender` int(1) NULL DEFAULT NULL,
-  `HeadImageUrl` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `IsRegregisterPhone` int(11) NOT NULL,
-  `LastLoginDate` datetime(0) NULL DEFAULT NULL,
-  `LastModifyPwdDate` datetime(0) NULL DEFAULT NULL,
-  `Mobile` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Modifier` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `ModifyDate` datetime(0) NULL DEFAULT NULL,
-  `ModifyID` int(11) NULL DEFAULT NULL,
-  `OrderNo` int(11) NULL DEFAULT NULL,
-  `Role_Id` int(11) NOT NULL,
-  `RoleName` varchar(150) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
-  `PhoneNo` varchar(11) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Remark` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `Tel` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `UserName` varchar(100) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
-  `UserPwd` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  `UserTrueName` varchar(20) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
-  `Token` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
-  PRIMARY KEY (`User_Id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3372 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = COMPACT;
+  `User_Id` int NOT NULL,
+  `Address` varchar(200) NULL,
+  `AppType` int NULL,
+  `AuditDate` datetime NULL,
+  `AuditStatus` int NULL,
+  `Auditor` varchar(200) NULL,
+  `CreateDate` datetime NULL,
+  `CreateID` int NULL,
+  `Creator` varchar(200) NULL,
+  `DeptName` varchar(150) NULL,
+  `Dept_Id` int NULL,
+  `Email` varchar(100) NULL,
+  `Enable` tinyint NOT NULL,
+  `Gender` int NULL,
+  `HeadImageUrl` varchar(200) NULL,
+  `IsRegregisterPhone` int NOT NULL,
+  `LastLoginDate` datetime NULL,
+  `LastModifyPwdDate` datetime NULL,
+  `Mobile` varchar(100) NULL,
+  `Modifier` varchar(200) NULL,
+  `ModifyDate` datetime NULL,
+  `ModifyID` int NULL,
+  `OrderNo` int NULL,
+  `Role_Id` int NOT NULL,
+  `RoleName` varchar(150) NOT NULL,
+  `PhoneNo` varchar(11) NULL,
+  `Remark` varchar(200) NULL,
+  `Tel` varchar(20) NULL,
+  `UserName` varchar(100) NOT NULL,
+  `UserPwd` varchar(200) NULL,
+  `UserTrueName` varchar(20) NOT NULL,
+  `Token` text NULL,
+  PRIMARY KEY (`User_Id`)
+);
 
 -- ----------------------------
 -- Records of Sys_User
 -- ----------------------------
-INSERT INTO `Sys_User` VALUES (1, '北京市西城区', 0, '2019-08-18 00:54:06', 1, '超级管理员', '2012-06-10 11:10:03', NULL, NULL, NULL, 0, '283591387@qq.com', 1, 1, 'https://imgs-1256993465.cos.ap-chengdu.myqcloud.com/head.png', 0, '2017-08-28 09:58:55', '2019-12-14 15:13:49', NULL, '超级管理员', '2019-05-30 11:37:41', 1, 0, 1, '超级管理员', '13888888888', '~还没想好...', NULL, 'admin', 'j79rYYvCz4vdhcboB1Ausg==', '超级管理员', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIxIiwiaWF0IjoiMTYwNTMzNTgwOSIsIm5iZiI6IjE2MDUzMzU4MDkiLCJleHAiOiIxNjA1MzQzMDA5IiwiaXNzIjoidm9sLmNvcmUub3duZXIiLCJhdWQiOiJ2b2wuY29yZSJ9.Yj-A6n09YvdU5VMNzopUUKTUNY5uKVSQ8W0zkNUO1hQ');
-INSERT INTO `Sys_User` VALUES (3362, '北京市还没注册', NULL, '2019-08-18 00:54:06', 1, '超级管理员', '2019-08-13 14:24:27', NULL, NULL, NULL, NULL, NULL, 1, 0, 'Upload/Tables/Sys_User/202004241341311851/04.jpg', 0, NULL, '2019-09-22 23:12:33', '01012345678', '超级管理员', '2020-04-27 09:48:53', 1, NULL, 2, '测试管理员', NULL, NULL, NULL, 'admin666', 'j79rYYvCz4vdhcboB1Ausg==', '演示帐号', '');
-INSERT INTO `Sys_User` VALUES (3364, '北京市西城区', NULL, NULL, NULL, NULL, '2019-10-10 17:29:14', 1, '超级管理员', NULL, NULL, '123@qq.com', 1, 0, 'Upload/Tables/Sys_User/202004270952013790/06.jpg', 0, NULL, NULL, '139999999999', '超级管理员', '2020-11-14 14:51:33', 1, NULL, 2, '测试管理员', NULL, NULL, NULL, 'admin777', 'E2J_2bOfPPSTYWeMKksiaw==', '你猜？', NULL);
-INSERT INTO `Sys_User` VALUES (3365, '北京市还没注册', NULL, NULL, NULL, NULL, '2019-10-24 11:39:22', 1, '超级管理员', NULL, NULL, NULL, 1, NULL, 'Upload/Tables/Sys_User/202004270952176882/111.jpg', 0, NULL, NULL, '01012345678', '超级管理员', '2020-04-27 09:52:18', 1, NULL, 4, '信息员', NULL, NULL, NULL, 'test123', 'CfpTfV6KXdeC5TVoy5WL~w==', 'zs j', '');
-INSERT INTO `Sys_User` VALUES (3367, NULL, NULL, NULL, NULL, NULL, '2020-03-25 11:24:59', 1, '超级管理员', NULL, NULL, NULL, 1, 0, 'Upload/Tables/Sys_User/202004270952259380/1111.jpg', 0, NULL, NULL, NULL, '超级管理员', '2020-04-27 09:52:25', 1, NULL, 4, '信息员', NULL, NULL, NULL, 'admin111', 'tr8aEOCW6YdvgRfzgxf4mg==', '11', NULL);
-INSERT INTO `Sys_User` VALUES (3371, NULL, NULL, NULL, NULL, NULL, '2020-04-29 15:44:15', 1, '超级管理员', NULL, NULL, NULL, 1, 0, 'Upload/Tables/Sys_User/202004291544153171/1111s.jpg', 0, NULL, NULL, NULL, '超级管理员', '2020-05-09 11:52:29', 1, NULL, 6, '测试003', NULL, NULL, NULL, 'treetest1', 'kba29e~WKmea~Dis3YNQKg==', 'tree', NULL);
+INSERT INTO `Sys_User` VALUES (1, '北京市西城区', 1, '2019-08-18 00:54:06.000', 1, '超级管理员', '2012-06-10 11:10:03.000', NULL, NULL, NULL, 0, '283591387@qq.com', 1, 1, 'Upload/Tables/Sys_User/202004271001535915/04.jpg', 0, '2017-08-28 09:58:55.000', '2019-12-14 15:14:22.730', NULL, '超级管理员', '2020-04-27 10:02:10.000', 1, 0, 1, '超级管理员', '13888888888', '~还没想好...', NULL, 'admin', 'j79rYYvCz4vdhcboB1Ausg==', '超级管理员', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIxIiwiaWF0IjoiMTY2MDUzMzE5MCIsIm5iZiI6IjE2NjA1MzMxOTAiLCJleHAiOiIxNjYwNTQwMzkwIiwiaXNzIjoidm9sLmNvcmUub3duZXIiLCJhdWQiOiJ2b2wuY29yZSJ9.so3yK9JSYA0YsFmKDO_yM2pap9DF3ze-W1Kn2-KTmXs');
+INSERT INTO `Sys_User` VALUES (3362, '北京市还没注册', 1, '2019-08-18 00:54:06.000', 1, '超级管理员', '2019-08-13 14:24:27.000', NULL, NULL, NULL, NULL, NULL, 0, 0, 'Upload/Tables/Sys_User/201912141113355553/07.jpg', 1, NULL, '2019-09-22 23:03:33.580', '01012345678', 'zs', '2020-05-01 16:37:19.000', 3362, NULL, 2, '测试管理员', NULL, 'null', NULL, 'admin666', 'j79rYYvCz4vdhcboB1Ausg==', 'zs', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIzMzYyIiwiaWF0IjoiMTU4ODQxMTc4MSIsIm5iZiI6IjE1ODg0MTE3ODEiLCJleHAiOiIxNTg4NDE4OTgxIiwiaXNzIjoidm9sLmNvcmUub3duZXIiLCJhdWQiOiJ2b2wuY29yZSJ9.CfH7pDGNTqMTxs1oHtT9jyQO7eOMZDFd00F1eJ06S4I');
+INSERT INTO `Sys_User` VALUES (3366, NULL, 1, NULL, NULL, NULL, '2019-11-25 16:03:43.000', 1, '超级管理员', NULL, NULL, NULL, 1, 0, 'Upload/Tables/Sys_User/201912082213149562/head1.jpg', 0, NULL, NULL, NULL, '超级管理员', '2020-04-04 12:41:25.000', 1, NULL, 15, '测试3', NULL, NULL, NULL, 'test123', '1nC8gJ2R7slXiotmNrLCEA==', 'test123', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIzMzY2IiwiaWF0IjoiMTU3NDY2OTAzMyIsIm5iZiI6IjE1NzQ2NjkwMzMiLCJleHAiOiIxNTc0Njc2MjMzIiwiaXNzIjoidm9sLmNvcmUub3duZXIiLCJhdWQiOiJ2b2wuY29yZSJ9.MZFrEsYLMy5zH4ZfXUz_wwr62hJkeQsX7CJyg_x_fxg');
+INSERT INTO `Sys_User` VALUES (3367, NULL, NULL, NULL, NULL, NULL, '2020-04-26 17:19:34.000', 1, '超级管理员', NULL, NULL, NULL, 0, 0, NULL, 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 14, '测试2', NULL, '1', NULL, 'user2', 'aPuAteBy8iDwlNvTNPGqzA==', '角色帐号2', NULL);
+INSERT INTO `Sys_User` VALUES (3368, NULL, NULL, NULL, NULL, NULL, '2020-04-26 17:20:41.000', 1, '超级管理员', NULL, NULL, NULL, 1, 0, NULL, 1, NULL, NULL, NULL, 'zs', '2020-05-01 16:34:25.000', 3362, NULL, 2, '测试管理员', NULL, NULL, NULL, 'user2_1', 'FVUjlxZXEhBaFk1425xDSw==', '角色帐号2_1', NULL);
+INSERT INTO `Sys_User` VALUES (3369, NULL, NULL, NULL, NULL, NULL, '2020-04-26 17:24:15.000', 1, '超级管理员', NULL, NULL, NULL, 1, 0, NULL, 1, NULL, NULL, NULL, 'zs', '2020-05-01 20:56:05.000', 3362, NULL, 13, '测试1', NULL, NULL, NULL, 'user1_1', 'LwCgs8V3buuNG1Tmsoa2Ow==', '测试帐号1_1', NULL);
+INSERT INTO `Sys_User` VALUES (3380, NULL, NULL, NULL, NULL, NULL, '2020-05-01 16:43:45.000', 1, '超级管理员', NULL, NULL, NULL, 1, 0, NULL, 1, NULL, NULL, NULL, '超级管理员', '2020-05-01 20:49:41.000', 1, NULL, 1, '超级管理员', NULL, NULL, NULL, '1231', 'Z~PIbBMR_qYqiN5dnp6zHg==', '31', NULL);
+INSERT INTO `Sys_User` VALUES (4378, NULL, NULL, NULL, NULL, NULL, '2020-05-01 20:56:16.000', 3362, 'zs', NULL, NULL, NULL, 1, 0, NULL, 1, NULL, NULL, NULL, 'zs', '2020-05-01 21:08:04.000', 3362, NULL, 4, '信息员', NULL, NULL, NULL, '111', 'BshtCHSBJ_JxFWc9KnNOXw==', '11', NULL);
+
+-- ----------------------------
+-- Table structure for Sys_WorkFlow
+-- ----------------------------
+CREATE TABLE `Sys_WorkFlow`  (
+  `WorkFlow_Id` char(36) NOT NULL,
+  `WorkName` varchar(200) NOT NULL COMMENT '流程名称',
+  `WorkTable` varchar(200) NOT NULL COMMENT '表名',
+  `WorkTableName` varchar(200) NULL COMMENT '功能菜单',
+  `NodeConfig` longtext NULL COMMENT '节点信息',
+  `LineConfig` longtext NULL COMMENT '连接配置',
+  `Remark` text NULL COMMENT '备注',
+  `CreateDate` datetime NULL,
+  `CreateID` int NULL,
+  `Creator` varchar(30) NULL,
+  `Enable` tinyint NULL,
+  `Modifier` varchar(30) NULL,
+  `ModifyDate` datetime NULL,
+  `ModifyID` int NULL,
+  PRIMARY KEY (`WorkFlow_Id`)
+);
+
+-- ----------------------------
+-- Records of Sys_WorkFlow
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for Sys_WorkFlowStep
+-- ----------------------------
+CREATE TABLE `Sys_WorkFlowStep`  (
+  `WorkStepFlow_Id` char(36) NOT NULL,
+  `WorkFlow_Id` char(36) NULL COMMENT '流程主表id',
+  `StepId` varchar(100) NULL COMMENT '流程节点Id',
+  `StepName` varchar(200) NULL COMMENT '节点名称',
+  `StepType` int NULL COMMENT '节点类型(1=按用户审批,2=按角色审批)',
+  `StepValue` int NULL COMMENT '审批用户id或角色id',
+  `OrderId` int NULL,
+  `Remark` text NULL COMMENT '备注',
+  `CreateDate` datetime NULL,
+  `CreateID` int NULL,
+  `Creator` varchar(30) NULL,
+  `Enable` tinyint NULL,
+  `Modifier` varchar(30) NULL,
+  `ModifyDate` datetime NULL,
+  `ModifyID` int NULL,
+  PRIMARY KEY (`WorkStepFlow_Id`)
+);
+
+-- ----------------------------
+-- Records of Sys_WorkFlowStep
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for Sys_WorkFlowTable
+-- ----------------------------
+CREATE TABLE `Sys_WorkFlowTable`  (
+  `WorkFlowTable_Id` char(36) NOT NULL,
+  `WorkFlow_Id` char(36) NULL,
+  `WorkName` varchar(200) NULL,
+  `WorkTableKey` varchar(200) NULL COMMENT '表主键id',
+  `WorkTable` varchar(200) NULL COMMENT '表名',
+  `WorkTableName` varchar(200) NULL COMMENT '表中文名',
+  `CurrentOrderId` int NULL,
+  `AuditStatus` int NULL,
+  `CreateDate` datetime NULL,
+  `CreateID` int NULL,
+  `Creator` varchar(30) NULL,
+  `Enable` tinyint NULL,
+  `Modifier` varchar(30) NULL,
+  `ModifyDate` datetime NULL,
+  `ModifyID` int NULL,
+  PRIMARY KEY (`WorkFlowTable_Id`)
+);
+
+-- ----------------------------
+-- Records of Sys_WorkFlowTable
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for Sys_WorkFlowTableStep
+-- ----------------------------
+CREATE TABLE `Sys_WorkFlowTableStep`  (
+  `Sys_WorkFlowTableStep_Id` char(36) NOT NULL,
+  `WorkFlowTable_Id` char(36) NOT NULL,
+  `WorkFlow_Id` char(36) NULL,
+  `StepId` varchar(100) NULL,
+  `StepName` varchar(200) NULL,
+  `StepType` int NULL,
+  `StepValue` int NULL,
+  `OrderId` int NULL,
+  `AuditId` int NULL COMMENT '审核人id',
+  `Auditor` varchar(50) NULL COMMENT '审核人',
+  `AuditStatus` int NULL COMMENT '审核状态',
+  `AuditDate` datetime NULL,
+  `Remark` text NULL,
+  `CreateDate` datetime NULL,
+  `CreateID` int NULL,
+  `Creator` varchar(30) NULL,
+  `Enable` tinyint NULL,
+  `Modifier` varchar(30) NULL,
+  `ModifyDate` datetime NULL,
+  `ModifyID` int NULL,
+  PRIMARY KEY (`Sys_WorkFlowTableStep_Id`)
+);
+
+-- ----------------------------
+-- Records of Sys_WorkFlowTableStep
+-- ----------------------------
 
 SET FOREIGN_KEY_CHECKS = 1;
-
-ALTER TABLE Sys_Menu ADD MenuType INT;
-
-INSERT Sys_Menu (MenuName, Auth, Icon, Description, Enable, OrderNo, TableName,
- ParentId, Url, CreateDate, Creator, ModifyDate, Modifier, MenuType)
-  VALUES ( '消息推送', '{"text":"查询","value":"Search"}', N'el-icon-chat-line-round', NULL, 1, 1700, '.', 0, '/signalR',
-   '2022-05-04 12:00', N'超级管理员', null, '超级管理员', 0)
-
-set global local_infile = 'ON';
