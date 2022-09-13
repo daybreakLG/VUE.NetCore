@@ -103,6 +103,12 @@ namespace VOL.Core.DBManager
             {
                 return new NpgsqlConnection(connString);
             }
+
+            if (dbCurrentType == DbCurrentType.sqlite)
+            {
+                return new SqliteConnection(connString);
+            }
+            
             return new SqlConnection(connString);
 
         }

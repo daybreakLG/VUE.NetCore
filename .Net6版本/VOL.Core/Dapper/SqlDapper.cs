@@ -1,5 +1,6 @@
 ﻿
 using Dapper;
+using Microsoft.Data.Sqlite;
 using MySqlConnector;
 using System;
 using System.Collections.Generic;
@@ -765,6 +766,32 @@ namespace VOL.Core.Dapper
         private void sqliteBulkInsert(DataTable table, string tableName)
         {
             //待实现
+            using (var Connection = new SqliteConnection(_connectionString))
+            {
+                if (Connection.State != ConnectionState.Open)
+                    Connection.Open();
+                SQLiteBulkInsert sbi = new SQLiteBulkInsert(Connection, tableName);
+                for (int i = 0; i < table.Columns.Count; i++)
+                {
+                    DbType dbType = DbType.String;
+                    if(table.Columns[i].DataType==typeof(string))
+                    {
+                        dbType = DbType.String;
+                    }else if (table.Columns[i].DataType == typeof(int))
+                    {
+                        dbType = DbType.Int32;
+                    }
+                    else if (table.Columns[i].DataType == typeof(double))
+                    {
+                        dbType = DbType.Double;
+                    }
+                    sbi.AddParameter(table.Columns[i].ColumnName, dbType);
+                }
+                for (int x = 0; x<table.Rows.Count; x++)                    
+                    sbi.Insert(table.Rows[x].ItemArray);
+                sbi.Flush();
+            }
+
         }
 
         /// <summary>
