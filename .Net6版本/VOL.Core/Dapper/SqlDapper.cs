@@ -754,7 +754,17 @@ namespace VOL.Core.Dapper
                 PGSqlBulkInsert(table, tableName);
                 return table.Rows.Count;
             }
+            if (DBType.Name == "sqlite")
+            {
+                sqliteBulkInsert(table, tableName);
+                return table.Rows.Count;
+            }
             return MSSqlBulkInsert(table, tableName, sqlBulkCopyOptions ?? SqlBulkCopyOptions.KeepIdentity);
+        }
+
+        private void sqliteBulkInsert(DataTable table, string tableName)
+        {
+            //待实现
         }
 
         /// <summary>

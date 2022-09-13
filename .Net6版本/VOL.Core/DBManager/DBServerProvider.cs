@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 using MySqlConnector;
 using Npgsql;
 using System;
@@ -72,6 +73,10 @@ namespace VOL.Core.DBManager
             if (DBType.Name == DbCurrentType.PgSql.ToString())
             {
                 return new NpgsqlConnection(connString);
+            }
+            if (DBType.Name == DbCurrentType.sqlite.ToString())
+            {
+                return new SqliteConnection(connString);
             }
             return new SqlConnection(connString); 
         }
