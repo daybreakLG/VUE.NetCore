@@ -5,37 +5,23 @@
     </div>
     <div class="action-container">
       <div class="header">
-        <span class="text"><icon type="md-contact"></icon>角色权限分配</span>
+        <span class="text">
+          <icon type="md-contact"></icon>角色权限分配
+        </span>
 
-        <Button type="info" icon="md-checkmark-circle" @click="save"
-          >保存</Button
-        >
+        <Button type="info" icon="md-checkmark-circle" @click="save">保存</Button>
       </div>
-      <el-scrollbar style="flex: 1">
-        <el-tree
-          @check-change="leftCheckChange"
-          :data="tree"
-          show-checkbox
-          style="padding: 15px"
-          node-key="id"
-          default-expand-all
-          :expand-on-click-node="false"
-        >
+      <el-scrollbar style="flex: 1,overflow:auto;">
+        <el-tree @check-change="leftCheckChange" ref="tree" :data="tree" show-checkbox style="padding: 15px"
+          node-key="id" default-expand-all :expand-on-click-node="false">
           <div class="action-group" slot-scope="{ node, data }">
-            <div
-              class="action-text"
-              :style="{ width: (4 - data.lv) * 18 + 150 + 'px' }"
-            >
+            <div class="action-text" :style="{ width: (4 - data.lv) * 18 + 150 + 'px' }">
               {{ data.text + (data.isApp ? '(app)' : '') }}
             </div>
             <div class="action-item">
-              <el-checkbox
-                v-for="(item, index) in data.actions"
-                :key="index"
-                v-model="item.checked"
-                @change="() => {}"
-                >{{ item.text }}</el-checkbox
-              >
+              <el-checkbox v-for="(item, index) in data.actions" :key="index" v-model="item.checked"
+                @change="() => { }">
+                {{ item.text }}</el-checkbox>
             </div>
           </div>
         </el-tree>
@@ -57,11 +43,38 @@ export default {
       checked: false,
       roles: [],
       data: [],
-      tree: []
+      tree: [],
+      stopWatch: false,
+      stopLeftCheckChange: false,
     };
   },
   created() {
     this.load();
+  },
+  watch: {
+    tree: {
+      handler: function (new_v, old_v) {
+        if (this.stopWatch) return
+        this.stopLeftCheckChange = true
+        new_v.forEach(item => {
+          let hasCheckedItem = item.children.some(p => p.actions.some(a => a.checked == true))
+          item.actions.forEach(a => {
+            this.$set(a, 'checked', hasCheckedItem);
+          })
+          if (hasCheckedItem == false) {
+            this.$refs.tree.setChecked(item.id, false)
+          }
+          item.children.forEach(p => {
+            this.$refs.tree.setChecked(p.id, p.actions.some(a => a.checked))
+          })
+        })
+        setTimeout(() => {
+          this.stopLeftCheckChange = false
+        }, 500);
+      },
+      deep: true,
+      immediate: true,
+    }
   },
   methods: {
     load() {
@@ -83,17 +96,25 @@ export default {
           });
         });
     },
+    resetTree(item) {
+      // console.log(item.text,item)
+      item.actions && item.actions.forEach((a) => {
+        this.resetTree(a)
+        this.$set(a, 'checked', false);
+      });
+    },
     getUserRole(item, selectIndex) {
+      let tree = this.$refs.tree
+      tree.setCheckedKeys([]);
       this.selectIndex = item.id;
       this.data.forEach((x) => {
-        x.actions.forEach((a) => {
-          this.$set(a, 'checked', false);
-        });
+        this.resetTree(x)
       });
       this.http
         .post('/api/role/getUserTreePermission?roleId=' + item.id, {}, true)
         .then((result) => {
           if (!result.status) return this.$message.error(result.message);
+          let checkeds = []
           result.data.forEach((item) => {
             if (item.actions.length == 0) return;
             let sourceItem = this.data.find((f) => f.id == item.id);
@@ -104,8 +125,10 @@ export default {
                   this.$set(soure, 'checked', true);
                 }
               });
+              !sourceItem.actions.find(p => p.checked == false) && item.pid > 0 && checkeds.push(item.id)
             });
           });
+          tree.setCheckedKeys(checkeds);
         });
     },
     save() {
@@ -149,9 +172,23 @@ export default {
       });
     },
     leftCheckChange(node, selected) {
-      node.actions.forEach((x, index) => {
-        this.$set(x, 'checked', selected);
-      });
+      if (this.stopLeftCheckChange) return;
+      this.stopWatch = true;
+      console.log(node)
+      if (node.pid == 0) {
+        selected && node.actions.map(x => this.$set(x, 'checked', true))
+      }
+      else {
+        node.actions.map(x => this.$set(x, 'checked', selected))
+        let p_node = this.$refs.tree.getNode(node.pid)
+        setTimeout(() => {
+          let data = p_node.data
+          data.actions.map(x => this.$set(x, 'checked', data.children.some(p => p.actions.some(sp => sp.checked))))
+        }, 50);
+      }
+      setTimeout(() => {
+        this.stopWatch = false;
+      }, 500);
     }
   }
 };
@@ -175,12 +212,14 @@ export default {
   position: relative;
   font-size: 15px;
   padding: 0 15px;
+
   button {
     position: absolute;
     right: 15px;
     top: 4px;
   }
 }
+
 .action-container {
   border-radius: 4px;
   flex: 1;
@@ -201,27 +240,48 @@ export default {
   color: #409efe !important;
   background-color: #f3f7f9;
 }
+
 </style>
 <style scoped>
 .action-group {
   width: 100%;
   display: flex;
 }
+
 .action-text {
   font-size: 14px;
   margin-right: 10px;
 }
+
 .action-item {
   flex: 1;
 }
-.action-item > label {
+
+.action-item>label {
   width: 55px;
   margin-left: 3px;
 }
-.action-container >>> .el-tree-node {
+
+.action-container {
+  overflow: auto;
+}
+
+.action-container>>>.el-tree-node {
   padding: 5px 0;
 }
-.action-container >>> .el-checkbox__label {
+
+.action-container>>>.el-checkbox__label {
   padding-left: 5px;
 }
+
+.action-container>>>.el-scrollbar__wrap {
+  overflow-x: scroll;
+  display: flex;
+  margin: 0;
+}
+.action-container>>>.el-scrollbar{
+  height: calc(100% - 42px);
+}
+
+
 </style>
