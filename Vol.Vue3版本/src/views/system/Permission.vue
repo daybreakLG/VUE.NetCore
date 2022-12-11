@@ -3,14 +3,8 @@
     <div class="role-tree-left flex-col">
       <div class="title"><i class="el-icon-user"></i>角色列表</div>
       <el-scrollbar class="el-role-list">
-        <el-tree
-          :data="tree"
-          @node-click="nodeClick"
-          node-key="id"
-          :default-expanded-keys="openKeys"
-          :expand-on-click-node="false"
-          style="padding: 5px 0; margin-right: 2px"
-        >
+        <el-tree :data="tree" @node-click="nodeClick" node-key="id" :default-expanded-keys="openKeys"
+          :expand-on-click-node="false" style="padding: 5px 0; margin-right: 2px">
           <template #default="{ data }">
             <div class="action-group">
               <div class="action-text">
@@ -27,34 +21,17 @@
         <el-button type="primary" @click="save">保存</el-button>
       </div>
       <el-scrollbar class="el-role-list">
-        <el-tree
-          @check-change="leftCheckChange"
-          @check="nodeCheck"
-          :data="roleTree"
-          :show-checkbox="false"
-          style="padding: 15px"
-          node-key="id"
-          default-expand-all
-          :expand-on-click-node="false"
-        >
+        <el-tree :data="roleTree" style="padding: 15px" node-key="id" default-expand-all :expand-on-click-node="false">
           <template #default="{ data }">
             <div class="action-group">
-              <div
-                class="action-text"
-                :style="{ width: (4 - data.lv) * 18 + 150 + 'px' }"
-              >
-                <el-checkbox v-model="data.leftCk" @change="allChange(data)">{{
-                  data.text + (data.isApp ? "(app)" : "")
+              <div class="action-text" :style="{ width: (4 - data.lv) * 18 + 150 + 'px' }">
+                <el-checkbox v-model="data.leftCk" @change="leftCheckChange(data)">{{
+                    data.text + (data.isApp ? "(app)" : "")
                 }}</el-checkbox>
               </div>
               <div class="action-item">
-                <el-checkbox
-                  v-for="(item, index) in data.actions"
-                  :key="index"
-                  v-model="item.checked"
-                  @change="actionChange(data, item.checked)"
-                  >{{ item.text }}</el-checkbox
-                >
+                <el-checkbox v-for="(item, index) in data.actions" :key="index" v-model="item.checked"
+                  @change="actionChange(data, item.checked)">{{ item.text }}</el-checkbox>
               </div>
             </div>
           </template>
@@ -65,7 +42,7 @@
 </template>
 
 <script>
-import { defineComponent, ref, reactive, getCurrentInstance } from "vue";
+import { defineComponent, ref, reactive, getCurrentInstance, watch } from "vue";
 import http from "@/../src/api/http.js";
 export default defineComponent({
   setup() {
@@ -78,54 +55,29 @@ export default defineComponent({
     const roleTree = reactive([]);
     const openKeys = reactive([]);
 
-    const leftCheckChange = (node, selected) => {
-      node.actions.forEach((x, index) => {
-        x.checked = selected;
+    const leftCheckChange = (data) => {
+      let leftCk = data.leftCk
+        , node = data.pid == 0 ? roleList.find(x => x.id == data.id) : roleList.find(x => x.id == data.pid).children.find(x => x.id == data.id)
+      node.children && node.children.forEach(x => {
+        x.actions && x.actions.forEach(x => x.checked = leftCk)
+        x.leftCk = leftCk
       });
-    };
-    const nodeCheck = (node, data) => {
-      let rootData = roleList.find((x) => {
-        return x.id === node.pid;
-      });
-      if (rootData && rootData.actions.length) {
-        rootData.actions[0].checked =
-          node.actions.some((x) => {
-            return x.checked;
-          }) ||
-          data.halfCheckedNodes.some((x) => {
-            return x.id === node.pid;
-          });
-      }
-    };
-
-    const allChange = (data) => {
-      data.actions.forEach((item) => {
-        item.checked = data.leftCk;
-      });
-      if (!data.children) {
-        return;
-      }
-      setChildrenChecked(data, data.leftCk);
-    };
-    const setChildrenChecked = (data, ck) => {
-      data.children.forEach((item) => {
-        item.leftCk = ck;
-        item.actions.forEach((c) => {
-          c.checked = ck;
-        });
-        if (item.children) {
-          setChildrenChecked(item, ck);
-        }
-      });
+      node.actions && node.actions.forEach(x => x.checked = leftCk)
+      reInitVtree()
     };
     const actionChange = (data, ck) => {
-      ck =
-        data.actions.filter((x) => {
-          return x.checked;
-        }).length == data.actions.length;
-      data.leftCk = ck;
+      data.leftCk =  data.actions.some(x=>x.checked);
+      reInitVtree()
     };
-
+    const reInitVtree=()=>{
+      roleList.forEach((x) => {
+        if (x.pid == 0) {
+          let hasChkd = x.children && x.children.some(item => item.actions && item.actions.some(a => a.checked == true))
+          x.actions[0].checked = hasChkd
+          x.leftCk = hasChkd
+        }
+      });
+    }
     const load = () => {
       const url = "api/role/getUserChildRoles";
       http.post(url, {}, true).then((result) => {
@@ -164,6 +116,7 @@ export default defineComponent({
         x.actions.forEach((a) => {
           a.checked = false;
         });
+        x.leftCk = false
       });
       let url = `/api/role/getUserTreePermission?roleId=${item.id}`;
       http.post(url, {}, true).then((result) => {
@@ -172,13 +125,16 @@ export default defineComponent({
           if (item.actions.length == 0) return;
           let sourceItem = roleList.find((f) => f.id == item.id);
           if (!sourceItem) return;
+          let ck = false;
           item.actions.forEach((actions) => {
             sourceItem.actions.forEach((soure) => {
               if (soure.value == actions.value) {
+                ck = true;
                 soure.checked = true;
               }
             });
           });
+          sourceItem.leftCk = ck;
         });
       });
     };
@@ -215,8 +171,7 @@ export default defineComponent({
         });
       });
     };
-    let $message =
-      getCurrentInstance().appContext.config.globalProperties.$message;
+    let $message = getCurrentInstance().appContext.config.globalProperties.$message;
     const save = () => {
       if (selectId.value <= 0) {
         return $message.error("请选择角色!");
@@ -256,9 +211,7 @@ export default defineComponent({
       roleList,
       getCurrentTreePermission,
       leftCheckChange,
-      nodeCheck,
       roleTree,
-      allChange,
       actionChange,
       save,
     };
@@ -273,51 +226,63 @@ export default defineComponent({
   width: 100%;
   padding: 10px;
   display: flex;
+
   .flex-col {
     display: flex;
     flex-direction: column;
   }
+
   .role-tree-left {
     border: 1px solid #f2f2f2;
     background: #fff;
     width: 230px;
     margin-right: 10px;
+
     .title {
       i {
         margin-left: 10px;
       }
     }
   }
+
   .role-tree-right {
     background: #fff;
     border: 1px solid #f2f2f2;
     width: 0;
     flex: 1;
+
     .title {
       display: flex;
+
       i {
         margin-left: 10px;
       }
+
       div {
         flex: 1;
       }
     }
+
     .action-group {
       display: flex;
       // line-height: 32px;
       justify-content: center;
       align-items: center;
+
       label {
         float: left;
       }
+
       .action-text {
         line-height: 33px;
+
         label {
           margin-right: 5px;
         }
       }
     }
   }
+
   .title {
     padding: 10px;
     background: rgb(246 250 255);
@@ -325,12 +290,14 @@ export default defineComponent({
     font-size: 14px;
     letter-spacing: 2px;
   }
+
   .el-role-list {
     flex: 1;
     height: 0;
     overflow-x: hidden;
   }
 }
+
 .role-tree-left ::v-deep(.el-tree-node__content) {
   cursor: pointer;
   height: auto;
@@ -338,18 +305,22 @@ export default defineComponent({
   margin: 2px 10px;
   font-size: 15px;
 }
+
 .role-tree-left ::v-deep(.el-tree-node__content:hover) {
   background: #f4f4f4;
   border-radius: 20px;
 }
+
 .role-tree-left ::v-deep(.is-current > .el-tree-node__content:first-child) {
   background: #f2f2f2;
   border-radius: 20px;
 }
+
 .role-tree-right ::v-deep(.el-tree-node__content) {
   margin-bottom: 5px;
   height: auto;
 }
+
 .role-tree-right ::v-deep(.el-checkbox__label) {
   position: relative;
   top: 2px;
