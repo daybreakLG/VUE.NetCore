@@ -193,7 +193,7 @@ function createXHR () {
                     arguments.callee.activeXString = versions[i];
                     break;
                 } catch (e) {
-                    console.log(e);
+                    // console.log(e);
                 }
             }
         }
@@ -218,7 +218,7 @@ function redirect (responseText, message) {
             }
         }
     } catch (error) {
-        console.log(error);
+        // console.log(error);
         Message.error({
             showClose: true,
             message: responseText,
@@ -249,12 +249,12 @@ function replaceToken () {
                 userInfo.token = x.data;
                 store.commit('setUserInfo', userInfo);
             } else {
-                console.log(x.message);
+                // console.log(x.message);
                 toLogin();
             }
         },
         errror: function (ex) {
-            console.log(ex);
+            // console.log(ex);
             toLogin();
         },
         type: "post",

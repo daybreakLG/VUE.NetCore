@@ -46,7 +46,6 @@
       <div>
         <el-button
           size="mini"
-          type="primary"
           icon="el-icon-plus"
           @click="addRow()"
           >添加选择的数据</el-button

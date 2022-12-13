@@ -26,7 +26,6 @@
       <div class="dia-footer">
         <slot name="footer"></slot>
         <el-button
-          type="primary"
           v-if="!footer"
           size="mini"
           @click="handleClose()"

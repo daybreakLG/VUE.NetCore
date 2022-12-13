@@ -30,7 +30,8 @@
                 sortName: "Role_Id"
             });
             const editFormFields = ref({"ParentId":[],"RoleName":"","DeptName":"","Enable":"","Creator":"","CreateDate":"","Modifier":"","ModifyDate":""});
-            const editFormOptions = ref([[{"dataKey":"tree_roles","data":[],"title":"父级ID","required":true,"field":"ParentId","type":"cascader"},
+            const editFormOptions = ref([
+                [{"dataKey":"tree_roles","data":[],"title":"父级ID","required":true,"field":"ParentId","type":"cascader"},
                                {"title":"角色名称","required":true,"field":"RoleName"}],
                               [{"title":"部门名称","field":"DeptName"},
                                {"dataKey":"enable","data":[],"title":"是否启用","field":"Enable","type":"switch"}],

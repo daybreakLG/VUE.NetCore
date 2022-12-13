@@ -1,3 +1,11 @@
+/*
+ * @Author: Lasei raseigen@126.com
+ * @Date: 2022-11-21 21:47:10
+ * @LastEditors: Lasei raseigen@126.com
+ * @LastEditTime: 2022-12-12 17:28:17
+ * @FilePath: \Vol.Vue3版本\src\extension\system\Sys_User.js
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ */
 import {  defineAsyncComponent } from "vue";
 let extension = {
     components: { //动态扩充组件或组件路径
@@ -21,7 +29,7 @@ let extension = {
                 hidden: false,
                 align: "center",
                 fixed: 'right',
-                width: 120,
+                // width: 120,
                 render: (h, { row, column, index }) => {
                     return h(
                         "div", { style: { 'font-size': '13px', 'cursor': 'pointer', 'color': '#409eff' } }, [

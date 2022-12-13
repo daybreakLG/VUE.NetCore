@@ -3388,7 +3388,7 @@
         if (jsPlumbUtil.logEnabled && typeof console !== "undefined") {
             try {
                 var msg = arguments[arguments.length - 1];
-                console.log(msg);
+                // console.log(msg);
             }
             catch (e) {
             }
@@ -11555,9 +11555,9 @@
         };
 
         var dumpSegmentsToConsole = function () {
-            console.log("SEGMENTS:");
+            // console.log("SEGMENTS:");
             for (var i = 0; i < segments.length; i++) {
-                console.log(segments[i].type, segments[i].getLength(), segmentProportions[i]);
+                // console.log(segments[i].type, segments[i].getLength(), segmentProportions[i]);
             }
         };
 

@@ -363,9 +363,11 @@ namespace VOL.System.Services
             //禁止修改用户名
             base.UpdateOnExecute = (SaveModel saveInfo) =>
             {
-                if (!UserContext.Current.IsSuperAdmin)
+                int userId = saveModel.MainData["User_Id"].GetInt();
+                int roleId = saveModel.MainData["Role_Id"].GetInt();
+
+                if ((userId != userInfo.User_Id || roleId  != userInfo.Role_Id) && !UserContext.Current.IsSuperAdmin)
                 {
-                    int roleId = saveModel.MainData["Role_Id"].GetInt();
                     string roleName = GetChildrenName(roleId);
                     saveInfo.MainData.TryAdd("RoleName", roleName);
                     if (UserContext.IsRoleIdSuperAdmin(userInfo.Role_Id))

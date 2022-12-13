@@ -215,7 +215,7 @@ let extension = {
       return true;
     },
     delDetailRow(rows) { //弹出框删除明细表的行数据(只是对table操作，并没有操作后台)
-      console.log(rows)
+      // console.log(rows)
       return true;
     },
     addBefore(formData) { //新建保存前formData为对象，包括明细表
@@ -262,17 +262,17 @@ let extension = {
 
       this.$message.success(this.detailOptions.cnName + '编辑前,提交的数据：' + JSON.stringify(formData));
       //获取扩展的modelFooter属性text
-      console.log(this.$refs.modelFooter.text)
+      // console.log(this.$refs.modelFooter.text)
       return true;
     },
     async updateBeforeAsync(formData) {
       //2020.12.06增加修改前异步方法同步处理
       //功能同上，区别在于此处可以做一些异步请求处理,全：
       var _result = await this.http.post("/api/SellOrder/getPageData", {}, true).then(result => {
-        console.log("1、异步请求前")
+        // console.log("1、异步请求前")
         return result;
       })
-      console.log("2、异步请求，同步处理结果:" + JSON.stringify(_result))
+      // console.log("2、异步请求，同步处理结果:" + JSON.stringify(_result))
       return true;
     },
     updateAfter(result) {//编辑保存后result返回的状态及表单对象
@@ -304,9 +304,9 @@ let extension = {
     },
     resetUpdateFormBefore() { //重置编辑表单前的内容
       //this.editFormFields当前值
-      console.log(this.editFormFields)
+      // console.log(this.editFormFields)
       //当前明细表的行
-      console.log(this.$refs.detail.rowData)
+      // console.log(this.$refs.detail.rowData)
       return true;
     },
     resetUpdateFormAfter() { //重置编辑表单后的内容
@@ -325,9 +325,9 @@ let extension = {
     async modelOpenBeforeAsync(row) { //点击编辑/新建按钮弹出框前，可以在此处写逻辑，如，从后台获取数据
       //2021.01.10
       if (row) {
-        console.log("编辑操作")
+        // console.log("编辑操作")
       } else {
-        console.log("新建操作")
+        // console.log("新建操作")
       }
       //打开弹出框前，http请求同步执行
       // var _result = await this.http.post("url", {}, true).then(result => {

@@ -138,11 +138,11 @@ function calculateTraction() {
         startNode = mNodeMap[eStartID]
         endNode = mNodeMap[eEndID]
         if (!startNode) {
-            console.log('Cannot find start node id: ' + eStartID + ', please check it out.')
+            // console.log('Cannot find start node id: ' + eStartID + ', please check it out.')
             return
         }
         if (!endNode) {
-            console.log('Cannot find end node id: ' + eEndID + ', please check it out.')
+            // console.log('Cannot find end node id: ' + eEndID + ', please check it out.')
             return
         }
         let distX, distY, dist

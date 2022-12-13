@@ -212,7 +212,7 @@
 				"pagePath": "pages/user/user",
 				"iconPath": "static/icons/user.png",
 				"selectedIconPath": "static/icons/user_active.png",
-				"text": "消息"
+				"text": "我的"
 			}
 		]
 	},

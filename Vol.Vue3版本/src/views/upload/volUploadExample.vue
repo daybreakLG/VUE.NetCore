@@ -148,20 +148,20 @@ export default {
       return arr.join(",");
     },
     uploadBefore(files) {
-      console.log("上传前的文件:" + this.getFileNames(files));
+      // console.log("上传前的文件:" + this.getFileNames(files));
       return true;
     },
     uploadAfter(result, files) {
-      console.log(
-        "上传结果" +
-          JSON.stringify(result) +
-          "上传前的文件:" +
-          this.getFileNames(files)
-      );
+      // console.log(
+      //   "上传结果" +
+      //     JSON.stringify(result) +
+      //     "上传前的文件:" +
+      //     this.getFileNames(files)
+      // );
       return true;
     },
     onChange(files) {
-      console.log("选择的文件:" + +this.getFileNames(files));
+      // console.log("选择的文件:" + +this.getFileNames(files));
       return true;
     },
     dowloadFile(url, fileName) {

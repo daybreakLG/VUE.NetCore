@@ -6,7 +6,7 @@ let methods = {
   //如果要获取父级Vue对象,请使用此方法进行回调
   parentCall(fun) {
     if (typeof fun != 'function') {
-      return console.log('扩展组件需要传入一个回调方法才能获取父级Vue对象');
+      return //console.log('扩展组件需要传入一个回调方法才能获取父级Vue对象');
     }
     fun(this);
   },
@@ -183,7 +183,7 @@ let methods = {
         {
           name: '保 存',
           icon: 'el-icon-check',
-          type: 'danger',
+          type: 'primary',
           disabled: false,
           value: 'save',
           onClick() {
@@ -473,7 +473,7 @@ let methods = {
         });
       });
     } catch (error) {
-      console.log(error.message);
+      // console.log(error.message);
     }
   },
   resetForm(formName, sourceObj) {

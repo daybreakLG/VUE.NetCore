@@ -46,7 +46,7 @@ let extension = {
       });
     },
     beginEdit(row, column, index) {
-      console.log('编辑行：'+index)
+      // console.log('编辑行：'+index)
       //点击行编辑  return false阻止编辑(可以根据row不同的值判断当前是否可以编辑);
       return true;
     },
@@ -61,7 +61,7 @@ let extension = {
         .post('/api/App_Transaction/update', { mainData: row }, true)
         .then((x) => {
           this.$Message.info('保存成功');
-          console.log('保存结果：' + JSON.stringify(x));
+          // console.log('保存结果：' + JSON.stringify(x));
         });
     },
     getRender() {

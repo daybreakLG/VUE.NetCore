@@ -80,7 +80,7 @@ export default {
       });
     },
     nodeClick(node, selected) {
-      console.log(node);
+      // console.log(node);
       this.selectId = node.id;
       //缓存当前选中的节点
       this.$store.getters.data().treeDemo2.treeId = node.id;

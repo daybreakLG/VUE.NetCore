@@ -92,8 +92,8 @@ export default {
     editor.config.customUploadImg = function (resultFiles, insertImgFn) {
       // 自定义上传
       if ($this.upload){
-        console.log("调用自定义的上传方法");
-        console.log(resultFiles)
+        // console.log("调用自定义的上传方法");
+        // console.log(resultFiles)
         // resultFiles 是 input 中选中的文件列表
         // insertImgFn 是获取图片 url 后，插入到编辑器的方法
         //有可能会上传多张图片,上传多张图片就需要进行遍历

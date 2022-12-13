@@ -26,7 +26,8 @@ namespace VOL.System.Services
                 {
                     return queryable;
                 }
-                List<int> roleIds = GetAllChildrenRoleIdAndSelf();
+                //List<int> roleIds = GetAllChildrenRoleIdAndSelf();
+                List<int> roleIds = GetAllChildrenRoleId(UserContext.Current.RoleId);
                 return queryable.Where(x => roleIds.Contains(x.Role_Id));
             };
             return base.GetPageData(pageData);

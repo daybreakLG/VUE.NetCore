@@ -89,7 +89,7 @@ export default {
       connection.start().catch((err) => alert(err.message));
       //自动重连成功后的处理
       connection.onreconnected((connectionId) => {
-        console.log(connectionId);
+        // console.log(connectionId);
       });
       let _this = this;
       connection.on('ReceiveHomePageMessage', function (message) {

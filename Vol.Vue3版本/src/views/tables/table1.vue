@@ -248,7 +248,7 @@ export default {
           type: "string",
           width: 90,
           onKeyPress: (row, column, $event) => {
-            console.log(row);
+            // console.log(row);
           },
           edit: { type: "decimal", min: 2.2, max: 40 },
         },
@@ -322,15 +322,15 @@ export default {
       return this.$message.success("点击的行：" + row.elementIndex);
     },
     beginEdit(row, column, index) {
-      console.log("编辑开始前" + JSON.stringify(row));
+      // console.log("编辑开始前" + JSON.stringify(row));
       return true;
     },
     endEditBefore(row, column, index) {
-      console.log("结束编辑前" + JSON.stringify(row));
+      // console.log("结束编辑前" + JSON.stringify(row));
       return true;
     },
     endEditAfter(row, column, index) {
-      console.log("结束编辑后" + JSON.stringify(row));
+      // console.log("结束编辑后" + JSON.stringify(row));
       return true;
     },
     del() {

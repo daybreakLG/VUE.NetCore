@@ -164,7 +164,7 @@ export default {
   methods: {
     //点击查询时生成查询条件
     loadTableBefore(param, callBack) {
-      console.log("加载数据前" + param);
+      // console.log("加载数据前" + param);
       //生成查询条件
       param.wheres = [
         //设置为like模糊查询
@@ -192,7 +192,7 @@ export default {
     },
     loadTableAfter(data, callBack) {
       //此处是从后台加数据后，你可以在渲染表格前，预先处理返回的数据
-      console.log("加载数据后" + data);
+      // console.log("加载数据后" + data);
       callBack(true); //同上
     },
     search() {

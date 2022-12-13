@@ -62,7 +62,7 @@ export default {
     },
     endEditAfter(row) {
       //结束编辑时，可以直接调用后台的代码进行保存
-      console.log(row);
+      // console.log(row);
       return true;
     },
     save(row) {

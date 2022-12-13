@@ -2,13 +2,13 @@
 
 let serviceFilter = {
   onInit () { //对应created
-    console.log('Create执行前')
+    // console.log('Create执行前')
   },
   onInited () { //对应created，在onInit与onInited中间会初始化界面数据对象
-    console.log('Create执行后')
+    // console.log('Create执行后')
   },
   mounted () {
-    console.log('mounted');
+    // console.log('mounted');
   },
   searchBefore (param) { //查询ViewGird表数据前,param查询参数
     // console.log('表' + this.table.cnName + '触发loadTableBefore');

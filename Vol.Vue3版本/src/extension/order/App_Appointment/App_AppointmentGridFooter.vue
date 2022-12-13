@@ -142,7 +142,7 @@ export default {
         //触发table查询
         this.$refs.table.load(null, true);
       }
-      console.log("选中行触发tabs方法：" + JSON.stringify(row));
+      // console.log("选中行触发tabs方法：" + JSON.stringify(row));
     },
     loadBefore(param, callBack) {
       //单选时触发查询前方法
