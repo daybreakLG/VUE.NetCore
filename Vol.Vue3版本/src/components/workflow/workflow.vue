@@ -269,7 +269,7 @@ export default {
 
         // 连线右击
         this.jsPlumb.bind('contextmenu', (evt) => {
-          console.log('contextmenu', evt);
+          // console.log('contextmenu', evt);
         });
 
         // 连线
@@ -329,7 +329,7 @@ export default {
 
         // beforeDetach
         this.jsPlumb.bind('beforeDetach', (evt) => {
-          console.log('beforeDetach', evt);
+          // console.log('beforeDetach', evt);
         });
         this.jsPlumb.setContainer(this.$refs.efContainer);
       });
@@ -337,7 +337,7 @@ export default {
     // 加载流程图
     loadEasyFlow() {
       // 初始化节点
-      console.log(this.data);
+      // console.log(this.data);
       for (var i = 0; i < this.data.nodeList.length; i++) {
         let node = this.data.nodeList[i];
         // 设置源点，可以拖出线连接其他节点
@@ -352,7 +352,7 @@ export default {
             containment: 'parent',
             stop: function(el) {
               // 拖拽节点结束后的对调
-              console.log('拖拽结束: ', el);
+              // console.log('拖拽结束: ', el);
             }
           });
         }
@@ -509,7 +509,7 @@ export default {
           containment: 'parent',
           stop: function(el) {
             // 拖拽节点结束后的对调
-            console.log('拖拽结束: ', el);
+            // console.log('拖拽结束: ', el);
           }
         });
       });
@@ -578,7 +578,7 @@ export default {
         return x.id == node.id;
       });
       Object.assign(_node, node);
-      console.log(_node);
+      // console.log(_node);
       this.jsPlumb.repaint();
     },
     // 流程数据信息

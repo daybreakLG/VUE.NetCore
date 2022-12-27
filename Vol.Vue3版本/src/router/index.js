@@ -121,7 +121,7 @@ router.afterEach((to, from) => {
 router.onError((error) => {
   // const targetPath = router.currentRoute.value.matched;
   try {
-    console.log(error.message);
+    // console.log(error.message);
     if (process.env.NODE_ENV == 'development') {
       alert(error.message)
     }

@@ -15,7 +15,7 @@ let extension = {
   methods: {
     //事件扩展
     onInit() {
-      console.log("sys_log")
+      // console.log("sys_log")
       this.setFiexdSearchForm(true);
     },
     onInited() {

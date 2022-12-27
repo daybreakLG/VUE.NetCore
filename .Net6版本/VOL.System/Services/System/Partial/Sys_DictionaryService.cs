@@ -7,6 +7,7 @@ using VOL.Core.Const;
 using VOL.Core.Enums;
 using VOL.Core.Extensions;
 using VOL.Core.Infrastructure;
+using VOL.Core.ManageUser;
 using VOL.Core.Utilities;
 using VOL.Entity.DomainModels;
 
@@ -30,6 +31,20 @@ namespace VOL.System.Services
         {
             get { return DictionaryManager.Dictionaries; }
         }
+        public List<object> GetAllChildrenRole(string dbSql, List<object> parentItems)
+        {
+            List<object> resuls = new List<object>();
+            resuls.AddRange(parentItems);
+            foreach (object item in parentItems)
+            {
+                var role_id = ((IDictionary<string, object>)item).GetValue("id");
+                List<object> rows = repository.DapperContext.QueryList<object>(dbSql + $" where ParentId={role_id}", null);
+                resuls.AddRange(GetAllChildrenRole(dbSql, rows));
+            }
+
+            return resuls;
+
+        }
 
         public object GetVueDictionary(string[] dicNos)
         {
@@ -50,6 +65,12 @@ namespace VOL.System.Services
                 if (string.IsNullOrEmpty(dbSql))
                 {
                     return data as object;
+                }
+                else if (dbSql.Contains("Sys_Role") && UserContext.Current.RoleId != 1)//非管理员只允许查询所属角色下子角色
+                {
+                    dbSql = "SELECT Role_Id AS id,parentId,Role_Id AS `key`,RoleName AS `value` FROM Sys_Role";
+                    List<object> rows = repository.DapperContext.QueryList<object>(dbSql + $" where Role_Id={UserContext.Current.RoleId}", null);
+                    return GetAllChildrenRole(dbSql, rows);
                 }
                 return repository.DapperContext.QueryList<object>(dbSql, null);
             }

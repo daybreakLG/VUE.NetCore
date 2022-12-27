@@ -1,3 +1,11 @@
+<!--
+ * @Author: Lasei raseigen@126.com
+ * @Date: 2022-11-21 21:47:10
+ * @LastEditors: Lasei raseigen@126.com
+ * @LastEditTime: 2022-12-13 21:19:15
+ * @FilePath: \Vol.Vue3版本\src\extension\system\Sys_User\Sys_UserGridHeader.vue
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+-->
 <template>
   <div>
     <vol-box
@@ -30,7 +38,6 @@
           >修改密码</el-button
         >
         <el-button
-          type="priarmy"
           size="mini"
           icon="md-close"
           @click="model = false"

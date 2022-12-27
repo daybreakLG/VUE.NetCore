@@ -130,20 +130,13 @@
       <div class="vol-main" id="vol-main">
         <el-scrollbar style="height: 100%" v-if="permissionInited">
           <loading v-show="$store.getters.isLoading()"></loading>
-          <router-view
-            v-if="
-              !$route.meta ||
-              ($route.meta && !$route.meta.hasOwnProperty('keepAlive'))
-            "
-            v-slot="{ Component }"
-          >
+          <router-view v-if="$route.meta && $route.meta.hasOwnProperty('keepAlive')"
+          ></router-view>
+          <router-view v-else v-slot="{ Component }" >
             <keep-alive>
               <component :is="Component" />
             </keep-alive>
           </router-view>
-          <router-view
-            v-if="$route.meta && $route.meta.hasOwnProperty('keepAlive')"
-          ></router-view>
         </el-scrollbar>
       </div>
     </div>
@@ -405,7 +398,7 @@ export default defineComponent({
       return new Promise(() => {
         //关闭的当前项,跳转到前一个页面
         if (selectId.value == _index + "") {
-          console.log(navigation[_index - 1]);
+          // console.log(navigation[_index - 1]);
           setItem(navigation[_index - 1]);
           router.push({
             path: navigation[_index - 1].path,

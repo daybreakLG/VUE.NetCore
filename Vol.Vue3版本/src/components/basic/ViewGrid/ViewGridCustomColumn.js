@@ -67,7 +67,7 @@ export default {
 
       this.sortViewColumns(sortTableColumns);
     } catch (error) {
-      console.log('设置默认自定义列异常:' + error.message);
+      // console.log('设置默认自定义列异常:' + error.message);
     }
   },
   sortViewColumns(sortColumns) {
@@ -145,7 +145,7 @@ export default {
     try {
       localStorage.setItem(this.getViewCacheKey(), JSON.stringify(this.viewColumns));
     } catch (error) {
-      console.log('获取自定义列异常:' + error.message);
+      // console.log('获取自定义列异常:' + error.message);
     }
   }
 };

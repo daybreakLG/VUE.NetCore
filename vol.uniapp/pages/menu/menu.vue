@@ -5,7 +5,7 @@
 		<view  v-if="menu.length" class="menu-container">
 			<view class="menu-left">
 				<view @click="itemClick(item,index)" class="menu-item" :class="{'menu-item-select':selectIndex===index}"
-					:key="index" v-for="(item,index) in getMenu()">{{item.name}}</view>
+					:key="index" v-for="(item,index) in parents">{{item.name}}</view>
 					<view style="height:52px;"></view>
 			</view>
 			<view class="menu-right">
@@ -48,13 +48,17 @@
 		},
 		onShow() {
 		},
-		methods: {
-			getMenu() {
-				return this.menu.filter(c => {
+		computed:{
+			parents(){
+				let _menus= this.menu.filter(c => {
 					return !c.parentId
 				})
-			},
+				return _menus
+			}
+		},
+		methods: {
 			itemClick(item, index) {
+				if(!item || !item.id) return
 				this.selectIndex = index;
 				this.rightData = this.menu.filter(x => {
 					return x.parentId == item.id

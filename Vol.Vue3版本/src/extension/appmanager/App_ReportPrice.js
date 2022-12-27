@@ -59,11 +59,11 @@ let extension = {
       formData.extra = JSON.stringify(extra);
     },
     resetUpdateFormAfter() { //编辑弹出框时，点重置时，可自定义重置
-      console.log('resetUpdateFormAfter')
+      // console.log('resetUpdateFormAfter')
       return true;
     },
     resetAddFormAfter() { //新建弹出框时，点重置时，可自定义重置
-      console.log('resetAddFormAfter')
+      // console.log('resetAddFormAfter')
       return true;
     }
   }

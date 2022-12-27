@@ -100,7 +100,7 @@ export default {
           this.getTree(x.id, x, childrenIds);
         }
       });
-      console.log(childrenIds);
+      // console.log(childrenIds);
       let rows = [];
       //options.tableData的数据格式，可以从后台返回，在此处遍历
       options.tableData.forEach((x) => {

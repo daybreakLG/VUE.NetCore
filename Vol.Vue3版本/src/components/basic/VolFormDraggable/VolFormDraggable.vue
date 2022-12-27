@@ -426,7 +426,7 @@
     </template>
     <template #footer>
       <div>
-        <el-button type="primary" size="mini" @click="model = false"
+        <el-button size="mini" @click="model = false"
           ><i class="el-icon-close"></i>点击关闭</el-button
         >
         <el-button size="mini" @click="model = false"
@@ -904,7 +904,7 @@ export default {
     },
     //move回调方法
     onMove(e, originalEvent) {
-      console.log(JSON.stringify(this.currentComponents));
+      // console.log(JSON.stringify(this.currentComponents));
       return true;
     },
     dicChange(key) {

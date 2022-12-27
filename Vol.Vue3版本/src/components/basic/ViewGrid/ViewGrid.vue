@@ -367,7 +367,6 @@
             <div style="text-align: center;" v-show="isBoxAudit">
               <el-button
                 size="small"
-                type="primary"
                 plain
                 @click="onGridModelClose(false)"
               >
@@ -397,7 +396,6 @@
               </el-button>
               <el-button
                 size="small"
-                type="primary"
                 plain
                 @click="onGridModelClose(false)"
               >

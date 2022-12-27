@@ -10,13 +10,13 @@ export default function (http, receive) {
      //.withUrl(`${http.ipAddress}message`)
       .build();
 
-    connection.start().catch((err) => console.log(ex.message));
+    connection.start()//.catch((err) => console.log(ex.message));
     //自动重连成功后的处理
     connection.onreconnected((connectionId) => {
-      console.log(connectionId);
+      // console.log(connectionId);
     });
     connection.on('ReceiveHomePageMessage', function (data) {
-      console.log(data)
+      // console.log(data)
       ElNotification.success({
         title:data.title,
         message: data.message + '',

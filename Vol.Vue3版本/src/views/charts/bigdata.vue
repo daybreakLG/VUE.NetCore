@@ -130,7 +130,7 @@ export default {
     return {};
   },
   created() {
-    console.log("chart");
+    // console.log("chart");
   },
   mounted() {
     if ($chartLeft1) {

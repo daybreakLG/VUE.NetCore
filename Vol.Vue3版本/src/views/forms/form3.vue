@@ -181,7 +181,7 @@ export default {
             min: "2021-07-01",
             max: Date.now(),
             onChange: (val) => {
-              console.log("选择日期:" + val);
+              // console.log("选择日期:" + val);
             },
           },
           {
@@ -192,7 +192,7 @@ export default {
             type: "date",
             //  colSize:6,//如果宽度不够，可以指定colSize,可选值,4,6,8,12
             onChange: (val) => {
-              console.log("日期:" + val);
+              // console.log("日期:" + val);
             },
           },
           {

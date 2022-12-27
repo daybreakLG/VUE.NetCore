@@ -99,7 +99,8 @@ namespace VOL.System.Controllers
         public async Task<ActionResult> GetTreeTableRootData([FromBody] PageDataOptions options)
         {
             //页面加载根节点数据条件x => x.ParentId == 0,自己根据需要设置
-            var query = Sys_RoleRepository.Instance.FindAsIQueryable(x => x.ParentId == 0);
+            int roleId = UserContext.Current.RoleId;
+            var query = Sys_RoleRepository.Instance.FindAsIQueryable(x => x.ParentId == roleId);
             var rows = await query.TakeOrderByPage(options.Page, options.Rows)
                 .OrderBy(x => x.Role_Id).Select(s => new
                 {
