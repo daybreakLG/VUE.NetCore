@@ -1579,6 +1579,7 @@ let methods = {
       this.initFormOptionType(false);
     }
     this.isBoxAudit = false;
+    this.detailOptions.edit = true;
     this.onModelClose(iconClick);
   },
   initAuditColumn() {
@@ -1646,6 +1647,7 @@ let methods = {
       this.auditParam.auditHis = result.his;
       this.workFlowSteps.push(...result.list);
       this.isBoxAudit = true;
+      this.detailOptions.edit = false;
       this.initFormOptionType(true);
       this.edit(row);
       this.boxOptions.title = '审核';
