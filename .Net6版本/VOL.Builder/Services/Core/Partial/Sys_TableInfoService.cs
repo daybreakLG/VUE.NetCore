@@ -1,4 +1,4 @@
-﻿using VOL.Builder.Utility;
+using VOL.Builder.Utility;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyModel;
 using Newtonsoft.Json;
@@ -1212,15 +1212,15 @@ DISTINCT
         {
             columns.ForEach(x =>
             {
-                if (x.ColumnName == "DateTime")
+                if (x.ColumnType.ToLower() == "datetime")
                 {
-                    x.ColumnWidth = 150;
+                    x.ColumnWidth = 160;
                 }
-                else if (x.ColumnName == "Modifier" || x.ColumnName == "Creator")
+                else if (x.ColumnName.ToLower() == "modifier" || x.ColumnName.ToLower() == "creator")
                 {
                     x.ColumnWidth = 130;
                 }
-                else if (x.ColumnName == "CreateID" || x.ColumnName == "ModifyID")
+                else if (x.ColumnName.ToLower() == "modifyid" || x.ColumnName.ToLower() == "createid")
                 {
                     x.ColumnWidth = 80;
                 }
