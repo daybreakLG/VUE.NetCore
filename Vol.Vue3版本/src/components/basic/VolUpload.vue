@@ -15,7 +15,7 @@
             <div class="operation">
               <div class="action">
                 <i class="el-icon-view view" @click="previewImg(index)"></i>
-                <i class="el-icon-delete remove" @click="removeFile(index)"></i>
+                <i v-if="!readonly" class="el-icon-delete remove" @click="removeFile(index)"></i>
               </div>
               <div class="mask"></div>
             </div>
@@ -31,7 +31,7 @@
               <i class="el-icon-camera-solid"></i>
             </div>
             <div
-              v-if="!autoUpload"
+              v-if="!autoUpload && !readonly"
               class="s-btn"
               :class="{ readonly: changed }"
               @click="upload"
@@ -40,12 +40,12 @@
             </div>
           </div>
         </div>
-        <el-button v-else @click="handleClick"
+        <el-button v-else-if="!readonly" @click="handleClick"
           >选择{{ img ? "图片" : "文件" }}</el-button
         >
 
         <el-button
-          v-if="!autoUpload && !img"
+          v-if="!autoUpload && !img && !readonly"
           type="info"
           :disabled="changed"
           @click="upload(true)"
@@ -72,7 +72,7 @@
                 {{ file.name }}
               </span>
             </a>
-            <span @click="removeFile(index)" class="file-remove">
+            <span v-if="!readonly" @click="removeFile(index)" class="file-remove">
               <i class="el-icon-close"></i>
             </span>
           </li>
@@ -86,6 +86,11 @@
 export default {
   components: {},
   props: {
+    readonly: {
+      //是否只读（只能浏览）
+      type: Boolean,
+      default: false,
+    },
     desc: {
       //是否显示默认介绍
       //是否多选
