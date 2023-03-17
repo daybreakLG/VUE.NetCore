@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
+using System.Runtime.Serialization;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -545,10 +546,10 @@ namespace VOL.Core.Extensions
         {
             if (obj == null)
                 return null;
-            var bf = new BinaryFormatter();
+            var bf = new DataContractSerializer(obj.GetType());
             using (var ms = new MemoryStream())
             {
-                bf.Serialize(ms, obj);
+                bf.WriteObject(ms, obj);
                 return ms.ToArray();
             }
         }
@@ -557,10 +558,10 @@ namespace VOL.Core.Extensions
         {
             using (var memStream = new MemoryStream())
             {
-                var bf = new BinaryFormatter();
+                var bf = new DataContractSerializer(typeof(object));
                 memStream.Write(source, 0, source.Length);
                 memStream.Seek(0, SeekOrigin.Begin);
-                var obj = bf.Deserialize(memStream);
+                var obj = bf.ReadObject(memStream);
                 return obj;
             }
         }
