@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using MySqlConnector;
 using Npgsql;
 using System;
 using System.Collections.Generic;
@@ -66,7 +67,7 @@ namespace VOL.Core.DBManager
             }  
             if (DBType.Name == DbCurrentType.MySql.ToString())
             {
-                return new MySql.Data.MySqlClient.MySqlConnection(connString);
+                return new  MySqlConnection(connString);
             }
             if (DBType.Name == DbCurrentType.PgSql.ToString())
             {
@@ -91,7 +92,7 @@ namespace VOL.Core.DBManager
             }
             if (dbCurrentType==DbCurrentType.MySql)
             {
-                return new MySql.Data.MySqlClient.MySqlConnection(connString);
+                return new  MySqlConnection(connString);
             }
             if (dbCurrentType == DbCurrentType.PgSql)
             {

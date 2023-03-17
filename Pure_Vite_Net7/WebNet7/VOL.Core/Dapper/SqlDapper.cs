@@ -1,6 +1,6 @@
 ﻿
 using Dapper;
-using MySql.Data.MySqlClient;
+using MySqlConnector;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -760,7 +760,7 @@ namespace VOL.Core.Dapper
                     }
                     using (IDbTransaction tran = Connection.BeginTransaction())
                     {
-                        MySqlBulkLoader bulk = new MySqlBulkLoader(Connection as MySqlConnection)
+                        var bulk = new MySqlBulkLoader(Connection as MySqlConnection)
                         {
                             LineTerminator = "\n",
                             TableName = tableName,
