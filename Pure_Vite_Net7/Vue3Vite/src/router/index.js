@@ -6,7 +6,7 @@ const routes = [
   {
     path: '/',
     name: 'Index',
-    component: () => import('@/views/Index'),
+    component: () => import('@/views/Index.vue'),
     redirect: '/home',
     children: [
       ...viewgird,

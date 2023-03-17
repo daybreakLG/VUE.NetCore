@@ -517,12 +517,12 @@ import { h, resolveComponent } from "vue";
 // import draggable from "vuedraggable";
 import { VueDraggableNext } from "vue-draggable-next";
 import VolWangEditor from "@/components/editor/VolWangEditor.vue";
-import VolUpload from "./../VolUpload";
-import VolTable from "./../VolTable";
-import VolBox from "./../VolBox";
-import VolFormPreview from "./VolFormPreview";
-import { components, tableOption } from "./options";
-import { options1, options2, options3 } from "./formTemplate";
+import VolUpload from "./../VolUpload.vue";
+import VolTable from "./../VolTable.vue";
+import VolBox from "./../VolBox.vue";
+import VolFormPreview from "./VolFormPreview.vue";
+import { components, tableOption } from "./options.js";
+import { options1, options2, options3 } from "./formTemplate.js";
 import downloadForm from "./DownloadForm";
 export default {
   props: {

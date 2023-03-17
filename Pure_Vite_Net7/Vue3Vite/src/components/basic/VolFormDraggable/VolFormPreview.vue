@@ -121,10 +121,10 @@
 </template>
 
 <script>
-import VolTable from "./../VolTable";
-import VolBox from "./../VolBox";
-import VolForm from "./../VolForm";
-import downloadForm from "./DownloadForm";
+import VolTable from "./../VolTable.vue";
+import VolBox from "./../VolBox.vue";
+import VolForm from "./../VolForm.vue";
+import downloadForm from "./DownloadForm.js";
 export default {
   props: {
     options: {

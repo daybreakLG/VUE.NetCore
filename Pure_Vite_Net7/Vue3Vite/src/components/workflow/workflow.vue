@@ -67,15 +67,15 @@ import { VueDraggableNext as draggable } from 'vue-draggable-next';
 // import { jsPlumb } from 'jsplumb'
 // 使用修改后的jsplumb
 import './jsplumb';
-import { easyFlowMixin } from './mixins';
-import flowNode from './node';
-import nodeMenu from './node_menu';
+import { easyFlowMixin } from './mixins.js';
+import flowNode from './node.vue';
+import nodeMenu from './node_menu.vue';
 // import FlowInfo from './info';
-import FlowNodeForm from './node_form';
+import FlowNodeForm from './node_form.vue';
 import lodash from 'lodash';
-import { getDataDefault } from './data_default';
+import { getDataDefault } from './data_default.js';
 
-import { ForceDirected } from './force-directed';
+import { ForceDirected } from './force-directed.js';
 
 export default {
   props: {

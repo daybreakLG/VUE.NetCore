@@ -21,7 +21,7 @@
 </template>
 
 <script>
-import FormCollectionObject from "../system/form/FormCollectionObject";
+import FormCollectionObject from "../system/form/FormCollectionObject.vue";
 export default {
   components: {
     FormCollectionObject,

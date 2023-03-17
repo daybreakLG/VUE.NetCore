@@ -43,7 +43,7 @@
 </template>
 
 <script>
-import VolElementMenuChild from './VolElementMenuChild';
+import VolElementMenuChild from './VolElementMenuChild.vue';
 import { useRouter } from 'vue-router';
 
 import {

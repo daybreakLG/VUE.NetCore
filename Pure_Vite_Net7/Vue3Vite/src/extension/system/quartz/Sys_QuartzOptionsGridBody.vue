@@ -33,7 +33,7 @@
 </template>
 <script>
 import VolBox from '@/components/basic/VolBox.vue';
-import QuartzLog from '@/views/system/quartz/Sys_QuartzLog';
+import QuartzLog from '@/views/system/quartz/Sys_QuartzLog.vue';
 //这里使用的vue2语法，也可以写成vue3语法
 export default {
   components: { 'vol-box': VolBox, QuartzLog },

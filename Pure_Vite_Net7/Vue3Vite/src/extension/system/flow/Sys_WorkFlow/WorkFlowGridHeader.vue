@@ -21,7 +21,7 @@
   </vol-box>
 </template>
 <script>
-import FlowPanel from '@/components/workflow/workflow';
+import FlowPanel from '@/components/workflow/workflow.vue';
 import VolBox from '@/components/basic/VolBox.vue';
 //这里使用的vue2语法，也可以写成vue3语法
 export default {

@@ -10,7 +10,7 @@
   </div>
 </template>
   <script>
-import RedirectError from "./RedirectError";
+import RedirectError from "./RedirectError.vue";
 export default {
   components: {
     RedirectError

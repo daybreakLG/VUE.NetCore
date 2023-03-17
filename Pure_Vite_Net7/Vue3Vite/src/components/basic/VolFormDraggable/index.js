@@ -1,3 +1,3 @@
-import VolFormDraggable from './VolFormDraggable'
+import VolFormDraggable from './VolFormDraggable.vue'
 
- export default VolFormDraggable;
+export default VolFormDraggable;

@@ -186,11 +186,12 @@
 @import "./index/index.less";
 </style>
 <script>
-import loading from "@/components/basic/RouterLoading";
+import loading from "@/components/basic/RouterLoading.vue";
 import VolMenu from "@/components/basic/VolElementMenu.vue";
 import Message from "./index/Message.vue";
 import MessageConfig from "./index/MessageConfig.js";
-var imgUrl = require("@/assets/imgs/logo.png");
+import { errImgRequire, logoImgRequire} from '@/assets/script/require_image.js'
+
 var $this;
 var $interval;
 var $indexDate;
@@ -265,9 +266,8 @@ export default defineComponent({
         icon: "el-icon-switch-button",
       },
     ]);
-    const errorImg = ref(
-      'this.src="' + require("@/assets/imgs/error-img.png") + '"'
-    );
+    const errorImg = ref('this.src="' + errImgRequire + '"')
+    
     const selectId = ref("1");
     // 【首页】标签序号(当前右键选中的菜单)
     const selectMenuIndex = ref("0");
@@ -285,7 +285,7 @@ export default defineComponent({
     const navigation = reactive([
       { orderNo: "0", id: "1", name: "首页", path: "/home" },
     ]);
-    const logo = ref(imgUrl);
+    const logo = ref(logoImgRequire);
     const theme = ref("blue2");
     const menuOptions = ref([]);
     const permissionInited = ref(false);
