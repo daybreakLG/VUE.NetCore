@@ -45,8 +45,8 @@
 </template>
 
 <script>
-import VolForm from "@/components/basic/VolForm";
-import VolTable from "@/components/basic/VolTable";
+import VolForm from "@/components/basic/VolForm.vue";
+import VolTable from "@/components/basic/VolTable.vue";
 export default {
   components: {
     "vol-form": VolForm,
