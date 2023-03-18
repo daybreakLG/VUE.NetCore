@@ -83,6 +83,7 @@
   </div>
 </template>
 <script>
+	import { errImgRequire, logoImgRequire} from '@/assets/script/require_image.js'
 export default {
   components: {},
   props: {
@@ -212,7 +213,7 @@ export default {
   },
   data() {
     return {
-      errorImg: 'this.src="' + require("@/assets/imgs/error-img.png") + '"',
+      errorImg: 'this.src="' + errImgRequire+ '"',
       changed: false, //手动上传成功后禁止重复上传，必须重新选择
       model: true,
       files: [],
