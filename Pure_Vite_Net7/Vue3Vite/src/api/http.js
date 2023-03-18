@@ -11,11 +11,10 @@ import { ElLoading as Loading, ElMessage as Message } from 'element-plus'
 let loadingInstance
 let loadingStatus = false
 
-import baseURL from '@/api/DetectApiBaseUrl.js'
 
-console.info(baseURL)
+console.info('WEBAPI_BASE_URL:',import.meta.env.VITE_WEBAPI_BASE_URL)
 
-axios.defaults.baseURL=baseURL
+axios.defaults.baseURL= import.meta.env.VITE_WEBAPI_BASE_URL
 if (!axios.defaults.baseURL.endsWith('/')) {
   axios.defaults.baseURL += '/'
 }
