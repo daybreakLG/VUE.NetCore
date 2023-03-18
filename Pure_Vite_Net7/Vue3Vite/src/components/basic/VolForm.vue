@@ -459,6 +459,7 @@
   </el-form>
 </template>
 <script>
+	import { errImgRequire, logoImgRequire} from '@/assets/script/require_image.js'
 const rule = {
   change: [
     "checkbox",
@@ -793,7 +794,7 @@ export default defineComponent({
   data() {
     return {
       // remoteCall: true,
-      errorImg: 'this.src="' + require("@/assets/imgs/error-img.png") + '"',
+     errorImg: 'this.src="' + errImgRequire + '"'
       // span: 1,
       // rangeFields: [],
     };

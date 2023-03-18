@@ -374,6 +374,7 @@
   </div>
 </template>
 <script>
+	import { errImgRequire, logoImgRequire} from '@/assets/script/require_image.js'
 import VolTableRender from "./VolTable/VolTableRender";
 let _errMsg;
 import { defineComponent } from "vue";
@@ -542,7 +543,7 @@ export default defineComponent({
       realMaxHeight: 0,
       enableEdit: false, // 是否启表格用编辑功能
       empty: this.allowEmpty ? "" : "--",
-      defaultImg: 'this.src="' + require("@/assets/imgs/error.png") + '"',
+     defaultImg: 'this.src="' + errImgRequire + '"',
       loading: false,
       footer: {},
       total: 0,
