@@ -258,13 +258,13 @@ export default {
   width: 100%;
   padding-bottom: 20px;
 }
-.binding-group >>> .ivu-cell-link {
+.binding-group :deep( .ivu-cell-link) {
   text-align: left;
 }
-.binding-group >>> .ivu-card-body {
+.binding-group  :deep(  .ivu-card-body) {
   padding: 0 16px;
 }
-.binding-group >>> .ivu-cell-title {
+.binding-group  :deep(  .ivu-cell-title) {
   line-height: 24px;
   font-size: 12px;
 }

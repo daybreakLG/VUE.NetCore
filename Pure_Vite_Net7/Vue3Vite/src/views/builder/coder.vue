@@ -551,7 +551,7 @@ export default {
   top: 41px;
   bottom: 0;
 }
-.builder-tree >>> .ivu-menu {
+.builder-tree :deep( .ivu-menu) {
   text-align: left;
   width: 200px !important;
 }
@@ -565,7 +565,7 @@ export default {
   display: inline-block;
   bottom: 0;
 }
-.grid-container >>> tr:hover {
+.grid-container :deep( tr:hover ){
   cursor: pointer;
 }
 .builder-left {
@@ -616,7 +616,7 @@ export default {
   background: #ffffff;
   margin-bottom: 10px;
 }
-.builder-container .config >>> .ivu-form > .ivu-form-item {
+.builder-container .config :deep( .ivu-form) > .ivu-form-item {
   display: none;
 }
 .coder-container {
@@ -634,7 +634,7 @@ export default {
   border: 1px solid #abdcff;
   background-color: #f0faff;
 }
-.module-name >>> .ivu-alert-icon {
+.module-name :deep( .ivu-alert-icon) {
   top: 12px;
 }
 .help {
