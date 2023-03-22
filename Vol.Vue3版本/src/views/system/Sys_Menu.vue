@@ -479,6 +479,10 @@ export default defineComponent({
             fields.value.icon = "";
             actions.value = [];
           }
+
+          actionValues.value = action.value.map((x) => {
+              return x.value;
+            });
         } catch (error) {
           console.log("菜单功能权限转换成JSON失败:" + x.auth);
           x.auth = [];
