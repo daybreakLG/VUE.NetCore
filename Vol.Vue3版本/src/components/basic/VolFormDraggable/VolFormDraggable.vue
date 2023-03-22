@@ -334,6 +334,7 @@
             size="medium"
             @change="dicChange"
             placeholder="请选择数据源字典"
+            filterable
           >
             <el-option
               v-for="item in dicList"
