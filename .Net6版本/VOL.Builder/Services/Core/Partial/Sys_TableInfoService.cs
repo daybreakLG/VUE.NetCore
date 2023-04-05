@@ -301,7 +301,16 @@ DISTINCT
                     sql = GetSqlServerModelInfo();
                     break;
             }
-            List<TableColumnInfo> tableColumnInfoList = repository.DapperContext.QueryList<TableColumnInfo>(sql, new { tableName });
+            bool issqlite = DBType.Name == DbCurrentType.sqlite.ToString();
+            List<TableColumnInfo> tableColumnInfoList;
+            if (issqlite)
+            {
+                tableColumnInfoList = sysTableInfo.TableColumns.Select(e => new TableColumnInfo() {
+                     ColumnType = e.ColumnType, ColumnName = e.ColumnName,
+                }).ToList();
+
+            }else
+                tableColumnInfoList = repository.DapperContext.QueryList<TableColumnInfo>(sql, new { tableName });
             List<Sys_TableColumn> list = sysTableInfo.TableColumns;
             string msg = CreateEntityModel(list, sysTableInfo, tableColumnInfoList, 1);
             if (msg != "")
@@ -369,11 +378,20 @@ DISTINCT
             {
                 sql = GetPgSqlStructure(tableName);
             }
+            else if (DBType.Name.ToLower() == DbCurrentType.sqlite.ToString().ToLower())
+            {
+                sql = GetSqliteStructure(tableName);
+            }
             else
             {
                 sql = GetSqlServerStructure(tableName);
             }
             return sql;
+        }
+
+        private string GetSqliteStructure(string tableName)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -1264,6 +1282,7 @@ DISTINCT
             if (tableId > 0)
                 return tableId;
             bool isMySql = DBType.Name == DbCurrentType.MySql.ToString();
+            bool issqlite = DBType.Name == DbCurrentType.sqlite.ToString();
             Sys_TableInfo tableInfo = new Sys_TableInfo()
             {
                 ParentId = parentId,
@@ -1274,7 +1293,52 @@ DISTINCT
                 FolderName = foldername,
                 Enable = 1
             };
-            List<Sys_TableColumn> columns = repository.DapperContext
+            List<Sys_TableColumn> columns;
+            if (issqlite)
+            {
+
+                columns = new List<Sys_TableColumn>();
+                var sqlitetable_info = DBServerProvider.SqlDapper.QueryDynamicList($"pragma table_info([{tableName}])", new { });
+                foreach (var item in sqlitetable_info)
+                {
+                    string sqliteType = item.type.ToString();
+                    string cType = "string";
+                    int cLength = 0;
+                    if (sqliteType.ToLower().Contains("text"))
+                    {
+                        cType = "string";
+                        cLength= sqliteType.ToLower().Replace("text(","").Replace(")","").ToInt();
+                    }
+                    else if (sqliteType.ToLower().Contains("integer"))
+                    {
+                        cType = "int";
+
+                    }
+                    else if (sqliteType.ToLower().Contains("real"))
+                    {
+                        cType = "double";
+                    }
+                    var column = new Sys_TableColumn()
+                    {
+                        TableName = tableName,
+                        ColumnName = item.name,
+                        ColumnCnName = "",
+                        ColumnType = cType,
+                        Maxlength = cLength,
+                        IsKey =int.Parse(item.pk.ToString()),
+                        IsDisplay = 1,
+                        IsColumnData = 1,
+                        ColumnWidth = 150,
+                        OrderNo = 0,
+                        IsReadDataset = int.Parse(item.pk.ToString()),
+                        IsNull = item.notnull == 1 ? 0 : 1,
+                    };
+                    columns.Add(column);
+                }
+
+            }
+            else
+                columns = repository.DapperContext
                 .QueryList<Sys_TableColumn>(GetCurrentSql(tableName), new { tableName });
 
             int orderNo = (columns.Count + 10) * 50;

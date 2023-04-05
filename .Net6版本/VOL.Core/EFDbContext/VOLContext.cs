@@ -80,7 +80,10 @@ namespace VOL.Core.EFDbContext
             {
                 optionsBuilder.UseNpgsql(connectionString);
             }
-            else
+            else if(Const.DBType.Name == Enums.DbCurrentType.sqlite.ToString())
+            {
+                optionsBuilder.UseSqlite(connectionString);
+            }else
             {
                 optionsBuilder.UseSqlServer(connectionString);
             }
