@@ -140,7 +140,7 @@ namespace VOL.Entity.DomainModels
        [Column(TypeName="int")]
        [Editable(true)]
        [Required(AllowEmptyStrings=false)]
-       public int IsRegregisterPhone { get; set; }
+       public int IsRegisterPhone { get; set; }
 
        /// <summary>
        ///手机号

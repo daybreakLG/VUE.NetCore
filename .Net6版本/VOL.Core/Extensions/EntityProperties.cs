@@ -111,7 +111,7 @@ namespace VOL.Core.Extensions
         /// </summary>
         /// <param name="typeinfo"></param>
         /// <returns></returns>
-        public static List<string> GetAtrrNames(this Type typeinfo)
+        public static List<string> GetAttrNames(this Type typeinfo)
         {
             return typeinfo.GetProperties().Select(c => c.Name).ToList();
         }
@@ -119,11 +119,11 @@ namespace VOL.Core.Extensions
         {
 
         }
-        public static Dictionary<string, string> GetColumType(this PropertyInfo[] properties)
+        public static Dictionary<string, string> GetColumnType(this PropertyInfo[] properties)
         {
-            return properties.GetColumType(false);
+            return properties.GetColumnType(false);
         }
-        public static Dictionary<string, string> GetColumType(this PropertyInfo[] properties, bool containsKey)
+        public static Dictionary<string, string> GetColumnType(this PropertyInfo[] properties, bool containsKey)
         {
             Dictionary<string, string> dictionary = new Dictionary<string, string>();
             foreach (PropertyInfo property in properties)
@@ -159,36 +159,36 @@ namespace VOL.Core.Extensions
         /// 返回属性的字段及数据库类型
         /// </summary>
         /// <param name="property"></param>
-        /// <param name="lenght">是否包括后字段具体长度:nvarchar(100)</param>
+        /// <param name="includeLength">是否包括后字段具体长度:nvarchar(100)</param>
         /// <returns></returns>
-        public static KeyValuePair<string, string> GetColumnType(this PropertyInfo property, bool lenght = false)
+        public static KeyValuePair<string, string> GetColumnType(this PropertyInfo property, bool includeLength = false)
         {
             string colType = "";
-            object objAtrr = property.GetTypeCustomAttributes(typeof(ColumnAttribute), out bool asType);
+            object objAttr = property.GetTypeCustomAttributes(typeof(ColumnAttribute), out bool asType);
             if (asType)
             {
-                colType = ((ColumnAttribute)objAtrr).TypeName.ToLower();
+                colType = ((ColumnAttribute)objAttr).TypeName.ToLower();
                 if (!string.IsNullOrEmpty(colType))
                 {
                     //不需要具体长度直接返回
-                    if (!lenght)
+                    if (!includeLength)
                     {
                         return new KeyValuePair<string, string>(property.Name, colType);
                     }
                     if (colType == "decimal" || colType == "double" || colType == "float")
                     {
-                        objAtrr = property.GetTypeCustomAttributes(typeof(DisplayFormatAttribute), out asType);
-                        colType += "(" + (asType ? ((DisplayFormatAttribute)objAtrr).DataFormatString : "18,5") + ")";
+                        objAttr = property.GetTypeCustomAttributes(typeof(DisplayFormatAttribute), out asType);
+                        colType += "(" + (asType ? ((DisplayFormatAttribute)objAttr).DataFormatString : "18,5") + ")";
 
                     }
                     ///如果是string,根据 varchar或nvarchar判断最大长度
                     if (property.PropertyType.ToString() == "System.String")
                     {
                         colType = colType.Split("(")[0];
-                        objAtrr = property.GetTypeCustomAttributes(typeof(MaxLengthAttribute), out asType);
+                        objAttr = property.GetTypeCustomAttributes(typeof(MaxLengthAttribute), out asType);
                         if (asType)
                         {
-                            int length = ((MaxLengthAttribute)objAtrr).Length;
+                            int length = ((MaxLengthAttribute)objAttr).Length;
                             colType += "(" + (length < 1 || length > (colType.StartsWith("n") ? 8000 : 4000) ? "max" : length.ToString()) + ")";
                         }
                         else
@@ -207,7 +207,7 @@ namespace VOL.Core.Extensions
             {
                 colType = SqlDbTypeName.NVarChar;
             }
-            if (lenght && colType == SqlDbTypeName.NVarChar)
+            if (includeLength && colType == SqlDbTypeName.NVarChar)
             {
                 colType = "nvarchar(max)";
             }
@@ -219,7 +219,6 @@ namespace VOL.Core.Extensions
         /// </summary>
         /// <param name="array">将数组转换成sql语句</param>
         /// <param name="fieldType">指定FieldType数据库字段类型</param>
-        /// <param name="sql"></param>
         /// <returns></returns>
         public static string GetArraySql(this object[] array, FieldType fieldType)
         {
@@ -228,8 +227,8 @@ namespace VOL.Core.Extensions
                 return string.Empty;
             }
             string columnType = string.Empty;
-            List<ArrayEntity> arrrayEntityList = array.Select(x => new ArrayEntity { column1 = x.ToString() }).ToList();
-            return arrrayEntityList.GetEntitySql(false, null, null, null, fieldType);
+            List<ArrayEntity> arrayEntityList = array.Select(x => new ArrayEntity { column1 = x.ToString() }).ToList();
+            return arrayEntityList.GetEntitySql(false, null, null, null, fieldType);
         }
         /// <summary>
         ///<param name="sql">要执行的sql语句如：通过EntityToSqlTempName.Temp_Insert0.ToString()字符串占位，生成的的sql语句会把EntityToSqlTempName.Temp_Insert0.ToString()替换成生成的sql临时表数据
@@ -248,8 +247,8 @@ namespace VOL.Core.Extensions
                 return string.Empty;
             }
             string columnType = string.Empty;
-            List<ArrayEntity> arrrayEntityList = array.Select(x => new ArrayEntity { column1 = x.ToString() }).ToList();
-            return arrrayEntityList.GetEntitySql(false, sql, null, null, fieldType);
+            List<ArrayEntity> arrayEntityList = array.Select(x => new ArrayEntity { column1 = x.ToString() }).ToList();
+            return arrayEntityList.GetEntitySql(false, sql, null, null, fieldType);
         }
         public static string GetArraySql<T>(this object[] array, string sql)
         {
@@ -277,7 +276,7 @@ namespace VOL.Core.Extensions
         public static string GetEntitySql<T>(this IEnumerable<T> entityList,
                   bool containsKey = false,
                   string sql = null,
-                  Expression<Func<T, object>> ignoreFileds = null,
+                  Expression<Func<T, object>> ignoreFields = null,
                   Expression<Func<T, object>> fixedColumns = null,
                   FieldType? fieldType = null
                   )
@@ -298,13 +297,13 @@ namespace VOL.Core.Extensions
                 PropertyInfo keyProperty = typeof(T).GetKeyProperty();
                 propertyInfo = propertyInfo.Where(x => (containsKey && x.Name == keyProperty.Name) || arr.Contains(x.Name)).ToArray();
             }
-            if (ignoreFileds != null)
+            if (ignoreFields != null)
             {
-                arr = ignoreFileds.GetExpressionToArray();
+                arr = ignoreFields.GetExpressionToArray();
                 propertyInfo = propertyInfo.Where(x => !arr.Contains(x.Name)).ToArray();
             }
 
-            Dictionary<string, string> dictProperties = propertyInfo.GetColumType(containsKey);
+            Dictionary<string, string> dictProperties = propertyInfo.GetColumnType(containsKey);
             if (fieldType != null)
             {
                 string realType = fieldType.ToString();
@@ -322,9 +321,9 @@ namespace VOL.Core.Extensions
             string cols = string.Join(",", dictProperties.Select(c => "[" + c.Key + "]" + " " + c.Value));
             StringBuilder declareTable = new StringBuilder();
 
-            string tempTablbe = "#" + EntityToSqlTempName.TempInsert.ToString();
+            string tempTable = "#" + EntityToSqlTempName.TempInsert.ToString();
 
-            declareTable.Append("CREATE TABLE " + tempTablbe + " (" + cols + ")");
+            declareTable.Append("CREATE TABLE " + tempTable + " (" + cols + ")");
             declareTable.Append("\r\n");
 
             //参数总数量
@@ -363,7 +362,7 @@ namespace VOL.Core.Extensions
 
                     index = 0; count = 0;
                 }
-                stringLeft.Append(index == 0 ? "; INSERT INTO  " + tempTablbe + "  values (" : " ");
+                stringLeft.Append(index == 0 ? "; INSERT INTO  " + tempTable + "  values (" : " ");
                 index++;
                 foreach (PropertyInfo property in propertyInfo)
                 {
@@ -397,18 +396,18 @@ namespace VOL.Core.Extensions
             }
             if (!string.IsNullOrEmpty(sql))
             {
-                sql = sql.Replace(EntityToSqlTempName.TempInsert.ToString(), tempTablbe);
+                sql = sql.Replace(EntityToSqlTempName.TempInsert.ToString(), tempTable);
                 declareTable.AppendLine(sql);
             }
             else
             {
-                declareTable.AppendLine(" SELECT " + (string.Join(",", fixedColumns?.GetExpressionToArray() ?? new string[] { "*" })) + " FROM " + tempTablbe);
+                declareTable.AppendLine(" SELECT " + (string.Join(",", fixedColumns?.GetExpressionToArray() ?? new string[] { "*" })) + " FROM " + tempTable);
             }
 
 
-            if (tempTablbe.Substring(0, 1) == "#")
+            if (tempTable.Substring(0, 1) == "#")
             {
-                declareTable.AppendLine("; drop table " + tempTablbe);
+                declareTable.AppendLine("; drop table " + tempTable);
             }
             return declareTable.ToString();
         }
@@ -423,33 +422,33 @@ namespace VOL.Core.Extensions
         /// <returns></returns>
         public static string GetDataTableSql(this DataTable table)
         {
-            Dictionary<string, string> dictCloumn = new Dictionary<string, string>();
+            Dictionary<string, string> dictColumn = new Dictionary<string, string>();
             for (int i = 0; i < table.Columns.Count; i++)
             {
-                dictCloumn.Add(table.Columns[i].ColumnName, "  nvarchar(max)");
+                dictColumn.Add(table.Columns[i].ColumnName, "  nvarchar(max)");
             }
 
 
             //参数总数量
-            int parCount = (dictCloumn.Count) * (table.Rows.Count);
+            int parCount = (dictColumn.Count) * (table.Rows.Count);
             int takeCount = 0;
             int maxParsCount = 2050;
             if (parCount > maxParsCount)
             {
                 //如果参数总数量超过2100，设置每次分批循环写入表的大小
-                takeCount = maxParsCount / dictCloumn.Count;
+                takeCount = maxParsCount / dictColumn.Count;
             }
 
-            if (dictCloumn.Keys.Count * table.Rows.Count > 50 * 3000)
+            if (dictColumn.Keys.Count * table.Rows.Count > 50 * 3000)
             {
                 throw new Exception("写入数据太多,请分开写入。");
             }
 
-            string cols = string.Join(",", dictCloumn.Select(c => "[" + c.Key + "]" + " " + c.Value));
+            string cols = string.Join(",", dictColumn.Select(c => "[" + c.Key + "]" + " " + c.Value));
             StringBuilder declareTable = new StringBuilder();
 
-            string tempTablbe = "#Temp_Insert0";
-            declareTable.Append("CREATE TABLE " + tempTablbe + " (" + cols + ")");
+            string tempTable = "#Temp_Insert0";
+            declareTable.Append("CREATE TABLE " + tempTable + " (" + cols + ")");
             declareTable.Append("\r\n");
             int count = 0;
             StringBuilder stringLeft = new StringBuilder();
@@ -478,9 +477,9 @@ namespace VOL.Core.Extensions
 
                     index = 0; count = 0;
                 }
-                stringLeft.Append(index == 0 ? "; INSERT INTO  " + tempTablbe + "  values (" : " ");
+                stringLeft.Append(index == 0 ? "; INSERT INTO  " + tempTable + "  values (" : " ");
                 index++;
-                foreach (KeyValuePair<string, string> keyValue in dictCloumn)
+                foreach (KeyValuePair<string, string> keyValue in dictColumn)
                 {
                     string par = "@v" + count;
                     stringLeft.Append(par + ",");
@@ -513,10 +512,10 @@ namespace VOL.Core.Extensions
 
                 stringLeft.Clear(); stringCenter.Clear(); stringRight.Clear();
             }
-            declareTable.AppendLine(" SELECT * FROM " + tempTablbe);
-            if (tempTablbe.Substring(0, 1) == "#")
+            declareTable.AppendLine(" SELECT * FROM " + tempTable);
+            if (tempTable.Substring(0, 1) == "#")
             {
-                declareTable.AppendLine("; drop table " + tempTablbe);
+                declareTable.AppendLine("; drop table " + tempTable);
             }
             return declareTable.ToString();
         }
@@ -567,7 +566,7 @@ namespace VOL.Core.Extensions
                 if (attributes.Length > 0)
                     return ((ColumnAttribute)attributes[0]).TypeName.ToLower();
                 else
-                    return GetColumType(new PropertyInfo[] { propertyInfo }, true)[propertyInfo.Name];
+                    return GetColumnType(new PropertyInfo[] { propertyInfo }, true)[propertyInfo.Name];
             }
             return keyName;
         }
@@ -749,11 +748,11 @@ namespace VOL.Core.Extensions
                     }
                 }
                 //若存在specificProperties并且属性为数组specificProperties中的值，校验时就需要判断是否为空
-                var reslut = propertyInfo.ValidationProperty(value,
+                var result = propertyInfo.ValidationProperty(value,
                     specificProperties != null && specificProperties.Contains(propertyInfo.Name) ? true : false
                     );
-                if (!reslut.Item1)
-                    return responseData.Error(reslut.Item2);
+                if (!result.Item1)
+                    return responseData.Error(result.Item2);
             }
             return responseData.OK();
         }
@@ -810,7 +809,7 @@ namespace VOL.Core.Extensions
             }
         }
 
-        public static bool ValidationRquiredValueForDbType(this PropertyInfo propertyInfo, object value, out string message)
+        public static bool ValidationRequiredValueForDbType(this PropertyInfo propertyInfo, object value, out string message)
         {
             if (value == null || value?.ToString()?.Trim() == "")
             {
@@ -859,17 +858,17 @@ namespace VOL.Core.Extensions
             dbType = dbType.ToLower();
             string val = value?.ToString();
             //验证长度
-            string reslutMsg = string.Empty;
+            string resultMsg = string.Empty;
             if (dbType == SqlDbTypeName.Int)
             {
                 if (!value.IsInt())
-                    reslutMsg = "只能为有效整数";
+                    resultMsg = "只能为有效整数";
             }  //2021.10.12增加属性校验long类型的支持
             else if (dbType == SqlDbTypeName.BigInt)
             {
                 if (!long.TryParse(val, out _))
                 {
-                    reslutMsg = "只能为有效整数";
+                    resultMsg = "只能为有效整数";
                 }
             }
             else if (dbType == SqlDbTypeName.DateTime
@@ -879,7 +878,7 @@ namespace VOL.Core.Extensions
                 )
             {
                 if (!value.IsDate())
-                    reslutMsg = "必须为日期格式";
+                    resultMsg = "必须为日期格式";
             }
             else if (dbType == SqlDbTypeName.Float || dbType == SqlDbTypeName.Decimal || dbType == SqlDbTypeName.Double)
             {
@@ -893,14 +892,14 @@ namespace VOL.Core.Extensions
                 {
                     // string[] arr = (formatString ?? "10,0").Split(',');
                     // reslutMsg = $"整数{arr[0]}最多位,小数最多{arr[1]}位";
-                    reslutMsg = "不是有效数字";
+                    resultMsg = "不是有效数字";
                 }
             }
             else if (dbType == SqlDbTypeName.UniqueIdentifier)
             {
                 if (!val.IsGuid())
                 {
-                    reslutMsg = propertyInfo.Name + "Guid不正确";
+                    resultMsg = propertyInfo.Name + "Guid不正确";
                 }
             }
             else if (propertyInfo != null
@@ -914,7 +913,7 @@ namespace VOL.Core.Extensions
                 //默认nvarchar(max) 、text 长度不能超过20000
                 if (val.Length > 200000)
                 {
-                    reslutMsg = $"字符长度最多【200000】";
+                    resultMsg = $"字符长度最多【200000】";
                 }
                 else
                 {
@@ -927,15 +926,15 @@ namespace VOL.Core.Extensions
                          || val.Length > length)
                          )
                     {
-                        reslutMsg = $"最多只能【{length}】个字符。";
+                        resultMsg = $"最多只能【{length}】个字符。";
                     }
                 }
             }
-            if (!string.IsNullOrEmpty(reslutMsg) && propertyInfo != null)
+            if (!string.IsNullOrEmpty(resultMsg) && propertyInfo != null)
             {
-                reslutMsg = propertyInfo.GetDisplayName() + reslutMsg;
+                resultMsg = propertyInfo.GetDisplayName() + resultMsg;
             }
-            return (reslutMsg == "" ? true : false, reslutMsg, value);
+            return (resultMsg == "" ? true : false, resultMsg, value);
         }
 
         public static string GetDisplayName(this PropertyInfo property)
@@ -964,11 +963,11 @@ namespace VOL.Core.Extensions
             string requiredMsg = string.Empty;
             if (!required)
             {
-                var reuireVal = propertyInfo.GetTypeCustomValues<RequiredAttribute>(x => new { x.AllowEmptyStrings, x.ErrorMessage });
-                if (reuireVal != null && !Convert.ToBoolean(reuireVal["AllowEmptyStrings"]))
+                var requireVal = propertyInfo.GetTypeCustomValues<RequiredAttribute>(x => new { x.AllowEmptyStrings, x.ErrorMessage });
+                if (requireVal != null && !Convert.ToBoolean(requireVal["AllowEmptyStrings"]))
                 {
                     required = true;
-                    requiredMsg = reuireVal["ErrorMessage"];
+                    requiredMsg = requireVal["ErrorMessage"];
                 }
             }
             //如果不要求为必填项并且值为空，直接返回
@@ -1073,14 +1072,14 @@ namespace VOL.Core.Extensions
         public static string ValidateDicInEntity(this Type type, List<Dictionary<string, object>> dicList, bool removeNotContains, bool removerKey, string[] ignoreFields = null)
         {
             PropertyInfo[] propertyInfo = type.GetProperties();
-            string reslutMsg = string.Empty;
+            string resultMsg = string.Empty;
             foreach (Dictionary<string, object> dic in dicList)
             {
-                reslutMsg = type.ValidateDicInEntity(dic, propertyInfo, removeNotContains, removerKey, ignoreFields);
-                if (!string.IsNullOrEmpty(reslutMsg))
-                    return reslutMsg;
+                resultMsg = type.ValidateDicInEntity(dic, propertyInfo, removeNotContains, removerKey, ignoreFields);
+                if (!string.IsNullOrEmpty(resultMsg))
+                    return resultMsg;
             }
-            return reslutMsg;
+            return resultMsg;
         }
         public static string ValidateDicInEntity(this Type type, Dictionary<string, object> dic, bool removeNotContains, bool removerKey, string[] ignoreFields = null)
         {
@@ -1232,19 +1231,19 @@ namespace VOL.Core.Extensions
         //    return outPutObject;
         //}
 
-        private static object MapToInstance(this Type reslutType, object sourceEntity, PropertyInfo[] sourcePro, PropertyInfo[] reslutPro, string[] sourceFilterField, string[] reslutFilterField, string mapType = null)
+        private static object MapToInstance(this Type resultType, object sourceEntity, PropertyInfo[] sourcePro, PropertyInfo[] resultPro, string[] sourceFilterField, string[] reslutFilterField, string mapType = null)
         {
-            mapType = mapType ?? GetMapType(reslutType);
+            mapType = mapType ?? GetMapType(resultType);
             if (sourcePro == null)
             {
                 sourcePro = sourceEntity.GetType().GetProperties();
             }
-            if (reslutPro == null)
+            if (resultPro == null)
             {
-                reslutPro = reslutType.GetProperties(); ;
+                resultPro = resultType.GetProperties(); ;
             }
 
-            object newObj = Activator.CreateInstance(reslutType);
+            object newObj = Activator.CreateInstance(resultType);
 
             if (mapType == "Dictionary")
             {
@@ -1261,10 +1260,10 @@ namespace VOL.Core.Extensions
 
             if (reslutFilterField != null && reslutFilterField.Count() > 0)
             {
-                reslutPro.Where(x => reslutFilterField.Contains(x.Name));
+                resultPro.Where(x => reslutFilterField.Contains(x.Name));
             }
 
-            foreach (var property in reslutPro)
+            foreach (var property in resultPro)
             {
                 PropertyInfo info = sourcePro.Where(x => x.Name == property.Name).FirstOrDefault();
                 if (!(info != null && info.PropertyType == property.PropertyType))
@@ -1295,9 +1294,9 @@ namespace VOL.Core.Extensions
             if (source == null)
                 return null;
             string[] sourceFilterField = sourceExpression == null ? typeof(TSource).GetProperties().Select(x => x.Name).ToArray() : sourceExpression.GetExpressionProperty();
-            string[] reslutFilterField = resultExpression?.GetExpressionProperty();
+            string[] resultFilterField = resultExpression?.GetExpressionProperty();
             if (!(source is System.Collections.IList))
-                return MapToInstance(typeof(TResult), source, null, null, sourceFilterField, reslutFilterField) as TResult;
+                return MapToInstance(typeof(TResult), source, null, null, sourceFilterField, resultFilterField) as TResult;
 
             Type sourceType = null;
             Type resultType = null;
@@ -1305,17 +1304,17 @@ namespace VOL.Core.Extensions
             sourceType = sourceList[0].GetType();
             resultType = (typeof(TResult)).GenericTypeArguments[0];
 
-            System.Collections.IList reslutList = Activator.CreateInstance(typeof(TResult)) as System.Collections.IList;
+            System.Collections.IList resultList = Activator.CreateInstance(typeof(TResult)) as System.Collections.IList;
             PropertyInfo[] sourcePro = sourceType.GetProperties();
             PropertyInfo[] resultPro = resultType.GetProperties();
 
             string mapType = GetMapType(resultType);
             for (int i = 0; i < sourceList.Count; i++)
             {
-                var reslutobj = MapToInstance(resultType, sourceList[i], sourcePro, resultPro, sourceFilterField, reslutFilterField, mapType);
-                reslutList.Add(reslutobj);
+                var resultObj = MapToInstance(resultType, sourceList[i], sourcePro, resultPro, sourceFilterField, resultFilterField, mapType);
+                resultList.Add(resultObj);
             }
-            return reslutList as TResult;
+            return resultList as TResult;
         }
 
         /// <summary>
@@ -1332,9 +1331,9 @@ namespace VOL.Core.Extensions
             if (source == null)
                 return;
             string[] fields = expression?.GetExpressionToArray();
-            PropertyInfo[] reslutPro = fields == null ? result.GetType().GetProperties() : result.GetType().GetProperties().Where(x => fields.Contains(x.Name)).ToArray();
+            PropertyInfo[] resultPro = fields == null ? result.GetType().GetProperties() : result.GetType().GetProperties().Where(x => fields.Contains(x.Name)).ToArray();
             PropertyInfo[] sourcePro = source.GetType().GetProperties();
-            foreach (var property in reslutPro)
+            foreach (var property in resultPro)
             {
                 PropertyInfo info = sourcePro.Where(x => x.Name == property.Name).FirstOrDefault();
                 if (info != null && info.PropertyType == property.PropertyType)

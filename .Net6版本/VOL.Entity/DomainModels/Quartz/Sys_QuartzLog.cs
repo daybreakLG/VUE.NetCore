@@ -57,7 +57,7 @@ namespace VOL.Entity.DomainModels
        [Display(Name ="开始时间")]
        [Column(TypeName="datetime")]
        [Editable(true)]
-       public DateTime? StratDate { get; set; }
+       public DateTime? StartDate { get; set; }
 
        /// <summary>
        ///结束时间

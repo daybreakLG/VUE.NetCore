@@ -102,7 +102,7 @@ namespace VOL.Core.Filters
                  || actionAuth.Count() == 0
                  || !actionAuth.Contains(ActionPermission.TableAction))
             {
-                Logger.Info(LoggerType.Authorzie, $"没有权限操作," +
+                Logger.Info(LoggerType.Authorize, $"没有权限操作," +
                     $"用户ID{_userContext.UserId}:{_userContext.UserTrueName}," +
                     $"角色ID:{_userContext.RoleId}:{_userContext.UserInfo.RoleName}," +
                     $"操作权限{ActionPermission.TableName}:{ActionPermission.TableAction}");

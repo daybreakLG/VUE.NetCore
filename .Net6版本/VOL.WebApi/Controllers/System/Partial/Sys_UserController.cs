@@ -38,12 +38,12 @@ namespace VOL.System.Controllers
         public Sys_UserController(
                ISys_UserService userService,
                ISys_UserRepository userRepository,
-               ICacheService cahce
+               ICacheService cache
               )
           : base(userService)
         {
             _userRepository = userRepository;
-            _cache = cahce;
+            _cache = cache;
         }
 
         [HttpPost, HttpGet, Route("login"), AllowAnonymous]
@@ -113,7 +113,7 @@ namespace VOL.System.Controllers
             {
                 _lockCurrent.TryRemove(UserContext.Current.UserId, out object val);
                 string _message = $"用户{userInfo?.User_Id}_{userInfo?.UserTrueName},({(responseContent.Status ? "token替换成功": "token替换失败")})";
-                Logger.Info(LoggerType.ReplaceToeken, _message, null, error);
+                Logger.Info(LoggerType.ReplaceToken, _message, null, error);
             }
             return Json(responseContent);
         }
@@ -163,13 +163,13 @@ namespace VOL.System.Controllers
         /// 2020.06.15增加登陆验证码
         /// </summary>
         /// <returns></returns>
-        [HttpGet, Route("getVierificationCode"), AllowAnonymous]
-        public IActionResult GetVierificationCode()
+        [HttpGet, Route("getVerificationCode"), AllowAnonymous]
+        public IActionResult GetVerificationCode()
         {
-            string code = VierificationCode.RandomText();
+            string code = VerificationCode.RandomText();
             var data = new
             {
-                img = VierificationCodeHelpers.CreateBase64Image(code),
+                img = VerificationCodeHelpers.CreateBase64Image(code),
                 uuid = Guid.NewGuid()
             };
             HttpContext.GetService<IMemoryCache>().Set(data.uuid.ToString(), code, new TimeSpan(0, 5, 0));

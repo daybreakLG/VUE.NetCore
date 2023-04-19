@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace VOL.Core.Utilities
 {
-    public static class VierificationCodeHelpers
+    public static class VerificationCodeHelpers
     {        //验证码字体集合
         private static readonly string[] fonts = { "Verdana", "Microsoft Sans Serif", "Comic Sans MS", "Arial", "宋体" };
         private static readonly SKColor[] colors = { SKColors.Black, SKColors.Green, SKColors.Brown };

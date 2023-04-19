@@ -216,9 +216,9 @@ namespace VOL.Core.BaseProvider
             return DbContext.Set<TEntity>().Where(predicate);
         }
 
-        public IIncludableQueryable<TEntity, TProperty> Include<TProperty>(Expression<Func<TEntity, TProperty>> incluedProperty)
+        public IIncludableQueryable<TEntity, TProperty> Include<TProperty>(Expression<Func<TEntity, TProperty>> includeProperty)
         {
-            return DbContext.Set<TEntity>().Include(incluedProperty);
+            return DbContext.Set<TEntity>().Include(includeProperty);
         }
 
         /// <summary>

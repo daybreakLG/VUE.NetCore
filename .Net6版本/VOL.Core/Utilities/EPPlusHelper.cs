@@ -106,7 +106,7 @@ namespace VOL.Core.Utilities
                         //2021.06.04优化判断
                         if (string.IsNullOrEmpty(value))
                         {
-                            if (options.Requierd)
+                            if (options.Required)
                             {
                                 return responseContent.Error($"第{m}行[{options.ColumnCNName}]验证未通过,不能为空。");
                             }
@@ -165,7 +165,7 @@ namespace VOL.Core.Utilities
                         }
 
                         //验证导入与实体数据类型是否相同
-                        (bool, string, object) result = property.ValidationProperty(value, options.Requierd);
+                        (bool, string, object) result = property.ValidationProperty(value, options.Required);
 
                         if (!result.Item1)
                         {
@@ -401,7 +401,7 @@ namespace VOL.Core.Utilities
                         if (template)
                         {
                             fontColor = Color.Black;
-                            if (cellOptions.Exists(x => x.ColumnName == columnName && x.Requierd))
+                            if (cellOptions.Exists(x => x.ColumnName == columnName && x.Required))
                             {
                                 backgroundColor = Color.Yellow;  //黄色必填
                             }
@@ -490,10 +490,10 @@ namespace VOL.Core.Utilities
         /// 获取导出的列的数据信息
         /// </summary>
         /// <param name="tableName"></param>
-        /// <param name="temlate">是否为下载模板</param>
+        /// <param name="template">是否为下载模板</param>
         /// filterKeyValue是否过滤Key相同的数据
         /// <returns></returns>
-        private static List<CellOptions> GetExportColumnInfo(string tableName, bool temlate = false, bool filterKeyValue = true, string[] columns = null)
+        private static List<CellOptions> GetExportColumnInfo(string tableName, bool template = false, bool filterKeyValue = true, string[] columns = null)
         {
             //&& x.IsDisplay == 1&&x.IsReadDataset==0只导出代码生器中设置为显示并且不是只读的列，可根据具体业务设置导出列
             // && x.IsReadDataset == 0
@@ -513,7 +513,7 @@ namespace VOL.Core.Utilities
                 ColumnName = c.ColumnName,
                 ColumnCNName = c.ColumnCnName,
                 DropNo = c.DropNo,
-                Requierd = c.IsNull > 0 ? false : true,
+                Required = c.IsNull > 0 ? false : true,
                 ColumnWidth = c.ColumnWidth ?? 90,
                 EditType = c.EditType,
                 SearchType = c.SearchType
@@ -521,7 +521,7 @@ namespace VOL.Core.Utilities
             }).ToList();
 
 
-            if (temlate) return cellOptions;
+            if (template) return cellOptions;
 
             var dicNos = cellOptions.Where(x => !string.IsNullOrEmpty(x.DropNo)).Select(c => c.DropNo);
 
@@ -640,7 +640,7 @@ namespace VOL.Core.Utilities
         public string ColumnCNName { get; set; }//导出列的中文名
         public string DropNo { get; set; }//字典编号
         public int ColumnWidth { get; set; }//导出列的宽度,代码生成维护的宽度
-        public bool Requierd { get; set; } //是否必填
+        public bool Required { get; set; } //是否必填
         public int Index { get; set; }//列所在模板的序号(导入用)
         //2021.01.24修复多选类型，导出excel文件没有转换数据源的问题
         public string EditType { get; set; }

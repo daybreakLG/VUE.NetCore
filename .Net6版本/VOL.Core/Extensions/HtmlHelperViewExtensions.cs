@@ -66,7 +66,7 @@ namespace VOL.Core.Extensions
             var actionDescriptor = actionSelector.SelectBestCandidate(routeContext, candidates);
 
             var originalActionContext = actionContextAccessor.ActionContext;
-            var originalhttpContext = httpContextAccessor.HttpContext;
+            var originalHttpContext = httpContextAccessor.HttpContext;
             try
             {
                 var newHttpContext = serviceProvider.GetRequiredService<IHttpContextFactory>().Create(helper.ViewContext.HttpContext.Features);
@@ -92,7 +92,7 @@ namespace VOL.Core.Extensions
             finally
             {
                 actionContextAccessor.ActionContext = originalActionContext;
-                httpContextAccessor.HttpContext = originalhttpContext;
+                httpContextAccessor.HttpContext = originalHttpContext;
                 if (helper.ViewContext.HttpContext.Items.ContainsKey(typeof(IUrlHelper)))
                 {
                     helper.ViewContext.HttpContext.Items.Remove(typeof(IUrlHelper));

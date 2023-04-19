@@ -4,7 +4,7 @@ using System.Text;
 
 namespace VOL.Core.Enums
 {
-    public enum ApiStatutsCode
+    public enum ApiStatusCode
     {
         False = 0,
         Ok = 1,

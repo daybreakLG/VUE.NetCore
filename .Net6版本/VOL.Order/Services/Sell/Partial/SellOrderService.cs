@@ -114,11 +114,11 @@ namespace VOL.Order.Services
         /// 设置弹出框明细表的合计信息
         /// </summary>
         /// <typeparam name="detail"></typeparam>
-        /// <param name="queryeable"></param>
+        /// <param name="queryable"></param>
         /// <returns></returns>
-        protected override object GetDetailSummary<detail>(IQueryable<detail> queryeable)
+        protected override object GetDetailSummary<detail>(IQueryable<detail> queryable)
         {
-            return (queryeable as IQueryable<SellOrderList>).GroupBy(x => 1).Select(x => new
+            return (queryable as IQueryable<SellOrderList>).GroupBy(x => 1).Select(x => new
             {
                 //Weight/Qty注意大小写和数据库字段大小写一样
                 Weight = x.Sum(o => o.Weight),

@@ -36,12 +36,13 @@ namespace VOL.Core.Controllers.Basic
         /// </summary>
         /// <param name="data"></param>
         /// <param name="serializerSettings"></param>
+        /// <param name="formatDate"></param>
         /// <returns></returns>
-        protected JsonResult JsonNormal(object data, JsonSerializerSettings serializerSettings = null, bool formateDate = true)
+        protected JsonResult JsonNormal(object data, JsonSerializerSettings serializerSettings = null, bool formatDate = true)
         {
             serializerSettings = serializerSettings ?? new JsonSerializerSettings();
             serializerSettings.ContractResolver = null;
-            if (formateDate)
+            if (formatDate)
             {
                 serializerSettings.DateFormatString = "yyyy-MM-dd HH:mm:ss";
             }

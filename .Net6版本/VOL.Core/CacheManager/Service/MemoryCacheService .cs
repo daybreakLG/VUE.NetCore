@@ -92,14 +92,14 @@ namespace VOL.Core.CacheManager
         /// <param name="key">缓存Key</param>
         /// <param name="value">缓存Value</param>
         /// <param name="expiresSliding">滑动过期时长（如果在过期时间内有操作，则以当前时间点延长过期时间）</param>
-        /// <param name="expiressAbsoulte">绝对过期时长</param>
+        /// <param name="expiresAbsolute">绝对过期时长</param>
         /// <returns></returns>
-        public bool Add(string key, object value, TimeSpan expiresSliding, TimeSpan expiressAbsoulte)
+        public bool Add(string key, object value, TimeSpan expiresSliding, TimeSpan expiresAbsolute)
         {
             _cache.Set(key, value,
                     new MemoryCacheEntryOptions()
                     .SetSlidingExpiration(expiresSliding)
-                    .SetAbsoluteExpiration(expiressAbsoulte)
+                    .SetAbsoluteExpiration(expiresAbsolute)
                     );
 
             return Exists(key);

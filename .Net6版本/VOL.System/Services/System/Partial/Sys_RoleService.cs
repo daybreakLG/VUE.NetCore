@@ -221,7 +221,7 @@ namespace VOL.System.Services
                 //当前用户的权限
                 List<Permissions> permissions = UserContext.Current.Permissions;
 
-                List<int> originalMeunIds = new List<int>();
+                List<int> originalMenuIds = new List<int>();
                 //被分配角色的权限
                 List<Sys_RoleAuth> roleAuths = await repository.FindAsync<Sys_RoleAuth>(x => x.Role_Id == roleId);
                 List<Sys_RoleAuth> updateAuths = new List<Sys_RoleAuth>();
@@ -256,7 +256,7 @@ namespace VOL.System.Services
                     }
                     else
                     {
-                        originalMeunIds.Add(auth.Menu_Id);
+                        originalMenuIds.Add(auth.Menu_Id);
                     }
 
                 }
@@ -273,7 +273,7 @@ namespace VOL.System.Services
 
                 //获取权限取消的权限
                 int[] authIds = roleAuths.Where(x => userPermissions.Select(u => u.Id)
-                 .ToList().Contains(x.Menu_Id) || originalMeunIds.Contains(x.Menu_Id))
+                 .ToList().Contains(x.Menu_Id) || originalMenuIds.Contains(x.Menu_Id))
                 .Select(s => s.Auth_Id)
                 .ToArray();
                 List<Sys_RoleAuth> delAuths = roleAuths.Where(x => x.AuthValue != "" && !authIds.Contains(x.Auth_Id)).ToList();

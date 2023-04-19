@@ -39,9 +39,9 @@ namespace VOL.Core.Services
         {
             Info(loggerType, message, null, null);
         }
-        public static void Info(LoggerType loggerType, string requestParam, string resposeParam, string ex = null)
+        public static void Info(LoggerType loggerType, string requestParam, string responseParam, string ex = null)
         {
-            Add(loggerType, requestParam, resposeParam, ex, LoggerStatus.Info);
+            Add(loggerType, requestParam, responseParam, ex, LoggerStatus.Info);
         }
 
         public static void OK(string message)
@@ -52,9 +52,9 @@ namespace VOL.Core.Services
         {
             OK(loggerType, message, null, null);
         }
-        public static void OK(LoggerType loggerType, string requestParam, string resposeParam, string ex = null)
+        public static void OK(LoggerType loggerType, string requestParam, string responseParam, string ex = null)
         {
-            Add(loggerType, requestParam, resposeParam, ex, LoggerStatus.Success);
+            Add(loggerType, requestParam, responseParam, ex, LoggerStatus.Success);
         }
         public static void Error(string message)
         {
@@ -64,9 +64,9 @@ namespace VOL.Core.Services
         {
             Error(loggerType, message, null, null);
         }
-        public static void Error(LoggerType loggerType, string requestParam, string resposeParam, string ex = null)
+        public static void Error(LoggerType loggerType, string requestParam, string responseParam, string ex = null)
         {
-            Add(loggerType, requestParam, resposeParam, ex, LoggerStatus.Error);
+            Add(loggerType, requestParam, responseParam, ex, LoggerStatus.Error);
         }
 
         /// <summary>
@@ -83,7 +83,7 @@ namespace VOL.Core.Services
             {
                 HttpContext context = Utilities.HttpContext.Current;
                 if (context.Request.Method == "OPTIONS") return;
-                ActionObserver cctionObserver = (context.RequestServices.GetService(typeof(ActionObserver)) as ActionObserver);
+                ActionObserver actionObserver = (context.RequestServices.GetService(typeof(ActionObserver)) as ActionObserver);
                 if (context == null)
                 {
                     WriteText($"未获取到httpcontext信息,type:{loggerType.ToString()},reqParam:{requestParameter},respParam:{responseParameter},ex:{ex},success:{status.ToString()}");
@@ -92,7 +92,7 @@ namespace VOL.Core.Services
                 UserInfo userInfo = UserContext.Current.UserInfo;
                 log = new Sys_Log()
                 {
-                    BeginDate = cctionObserver.RequestDate,
+                    BeginDate = actionObserver.RequestDate,
                     EndDate = DateTime.Now,
                     User_Id = userInfo.User_Id,
                     UserName = userInfo.UserTrueName,

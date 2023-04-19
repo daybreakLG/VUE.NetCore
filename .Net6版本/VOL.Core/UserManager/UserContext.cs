@@ -254,9 +254,8 @@ namespace VOL.Core.ManageUser
             string roleKey = roleId.GetRoleIdKey();
 
             //角色有缓存，并且当前服务器的角色版本号与redis/memory缓存角色的版本号相同直接返回静态对象角色权限
-            string currnetVeriosn = "";
-            if (rolePermissionsVersion.TryGetValue(roleId, out currnetVeriosn)
-                && currnetVeriosn == cacheService.Get(roleKey))
+            if (rolePermissionsVersion.TryGetValue(roleId, out var currentVersion)
+                && currentVersion == cacheService.Get(roleKey))
             {
                 return rolePermissions.ContainsKey(roleId) ? rolePermissions[roleId] : new List<Permissions>();
             }
@@ -266,8 +265,8 @@ namespace VOL.Core.ManageUser
             //锁定每个角色
             lock (objId)
             {
-                if (rolePermissionsVersion.TryGetValue(roleId, out currnetVeriosn)
-                    && currnetVeriosn == cacheService.Get(roleKey))
+                if (rolePermissionsVersion.TryGetValue(roleId, out currentVersion)
+                    && currentVersion == cacheService.Get(roleKey))
                 {
                     return rolePermissions.ContainsKey(roleId) ? rolePermissions[roleId] : new List<Permissions>();
                 }

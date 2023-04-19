@@ -30,7 +30,7 @@ namespace VOL.Builder.Services
         private string webProject = null;
         private string apiNameSpace = null;
         private string startName = "";
-        private string StratName
+        private string StartName
         {
             get
             {
@@ -322,7 +322,7 @@ DISTINCT
         /// </summary>
         /// <param name="sysTableInfo"></param>
         /// <returns></returns>
-        public WebResponseContent SaveEidt(Sys_TableInfo sysTableInfo)
+        public WebResponseContent SaveEdit(Sys_TableInfo sysTableInfo)
         {
             WebResponseContent webResponse = ValidColumnString(sysTableInfo);
             if (!webResponse.Status) return webResponse;
@@ -485,22 +485,22 @@ DISTINCT
                 if (!FileHelper.FileExists($"{apiPath}Partial\\{tableName}Controller.cs"))
                 {
                     string partialController = FileHelper.ReadFile(@"Template\\Controller\\ControllerApiPartial.html")
-                       .Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StratName);
+                       .Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StartName);
                     FileHelper.WriteFile($"{apiPath}Partial\\", tableName + "Controller.cs", partialController);
                 }
                 //生成Api控制器
                 domainContent = FileHelper.ReadFile(@"Template\\Controller\\ControllerApi.html")
-                    .Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StratName).Replace("{BaseOptions}", baseOptions);
+                    .Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StartName).Replace("{BaseOptions}", baseOptions);
                 FileHelper.WriteFile(apiPath, tableName + "Controller.cs", domainContent);
             }
 
             //生成Repository类
-            domainContent = FileHelper.ReadFile("Template\\Repositorys\\BaseRepository.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StratName);
+            domainContent = FileHelper.ReadFile("Template\\Repositorys\\BaseRepository.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StartName);
             FileHelper.WriteFile(
            frameworkFolder + string.Format("\\{0}\\Repositories\\{1}\\", nameSpace, foldername)
                           , tableName + "Repository.cs", domainContent);
             //生成IRepository类
-            domainContent = FileHelper.ReadFile("Template\\IRepositorys\\BaseIRepositorie.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StratName);
+            domainContent = FileHelper.ReadFile("Template\\IRepositorys\\BaseIRepositorie.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StartName);
             FileHelper.WriteFile(
             frameworkFolder + string.Format("\\{0}\\IRepositories\\{1}\\", nameSpace, foldername),
                    "I" + tableName + "Repository.cs", domainContent);
@@ -513,29 +513,29 @@ DISTINCT
             //生成Partial  IService类
             if (!FileHelper.FileExists(path + "Partial\\" + fileName))
             {
-                domainContent = FileHelper.ReadFile("Template\\IServices\\IServiceBasePartial.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StratName);
+                domainContent = FileHelper.ReadFile("Template\\IServices\\IServiceBasePartial.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StartName);
                 FileHelper.WriteFile(path + "Partial\\", fileName, domainContent);
             }
 
             //生成IService类
-            domainContent = FileHelper.ReadFile("Template\\IServices\\IServiceBase.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StratName);
+            domainContent = FileHelper.ReadFile("Template\\IServices\\IServiceBase.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StartName);
             FileHelper.WriteFile(path, fileName, domainContent);
 
 
             path = $"{frameworkFolder}\\{nameSpace}\\Services\\{ foldername}\\";
             fileName = tableName + "Service.cs";
             //生成Partial Service类
-            domainContent = FileHelper.ReadFile("Template\\Services\\ServiceBasePartial.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StratName);
+            domainContent = FileHelper.ReadFile("Template\\Services\\ServiceBasePartial.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StartName);
             if (!FileHelper.FileExists(path + "Partial\\" + fileName))
             {
-                domainContent = FileHelper.ReadFile("Template\\Services\\ServiceBasePartial.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StratName);
+                domainContent = FileHelper.ReadFile("Template\\Services\\ServiceBasePartial.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StartName);
                 FileHelper.WriteFile(path + "Partial\\", fileName, domainContent);
             }
 
             //生成Service类
             domainContent = FileHelper.ReadFile("Template\\Services\\ServiceBase.html")
                 .Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName)
-                .Replace("{StartName}", StratName);
+                .Replace("{StartName}", StartName);
             FileHelper.WriteFile(path, fileName, domainContent);
 
 
@@ -546,12 +546,12 @@ DISTINCT
                 //生成Partial web控制器
                 if (!FileHelper.FileExists(path + "Partial\\" + fileName))
                 {
-                    domainContent = FileHelper.ReadFile("Template\\Controller\\ControllerPartial.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{BaseOptions}", baseOptions).Replace("{StartName}", StratName);
+                    domainContent = FileHelper.ReadFile("Template\\Controller\\ControllerPartial.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{BaseOptions}", baseOptions).Replace("{StartName}", StartName);
                     FileHelper.WriteFile(path + "Partial\\", tableName + "Controller.cs", domainContent);
                 }
 
                 //生成web控制器
-                domainContent = FileHelper.ReadFile("Template\\Controller\\Controller.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{BaseOptions}", baseOptions).Replace("{StartName}", StratName);
+                domainContent = FileHelper.ReadFile("Template\\Controller\\Controller.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{BaseOptions}", baseOptions).Replace("{StartName}", StartName);
                 FileHelper.WriteFile(path, tableName + "Controller.cs", domainContent);
             }
             return "业务类创建成功!";
@@ -687,14 +687,14 @@ DISTINCT
             vuePath = vuePath.Trim().TrimEnd('/').TrimEnd('\\');
 
             List<Sys_TableColumn> sysColumnList = sysTableInfo.TableColumns;
-            string[] eidtTye = new string[] { "select", "selectList", "drop", "dropList", "checkbox" };
-            if (sysColumnList.Exists(x => eidtTye.Contains(x.EditType) && string.IsNullOrEmpty(x.DropNo)))
+            string[] editTye = new string[] { "select", "selectList", "drop", "dropList", "checkbox" };
+            if (sysColumnList.Exists(x => editTye.Contains(x.EditType) && string.IsNullOrEmpty(x.DropNo)))
             {
-                return $"编辑类型为[{string.Join(',', eidtTye)}]时必须选择数据源";
+                return $"编辑类型为[{string.Join(',', editTye)}]时必须选择数据源";
             }
-            if (sysColumnList.Exists(x => eidtTye.Contains(x.SearchType) && string.IsNullOrEmpty(x.DropNo)))
+            if (sysColumnList.Exists(x => editTye.Contains(x.SearchType) && string.IsNullOrEmpty(x.DropNo)))
             {
-                return $"查询类型为[{string.Join(',', eidtTye)}]时必须选择数据源";
+                return $"查询类型为[{string.Join(',', editTye)}]时必须选择数据源";
             }
             if (isApp && !sysColumnList.Exists(x => x.Enable > 0))
             {
@@ -718,7 +718,7 @@ DISTINCT
             {
                 editFunc = x => new int[] { 1, 2, 5, 7 }.Any(c => c == x.Enable);
             }
-            var formFileds = sysColumnList.Where(editFunc)
+            var formFields = sysColumnList.Where(editFunc)
                 .OrderBy(o => o.EditRowNo)
                 .ThenByDescending(t => t.OrderNo)
                 .Select(x => new KeyValuePair<string, object>(x.ColumnName, x.EditType == "checkbox" || x.EditType == "selectList" || x.EditType == "cascader" ? new string[0] : "" as object))
@@ -762,12 +762,12 @@ DISTINCT
             {
                 func = x => new int[] { 1, 3, 5, 6 }.Any(c => c == x.Enable);
             }
-            var searchFormFileds = sysColumnList.Where(func)
+            var searchFormFields = sysColumnList.Where(func)
                 .Select(x => new KeyValuePair<string, object>(x.ColumnName, x.SearchType == "checkbox"
                 || x.SearchType == "selectList" || x.EditType == "cascader" ? new string[0] : x.SearchType == "range" ? new string[] { null, null } : "" as object))
                 .ToList().ToDictionary(x => x.Key, x => x.Value).Serialize();
 
-            pageContent = pageContent.Replace("#searchFormFileds", searchFormFileds)
+            pageContent = pageContent.Replace("#searchFormFields", searchFormFields)
                 .Replace("#searchFormOptions", list.Serialize() ?? ""
                 .Replace("},{", "},\r\n                               {")
                 .Replace("],[", "],\r\n                              [")
@@ -786,7 +786,7 @@ DISTINCT
                             Replace("#cnName", sysTableInfo.ColumnCNName).
                             Replace("#url", "/" + sysTableInfo.TableName + "/").
                             Replace("#folder", spaceFolder).
-                            Replace("#editFormFileds", formFileds).
+                            Replace("#editFormFields", formFields).
                             Replace("#editFormOptions", formOptions.
                             Replace("},{", "},\r\n                               {").
                             Replace("],[", "],\r\n                              ["));
@@ -1689,9 +1689,9 @@ DISTINCT
             {
                 return "未找到生成的目录!";
             }
-            string[] splitArrr = tableInfo.Namespace.Split('.');
+            string[] splitArr = tableInfo.Namespace.Split('.');
             //    foldername = splitArrr.Length == 2 ? splitArrr[1] : foldername;
-            domainContent = domainContent.Replace("{TableName}", tableInfo.TableName).Replace("{AttributeList}", AttributeBuilder.ToString()).Replace("{StartName}", StratName);
+            domainContent = domainContent.Replace("{TableName}", tableInfo.TableName).Replace("{AttributeList}", AttributeBuilder.ToString()).Replace("{StartName}", StartName);
             //  {AttributeManager}
 
             List<string> entityAttribute = new List<string>();
@@ -1729,7 +1729,7 @@ DISTINCT
                     entityAttribute.Add("ApiOutput = typeof(Api" + tableInfo.TableName + "Output)");
                 }
             }
-            string modelNameSpace = StratName + ".Entity";
+            string modelNameSpace = StartName + ".Entity";
             string tableAttr = string.Join(",", entityAttribute);
             if (tableAttr != "")
             {
@@ -1784,8 +1784,8 @@ DISTINCT
             if (createType == 1)
             {
                 string mappingConfiguration = FileHelper.
-              ReadFile("Template\\DomianModel\\MappingConfiguration.html")
-              .Replace("{TableName}", tableInfo.TableName).Replace("{Namespace}", modelNameSpace).Replace("{StartName}", StratName);
+              ReadFile("Template\\DomainModel\\MappingConfiguration.html")
+              .Replace("{TableName}", tableInfo.TableName).Replace("{Namespace}", modelNameSpace).Replace("{StartName}", StartName);
                 FileHelper.WriteFile(
                     mapPath +
                     string.Format("\\" + modelNameSpace + "\\MappingConfiguration\\{0}\\"
@@ -1864,8 +1864,8 @@ DISTINCT
                 predicate = x => arr.Any(c => c == x.Enable);
             }
 
-            var whereReslut = list.Where(predicate).OrderBy(orderBy).ThenByDescending(c => c.OrderNo).ToList();
-            foreach (var item in whereReslut.GroupBy(keySelector))
+            var whereResult = list.Where(predicate).OrderBy(orderBy).ThenByDescending(c => c.OrderNo).ToList();
+            foreach (var item in whereResult.GroupBy(keySelector))
             {
                 panelHtml.Add(item.OrderBy(c => search ? c.SearchColNo : c.EditColNo).Select(
                     x => new PanelHtml

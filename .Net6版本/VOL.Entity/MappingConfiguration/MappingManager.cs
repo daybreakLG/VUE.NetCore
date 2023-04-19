@@ -28,7 +28,7 @@ namespace VOL.Entity.MappingConfiguration
         }
     }
 
-    public static class ModelBuilderExtenions
+    public static class ModelBuilderExtensions
     {
         private static IEnumerable<Type> GetMappingTypes(this Assembly assembly, Type mappingInterface)
         {

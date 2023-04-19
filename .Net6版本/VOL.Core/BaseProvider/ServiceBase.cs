@@ -349,7 +349,7 @@ namespace VOL.Core.BaseProvider
                  .MakeGenericMethod(new Type[] { detailType }).Invoke(this, new object[] { pageData });
             return obj;
         }
-        protected override object GetDetailSummary<Detail>(IQueryable<Detail> queryeable)
+        protected override object GetDetailSummary<Detail>(IQueryable<Detail> queryable)
         {
             return null;
         }
@@ -365,18 +365,18 @@ namespace VOL.Core.BaseProvider
             //生成查询条件
             Expression<Func<Detail, bool>> whereExpression = keyName.CreateExpression<Detail>(options.Value, LinqExpressionType.Equal);
 
-            var queryeable = repository.DbContext.Set<Detail>().Where(whereExpression);
+            var queryable = repository.DbContext.Set<Detail>().Where(whereExpression);
 
-            gridData.total = queryeable.Count();
+            gridData.total = queryable.Count();
             options.Sort = options.Sort ?? typeof(Detail).GetKeyName();
             Dictionary<string, QueryOrderBy> orderBy = GetPageDataSort(options, typeof(Detail).GetProperties());
 
-            gridData.rows = queryeable
+            gridData.rows = queryable
                  .GetIQueryableOrderBy(orderBy)
                 .Skip((options.Page - 1) * options.Rows)
                 .Take(options.Rows)
                 .ToList();
-            gridData.summary = GetDetailSummary<Detail>(queryeable);
+            gridData.summary = GetDetailSummary<Detail>(queryable);
             return gridData;
         }
 
@@ -543,9 +543,9 @@ namespace VOL.Core.BaseProvider
             saveDataModel.DetailData = saveDataModel.DetailData?.Where(x => x.Count > 0).ToList();
             Type type = typeof(T);
 
-            string validReslut = type.ValidateDicInEntity(saveDataModel.MainData, true, UserIgnoreFields);
+            string validResult = type.ValidateDicInEntity(saveDataModel.MainData, true, UserIgnoreFields);
 
-            if (!string.IsNullOrEmpty(validReslut)) return Response.Error(validReslut);
+            if (!string.IsNullOrEmpty(validResult)) return Response.Error(validResult);
 
             if (saveDataModel.MainData.Count == 0)
                 return Response.Error("保存的数据为空，请检查model是否配置正确!");
@@ -584,7 +584,7 @@ namespace VOL.Core.BaseProvider
                     return Response;
                 });
                 if (Response.Status) Response.Data = new { data = saveDataModel.MainData };
-                AddProcese(mainEntity);
+                AddProcess(mainEntity);
                 return Response;
             }
 
@@ -660,7 +660,7 @@ namespace VOL.Core.BaseProvider
             {
                 Response.OK(ResponseType.SaveSuccess);
             }
-            AddProcese(entity);
+            AddProcess(entity);
             return Response;
         }
 
@@ -674,10 +674,10 @@ namespace VOL.Core.BaseProvider
             {
                 return;
             }
-            var propertity = TProperties.Where(x => x.Name.ToLower() == "auditstatus").FirstOrDefault();
-            if (propertity != null && propertity.GetValue(entity) == null)
+            var property = TProperties.Where(x => x.Name.ToLower() == "auditstatus").FirstOrDefault();
+            if (property != null && property.GetValue(entity) == null)
             {
-                propertity.SetValue(entity, 0);
+                property.SetValue(entity, 0);
             }
         }
         /// <summary>
@@ -688,9 +688,9 @@ namespace VOL.Core.BaseProvider
         /// <param name="changeTableStatus">是否修改原表的审批状态</param>
         protected void RewriteFlow(T entity, bool changeTableStatus = true)
         {
-            WorkFlowManager.AddProcese(entity, true, changeTableStatus);
+            WorkFlowManager.AddProcess(entity, true, changeTableStatus);
         }
-        private void AddProcese(T entity)
+        private void AddProcess(T entity)
         {
             if (!CheckResponseResult() && WorkFlowManager.Exists<T>())
             {
@@ -699,14 +699,14 @@ namespace VOL.Core.BaseProvider
                     return;
                 }
                 //写入流程
-                WorkFlowManager.AddProcese<T>(entity);
+                WorkFlowManager.AddProcess<T>(entity);
                 WorkFlowManager.Audit<T>(entity, AuditStatus.审核中, null, null, null, null, init: true, initInvoke: AddWorkFlowExecuted);
             }
         }
 
         public void AddDetailToDBSet<TDetail>() where TDetail : class
         {
-            List<PropertyInfo> listChilds = TProperties.Where(x => x.PropertyType.Name == "List`1").ToList();
+            List<PropertyInfo> listChild = TProperties.Where(x => x.PropertyType.Name == "List`1").ToList();
             // repository.DbContext.Set<TDetail>().AddRange();
         }
 
@@ -714,9 +714,9 @@ namespace VOL.Core.BaseProvider
         {
             T mainEntity = saveDataModel.MainData.DicToEntity<T>();
             //验证明细
-            string reslut = typeof(TDetail).ValidateDicInEntity(saveDataModel.DetailData, true, false, new string[] { TProperties.GetKeyName() });
-            if (reslut != string.Empty)
-                return Response.Error(reslut);
+            string result = typeof(TDetail).ValidateDicInEntity(saveDataModel.DetailData, true, false, new string[] { TProperties.GetKeyName() });
+            if (result != string.Empty)
+                return Response.Error(result);
 
             List<TDetail> list = saveDataModel.DetailData.DicToList<TDetail>();
             Response = Add<TDetail>(mainEntity, list, false);
@@ -765,7 +765,7 @@ namespace VOL.Core.BaseProvider
         /// <returns></returns>
         public WebResponseContent UpdateToEntity<DetailT>(SaveModel saveModel, PropertyInfo mainKeyProperty, PropertyInfo detailKeyInfo, object keyDefaultVal) where DetailT : class
         {
-            T mainEnity = saveModel.MainData.DicToEntity<T>();
+            T mainEntity = saveModel.MainData.DicToEntity<T>();
             List<DetailT> detailList = saveModel.DetailData.DicToList<DetailT>();
             //2021.08.21优化明细表删除
             //删除的主键
@@ -820,14 +820,14 @@ namespace VOL.Core.BaseProvider
 
             if (UpdateOnExecuting != null)
             {
-                Response = UpdateOnExecuting(mainEnity, addList, editList, delKeys);
+                Response = UpdateOnExecuting(mainEntity, addList, editList, delKeys);
                 if (CheckResponseResult())
                     return Response;
             }
-            mainEnity.SetModifyDefaultVal();
+            mainEntity.SetModifyDefaultVal();
             //主表修改
             //不修改!CreateFields.Contains创建人信息
-            repository.Update(mainEnity, typeof(T).GetEditField()
+            repository.Update(mainEntity, typeof(T).GetEditField()
                 .Where(c => saveModel.MainData.Keys.Contains(c) && !CreateFields.Contains(c))
                 .ToArray());
             //foreach (var item in saveModel.DetailData)
@@ -876,14 +876,14 @@ namespace VOL.Core.BaseProvider
                 Response = repository.DbContextBeginTransaction(() =>
                 {
                     repository.DbContext.SaveChanges();
-                    Response = UpdateOnExecuted(mainEnity, addList, editList, delKeys);
+                    Response = UpdateOnExecuted(mainEntity, addList, editList, delKeys);
                     return Response;
                 });
             }
             if (Response.Status)
             {
                 addList.AddRange(editList);
-                Response.Data = new { data = mainEnity, list = addList };
+                Response.Data = new { data = mainEntity, list = addList };
                 if (string.IsNullOrEmpty(Response.Message))
                     Response.OK(ResponseType.SaveSuccess);
             }
@@ -1080,7 +1080,7 @@ namespace VOL.Core.BaseProvider
             //  string detailKeyType = mainKeyProperty.GetTypeCustomValue<ColumnAttribute>(c => new { c.TypeName });
             //判断明细是否包含了主表的主键
 
-            string deatilDefaultVal = detailKeyInfo.PropertyType.Assembly.CreateInstance(detailKeyInfo.PropertyType.FullName).ToString();
+            string detailDefaultVal = detailKeyInfo.PropertyType.Assembly.CreateInstance(detailKeyInfo.PropertyType.FullName).ToString();
             foreach (Dictionary<string, object> dic in saveModel.DetailData)
             {
                 //不包含主键的默认添加主键默认值，用于后面判断是否为新增数据
@@ -1103,7 +1103,7 @@ namespace VOL.Core.BaseProvider
                 //主键值是否正确
                 string detailKeyVal = dic[detailKeyInfo.Name].ToString();
                 if (!detailKeyInfo.ValidationValueForDbType(detailKeyVal).FirstOrDefault().Item1
-                    || deatilDefaultVal == detailKeyVal)
+                    || detailDefaultVal == detailKeyVal)
                     return Response.Error(ResponseType.KeyError);
 
                 //判断主表的值是否正确
@@ -1258,7 +1258,7 @@ namespace VOL.Core.BaseProvider
 
             //表如果有审核相关字段，设置默认审核
 
-            PropertyInfo[] updateFileds = TProperties.Where(x => auditFields.Contains(x.Name.ToLower())).ToArray();
+            PropertyInfo[] updateFields = TProperties.Where(x => auditFields.Contains(x.Name.ToLower())).ToArray();
             List<T> auditList = new List<T>();
             foreach (var value in keys)
             {
@@ -1267,7 +1267,7 @@ namespace VOL.Core.BaseProvider
 
                 entity = Activator.CreateInstance<T>();
                 property.SetValue(entity, convertVal);
-                foreach (var item in updateFileds)
+                foreach (var item in updateFields)
                 {
                     switch (item.Name.ToLower())
                     {
@@ -1297,7 +1297,7 @@ namespace VOL.Core.BaseProvider
             }
             Response = repository.DbContextBeginTransaction(() =>
             {
-                repository.UpdateRange(auditList, updateFileds.Select(x => x.Name).ToArray(), true);
+                repository.UpdateRange(auditList, updateFields.Select(x => x.Name).ToArray(), true);
                 if (base.AuditOnExecuted != null)
                 {
                     Response = AuditOnExecuted(auditList);
