@@ -27,17 +27,17 @@
                 cnName: '执行记录',
                 name: 'quartz/Sys_QuartzLog',
                 url: "/Sys_QuartzLog/",
-                sortName: "StratDate"
+                sortName: "StartDate"
             });
             const editFormFields = ref({});
             const editFormOptions = ref([]);
-            const searchFormFields = ref({"TaskName":"","ElapsedTime":[null,null],"StratDate":"","Result":""});
-            const searchFormOptions = ref([[{"title":"任务名称","field":"TaskName","type":"like"},{"title":"耗时(秒)","field":"ElapsedTime","type":"range"},{"title":"开始时间","field":"StratDate","type":"datetime"},{"dataKey":"enable","data":[],"title":"是否成功","field":"Result","type":"select"}]]);
+            const searchFormFields = ref({"TaskName":"","ElapsedTime":[null,null],"StartDate":"","Result":""});
+            const searchFormOptions = ref([[{"title":"任务名称","field":"TaskName","type":"like"},{"title":"耗时(秒)","field":"ElapsedTime","type":"range"},{"title":"开始时间","field":"StartDate","type":"datetime"},{"dataKey":"enable","data":[],"title":"是否成功","field":"Result","type":"select"}]]);
             const columns = ref([{field:'LogId',title:'LogId',type:'guid',width:110,hidden:true,readonly:true,require:true,align:'left'},
                        {field:'Id',title:'任务id',type:'guid',width:110,hidden:true,align:'left'},
                        {field:'TaskName',title:'任务名称',type:'string',width:120,align:'left',sort:true},
                        {field:'ElapsedTime',title:'耗时(秒)',type:'int',width:90,align:'left'},
-                       {field:'StratDate',title:'开始时间',type:'datetime',width:150,align:'left',sort:true},
+                       {field:'StartDate',title:'开始时间',type:'datetime',width:150,align:'left',sort:true},
                        {field:'EndDate',title:'结束时间',type:'datetime',width:150,align:'left',sort:true},
                        {field:'Result',title:'是否成功',type:'int',bind:{ key:'enable',data:[]},width:100,align:'left'},
                        {field:'ResponseContent',title:'返回内容',type:'string',width:250,align:'left'},

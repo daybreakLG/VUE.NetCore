@@ -23,7 +23,7 @@
           <div class="input-icon el-icon-mobile"></div>
 
           <input v-focus type="text" v-model="userInfo.verificationCode" placeholder="输入验证码" />
-          <div class="code" @click="getVierificationCode">
+          <div class="code" @click="getVerificationCode">
             <img v-show="codeImgSrc != ''" :src="codeImgSrc" />
           </div>
         </div>
@@ -95,13 +95,13 @@ export default defineComponent({
       UUID: undefined
     });
 
-    const getVierificationCode = () => {
-      http.get('/api/User/getVierificationCode').then((x) => {
+    const getVerificationCode = () => {
+      http.get('/api/User/getVerificationCode').then((x) => {
         codeImgSrc.value = 'data:image/png;base64,' + x.img;
         userInfo.UUID = x.uuid;
       });
     };
-    getVierificationCode();
+    getVerificationCode();
 
     let appContext = getCurrentInstance().appContext;
     let $message = appContext.config.globalProperties.$message;
@@ -117,7 +117,7 @@ export default defineComponent({
       http.post('/api/user/login', userInfo, '正在登录....').then((result) => {
         if (!result.status) {
           loading.value = false;
-          getVierificationCode();
+          getVerificationCode();
           return $message.error(result.message);
         }
         $message.success('登录成功,正在跳转!');
@@ -136,7 +136,7 @@ export default defineComponent({
     return {
       loading,
       codeImgSrc,
-      getVierificationCode,
+      getVerificationCode,
       login,
       userInfo,
       loginPress,

@@ -58,7 +58,7 @@ let extension = {
       //添加默认新建的值到后台
       //新建用户的角色默认为当前树形菜单选中的角色
       param.mainData.Role_Id = treeId;
-      param.mainData.IsRegregisterPhone = 0;
+      param.mainData.IsRegisterPhone = 0;
       return true;
     },
     addAfter(result) {//用户新建后，显示随机生成的密码
