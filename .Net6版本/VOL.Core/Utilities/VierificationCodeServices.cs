@@ -6,11 +6,11 @@ using System.Runtime.InteropServices;
 
 namespace VOL.Core.Utilities
 {
-    public static class VierificationCodeServices
+    public static class VerificationCodeServices
     {        //验证码字体集合
         private static readonly string[] fonts = null;
 
-        static VierificationCodeServices()
+        static VerificationCodeServices()
         {
             if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             {

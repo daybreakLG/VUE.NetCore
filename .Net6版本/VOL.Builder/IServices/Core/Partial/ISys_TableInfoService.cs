@@ -12,7 +12,7 @@ namespace VOL.Builder.IServices
 
         string CreateEntityModel(Sys_TableInfo tableInfo);
 
-        WebResponseContent SaveEidt(Sys_TableInfo sysTableInfo);
+        WebResponseContent SaveEdit(Sys_TableInfo sysTableInfo);
 
         string CreateServices(string tableName, string nameSpace, string foldername, bool webController, bool apiController);
 

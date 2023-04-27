@@ -47,7 +47,7 @@ namespace VOL.Core.Dapper
         /// </summary>
         /// <param name="timeout"></param>
         /// <returns></returns>
-        public ISqlDapper SetTimout(int timeout)
+        public ISqlDapper SetTimeout(int timeout)
         {
             this.commandTimeout = timeout;
             return this;
@@ -77,9 +77,9 @@ namespace VOL.Core.Dapper
                 {
                     _transactionConnection.Open();
                     dbTransaction = _transactionConnection.BeginTransaction();
-                    T reslutT = func(_transactionConnection, dbTransaction);
+                    T resultT = func(_transactionConnection, dbTransaction);
                     dbTransaction.Commit();
-                    return reslutT;
+                    return resultT;
                 }
                 catch (Exception ex)
                 {
@@ -105,12 +105,12 @@ namespace VOL.Core.Dapper
             }
             using (var connection = DBServerProvider.GetDbConnection(_connectionString))
             {
-                T reslutT = await funcAsync(connection, dbTransaction);
+                T resultT = await funcAsync(connection, dbTransaction);
                 if (!_transaction && dbTransaction != null)
                 {
                     dbTransaction.Commit();
                 }
-                return reslutT;
+                return resultT;
             }
         }
 
@@ -122,12 +122,12 @@ namespace VOL.Core.Dapper
                 {
                     connection.Open();
                     dbTransaction = connection.BeginTransaction();
-                    T reslutT = await funcAsync(connection, dbTransaction);
+                    T resultT = await funcAsync(connection, dbTransaction);
                     if (!_transaction && dbTransaction != null)
                     {
                         dbTransaction.Commit();
                     }
-                    return reslutT;
+                    return resultT;
                 }
                 catch (Exception ex)
                 {
@@ -266,7 +266,7 @@ namespace VOL.Core.Dapper
             }, beginTransaction);
         }
 
-        public async Task<int> ExcuteNonQueryAsync(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false)
+        public async Task<int> ExecuteNonQueryAsync(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false)
         {
             return await ExecuteAsync(async (conn, dbTransaction) =>
             {
@@ -274,7 +274,7 @@ namespace VOL.Core.Dapper
             }, beginTransaction);
         }
 
-        public int ExcuteNonQuery(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false)
+        public int ExecuteNonQuery(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false)
         {
             return Execute<int>((conn, dbTransaction) =>
             {
@@ -539,22 +539,22 @@ namespace VOL.Core.Dapper
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="entity"></param>
-        /// <param name="addFileds">指定插入的字段</param>
+        /// <param name="addFields">指定插入的字段</param>
         /// <param name="beginTransaction">是否开启事务</param>
         /// <returns></returns>
-        public int Add<T>(T entity, Expression<Func<T, object>> addFileds = null, bool beginTransaction = false)
+        public int Add<T>(T entity, Expression<Func<T, object>> addFields = null, bool beginTransaction = false)
         {
-            return AddRange<T>(new T[] { entity }, addFileds, beginTransaction);
+            return AddRange<T>(new T[] { entity }, addFields, beginTransaction);
         }
         /// <summary>
         /// 
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="entities"></param>
-        /// <param name="addFileds">指定插入的字段</param>
+        /// <param name="addFields">指定插入的字段</param>
         /// <param name="beginTransaction">是否开启事务</param>
         /// <returns></returns>
-        public int AddRange<T>(IEnumerable<T> entities, Expression<Func<T, object>> addFileds = null, bool beginTransaction = true)
+        public int AddRange<T>(IEnumerable<T> entities, Expression<Func<T, object>> addFields = null, bool beginTransaction = true)
         {
             Type entityType = typeof(T);
             var key = entityType.GetKeyProperty();
@@ -565,9 +565,9 @@ namespace VOL.Core.Dapper
             string[] columns;
 
             //指定插入的字段
-            if (addFileds != null)
+            if (addFields != null)
             {
-                columns = addFileds.GetExpressionToArray();
+                columns = addFields.GetExpressionToArray();
             }
             else
             {
@@ -597,7 +597,7 @@ namespace VOL.Core.Dapper
                 sql = $"insert into {entityType.GetEntityTableName()}({string.Join(",", columns)})" +
                  $"select {string.Join(",", columns)}  from  {EntityToSqlTempName.TempInsert};";
                 //2020.11.21修复sqlserver批量写入主键类型判断错误
-                sql = entities.GetEntitySql(key.PropertyType == typeof(Guid), sql, null, addFileds, null);
+                sql = entities.GetEntitySql(key.PropertyType == typeof(Guid), sql, null, addFields, null);
             }
             return Execute<int>((conn, dbTransaction) =>
             {
@@ -612,12 +612,12 @@ namespace VOL.Core.Dapper
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="entity">实体必须带主键</param>
-        /// <param name="updateFileds">指定更新的字段x=new {x.a,x.b}</param>
+        /// <param name="updateFields">指定更新的字段x=new {x.a,x.b}</param>
         /// <param name="beginTransaction">是否开启事务</param>
         /// <returns></returns>
-        public int Update<T>(T entity, Expression<Func<T, object>> updateFileds = null, bool beginTransaction = false)
+        public int Update<T>(T entity, Expression<Func<T, object>> updateFields = null, bool beginTransaction = false)
         {
-            return UpdateRange<T>(new T[] { entity }, updateFileds, beginTransaction);
+            return UpdateRange<T>(new T[] { entity }, updateFields, beginTransaction);
         }
 
         /// <summary>
@@ -625,10 +625,10 @@ namespace VOL.Core.Dapper
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="entities">实体必须带主键</param>
-        /// <param name="updateFileds">批定更新字段</param>
+        /// <param name="updateFields">批定更新字段</param>
         /// <param name="beginTransaction"></param>
         /// <returns></returns>
-        public int UpdateRange<T>(IEnumerable<T> entities, Expression<Func<T, object>> updateFileds = null, bool beginTransaction = false)
+        public int UpdateRange<T>(IEnumerable<T> entities, Expression<Func<T, object>> updateFields = null, bool beginTransaction = false)
         {
             Type entityType = typeof(T);
             var key = entityType.GetKeyProperty();
@@ -639,9 +639,9 @@ namespace VOL.Core.Dapper
 
             var properties = entityType.GetGenericProperties()
             .Where(x => x.Name != key.Name);
-            if (updateFileds != null)
+            if (updateFields != null)
             {
-                properties = properties.Where(x => updateFileds.GetExpressionToArray().Contains(x.Name));
+                properties = properties.Where(x => updateFields.GetExpressionToArray().Contains(x.Name));
             }
 
             if (DBType.Name == DbCurrentType.MySql.ToString())
@@ -653,13 +653,13 @@ namespace VOL.Core.Dapper
                 }
                 string sqltext = $@"UPDATE { entityType.GetEntityTableName()} SET {string.Join(",", paramsList)} WHERE {entityType.GetKeyName()} = @{entityType.GetKeyName()} ;";
 
-                return ExcuteNonQuery(sqltext, entities, CommandType.Text, beginTransaction);
+                return ExecuteNonQuery(sqltext, entities, CommandType.Text, beginTransaction);
                 // throw new Exception("mysql批量更新未实现");
             }
             string fileds = string.Join(",", properties.Select(x => $" a.{x.Name}=b.{x.Name}").ToArray());
             string sql = $"update  a  set {fileds} from  {entityType.GetEntityTableName()} as a inner join {EntityToSqlTempName.TempInsert.ToString()} as b on a.{key.Name}=b.{key.Name}";
-            sql = entities.ToList().GetEntitySql(true, sql, null, updateFileds, null);
-            return ExcuteNonQuery(sql, null, CommandType.Text, beginTransaction);
+            sql = entities.ToList().GetEntitySql(true, sql, null, updateFields, null);
+            return ExecuteNonQuery(sql, null, CommandType.Text, beginTransaction);
         }
 
 
@@ -677,7 +677,7 @@ namespace VOL.Core.Dapper
             Type entityType = typeof(T);
             var keyProperty = entityType.GetKeyProperty();
             string sql = $"DELETE FROM {entityType.GetEntityTableName() } where {keyProperty.Name} in @keys ";
-            return ExcuteNonQuery(sql, new { keys }).GetInt();
+            return ExecuteNonQuery(sql, new { keys }).GetInt();
         }
         /// <summary>
         /// 通过Bulk批量插入
@@ -772,7 +772,7 @@ namespace VOL.Core.Dapper
                         {
                             stream = new MemoryStream(array);
                             bulk.SourceStream = stream; //File.OpenRead(fileName);
-                            bulk.Columns.AddRange(table.Columns.Cast<DataColumn>().Select(colum => colum.ColumnName).ToList());
+                            bulk.Columns.AddRange(table.Columns.Cast<DataColumn>().Select(column => column.ColumnName).ToList());
                             insertCount = bulk.Load();
                             tran.Commit();
                         }
@@ -798,7 +798,7 @@ namespace VOL.Core.Dapper
             //列内容如存在半角逗号（即,）则用半角引号（即""）将该字段值包含起来。
             //列内容如存在半角引号（即"）则应替换成半角双引号（""）转义，并用半角引号（即""）将该字段值包含起来。
             StringBuilder sb = new StringBuilder();
-            DataColumn colum;
+            DataColumn column;
             Type typeString = typeof(string);
             Type typeDate = typeof(DateTime);
 
@@ -806,20 +806,20 @@ namespace VOL.Core.Dapper
             {
                 for (int i = 0; i < table.Columns.Count; i++)
                 {
-                    colum = table.Columns[i];
+                    column = table.Columns[i];
                     if (i != 0) sb.Append("\t");
-                    if (colum.DataType == typeString)
+                    if (column.DataType == typeString)
                     {
-                        var data = $"\"{row[colum].ToString().Replace("\"", "\"\"")}\"";
+                        var data = $"\"{row[column].ToString().Replace("\"", "\"\"")}\"";
                         sb.Append(data);
                     }
-                    else if (colum.DataType == typeDate)
+                    else if (column.DataType == typeDate)
                     {
                         //centos系统里把datatable里的日期转换成了10/18/18 3:26:15 PM格式
-                        bool b = DateTime.TryParse(row[colum].ToString(), out DateTime dt);
+                        bool b = DateTime.TryParse(row[column].ToString(), out DateTime dt);
                         sb.Append(b ? dt.ToString("yyyy-MM-dd HH:mm:ss") : "");
                     }
-                    else sb.Append(row[colum].ToString());
+                    else sb.Append(row[column].ToString());
                 }
                 sb.Append("\n");
             }

@@ -134,7 +134,7 @@ namespace VOL.System.Services
             }
             finally
             {
-                Logger.Info(LoggerType.ReplaceToeken, ($"用户Id:{userInfo?.User_Id},用户{userInfo?.UserTrueName}")
+                Logger.Info(LoggerType.ReplaceToken, ($"用户Id:{userInfo?.User_Id},用户{userInfo?.UserTrueName}")
                     + (webResponse.Status ? "token替换成功" : "token替换失败"), null, error);
             }
             return webResponse;

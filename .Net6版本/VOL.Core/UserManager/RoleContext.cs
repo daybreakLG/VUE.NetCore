@@ -14,7 +14,7 @@ namespace VOL.Core.UserManager
     {
 
         private static object _RoleObj = new object();
-        private static string _RoleVersionn = "";
+        private static string _RoleVersion = "";
         public const string Key = "inernalRole";
 
         private static List<RoleNodes> _roles { get; set; }
@@ -22,13 +22,13 @@ namespace VOL.Core.UserManager
         {
             ICacheService cacheService = AutofacContainerModule.GetService<ICacheService>();
             //每次比较缓存是否更新过，如果更新则重新获取数据
-            if (_roles != null && _RoleVersionn == cacheService.Get(Key))
+            if (_roles != null && _RoleVersion == cacheService.Get(Key))
             {
                 return _roles;
             }
             lock (_RoleObj)
             {
-                if (_RoleVersionn != "" && _roles != null && _RoleVersionn == cacheService.Get(Key)) return _roles;
+                if (_RoleVersion != "" && _roles != null && _RoleVersion == cacheService.Get(Key)) return _roles;
                 _roles = DBServerProvider.DbContext
                   .Set<Sys_Role>()
                    .Where(x => x.Enable == 1)
@@ -43,7 +43,7 @@ namespace VOL.Core.UserManager
                 }
                 else
                 {
-                    _RoleVersionn = cacheVersion;
+                    _RoleVersion = cacheVersion;
                 }
             }
             return _roles;

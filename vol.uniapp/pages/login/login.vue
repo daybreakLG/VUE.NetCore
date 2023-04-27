@@ -12,7 +12,7 @@
 		<view class="login-item login-code">
 			<u--input v-model="userInfo.verificationCode" placeholder="请输入验证码" prefixIcon="scan" shape="circle"
 				border="bottom" clearable prefixIconStyle="font-size: 22px;color: #909399"></u--input>
-			<image class="img" @click="getVierificationCode" :src="codeSrc"></image>
+			<image class="img" @click="getVerificationCode" :src="codeSrc"></image>
 		</view>
 		<view class="login-btn">
 			<u-button @click="login" :loading="loading" :loadingText="loading?'登录中..':''"
@@ -69,7 +69,7 @@
 					.then((result) => {
 						if (!result.status) {
 							this.loading = false;
-							this.getVierificationCode();
+							this.getVerificationCode();
 							return this.$toast(result.message);
 						}
 						this.$toast("登录成功,正在跳转!");
@@ -79,8 +79,8 @@
 						})
 					});
 			},
-			getVierificationCode() {
-				this.http.get("api/User/getVierificationCode").then(x => {
+			getVerificationCode() {
+				this.http.get("api/User/getVerificationCode").then(x => {
 					this.codeSrc = "data:image/png;base64," + x.img;
 					this.userInfo.UUID = x.uuid;
 				});
@@ -89,7 +89,7 @@
 			}
 		},
 		onLoad() {
-			this.getVierificationCode();
+			this.getVerificationCode();
 			// #ifdef MP-WEIXIN
 			this.icons = ['https://img.yzcdn.cn/vant/share-icon-wechat.png']
 			return

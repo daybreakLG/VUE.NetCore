@@ -55,10 +55,10 @@ namespace VOL.Entity.DomainModels
        /// <summary>
        ///
        /// </summary>
-       [Display(Name ="timepsan")]
+       [Display(Name ="timespan")]
        [Column(TypeName="datetime")]
        [Editable(true)]
-       public DateTime? timepsan { get; set; }
+       public DateTime? timespan { get; set; }
 
        /// <summary>
        ///

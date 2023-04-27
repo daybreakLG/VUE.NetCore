@@ -50,9 +50,9 @@ namespace VOL.WebApi.Controllers.Builder
         [Route("Save")]
         [ApiActionPermission(ActionRolePermission.SuperAdmin)]
         [HttpPost]
-        public ActionResult SaveEidt([FromBody] Sys_TableInfo tableInfo)
+        public ActionResult SaveEdit([FromBody] Sys_TableInfo tableInfo)
         {
-            return Json(Service.SaveEidt(tableInfo));
+            return Json(Service.SaveEdit(tableInfo));
         }
         [Route("CreateServices")]
         [ApiActionPermission(ActionRolePermission.SuperAdmin)]

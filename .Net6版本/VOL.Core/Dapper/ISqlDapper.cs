@@ -15,7 +15,7 @@ namespace VOL.Core.Dapper
         /// </summary>
         /// <param name="timeout"></param>
         /// <returns></returns>
-        ISqlDapper SetTimout(int timeout);
+        ISqlDapper SetTimeout(int timeout);
         void BeginTransaction(Func<ISqlDapper, bool> action, Action<Exception> error);
         List<T> QueryList<T>(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false);
 
@@ -39,9 +39,9 @@ namespace VOL.Core.Dapper
 
         Task<object> ExecuteScalarAsync(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false);
 
-        int ExcuteNonQuery(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false);
+        int ExecuteNonQuery(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false);
 
-        Task<int> ExcuteNonQueryAsync(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false);
+        Task<int> ExecuteNonQueryAsync(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false);
 
         //IDataReader ExecuteReader(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false);
         SqlMapper.GridReader QueryMultiple(string cmd, object param, CommandType? commandType = null, bool beginTransaction = false);
@@ -87,20 +87,20 @@ namespace VOL.Core.Dapper
         /// 
         /// </summary>
         /// <typeparam name="T"></typeparam>
-        /// <param name="entities"></param>
-        /// <param name="updateFileds">指定插入的字段</param>
+        /// <param name="entity"></param>
+        /// <param name="updateFields">指定插入的字段</param>
         /// <param name="beginTransaction">是否开启事务</param>
         /// <returns></returns>
-        int Add<T>(T entity, Expression<Func<T, object>> updateFileds = null, bool beginTransaction = false);
+        int Add<T>(T entity, Expression<Func<T, object>> updateFields = null, bool beginTransaction = false);
         /// <summary>
         /// 
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="entities"></param>
-        /// <param name="updateFileds">指定插入的字段</param>
+        /// <param name="updateFields">指定插入的字段</param>
         /// <param name="beginTransaction">是否开启事务</param>
         /// <returns></returns>
-        int AddRange<T>(IEnumerable<T> entities, Expression<Func<T, object>> updateFileds = null, bool beginTransaction = false);
+        int AddRange<T>(IEnumerable<T> entities, Expression<Func<T, object>> updateFields = null, bool beginTransaction = false);
 
 
         /// <summary>
@@ -108,20 +108,20 @@ namespace VOL.Core.Dapper
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="entity">实体必须带主键</param>
-        /// <param name="updateFileds">指定更新的字段x=new {x.a,x.b}</param>
+        /// <param name="updateFields">指定更新的字段x=new {x.a,x.b}</param>
         /// <param name="beginTransaction">是否开启事务</param>
         /// <returns></returns>
-        int Update<T>(T entity, Expression<Func<T, object>> updateFileds = null, bool beginTransaction = false);
+        int Update<T>(T entity, Expression<Func<T, object>> updateFields = null, bool beginTransaction = false);
 
         /// <summary>
         /// sqlserver使用的临时表参数化批量更新，mysql批量更新待发开
         /// </summary>
         /// <typeparam name="T"></typeparam>
-        /// <param name="entity">实体必须带主键</param>
-        /// <param name="updateFileds">指定更新的字段x=new {x.a,x.b}</param>
+        /// <param name="entities">实体必须带主键</param>
+        /// <param name="updateFields">指定更新的字段x=new {x.a,x.b}</param>
         /// <param name="beginTransaction">是否开启事务</param>
         /// <returns></returns>
-        int UpdateRange<T>(IEnumerable<T> entities, Expression<Func<T, object>> updateFileds = null, bool beginTransaction = false);
+        int UpdateRange<T>(IEnumerable<T> entities, Expression<Func<T, object>> updateFields = null, bool beginTransaction = false);
 
         /// <summary>
         /// 使用key批量删除

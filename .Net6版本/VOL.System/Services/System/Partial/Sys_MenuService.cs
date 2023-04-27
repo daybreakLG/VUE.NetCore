@@ -26,7 +26,7 @@ namespace VOL.System.Services
         /// <summary>
         /// 当前服务器的菜单版本
         /// </summary>
-        private static string _menuVersionn = "";
+        private static string _menuVersion = "";
 
         private const string _menuCacheKey = "inernalMenu";
 
@@ -54,13 +54,13 @@ namespace VOL.System.Services
         {
             //每次比较缓存是否更新过，如果更新则重新获取数据
             string _cacheVersion = CacheContext.Get(_menuCacheKey);
-            if (_menuVersionn != "" && _menuVersionn == _cacheVersion)
+            if (_menuVersion != "" && _menuVersion == _cacheVersion)
             {
                 return _menus ?? new List<Sys_Menu>();
             }
             lock (_menuObj)
             {
-                if (_menuVersionn != "" && _menus != null && _menuVersionn == _cacheVersion) return _menus;
+                if (_menuVersion != "" && _menus != null && _menuVersion == _cacheVersion) return _menus;
                 //2020.12.27增加菜单界面上不显示，但可以分配权限
                 _menus = repository.FindAsIQueryable(x => x.Enable == 1 || x.Enable == 2)
                     .OrderByDescending(a => a.OrderNo)
@@ -89,7 +89,7 @@ namespace VOL.System.Services
                 }
                 else
                 {
-                    _menuVersionn = cacheVersion;
+                    _menuVersion = cacheVersion;
                 }
             }
             return _menus;

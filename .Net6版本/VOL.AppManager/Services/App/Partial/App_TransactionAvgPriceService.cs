@@ -32,9 +32,9 @@ namespace VOL.AppManager.Services
             return base.GetPageData(options);
         }
 
-        protected override object GetDetailSummary<Detail>(IQueryable<Detail> queryeable)
+        protected override object GetDetailSummary<Detail>(IQueryable<Detail> queryable)
         {
-            return base.GetDetailSummary(queryeable);
+            return base.GetDetailSummary(queryable);
         }
 
     }

@@ -13,8 +13,8 @@ namespace VOL.Core.CacheManager
     {
         public RedisCacheService()
         {
-            var csredis = new CSRedisClient(AppSetting.RedisConnectionString);
-            RedisHelper.Initialization(csredis);
+            var csRedis = new CSRedisClient(AppSetting.RedisConnectionString);
+            RedisHelper.Initialization(csRedis);
         }
 
         /// <summary>

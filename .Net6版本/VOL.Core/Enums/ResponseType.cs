@@ -21,7 +21,7 @@ namespace VOL.Core.Enums
         OperSuccess,
         RegisterSuccess,
         ModifyPwdSuccess,
-        EidtSuccess,
+        EditSuccess,
         DelSuccess,
         NoKey,
         NoKeyDel,

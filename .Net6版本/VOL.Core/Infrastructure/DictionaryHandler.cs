@@ -56,7 +56,6 @@ namespace VOL.Core.Infrastructure
         /// <summary>
         /// 获取解决的数据源，只能看到自己与下级所有角色
         /// </summary>
-        /// <param name="context"></param>
         /// <param name="originalSql"></param>
         /// <returns></returns>
         public static string GetRolesSql(string originalSql)
@@ -65,9 +64,9 @@ namespace VOL.Core.Infrastructure
             {
                 return originalSql;
             }
-            int currnetRoleId = UserContext.Current.RoleId;
-            List<int> roleIds = RoleContext.GetAllChildrenIds(currnetRoleId);
-            roleIds.Add(currnetRoleId);
+            int currentRoleId = UserContext.Current.RoleId;
+            List<int> roleIds = RoleContext.GetAllChildrenIds(currentRoleId);
+            roleIds.Add(currentRoleId);
             string sql = $@"SELECT Role_Id as 'key',RoleName as 'value' FROM Sys_Role 
                            WHERE Enable=1  and Role_Id in ({string.Join(',', roleIds)})";
             return sql;

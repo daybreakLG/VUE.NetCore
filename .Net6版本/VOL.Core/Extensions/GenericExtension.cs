@@ -57,7 +57,7 @@ namespace VOL.Core.Extensions
         #endregion
 
 
-        public static DataTable ToDataTable<T>(this IEnumerable<T> source, Expression<Func<T, object>> columns = null, bool contianKey = true)
+        public static DataTable ToDataTable<T>(this IEnumerable<T> source, Expression<Func<T, object>> columns = null, bool containKey = true)
         {
             DataTable dtReturn = new DataTable();
             if (source == null) return dtReturn;
@@ -71,7 +71,7 @@ namespace VOL.Core.Extensions
             }
             //移除自增主键
             PropertyInfo keyType = oProps.GetKeyProperty();// oProps.GetKeyProperty()?.PropertyType;
-            if (!contianKey && keyType != null && (keyType.PropertyType == typeof(int) || keyType.PropertyType == typeof(long)))
+            if (!containKey && keyType != null && (keyType.PropertyType == typeof(int) || keyType.PropertyType == typeof(long)))
             {
                 oProps = oProps.Where(x => x.Name != keyType.Name).ToArray();
             }

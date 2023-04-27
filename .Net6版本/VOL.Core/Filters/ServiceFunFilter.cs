@@ -38,9 +38,9 @@ namespace VOL.Core.Filters
         /// 明细table 统计、求和、平均值等
         /// </summary>
         /// <typeparam name="Detail"></typeparam>
-        /// <param name="queryeable"></param>
+        /// <param name="queryable"></param>
         /// <returns></returns>
-        protected abstract object GetDetailSummary<Detail>(IQueryable<Detail> queryeable);
+        protected abstract object GetDetailSummary<Detail>(IQueryable<Detail> queryable);
 
         /// <summary>
         /// 是否开启用户数据权限,true=用户只能操作自己(及下级角色)创建的数据,如:查询、删除、修改等操作
@@ -54,7 +54,7 @@ namespace VOL.Core.Filters
         /// <summary>
         /// 默认上传文件大小限制3M
         /// </summary>
-        protected int LimitUpFileSizee { get; set; } = 3;
+        protected int LimitUpFileSize { get; set; } = 3;
 
 
         /// <summary>

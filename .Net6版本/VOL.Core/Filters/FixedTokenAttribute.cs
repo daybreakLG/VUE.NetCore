@@ -18,19 +18,19 @@ namespace VOL.Core.Filters
     {
         public AuthorizationFilterContext OnAuthorization(AuthorizationFilterContext context)
         {
-            string fixedoken = "";
+            string fixedToken = "";
             //如果token已失效，直接获取header里的token
             if (!context.HttpContext.User.Identity.IsAuthenticated)
             {
-                fixedoken = context.HttpContext.Request.Headers[AppSetting.TokenHeaderName];
-                fixedoken = fixedoken?.Replace("Bearer ", "");
+                fixedToken = context.HttpContext.Request.Headers[AppSetting.TokenHeaderName];
+                fixedToken = fixedToken?.Replace("Bearer ", "");
                 //判断是否传入了token
-                if (string.IsNullOrEmpty(fixedoken))
+                if (string.IsNullOrEmpty(fixedToken))
                 {
                     return context.Unauthorized("没有传入token");
                 }
                 //解析token
-                int userId = JwtHelper.GetUserId(fixedoken);
+                int userId = JwtHelper.GetUserId(fixedToken);
                 if (userId <= 0)
                 {
                     return context.Unauthorized("token不正确");
@@ -39,11 +39,11 @@ namespace VOL.Core.Filters
             }
             else
             {
-                fixedoken = ((ClaimsIdentity)context.HttpContext.User.Identity)
+                fixedToken = ((ClaimsIdentity)context.HttpContext.User.Identity)
                 ?.BootstrapContext?.ToString();
             }
             //判断当前用户的token与缓存的token是否相同
-            if (UserContext.Current.Token != fixedoken)
+            if (UserContext.Current.Token != fixedToken)
             {
                 context.FilterResult(HttpStatusCode.Unauthorized, "token已失效");
             }

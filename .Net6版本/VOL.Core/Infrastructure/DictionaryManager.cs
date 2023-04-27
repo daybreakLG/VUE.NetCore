@@ -15,7 +15,7 @@ namespace VOL.Core.Infrastructure
         private static List<Sys_Dictionary> _dictionaries { get; set; }
 
         private static object _dicObj = new object();
-        private static string _dicVersionn = "";
+        private static string _dicVersion = "";
         public const string Key = "inernalDic";
 
         public static List<Sys_Dictionary> Dictionaries
@@ -42,7 +42,7 @@ namespace VOL.Core.Infrastructure
             {
                 try
                 {
-                    return DBServerProvider.SqlDapper.QueryList<SourceKeyVaule>(sql, null).Select(s => new Sys_DictionaryList()
+                    return DBServerProvider.SqlDapper.QueryList<SourceKeyValue>(sql, null).Select(s => new Sys_DictionaryList()
                     {
                         DicName = s.Value,
                         DicValue = s.Key.ToString()
@@ -78,14 +78,14 @@ namespace VOL.Core.Infrastructure
         {
             ICacheService cacheService = AutofacContainerModule.GetService<ICacheService>();
             //每次比较缓存是否更新过，如果更新则重新获取数据
-            if (_dictionaries != null && _dicVersionn == cacheService.Get(Key))
+            if (_dictionaries != null && _dicVersion == cacheService.Get(Key))
             {
                 return _dictionaries;
             }
 
             lock (_dicObj)
             {
-                if (_dicVersionn != "" && _dictionaries != null && _dicVersionn == cacheService.Get(Key)) return _dictionaries;
+                if (_dicVersion != "" && _dictionaries != null && _dicVersion == cacheService.Get(Key)) return _dictionaries;
                 _dictionaries = DBServerProvider.DbContext
                     .Set<Sys_Dictionary>()
                     .Where(x => x.Enable == 1)
@@ -99,14 +99,14 @@ namespace VOL.Core.Infrastructure
                 }
                 else
                 {
-                    _dicVersionn = cacheVersion;
+                    _dicVersion = cacheVersion;
                 }
             }
             return _dictionaries;
         }
     }
 
-    public class SourceKeyVaule
+    public class SourceKeyValue
     {
         public object Key { get; set; }
         public string Value { get; set; }

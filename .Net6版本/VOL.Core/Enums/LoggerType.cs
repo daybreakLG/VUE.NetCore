@@ -10,7 +10,7 @@ namespace VOL.Core.Enums
         Info,
         Success,
         Error,
-        Authorzie,
+        Authorize,
         Global,
         Login,
         Exception,
@@ -48,7 +48,7 @@ namespace VOL.Core.Enums
         ExpertAuthority,
         ParEmpty,
         NoToken,
-        ReplaceToeken,
+        ReplaceToken,
         KafkaException
     }
 }

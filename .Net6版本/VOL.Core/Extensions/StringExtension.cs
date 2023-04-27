@@ -23,7 +23,7 @@ namespace VOL.Core.Extensions
 
         private static long longTime = 621355968000000000;
 
-        private static int samllTime = 10000000;
+        private static int smallTime = 10000000;
         /// <summary>
         /// 获取时间戳 
         /// </summary>
@@ -31,17 +31,17 @@ namespace VOL.Core.Extensions
         /// <returns></returns>
         public static long GetTimeStamp(this DateTime dateTime)
         {
-            return (dateTime.ToUniversalTime().Ticks - longTime) / samllTime;
+            return (dateTime.ToUniversalTime().Ticks - longTime) / smallTime;
         }
         /// <summary>
         /// 时间戳转换成日期
         /// </summary>
         /// <param name="timeStamp"></param>
         /// <returns></returns>
-        public static DateTime GetTimeSpmpToDate(this object timeStamp)
+        public static DateTime GetTimestampToDate(this object timeStamp)
         {
             if (timeStamp == null) return dateStart;
-            DateTime dateTime = new DateTime(longTime + Convert.ToInt64(timeStamp) * samllTime, DateTimeKind.Utc).ToLocalTime();
+            DateTime dateTime = new DateTime(longTime + Convert.ToInt64(timeStamp) * smallTime, DateTimeKind.Utc).ToLocalTime();
             return dateTime;
         }
         public static string CreateHtmlParas(this string urlPath, int? userId = null)
@@ -83,35 +83,35 @@ namespace VOL.Core.Extensions
 
         public static string GetDBCondition(this string stringType)
         {
-            string reslut = "";
+            string result = "";
             switch (stringType?.ToLower())
             {
                 case HtmlElementType.droplist:
                 case HtmlElementType.selectlist:
                 case HtmlElementType.textarea:
                 case HtmlElementType.checkbox:
-                    reslut = HtmlElementType.Contains;
+                    result = HtmlElementType.Contains;
                     break;
                 case HtmlElementType.thanorequal:
-                    reslut = HtmlElementType.ThanOrEqual;
+                    result = HtmlElementType.ThanOrEqual;
                     break;
                 case HtmlElementType.lessorequal:
-                    reslut = HtmlElementType.LessOrequal;
+                    result = HtmlElementType.LessOrequal;
                     break;
                 case HtmlElementType.gt:
-                    reslut = HtmlElementType.GT;
+                    result = HtmlElementType.GT;
                     break;
                 case HtmlElementType.lt:
-                    reslut = HtmlElementType.lt;
+                    result = HtmlElementType.lt;
                     break;
                 case HtmlElementType.like:
-                    reslut = HtmlElementType.like;
+                    result = HtmlElementType.like;
                     break;
                 default:
-                    reslut = HtmlElementType.Equal;
+                    result = HtmlElementType.Equal;
                     break;
             }
-            return reslut;
+            return result;
         }
 
         public static LinqExpressionType GetLinqCondition(this string stringType)
@@ -160,8 +160,8 @@ namespace VOL.Core.Extensions
         {
             if (obj == null)
                 return false;
-            bool reslut = Int32.TryParse(obj.ToString(), out int _number);
-            return reslut;
+            bool result = Int32.TryParse(obj.ToString(), out int _number);
+            return result;
 
         }
         public static bool IsDate(this object str)

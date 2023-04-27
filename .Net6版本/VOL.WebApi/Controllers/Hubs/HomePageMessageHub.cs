@@ -69,7 +69,7 @@ namespace VOL.WebApi.Controllers.Hubs
         /// </summary>
         /// <param name="username"></param>
         /// <returns></returns>
-        private IEnumerable<string> GetCnnectionIds(string username)
+        private IEnumerable<string> GetConnectionIds(string username)
         {
             foreach (var item in _connectionIds)
             {
@@ -92,7 +92,7 @@ namespace VOL.WebApi.Controllers.Hubs
             {
                 return false;
             }
-            await Clients.Clients(GetCnnectionIds(username).ToArray()).SendAsync("ReceiveHomePageMessage", new
+            await Clients.Clients(GetConnectionIds(username).ToArray()).SendAsync("ReceiveHomePageMessage", new
             {
                 //   username,
                 title,

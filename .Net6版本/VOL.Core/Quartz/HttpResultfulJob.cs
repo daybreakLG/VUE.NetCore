@@ -98,7 +98,7 @@ namespace VOL.Core.Quartz
                         ElapsedTime = Convert.ToInt32((DateTime.Now - dateTime).TotalSeconds),
                         ResponseContent = httpMessage,
                         ErrorMsg = exceptionMsg,
-                        StratDate = dateTime,
+                        StartDate = dateTime,
                         Result = exceptionMsg == null ? 1 : 0,
                         EndDate = DateTime.Now
                     };

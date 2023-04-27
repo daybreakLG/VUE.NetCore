@@ -35,7 +35,7 @@ namespace VOL.Core.Extensions
                     msg = "没有主键不能删除"; break;
                 case ResponseType.KeyError:
                     msg = "主键不正确或没有传入主键"; break;
-                case ResponseType.EidtSuccess:
+                case ResponseType.EditSuccess:
                     msg = "编辑成功"; break;
                 case ResponseType.DelSuccess:
                     msg = "删除成功"; break;

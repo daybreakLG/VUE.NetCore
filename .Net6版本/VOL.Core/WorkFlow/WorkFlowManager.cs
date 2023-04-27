@@ -43,8 +43,8 @@ namespace VOL.Core.WorkFlow
 
         private static void Rewrite<T>(T entity, Sys_WorkFlow workFlow, bool changeTableStatus) where T : class
         {
-            var autditProperty = typeof(T).GetProperties().Where(x => x.Name.ToLower() == "auditstatus").FirstOrDefault();
-            if (autditProperty == null)
+            var auditProperty = typeof(T).GetProperties().Where(x => x.Name.ToLower() == "auditstatus").FirstOrDefault();
+            if (auditProperty == null)
             {
                 return;
             }
@@ -72,8 +72,8 @@ namespace VOL.Core.WorkFlow
             if (changeTableStatus)
             {
                 dbContext.Entry(entity).State = EntityState.Detached;
-                autditProperty.SetValue(entity, 0);
-                dbContext.Entry(entity).Property(autditProperty.Name).IsModified = true;
+                auditProperty.SetValue(entity, 0);
+                dbContext.Entry(entity).Property(auditProperty.Name).IsModified = true;
             }
 
             var wlowTableStep = workFlow.Sys_WorkFlowStep.OrderBy(x => x.OrderId).Select(s => new Sys_WorkFlowTableStep()
@@ -103,7 +103,7 @@ namespace VOL.Core.WorkFlow
         /// <param name="entity"></param>
         /// <param name="rewrite">是否重新生成流程</param>
         /// <param name="changeTableStatus">是否修改原表的审批状态</param>
-        public static void AddProcese<T>(T entity, bool rewrite = false, bool changeTableStatus = true) where T : class
+        public static void AddProcess<T>(T entity, bool rewrite = false, bool changeTableStatus = true) where T : class
         {
             string workTable = typeof(T).GetEntityTableName();
 
@@ -163,12 +163,12 @@ namespace VOL.Core.WorkFlow
         /// <param name="entity"></param>
         /// <param name="status"></param>
         /// <param name="remark"></param>
-        /// <param name="autditProperty"></param>
+        /// <param name="auditProperty"></param>
         /// <param name="workFlowExecuting"></param>
         /// <param name="workFlowExecuted"></param>
         /// <returns></returns>
         public static WebResponseContent Audit<T>(T entity, AuditStatus status, string remark,
-            PropertyInfo autditProperty,
+            PropertyInfo auditProperty,
              Func<T, AuditStatus, bool, WebResponseContent> workFlowExecuting,
              Func<T, AuditStatus, List<int>, bool, WebResponseContent> workFlowExecuted,
              bool init = false,
@@ -213,16 +213,16 @@ namespace VOL.Core.WorkFlow
             workFlow.AuditStatus = (int)status;
             if (workFlow == null || workFlow.Sys_WorkFlowTableStep.Count == 0)
             {
-                autditProperty.SetValue(entity, (int)status);
+                auditProperty.SetValue(entity, (int)status);
                 query.Update(entity);
                 dbContext.SaveChanges();
                 return webResponse;
             }
 
-            var currnetStep = workFlow.Sys_WorkFlowTableStep.Where(x => x.OrderId == workFlow.CurrentOrderId).FirstOrDefault();
-            if (currnetStep == null)
+            var currentStep = workFlow.Sys_WorkFlowTableStep.Where(x => x.OrderId == workFlow.CurrentOrderId).FirstOrDefault();
+            if (currentStep == null)
             {
-                autditProperty.SetValue(entity, (int)status);
+                auditProperty.SetValue(entity, (int)status);
                 query.Update(entity);
                 dbContext.SaveChanges();
                 return webResponse;
@@ -235,12 +235,12 @@ namespace VOL.Core.WorkFlow
             {
                 workFlow.CurrentOrderId = nextStep.OrderId;
                 //原表显示审核中状态
-                autditProperty.SetValue(entity, (int)AuditStatus.审核中);
+                auditProperty.SetValue(entity, (int)AuditStatus.审核中);
                 workFlow.AuditStatus = (int)AuditStatus.审核中;
             }
             else
             {
-                autditProperty.SetValue(entity, (int)status);
+                auditProperty.SetValue(entity, (int)status);
             }
             bool isLast = nextStep == null;
 
@@ -256,11 +256,11 @@ namespace VOL.Core.WorkFlow
             query.Update(entity);
 
             var user = UserContext.Current.UserInfo;
-            currnetStep.AuditId = user.User_Id;
-            currnetStep.Auditor = user.UserTrueName;
-            currnetStep.AuditDate = DateTime.Now;
-            currnetStep.AuditStatus = (int)status;
-            currnetStep.Remark = remark;
+            currentStep.AuditId = user.User_Id;
+            currentStep.Auditor = user.UserTrueName;
+            currentStep.AuditDate = DateTime.Now;
+            currentStep.AuditStatus = (int)status;
+            currentStep.Remark = remark;
 
 
             //dbContext.Entry(workFlow).Property("CurrentOrderId").IsModified = true;

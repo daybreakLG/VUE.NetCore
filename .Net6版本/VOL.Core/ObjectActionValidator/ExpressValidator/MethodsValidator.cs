@@ -208,7 +208,7 @@ namespace VOL.Core.ObjectActionValidator
             PropertyInfo[] properties = model.GetType().GetProperties().Where(x => parameters.Contains(x.Name.ToLower())).ToArray();
             foreach (var item in properties)
             {
-                if (!item.ValidationRquiredValueForDbType(item.GetValue(model), out string message))
+                if (!item.ValidationRequiredValueForDbType(item.GetValue(model), out string message))
                 {
                     actionContext.ErrorResult(message);
                     return;

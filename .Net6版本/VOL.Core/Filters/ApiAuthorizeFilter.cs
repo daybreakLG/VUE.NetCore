@@ -73,7 +73,7 @@ namespace VOL.Core.Filters
             //}
 
             DateTime expDate = context.HttpContext.User.Claims.Where(x => x.Type == JwtRegisteredClaimNames.Exp)
-                .Select(x => x.Value).FirstOrDefault().GetTimeSpmpToDate();
+                .Select(x => x.Value).FirstOrDefault().GetTimestampToDate();
             //动态标识刷新token(2021.05.01)
             if ((expDate - DateTime.Now).TotalMinutes < AppSetting.ExpMinutes/ 3 && context.HttpContext.Request.Path != replaceTokenPath)
             {

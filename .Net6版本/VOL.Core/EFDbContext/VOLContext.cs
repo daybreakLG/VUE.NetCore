@@ -22,10 +22,10 @@ namespace VOL.Core.EFDbContext
                 : base()
         {
         }
-        public VOLContext(string connction)
+        public VOLContext(string connection)
             : base()
         {
-            DataBaseName = connction;
+            DataBaseName = connection;
         }
 
         public VOLContext(DbContextOptions<VOLContext> options)

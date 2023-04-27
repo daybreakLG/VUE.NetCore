@@ -175,63 +175,63 @@ namespace VOL.Core.Utilities
         /// <summary>
         /// 拷贝文件
         /// </summary>
-        /// <param name="OrignFile">原始文件</param>
-        /// <param name="NewFile">新文件路径</param>
-        public static void FileCoppy(string OrignFile, string NewFile)
+        /// <param name="originalFile">原始文件</param>
+        /// <param name="newFile">新文件路径</param>
+        public static void FileCopy(string originalFile, string newFile)
         {
-            File.Copy(OrignFile.ReplacePath(), NewFile.ReplacePath(), true);
+            File.Copy(originalFile.ReplacePath(), newFile.ReplacePath(), true);
         }
 
 
         /// <summary>
         /// 删除文件
         /// </summary>
-        /// <param name="Path">路径</param>
-        public static void FileDel(string Path)
+        /// <param name="path">路径</param>
+        public static void FileDel(string path)
         {
-            File.Delete(Path.ReplacePath());
+            File.Delete(path.ReplacePath());
         }
 
         /// <summary>
         /// 移动文件
         /// </summary>
-        /// <param name="OrignFile">原始路径</param>
-        /// <param name="NewFile">新路径</param>
-        public static void FileMove(string OrignFile, string NewFile)
+        /// <param name="originalFile">原始路径</param>
+        /// <param name="newFile">新路径</param>
+        public static void FileMove(string originalFile, string newFile)
         {
-            File.Move(OrignFile.ReplacePath(), NewFile.ReplacePath());
+            File.Move(originalFile.ReplacePath(), newFile.ReplacePath());
         }
 
         /// <summary>
         /// 在当前目录下创建目录
         /// </summary>
-        /// <param name="OrignFolder">当前目录</param>
-        /// <param name="NewFloder">新目录</param>
-        public static void FolderCreate(string OrignFolder, string NewFloder)
+        /// <param name="originalFolder">当前目录</param>
+        /// <param name="newFolder">新目录</param>
+        public static void FolderCreate(string originalFolder, string newFolder)
         {
-            Directory.SetCurrentDirectory(OrignFolder.ReplacePath());
-            Directory.CreateDirectory(NewFloder.ReplacePath());
+            Directory.SetCurrentDirectory(originalFolder.ReplacePath());
+            Directory.CreateDirectory(newFolder.ReplacePath());
         }
 
         /// <summary>
         /// 创建文件夹
         /// </summary>
-        /// <param name="Path"></param>
-        public static void FolderCreate(string Path)
+        /// <param name="path"></param>
+        public static void FolderCreate(string path)
         {
             // 判断目标目录是否存在如果不存在则新建之
-            if (!Directory.Exists(Path.ReplacePath()))
-                Directory.CreateDirectory(Path.ReplacePath());
+            if (!Directory.Exists(path.ReplacePath()))
+                Directory.CreateDirectory(path.ReplacePath());
         }
 
 
-        public static void FileCreate(string Path)
+        public static void FileCreate(string path)
         {
-            FileInfo CreateFile = new FileInfo(Path.ReplacePath()); //创建文件 
-            if (!CreateFile.Exists)
+            FileInfo createFile = new FileInfo(path.ReplacePath()); //创建文件 
+            if (!createFile.Exists)
             {
-                FileStream FS = CreateFile.Create();
-                FS.Close();
+                FileStream fs = createFile.Create();
+                fs.Close();
             }
         }
         /// <summary>
@@ -326,7 +326,7 @@ namespace VOL.Core.Utilities
         /// </summary>
         /// <param name="filePath">文件详细路径</param>
         /// <returns></returns>
-        public static string GetFileAttibe(string filePath)
+        public static string GetFileAttribute(string filePath)
         {
             string str = "";
             filePath = filePath.ReplacePath();
