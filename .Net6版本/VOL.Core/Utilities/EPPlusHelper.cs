@@ -125,8 +125,7 @@ namespace VOL.Core.Utilities
                         //验证字典数据
                         //2020.09.20增加判断数据源是否有值
                         if (!string.IsNullOrEmpty(options.DropNo) && !string.IsNullOrEmpty(value)
-                            &&ignoreSelectValidationFiedls!=null
-                            &&!ignoreSelectValidationFiedls.Contains(property.Name))
+                            && (ignoreSelectValidationFiedls == null || !ignoreSelectValidationFiedls.Contains(property.Name)))
                         {
                             if (options.KeyValues == null)
                             {
