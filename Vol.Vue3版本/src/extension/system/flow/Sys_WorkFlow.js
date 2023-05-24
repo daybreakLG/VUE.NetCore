@@ -52,6 +52,21 @@ let extension = {
       //   });
       //示例：设置修改新建、编辑弹出框字段标签的长度
       // this.boxOptions.labelWidth = 150;
+      this.columns.forEach(x => {
+        if (x.field == "WorkName") {
+          //懒得改代码生成器重新生成超链接
+          x.link = false;
+          x.formatter = (row, column, event) => {
+            return '<a href="javascript:void(0)">' + row.WorkName + '</a>'
+          };
+          //绑定点击事件
+          x.click = (row, column, event) => {
+            this.isLink = true;
+            this.edit(row)
+            this.isLink = false;
+          };
+        }
+      })
     },
     onInited() {
       this.height = this.height - 50;
@@ -83,8 +98,14 @@ let extension = {
     async modelOpenBeforeAsync(row) {
       //点击编辑/新建按钮弹出框前，可以在此处写逻辑，如，从后台获取数据
       this.$refs.gridHeader.open(row);
+      if (this.isLink) {
+        this.$refs.gridHeader.disabled = true;
+      }
+      else {
+        this.$refs.gridHeader.disabled = false;
+      }
       return false;
-    }
+    }   
   }
 };
 export default extension;
