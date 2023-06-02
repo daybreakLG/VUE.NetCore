@@ -1008,30 +1008,6 @@ INSERT INTO "public"."Sys_RoleAuth" VALUES (96, 'Search,Add,Delete,Update', '202
 INSERT INTO "public"."Sys_RoleAuth" VALUES (97, 'Search', '2023-05-13 13:53:24', '超级管理员', 123, '超级管理员', '2023-05-13 13:53:24', 2, NULL);
 INSERT INTO "public"."Sys_RoleAuth" VALUES (98, 'Search', '2023-05-13 13:54:49', '超级管理员', 121, '超级管理员', '2023-05-13 13:54:49', 2, NULL);
 INSERT INTO "public"."Sys_RoleAuth" VALUES (99, 'Search', '2023-05-13 13:54:49', '超级管理员', 126, '超级管理员', '2023-05-13 13:54:49', 2, NULL);
--- ----------------------------
--- Table structure for Sys_Dictionary
--- ----------------------------
-DROP TABLE IF EXISTS "public"."Sys_Dictionary";
-CREATE TABLE "public"."Sys_Dictionary" (
-  "Dic_ID" int4 NOT NULL,
-  "Config" text COLLATE "pg_catalog"."default",
-  "CreateDate" timestamp(6),
-  "CreateID" int4,
-  "Creator" varchar(30) COLLATE "pg_catalog"."default",
-  "DBServer" text COLLATE "pg_catalog"."default",
-  "DbSql" text COLLATE "pg_catalog"."default",
-  "DicName" varchar(100) COLLATE "pg_catalog"."default" NOT NULL,
-  "DicNo" varchar(100) COLLATE "pg_catalog"."default" NOT NULL,
-  "Enable" int2 NOT NULL,
-  "Modifier" varchar(30) COLLATE "pg_catalog"."default",
-  "ModifyDate" timestamp(6),
-  "ModifyID" int4,
-  "OrderNo" int4,
-  "ParentId" int4 NOT NULL,
-  "Remark" text COLLATE "pg_catalog"."default"
-)
-;
-
 
 -- ----------------------------
 -- Table structure for Sys_User
@@ -1115,6 +1091,30 @@ CREATE TABLE "public"."Sys_UserDepartment" (
 -- ----------------------------
 
 -- ----------------------------
+-- Table structure for Sys_Dictionary
+-- ----------------------------
+DROP TABLE IF EXISTS "public"."Sys_Dictionary";
+CREATE TABLE "public"."Sys_Dictionary" (
+  "Dic_ID" int4 NOT NULL,
+  "Config" text COLLATE "pg_catalog"."default",
+  "CreateDate" timestamp(6),
+  "CreateID" int4,
+  "Creator" varchar(30) COLLATE "pg_catalog"."default",
+  "DBServer" text COLLATE "pg_catalog"."default",
+  "DbSql" text COLLATE "pg_catalog"."default",
+  "DicName" varchar(100) COLLATE "pg_catalog"."default" NOT NULL,
+  "DicNo" varchar(100) COLLATE "pg_catalog"."default" NOT NULL,
+  "Enable" int2 NOT NULL,
+  "Modifier" varchar(30) COLLATE "pg_catalog"."default",
+  "ModifyDate" timestamp(6),
+  "ModifyID" int4,
+  "OrderNo" int4,
+  "ParentId" int4 NOT NULL,
+  "Remark" text COLLATE "pg_catalog"."default"
+)
+;
+
+-- ----------------------------
 -- Sequence structure for sys_dictionary_id_seq
 -- ----------------------------
 DROP SEQUENCE IF EXISTS "public"."sys_dictionary_id_seq";
@@ -1147,7 +1147,7 @@ INSERT INTO "public"."Sys_Dictionary" VALUES (32, '{valueField: ''Role_Id'',
  textField: ''RoleName'', 
  containField: [''Role_Id'',''RoleName''],
  handler: null }
-', '2018-06-14 16:48:35', NULL, '测试超级管理员', NULL, 'SELECT Role_Id as ''key'',RoleName as ''value'' FROM Sys_Role WHERE Enable=1
+', '2018-06-14 16:48:35', NULL, '测试超级管理员', NULL, 'SELECT "Role_Id" as "key","RoleName" as "value" FROM "Sys_Role" WHERE "Enable"=1
 ', '角色列表', 'roles', 1, '测试超级管理员', '2018-07-13 15:03:53', 1, 123, 0, 'sql语句需要key,value列，界面才能绑定数据源');
 INSERT INTO "public"."Sys_Dictionary" VALUES (35, '{
  valueField: ''AuditStatus'',
@@ -1169,10 +1169,10 @@ INSERT INTO "public"."Sys_Dictionary" VALUES (38, '{
  textField: ''City'',
   containField:null 
 }', '2018-07-10 14:18:25', NULL, '测试超级管理员', NULL, '
-SELECT  CASE WHEN  CityName=''市辖区'' THEN  ProvinceName ELSE CityName end  as  ''key'',CASE WHEN  CityName=''市辖区'' THEN  ProvinceName ELSE CityName end  as  ''value''  FROM Sys_City AS a 
-INNER JOIN Sys_Province AS b 
-ON a.ProvinceCode=b.ProvinceCode
-WHERE a.CityName<> ''县''', '城市', 'city', 1, '超级管理员', '2020-02-01 22:27:08', 1, NULL, 0, NULL);
+SELECT  CASE WHEN  "CityName"=''市辖区'' THEN  "ProvinceName" ELSE "CityName" end  as  "key",CASE WHEN  "CityName"=''市辖区'' THEN  "ProvinceName" ELSE "CityName" end  as  "value"  FROM "Sys_City" AS a
+INNER JOIN "Sys_Province" AS b
+ON a."ProvinceCode"=b."ProvinceCode"
+WHERE a."CityName"<> ''县''', '城市', 'city', 1, '超级管理员', '2020-02-01 22:27:08', 1, NULL, 0, NULL);
 INSERT INTO "public"."Sys_Dictionary" VALUES (44, '{
  valueField: ''NewsType'',
  textField: ''NewsType'',
@@ -1204,12 +1204,12 @@ INSERT INTO "public"."Sys_Dictionary" VALUES (59, '{
 }', '2018-08-29 15:54:21', 1, '测试超级管理员', NULL, NULL, '手机用户', 'isphone', 1, '超级管理员', '2020-11-20 23:05:48', 1, NULL, 0, NULL);
 INSERT INTO "public"."Sys_Dictionary" VALUES (64, NULL, '2019-09-18 19:25:47', 1, '超级管理员', NULL, NULL, '订单类型', 'ordertype', 1, '超级管理员', '2019-11-01 10:04:21', 1, NULL, 0, 'xxxxx');
 INSERT INTO "public"."Sys_Dictionary" VALUES (65, NULL, '2019-09-19 10:07:23', 1, '超级管理员', NULL, NULL, '商品名称', 'pn', 1, '超级管理员', '2022-07-12 23:28:41', 1, 2, 0, NULL);
-INSERT INTO "public"."Sys_Dictionary" VALUES (66, NULL, '2020-11-20 23:03:56', 1, '超级管理员', NULL, 'SELECT Role_Id AS id,parentId,Role_Id AS [key],RoleName AS value FROM Sys_Role', '级联角色', 'tree_roles', 1, '超级管理员', '2020-11-20 23:08:03', 1, NULL, 0, NULL);
+INSERT INTO "public"."Sys_Dictionary" VALUES (66, NULL, '2020-11-20 23:03:56', 1, '超级管理员', NULL, 'SELECT "Role_Id" AS "id","ParentId" AS "parentId","Role_Id" AS "key","RoleName" AS "value" FROM "Sys_Role"', '级联角色', 'tree_roles', 1, '超级管理员', '2020-11-20 23:08:03', 1, NULL, 0, NULL);
 INSERT INTO "public"."Sys_Dictionary" VALUES (67, NULL, '2020-12-29 21:41:16', 1, '超级管理员', NULL, NULL, 'nav', 'nav', 1, NULL, NULL, NULL, NULL, 0, NULL);
 INSERT INTO "public"."Sys_Dictionary" VALUES (68, NULL, '2022-01-03 18:29:14', 1, '超级管理员', NULL, NULL, '满意度', '满意度', 1, '超级管理员', '2022-06-27 00:52:40', 1, NULL, 0, '表单设计使用');
 INSERT INTO "public"."Sys_Dictionary" VALUES (70, NULL, '2022-09-06 00:48:10', 1, '超级管理员', NULL, NULL, '请求方式', '请求方式', 1, NULL, NULL, NULL, NULL, 0, NULL);
 INSERT INTO "public"."Sys_Dictionary" VALUES (71, NULL, '2022-09-06 00:50:54', 1, '超级管理员', NULL, NULL, '定时任务状态', '定时任务状态', 1, NULL, NULL, NULL, NULL, 0, NULL);
-INSERT INTO "public"."Sys_Dictionary" VALUES (72, NULL, '2023-05-13 08:58:31', 1, '超级管理员', NULL, 'SELECT DepartmentId AS ''key'',DepartmentId AS ''id'',ParentId AS parentId,DepartmentName as ''value'' FROM Sys_Department', '组织机构', '组织机构', 1, NULL, NULL, NULL, NULL, 0, NULL);
+INSERT INTO "public"."Sys_Dictionary" VALUES (72, NULL, '2023-05-13 08:58:31', 1, '超级管理员', NULL, 'SELECT "DepartmentId" AS "key","DepartmentId" AS "id","ParentId" AS "parentId","DepartmentName" as "value" FROM "Sys_Department"', '组织机构', '组织机构', 1, NULL, NULL, NULL, NULL, 0, NULL);
 
 -- ----------------------------
 -- Table structure for Sys_DictionaryList
