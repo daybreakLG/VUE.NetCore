@@ -254,7 +254,7 @@ INSERT INTO "public"."App_TransactionAvgPrice" VALUES (13, '30', 1200.00, '天�
 DROP TABLE IF EXISTS "public"."FormCollectionObject";
 CREATE TABLE "public"."FormCollectionObject" (
   "FormCollectionId" uuid NOT NULL,
-  "FormId" char(36) COLLATE "pg_catalog"."default",
+  "FormId" uuid,
   "Title" text COLLATE "pg_catalog"."default",
   "FormData" text COLLATE "pg_catalog"."default",
   "CreateDate" timestamp(6),
@@ -1098,7 +1098,7 @@ DROP TABLE IF EXISTS "public"."Sys_UserDepartment";
 CREATE TABLE "public"."Sys_UserDepartment" (
   "Id" uuid NOT NULL,
   "UserId" int4 NOT NULL,
-  "DepartmentId" char(36) COLLATE "pg_catalog"."default" NOT NULL,
+  "DepartmentId" uuid NOT NULL,
   "Enable" int4 NOT NULL,
   "CreateID" int4,
   "Creator" varchar(255) COLLATE "pg_catalog"."default",
@@ -1644,7 +1644,7 @@ INSERT INTO "public"."Sys_Menu" VALUES (145, '多表头', '[{"text":"查询","va
 DROP TABLE IF EXISTS "public"."Sys_QuartzLog";
 CREATE TABLE "public"."Sys_QuartzLog" (
   "LogId" uuid NOT NULL,
-  "Id" char(36) COLLATE "pg_catalog"."default",
+  "Id" uuid,
   "TaskName" text COLLATE "pg_catalog"."default",
   "ElapsedTime" int4,
   "StratDate" timestamp(6),
@@ -2286,7 +2286,7 @@ INSERT INTO "public"."Sys_WorkFlow" VALUES ('BE42A851-147A-493A-B42F-3DC7D3061E3
 DROP TABLE IF EXISTS "public"."Sys_WorkFlowStep";
 CREATE TABLE "public"."Sys_WorkFlowStep" (
   "WorkStepFlow_Id" uuid NOT NULL,
-  "WorkFlow_Id" char(36) COLLATE "pg_catalog"."default",
+  "WorkFlow_Id" uuid,
   "StepId" varchar(100) COLLATE "pg_catalog"."default",
   "StepName" varchar(200) COLLATE "pg_catalog"."default",
   "StepType" int4,
@@ -2344,7 +2344,7 @@ INSERT INTO "public"."Sys_WorkFlowStep" VALUES ('E63D434B-A434-44C1-93C2-8A8493C
 DROP TABLE IF EXISTS "public"."Sys_WorkFlowTable";
 CREATE TABLE "public"."Sys_WorkFlowTable" (
   "WorkFlowTable_Id" uuid NOT NULL,
-  "WorkFlow_Id" char(36) COLLATE "pg_catalog"."default",
+  "WorkFlow_Id" uuid,
   "WorkName" varchar(200) COLLATE "pg_catalog"."default",
   "WorkTableKey" varchar(200) COLLATE "pg_catalog"."default",
   "WorkTable" varchar(200) COLLATE "pg_catalog"."default",
@@ -2381,8 +2381,8 @@ INSERT INTO "public"."Sys_WorkFlowTable" VALUES ('D82F4733-9916-4714-BF35-900CEA
 DROP TABLE IF EXISTS "public"."Sys_WorkFlowTableAuditLog";
 CREATE TABLE "public"."Sys_WorkFlowTableAuditLog" (
   "Id" uuid NOT NULL,
-  "WorkFlowTable_Id" char(36) COLLATE "pg_catalog"."default",
-  "WorkFlowTableStep_Id" char(36) COLLATE "pg_catalog"."default",
+  "WorkFlowTable_Id" uuid,
+  "WorkFlowTableStep_Id" uuid,
   "StepId" varchar(100) COLLATE "pg_catalog"."default",
   "StepName" varchar(200) COLLATE "pg_catalog"."default",
   "AuditId" int4,
@@ -2471,8 +2471,8 @@ INSERT INTO "public"."Sys_WorkFlowTableAuditLog" VALUES ('FBF482E7-A0FF-4842-9E3
 DROP TABLE IF EXISTS "public"."Sys_WorkFlowTableStep";
 CREATE TABLE "public"."Sys_WorkFlowTableStep" (
   "Sys_WorkFlowTableStep_Id" uuid NOT NULL,
-  "WorkFlowTable_Id" char(36) COLLATE "pg_catalog"."default" NOT NULL,
-  "WorkFlow_Id" char(36) COLLATE "pg_catalog"."default",
+  "WorkFlowTable_Id" uuid NOT NULL,
+  "WorkFlow_Id" uuid,
   "StepId" varchar(100) COLLATE "pg_catalog"."default",
   "StepName" varchar(200) COLLATE "pg_catalog"."default",
   "StepType" int4,
