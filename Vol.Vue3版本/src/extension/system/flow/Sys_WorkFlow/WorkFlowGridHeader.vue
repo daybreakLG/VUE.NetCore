@@ -1,12 +1,12 @@
 <template>
   <vol-box :lazy="false" v-model="model" :title="isAdd ? '新建流程' : '编辑流程'" :width="width" :padding="0">
     <div :style="{ height: height + 'px' }">
-      <flow-panel ref="flow"></flow-panel>
+      <flow-panel ref="flow" :disabled="disabled"></flow-panel>
     </div>
     <template #footer>
       <div style="text-align: center;">
         <el-button type="default" size="mini" @click="model = false">取消</el-button>
-        <el-button type="primary" size="mini" @click="save">保存</el-button>
+        <el-button type="primary" size="mini" @click="save" v-if="!disabled">保存</el-button>
       </div>
     </template>
   </vol-box>
@@ -23,6 +23,7 @@ export default {
   },
   data() {
     return {
+      disabled:false,
       nodeList: [],
       lineList: [],
       model: false,
@@ -83,11 +84,11 @@ export default {
         }, this.isAdd);
         Object.assign(this.$refs.flow.formFields, row);
         if (this.isAdd) {
-          this.$refs.flow.formFields.WorkName="";
-          this.$refs.flow.formFields.WorkTable="";
-          this.$refs.flow.formFields.WorkTableName="";
-          this.$refs.flow.formFields.Remark="";
-          this.$refs.flow.formFields.Weight=1;
+          this.$refs.flow.formFields.WorkName = "";
+          this.$refs.flow.formFields.WorkTable = "";
+          this.$refs.flow.formFields.WorkTableName = "";
+          this.$refs.flow.formFields.Remark = "";
+          this.$refs.flow.formFields.Weight = 1;
         }
         if (this.$refs.flow) {
           this.$refs.flow.$refs.nodeForm.$refs.filter.getOptions(row.WorkTable);
@@ -95,7 +96,7 @@ export default {
           this.$refs.flow.$refs.form.reset(
             Object.keys(row).length
               ? row
-              : { WorkName: '', WorkTable: '', WorkTableName: '', Remark: '',Weight:1 }
+              : { WorkName: '', WorkTable: '', WorkTableName: '', Remark: '', Weight: 1 }
           );
         }
       });
@@ -208,7 +209,7 @@ export default {
               value: Array.isArray(m.value) ? m.value.join(',') : m.value
             }
           });
-          item.Filters =JSON.stringify(item.Filters)
+          item.Filters = JSON.stringify(item.Filters)
         } else {
           item.Filters = null;
         }
