@@ -497,6 +497,14 @@ export default {
         let file = this.files[index];
         if (file.input) {
           let name = file.name.split('.');
+          //2023.06.06修复文件上传后,由于特殊字符造成不能下载的问题
+          let newName = file.name.replaceAll(/[\xa0]+/g, ' ').replaceAll(/[\xc2]+/g, ' ')
+          if (newName!=file.name) {
+            file = new File([file], newName, {
+                  type: file.type
+                });
+                this.files[index]=file
+          }
           name = name[name.length - 1].toLocaleLowerCase();
           let isImg = this.imgTypes.indexOf(name) != -1;
           if (isImg && (name == 'jpg' || name == 'jpeg')) {
