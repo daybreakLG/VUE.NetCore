@@ -67,7 +67,8 @@ namespace VOL.System.Services
                 });
                 user.Token = token;
                 webResponse.Data = new { token, userName = user.UserTrueName, img = user.HeadImageUrl };
-                repository.Update(user, x => x.Token, true);
+                user.LastLoginDate = DateTime.Now;
+                repository.Update(user, x => new { x.Token, x.LastLoginDate }, true);
                 UserContext.Current.LogOut(user.User_Id);
 
                 loginInfo.Password = string.Empty;
