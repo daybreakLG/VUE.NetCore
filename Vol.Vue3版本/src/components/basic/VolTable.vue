@@ -32,7 +32,7 @@
       tooltip-effect="dark"
       :height="realHeight"
       :max-height="realMaxHeight"
-      :data="url ? rowData : tableData"
+      :data="url ? rowData : paginationHide ? tableData : tableData.slice((paginations.page - 1) * paginations.size, paginations.page * paginations.size)"
       border
       :row-class-name="initIndex"
       :cell-style="getCellStyle"
@@ -478,6 +478,7 @@ export default defineComponent({
     'tableData.length': {
       handler(newLen, oldLen) {
         this.watchRowSelectChange(newLen, oldLen);
+        this.paginations.total = newLen;
       }
     },
     'rowData.length': {
