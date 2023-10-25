@@ -36,7 +36,8 @@ const store = new Vuex.Store({
 		clearUserInfo(state) {
 			state.permission = [];
 			state.userInfo = null;
-			uni.clearStorage(app_user_token);
+			uni.removeStorageSync(app_user_token);
+			// uni.clearStorage(app_user_token);
 		},
 	},
 	actions: {

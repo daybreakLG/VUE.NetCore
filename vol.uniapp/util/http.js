@@ -7,6 +7,19 @@ if (process.env.NODE_ENV === 'development') {
    ipAddress = "https://api.volcore.xyz/"
 }
 
+function instance() {
+	const backendUrl = uni.getStorageSync('backendUrl');
+	if (!ipAddress) {
+		uni.navigateTo({
+			url: '/pages/login/ConfigPage'
+		});
+	}
+	if(backendUrl && ipAddress != backendUrl)
+	{
+		ipAddress = backendUrl;
+	}
+}
+
 function post(url, data, loading) {
 	return request(url, 'POST', data, loading);
 }
@@ -28,6 +41,7 @@ function request(url, method, data, loading) {
 	if (url.startsWith("/")) {
 		url = url.substr(1)
 	}
+	instance();
 	url = ipAddress + url;
 	var _header = {};
 	var _token = getToken();
@@ -110,6 +124,7 @@ function request(url, method, data, loading) {
 
 
 export default {
+	instance,
 	get,
 	post,
 	request,
