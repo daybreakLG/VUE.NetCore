@@ -19,7 +19,7 @@
 				:customStyle="{'border-radius': '10rpx'}" size="large" type="primary" text="登录">
 			</u-button>
 		</view>
-		<view>
+		<view  style="margin-bottom: 40rpx;">
 			<u-button type="warning" @click="goToConfig">配置后台地址</u-button>
 		</view>
 		<view style="margin-top: -20rpx;">
