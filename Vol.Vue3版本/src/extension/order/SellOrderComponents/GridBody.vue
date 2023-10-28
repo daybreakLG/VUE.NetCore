@@ -15,6 +15,7 @@ export default {
       model: false
     };
   },
+  emits: ['parentCall'],
   methods: {
     test() {
       this.$emit("parentCall", $vue => {

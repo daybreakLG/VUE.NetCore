@@ -10,6 +10,7 @@ let extension = {
   components: {
     gridHeader: gridHeader,
     gridBody: {
+      emits: ['parentCall'],
       render() {
         return h(resolveComponent('ElAlert'), {
           style: { 'margin-bottom': '12px' },
@@ -52,7 +53,7 @@ let extension = {
       this.editFormOptions.forEach(x => {
         x.forEach(item => {
           if (item.field == 'HeadImageUrl') {
-           
+
             //选择文件时
             item.onChange=(files)=>{
                console.log('选择文件事件')
@@ -113,7 +114,7 @@ let extension = {
         }
       }
 
-      //设置界面上最多可显示的按钮数量 
+      //设置界面上最多可显示的按钮数量
       this.maxBtnLength = 6;
 
       // 第2个弹出框操作

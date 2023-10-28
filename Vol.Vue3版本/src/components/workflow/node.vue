@@ -32,6 +32,7 @@ export default {
             default: false
         }
     },
+    emits: ['clickNode', 'changeNodeSite', 'delNode'],
     data() {
         return {}
     },

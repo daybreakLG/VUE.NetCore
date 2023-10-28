@@ -543,6 +543,7 @@ export default {
     "vol-box": VolBox,
     preview: VolFormPreview,
   },
+  emits: ['save'],
   data() {
     return {
       options:{},

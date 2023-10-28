@@ -13,6 +13,7 @@ let extension = {
     //查询界面扩展组件
     gridHeader: gridHader,
     gridBody: {
+      emits: ['parentCall'],
       render() {
         return [
           h(

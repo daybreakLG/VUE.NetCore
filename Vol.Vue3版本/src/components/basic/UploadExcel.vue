@@ -59,6 +59,7 @@
 //目前只支持单个Excel上传，其他功能开发中...
 export default {
   components: {},
+  emits: ['importExcelAfter'],
   props: {
     url: {
       type: String,

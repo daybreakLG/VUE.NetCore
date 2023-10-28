@@ -5,6 +5,7 @@ let extension = {
         //扩展组件引入方式
         gridHeader: '',
         gridBody: {
+            emits: ['parentCall'],
             render () {
                 return [
                     h(resolveComponent('el-alert'), {

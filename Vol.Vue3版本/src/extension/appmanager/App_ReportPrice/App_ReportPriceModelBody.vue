@@ -112,6 +112,7 @@
 import VolTable from "@/components/basic/VolTable.vue";
 export default {
   components: { VolTable },
+  emits: ['parentCall'],
   data() {
     return {
       //从表1

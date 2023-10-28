@@ -6,6 +6,7 @@ let extension = {
     //表单header、content、footer对应位置扩充的组件
     gridHeader: '', //{ template: "<div>扩展组xx件</div>" },
     gridBody: {
+      emits: ['parentCall'],
       render() {
         return [
           h(resolveComponent('el-alert'), {
@@ -31,12 +32,12 @@ let extension = {
       //设置页面上显示的按钮个数(不是必须的)
       this.maxBtnLength = 7;
       //this.boxButtons弹出框的按钮,this.detailOptions.buttons，同样适用上面上方法
-      //2021.07.17更新volform.vue组件后才能使用 
+      //2021.07.17更新volform.vue组件后才能使用
       this.editFormOptions.forEach(x => {
         x.forEach(option => {
           if (option.field == "Date") {
             option.min = "2021-07-01 00:00";
-            option.max = Date.now();//日期最大值"2021-07-20 00:00" 
+            option.max = Date.now();//日期最大值"2021-07-20 00:00"
           }
 
         })
@@ -46,8 +47,8 @@ let extension = {
           option.normal = true;
         }
       })
-      //如果要设置查询的日期范围选择同上 
-      //this.searchFormOptions.forEach 
+      //如果要设置查询的日期范围选择同上
+      //this.searchFormOptions.forEach
 
       //设置显示所有查询条件
       // this.setFiexdSearchForm(true);

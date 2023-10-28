@@ -5,6 +5,7 @@ let extension = {
     //表单header、content、footer对应位置扩充的组件
     gridHeader: '',
     gridBody: {
+      emits: ['parentCall'],
       render () {
           return [
               h(resolveComponent('el-alert'), {

@@ -5,6 +5,7 @@ let extension = {
     //表单header、content、footer对应位置扩充的组件
     gridHeader: '',
     gridBody: {
+      emits: ['parentCall'],
       render(h) {
         return (
           <el-alert
@@ -80,7 +81,7 @@ let extension = {
               {/* 通过条件判断,要显示的按钮 */}
               {
                 /*  {
-                      index % 2 === 1 
+                      index % 2 === 1
                       ?<el-button>修改</el-button>
                       : <el-button>设置</el-button>
                   } */
@@ -364,7 +365,7 @@ let extension = {
       if (rowIndex % 2 === 0) {
         if (columnIndex === 6) {
           return [1, 2]
-        } 
+        }
         else if (columnIndex === 5) {
            return [0, 0]
         }

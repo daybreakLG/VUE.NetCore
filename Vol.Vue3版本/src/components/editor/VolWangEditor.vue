@@ -42,6 +42,7 @@ export default {
     },
   },
   name: "wang-editor",
+  emits: ['update:modelValue'],
   data() {
     return {
       lastHtml: "",

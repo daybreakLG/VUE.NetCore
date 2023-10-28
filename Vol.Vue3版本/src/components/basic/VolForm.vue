@@ -561,6 +561,7 @@ export default defineComponent({
       import('@/components/editor/VolWangEditor.vue')
     )
   },
+  emits: ['update:formFields', 'dicInited'],
   props: {
     loadKey: {
       // 是否加载formRules字段配置的数据源

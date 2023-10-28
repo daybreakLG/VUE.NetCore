@@ -446,7 +446,7 @@
       <VolUpload
       style="text-align: center; "
       :autoUpload="currentColumn.edit.autoUpload"
-     
+
       :multiple="currentColumn.edit.multiple"
       :url="uploadUrl"
       :max-file="currentColumn.edit.maxFile"
@@ -490,9 +490,18 @@ export default defineComponent({
     }
   },
   components: { 'table-render': VolTableRender,
-  VolUpload: defineAsyncComponent(() =>import("@/components/basic/VolUpload.vue") ),
-  VolBox: defineAsyncComponent(() => import("@/components/basic/VolBox.vue")),
-},
+    VolUpload: defineAsyncComponent(() =>import("@/components/basic/VolUpload.vue") ),
+    VolBox: defineAsyncComponent(() => import("@/components/basic/VolBox.vue")),
+  },
+  emits: [
+    'loadBefore',
+    'loadAfter',
+    'rowChange',
+    'selectionChange',
+    'rowClick',
+    'rowDbClick',
+    'dicInited'
+  ],
   props: {
     rowKey: {
       // 树形结构的主键字段，如果设置值默认会开启树形table；注意rowKey字段的值必须是唯一（2021.05.02）
@@ -1866,7 +1875,7 @@ export default defineComponent({
 
 }
 .small-table ::v-deep(.cell-tag) {
-  padding: 0 5px !important; 
+  padding: 0 5px !important;
   height: 19px;
 }
 </style>

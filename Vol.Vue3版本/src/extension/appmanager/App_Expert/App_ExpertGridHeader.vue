@@ -27,7 +27,7 @@
                  style="height: 358px;">
           <el-tab-pane>
             <template #label>  <span ><i class="el-icon-date"></i> 我的行程</span></template>
-          
+
             我的行程
           </el-tab-pane>
           <el-tab-pane :lazy="true"
@@ -49,7 +49,7 @@
              :width="700"
              :padding="15">
   <div>当前操作的行数据{{JSON.stringify(model.box3Row)}}</div>
-        <template #footer> 
+        <template #footer>
       <div >
         <el-button type="primary"
         size="mini"
@@ -66,6 +66,7 @@ import VolBox from "@/components/basic/VolBox.vue";
 export default {
   components: { "vol-box": VolBox },
   methods: {},
+  emits: ['parentCall'],
   data() {
     return {
       model: {
@@ -73,7 +74,7 @@ export default {
         box1: false,
         box1Text: "",
         box2: false,
-        box3: false,   
+        box3: false,
         box3Row: {},
       },
     };

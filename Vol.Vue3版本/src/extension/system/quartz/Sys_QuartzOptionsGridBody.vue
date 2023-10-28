@@ -38,6 +38,7 @@ import QuartzLog from '@/views/system/quartz/Sys_QuartzLog';
 export default {
   components: { 'vol-box': VolBox, QuartzLog },
   methods: {},
+  emits: ['parentCall'],
   data() {
     return {
       model: false
