@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Dm;
+using Microsoft.EntityFrameworkCore;
 using MySqlConnector;
 using Npgsql;
 using System;
@@ -73,6 +74,10 @@ namespace VOL.Core.DBManager
             {
                 return new NpgsqlConnection(connString);
             }
+            if (DBType.Name == DbCurrentType.DM.ToString())
+            {
+                return new DmConnection(connString);
+            }
             return new SqlConnection(connString); 
         }
 
@@ -97,6 +102,10 @@ namespace VOL.Core.DBManager
             if (dbCurrentType == DbCurrentType.PgSql)
             {
                 return new NpgsqlConnection(connString);
+            }
+            if (dbCurrentType == DbCurrentType.DM)
+            {
+                return new DmConnection(connString);
             }
             return new SqlConnection(connString);
 
