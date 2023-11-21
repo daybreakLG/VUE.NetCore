@@ -353,6 +353,7 @@
               :file-click="item.fileClick"
               :remove-before="item.removeBefore"
               :downLoad="item.downLoad ? true : false"
+              :accept="item.accept"
             ></vol-upload>
             <el-cascader
               :size="size"
