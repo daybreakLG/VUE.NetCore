@@ -1,4 +1,4 @@
-﻿using VOL.Builder.Utility;
+using VOL.Builder.Utility;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyModel;
 using Newtonsoft.Json;
@@ -83,7 +83,8 @@ namespace VOL.Builder.Services
                     pId = c.ParentId,
                     parentId = c.ParentId,
                     name = c.ColumnCNName,
-                    orderNo = c.OrderNo
+                    orderNo = c.OrderNo,
+                    to=c.TableName
                 }).OrderByDescending(c => c.orderNo).ToListAsync();
             var treeList = treeData.Select(a => new
             {
@@ -91,7 +92,8 @@ namespace VOL.Builder.Services
                 a.pId,
                 a.parentId,
                 a.name,
-                isParent = treeData.Select(x => x.pId).Contains(a.id)
+                isParent = treeData.Select(x => x.pId).Contains(a.id),
+                a.to
             });
             string startsWith = WebProject.Substring(0, WebProject.IndexOf('.'));
             return (treeList.Count() == 0 ? "[]" : treeList.Serialize() ?? "", ProjectPath.GetProjectFileName(startsWith));
