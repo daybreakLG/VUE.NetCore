@@ -302,7 +302,8 @@ export default defineComponent({
     const initTree = () => {
       http.post("/api/menu/getMenu", {}, true).then((x) => {
         x.forEach(item=>{
-          item.icon='el-icon-menu';
+          if(item.icon==false)
+            item.icon='el-icon-menu';
           if (item.menuType==1&&!item.parentId) {
             item.name="(app)"+item.name;
           }
