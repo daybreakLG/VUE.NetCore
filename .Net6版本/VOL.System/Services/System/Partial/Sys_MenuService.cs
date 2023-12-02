@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -44,7 +44,8 @@ namespace VOL.System.Services
                  parentId = a.ParentId,
                  name = a.MenuName,
                  a.MenuType,
-                 a.OrderNo
+                 a.OrderNo,
+                 a.Icon
              })).OrderByDescending(a => a.OrderNo)
                 .ThenByDescending(q => q.parentId).ToList();
 
