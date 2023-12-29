@@ -19,6 +19,9 @@
 				:customStyle="{'border-radius': '10rpx'}" size="large" type="primary" text="登录">
 			</u-button>
 		</view>
+		<view  style="margin-bottom: 40rpx;">
+			<u-button type="warning" @click="goToConfig">配置后台地址</u-button>
+		</view>
 		<view style="margin-top: -20rpx;">
 			<vol-alert type="primary">
 				<view>演示帐号：admin666 密码：123456</view>
@@ -53,6 +56,11 @@
 			}
 		},
 		methods: {
+			goToConfig() {
+				uni.navigateTo({
+					url: '/pages/login/ConfigPage'
+				});
+			},
 			login() {
 				if (this.base.isEmpty(this.userInfo.userName))
 					return this.$toast("请输入用户名");
