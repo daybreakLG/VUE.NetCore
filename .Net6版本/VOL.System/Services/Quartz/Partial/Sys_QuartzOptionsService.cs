@@ -49,6 +49,11 @@ namespace VOL.System.Services
         {
             AddOnExecuting = (Sys_QuartzOptions options, object list) =>
             {
+                if (CronExpression.IsValidExpression(options.CronExpression) == false)
+                {
+                    return webResponse.Error("Corn表达式错误");
+                }
+
                 options.Status = (int)TriggerState.Paused;
                 return webResponse.OK();
             };
@@ -72,6 +77,16 @@ namespace VOL.System.Services
 
         public override WebResponseContent Update(SaveModel saveModel)
         {
+            UpdateOnExecuting = (Sys_QuartzOptions options, object addList, object updateList, List<object> delKeys) =>
+            {
+                if (CronExpression.IsValidExpression(options.CronExpression) == false)
+                {
+                    return webResponse.Error("Corn表达式错误");
+                }
+
+                return webResponse.OK();
+            };
+
             UpdateOnExecuted = (Sys_QuartzOptions options, object addList, object updateList, List<object> delKeys) =>
             {
                 _schedulerFactory.Update(options).GetAwaiter().GetResult();
