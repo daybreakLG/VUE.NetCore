@@ -7,6 +7,7 @@ let extension = {
         //表单header、content、footer对应位置扩充的组件
         gridHeader:gridHeader,//{ template: "<div>扩展组xx件</div>" },
         gridBody: {
+            emits: ['parentCall'],
             render() {
               return [
                 h(resolveComponent('el-alert'), {
@@ -44,7 +45,7 @@ let extension = {
                 click: (row) => {
                     this.$refs.gridHeader.open(row);
                 }
-            }, 
+            },
              {
                 title: "预览",
                 field: "预览",

@@ -34,6 +34,7 @@ export default {
         VolForm,
         'node-filter': nodeFilter
     },
+    emits: ['setLineLabel', 'repaintEverything'],
     props: {
         disabled:{
             typeof:Boolean,

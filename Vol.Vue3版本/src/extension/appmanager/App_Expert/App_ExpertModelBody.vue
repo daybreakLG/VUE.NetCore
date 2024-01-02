@@ -28,6 +28,7 @@ export default {
     VolBox: VolBox,
     VolTable: VolTable,
   },
+  emits: ['parentCall'],
   data() {
     return {
       model: false,

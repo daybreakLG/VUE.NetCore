@@ -14,6 +14,7 @@
 <script>
 import { ref, defineComponent } from "vue";
 export default defineComponent({
+  emits: ['parentCall'],
   setup(props, context) {
     const close = () => {
       context.emit("parentCall", ($parent) => {

@@ -33,6 +33,7 @@ export default defineComponent({
       model: false,
     };
   },
+  emits: ['parentCall'],
   components: {
     VolBox: VolBox,
     VolUpload:defineAsyncComponent( () => import("@/components/basic/VolUpload.vue"))

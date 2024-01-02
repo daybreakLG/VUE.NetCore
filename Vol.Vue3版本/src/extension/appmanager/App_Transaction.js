@@ -10,6 +10,7 @@ let extension = {
     //     2、 设置默认查询值(下拉框、默认日期)、查询界面表高度等,具体见App_Transaction.js配置与说明</template>\
     //    </Alert>' },
     gridBody: {
+      emits: ['parentCall'],
       render() {
         return h(
           resolveComponent('ElAlert'),

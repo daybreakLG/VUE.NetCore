@@ -29,6 +29,7 @@ let extension = {
     //表单header、content、footer对应位置扩充的组件
     gridHeader: gridHeader,
     gridBody: {
+      emits: ['parentCall'],
       render() {
         return [
           h(resolveComponent('el-alert'), {
@@ -50,7 +51,7 @@ let extension = {
   buttons: { //根据需要自行实现扩展按钮
     //注：没有编辑或新建权限的情况下，是不会显示此处添加的扩展按钮，如果仍需要显示此处的按钮，可以把按钮在methods的onInited方法中添加,如：this.boxButtons.push(...)
     view: [//ViewGrid查询界面按钮
-      
+
     ],
     box: //新建、编辑弹出框按钮
       [//ViewGrid查询界面按钮
@@ -118,7 +119,7 @@ let extension = {
       }
      ])
 
-      //获取订单类型select配置，当前订单类型select改变值时，动态设置Remark,SellNo两个字段是否显示 
+      //获取订单类型select配置，当前订单类型select改变值时，动态设置Remark,SellNo两个字段是否显示
       var orderTypeOption = this.getFormOption("OrderType");
       orderTypeOption.onChange = (val) => {
         //当订单类型select改变值时，如果选中的是发货(对应字典编号为2)，emark,SellNo隐藏，否则显示出来
@@ -129,7 +130,7 @@ let extension = {
       //点击单元格编辑与结束编辑(默认是点击单元格编辑，鼠标离开结束编辑)
       this.detailOptions.clickEdit = true;
 
-  
+
       //设置主表合计
       this.summary = true;
       //设置明细表合计
@@ -343,7 +344,7 @@ let extension = {
       //   _result = result;
       // })
       // console.log(result);
-      //返回false不会弹出框 
+      //返回false不会弹出框
       //this.$message.error("不能打开弹出框 ");
       return true;
     },
@@ -360,11 +361,11 @@ let extension = {
     },
 
     //方式2,通过打开弹出框时触发显示与隐藏
-    modelOpenAfter(row) {  //编辑或新建时，根据不同的情况控制字段是否显示 
+    modelOpenAfter(row) {  //编辑或新建时，根据不同的情况控制字段是否显示
       //   this.editFormOptions.forEach(x => {
       //     x.forEach(item => {
       //       if (item.field == "Remark" || item.field == "SellNo") {
-      //         //如果不是新建，则隐藏Remark,SellNo两个字段是否显示 
+      //         //如果不是新建，则隐藏Remark,SellNo两个字段是否显示
       //          //也可以根据row当前编辑行的值来处理
       //         this.$set(item, "hidden", this.currentAction != "Add")
       //       }

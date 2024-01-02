@@ -26,6 +26,7 @@ export default {
     VolBox: VolBox,
     VolTable: VolTable,
   },
+  emits: ['parentCall'],
   data() {
     return {
       model: false,
@@ -93,7 +94,7 @@ export default {
             Remark: c.Remark
           }
         })
-       
+
         //可以清空明细表数据
         //$parent.$refs.detail.rowData.splice(0);
         //回写到明细表格

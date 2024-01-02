@@ -60,6 +60,7 @@ export default defineComponent({
   components: {
     VolBox
   },
+  emits: ['parentCall'],
   setup(props, context) {
     const search = () => {
       context.emit('parentCall', ($parent) => {

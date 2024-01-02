@@ -34,6 +34,7 @@ export default {
   components: {
     VolTable,
   },
+  emits: ['parentCall'],
   methods: {
     loadBefore(params, callback) {
       //设置查询 条件

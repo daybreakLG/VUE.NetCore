@@ -27,9 +27,10 @@
 </template>
 
 <script>
-import { defineComponent, ref, watch, watchEffect } from 'vue';
+import { defineComponent, ref, watch, computed } from 'vue';
 
 export default defineComponent({
+  emits: ['update:modelValue', 'fullscreen'],
   props: {
     modelValue: false,
     lazy: {
@@ -75,7 +76,7 @@ export default defineComponent({
       //2021.07.11增加弹出框关闭事件
       type: Function,
       default: (iconClick) => {
-        return true;        
+        return true;
       }
     },
     footer:{ //是否显示底部按钮
@@ -87,18 +88,21 @@ export default defineComponent({
   setup(props, context) {
     const clientHeight = document.body.clientHeight * 0.95 - 60;
     const inited = ref(true);
-    const vmodel = ref(false);
-    const footer = ref(false);
+    const vmodel = computed({
+      get: () => props.modelValue,
+      set: (val) => context.emit("update:modelValue", val)
+    });
+    const footer = computed(() => !!context.slots.footer);
     const top = ref(100);
-    vmodel.value = props.modelValue;
-    footer.value = !!context.slots.footer;
+    // vmodel.value = props.modelValue;
+    // footer.value = !!context.slots.footer;
     const contentHeight = ref(200);
     contentHeight.value = props.height;
     const handleClose = (done, iconClose) => {
       let result = props.onModelClose(!!iconClose);
       if (result === false) return;
-      vmodel.value = false;
-      context.emit("update:modelValue", false);
+      // vmodel.value = false;
+      // context.emit("update:modelValue", false);
       done && done();
     };
     const calcHeight = (val) => {
@@ -111,12 +115,15 @@ export default defineComponent({
       // return (props.height + 56) / -2 + 'px';
     };
     top.value = calcHeight();
+    /**
     watch(
       () => props.modelValue,
       (newVal, oldVal) => {
         vmodel.value = newVal;
       }
     );
+    */
+
     watch(
       () => props.height,
       (newVal, oldVal) => {

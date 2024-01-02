@@ -129,6 +129,10 @@ export default defineComponent({
         $message.success('登录成功,正在跳转!');
         store.commit('setUserInfo', result.data);
         router.push({ path: '/' });
+      },
+      (error) => {
+        loading.value = false
+        return Promise.reject(error)
       });
     };
     const loginPress = (e) => {

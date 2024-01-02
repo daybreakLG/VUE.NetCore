@@ -185,18 +185,15 @@
               </el-button>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item
-                    @click="changeDropdown(item.name)"
-                    :name="item.name"
+                  <template
                     v-show="!item.hidden"
-                    v-for="(item, dIndex) in buttons.slice(
-                      maxBtnLength,
-                      buttons.length
-                    )"
+                    v-for="(item, dIndex) in buttons.slice(maxBtnLength, buttons.length)"
                     :key="dIndex"
                   >
-                    <i :class="item.icon"></i> {{ item.name }}</el-dropdown-item
-                  >
+                    <el-dropdown-item @click="changeDropdown(item.name)" :name="item.name">
+                      <i :class="item.icon"></i> {{ item.name }}
+                    </el-dropdown-item>
+                  </template>
                 </el-dropdown-menu>
               </template>
             </el-dropdown>

@@ -21,6 +21,7 @@ var mousePosition = {
 }
 
 export default {
+    emits: ['addNode'],
     data() {
         return {
             activeNames: '1',

@@ -76,6 +76,7 @@ import VolTable from "@/components/basic/VolTable.vue";
 
 export default {
   components: { VolTable },
+  emits: ['parentCall'],
   methods: {
     del() {
       let rows = this.$refs.table.getSelected();

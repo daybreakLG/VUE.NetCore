@@ -21,6 +21,7 @@ export default {
     FlowPanel,
     VolBox
   },
+  emits: ['parentCall'],
   data() {
     return {
       nodeList: [],
@@ -186,7 +187,7 @@ export default {
               ParentId: [node.StepId], //父级id
               StepId: item.id,
               StepName: item.name,
-              StepAttrType: item.type, //节点类型.start开始，end结束 
+              StepAttrType: item.type, //节点类型.start开始，end结束
               StepType: item.auditType,//审核类型,角色，用户，部门(这里后面考虑同时支持多个角色、用户、部门)
               //审核选择的值角色，用户，部门(这里后面考虑同时支持多个角色、用户、部门)
               StepValue: item.auditType == 1 ? item.userId.join(',') : (item.auditType == 2 ? item.roleId : item.deptId),

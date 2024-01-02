@@ -5,6 +5,7 @@ let extension = {
   components: {//动态扩充组件或组件路径
     gridHeader: '',
     gridBody: {
+      emits: ['parentCall'],
       render() {
         return h(resolveComponent('el-alert'), {
           type: "success",

@@ -5,6 +5,7 @@ let extension = {
   components: {
     gridHeader: ``,
     gridBody: {
+      emits: ['parentCall'],
       render() {
         return [
           h(resolveComponent('el-alert'), {

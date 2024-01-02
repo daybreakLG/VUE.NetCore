@@ -8,6 +8,7 @@ let extension = {
     //表单header、content、footer对应位置扩充的组件
     gridHeader: '',//{ template: "<div>扩展组xx件</div>" },
     gridBody: {
+      emits: ['parentCall'],
       render() {
         return [
           h(resolveComponent('el-alert'), {
@@ -45,7 +46,7 @@ let extension = {
       //获取明细表备注列，给备注列添加选择数据操作
 
       this.detailOptions.buttons.unshift({
-        'name': '选择数据', 
+        'name': '选择数据',
         icon: "el-icon-plus",
         onClick: () => {
           this.$refs.modelBody.open();
