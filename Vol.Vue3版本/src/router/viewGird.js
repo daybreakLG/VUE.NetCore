@@ -129,6 +129,22 @@ let viewgird = [
         path: '/Sys_Department',
         name: 'Sys_Department',
         component: () => import('@/views/system/system/Sys_Department.vue')
+    }    ,{
+        path: '/OrDetail',
+        name: 'OrDetail',
+        component: () => import('@/views/order/ordetail/OrDetail.vue')
+    }    ,{
+        path: '/Order',
+        name: 'Order',
+        component: () => import('@/views/order/order/Order.vue')
+    }    ,{
+        path: '/Trde',
+        name: 'Trde',
+        component: () => import('@/views/order/trde/Trde.vue')
+    }    ,{
+        path: '/OrderHeader2',
+        name: 'OrderHeader2',
+        component: () => import('@/views/order/orderheader2/OrderHeader2.vue')
     }]
 
 export default viewgird

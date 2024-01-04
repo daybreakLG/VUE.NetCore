@@ -31,6 +31,7 @@ namespace VOL.Builder.Services
         private string webProject = null;
         private string apiNameSpace = null;
         private string startName = "";
+
         private string StratName
         {
             get
@@ -42,6 +43,7 @@ namespace VOL.Builder.Services
                 return startName;
             }
         }
+
         private string WebProject
         {
             get
@@ -56,6 +58,7 @@ namespace VOL.Builder.Services
                 return webProject;
             }
         }
+
         private string ApiNameSpace
         {
             get
@@ -97,7 +100,6 @@ namespace VOL.Builder.Services
             string startsWith = WebProject.Substring(0, WebProject.IndexOf('.'));
             return (treeList.Count() == 0 ? "[]" : treeList.Serialize() ?? "", ProjectPath.GetProjectFileName(startsWith));
             ;
-
         }
 
         /// <summary>
@@ -156,7 +158,6 @@ DISTINCT
                 table_name = ?tableName {GetMysqlTableSchema()};";
         }
 
-
         /// <summary>
         /// 获取SqlServer表结构信息
         /// </summary>
@@ -164,9 +165,9 @@ DISTINCT
         private string GetSqlServerModelInfo()
         {
             return $@"
-	SELECT CASE WHEN t.ColumnType IN ('DECIMAL','smallmoney','money') THEN 
+	SELECT CASE WHEN t.ColumnType IN ('DECIMAL','smallmoney','money') THEN
                     CONVERT(VARCHAR(30),t.Prec)+','+CONVERT(VARCHAR(30),t.Scale)  ELSE ''
-                     END 
+                     END
                     AS Prec_Scale,t.ColumnType,t.ColumnName
                       FROM (
                     SELECT col.prec AS  'Prec',col.scale AS 'Scale',t.name AS ColumnType,col.name AS ColumnName FROM          dbo.syscolumns col
@@ -183,6 +184,7 @@ DISTINCT
                                                                                   AND epTwo.name = 'MS_Description'
                                       WHERE     obj.name =@tableName) AS t";
         }
+
         /// <summary>
         /// 获取PgSQl表结构信息
         /// 2020.08.07完善PGSQL
@@ -240,26 +242,24 @@ DISTINCT
                     && x.BaseType == typeof(BaseEntity)))
                     {
                         if (entity.Name == tableTrueName && !string.IsNullOrEmpty(tableName) && tableName != tableTrueName)
-                            return webResponse.Error($"实际表名【{tableTrueName }】已创建实体，不能创建别名【{tableName}】实体");
+                            return webResponse.Error($"实际表名【{tableTrueName}】已创建实体，不能创建别名【{tableName}】实体");
 
                         if (entity.Name != tableName)
                         {
                             var tableAttr = entity.GetCustomAttribute<TableAttribute>();
                             if (tableAttr != null && tableAttr.Name == tableTrueName)
                             {
-                                return webResponse.Error($"实际表名【{tableTrueName }】已被【{entity.Name}】创建建实体,不能创建别名【{tableName}】实体,请将别名更换为【{entity.Name}】");
+                                return webResponse.Error($"实际表名【{tableTrueName}】已被【{entity.Name}】创建建实体,不能创建别名【{tableName}】实体,请将别名更换为【{entity.Name}】");
                             }
                         }
                     }
                 }
                 catch (Exception ex)
                 {
-
                     Console.WriteLine("查找文件异常：" + ex.Message);
                 }
             }
             return webResponse;
-
         }
 
         /// <summary>
@@ -295,9 +295,11 @@ DISTINCT
                 case "MySql":
                     sql = GetMySqlModelInfo();
                     break;
+
                 case "PgSql":
                     sql = GetPgSqlModelInfo();
                     break;
+
                 default:
                     sql = GetSqlServerModelInfo();
                     break;
@@ -324,6 +326,11 @@ DISTINCT
             {
                 return WebResponseContent.Instance.Error($"父级id不能为自己");
             }
+            //检查别名是否重复
+            if (DuplicateAliasCheck(sysTableInfo.TableName))
+            {
+                return new WebResponseContent().Error("表别名已经存,请重新命名");
+            }
             if (sysTableInfo.TableColumns != null && sysTableInfo.TableColumns.Any(x => !string.IsNullOrEmpty(x.DropNo) && x.ColumnName == sysTableInfo.ExpressField))
             {
                 return WebResponseContent.Instance.Error($"不能将字段【{sysTableInfo.ExpressField}】设置为快捷编辑,因为已经设置了数据源");
@@ -332,7 +339,8 @@ DISTINCT
             {
                 sysTableInfo.TableColumns.ForEach(x =>
                 {
-                    x.TableName = sysTableInfo.TableName;
+                    // x.TableName = sysTableInfo.TableName;
+                    x.TableName = sysTableInfo.TableTrueName;    //使用主子表别名时,明细字段需要实际表名
                 });
             }
 
@@ -345,7 +353,7 @@ DISTINCT
             });
             repository.SqlSugarClient.UpdateNav(sysTableInfo).Include(x => x.TableColumns).ExecuteCommand();
             return webResponse.OK("保存成功", sysTableInfo);
-           // return repository.UpdateRange<Sys_TableColumn>(sysTableInfo, true, true, null, null, true);
+            // return repository.UpdateRange<Sys_TableColumn>(sysTableInfo, true, true, null, null, true);
         }
 
         /// <summary>
@@ -381,7 +389,7 @@ DISTINCT
             WebResponseContent webResponse = new WebResponseContent();
             if (string.IsNullOrEmpty(tableName)) return webResponse.OK("表名不能为空");
 
-            Sys_TableInfo tableInfo = repository.FindAsIQueryable(x => x.TableName == tableName)
+            Sys_TableInfo tableInfo = repository.FindAsIQueryable(x => x.TableTrueName == tableName)
           .Includes(o => o.TableColumns).FirstOrDefault();
             if (tableInfo == null)
                 return webResponse.Error("未获取到【" + tableName + "】的配置信息，请使用新建功能");
@@ -398,7 +406,6 @@ DISTINCT
             if (columns == null || columns.Count == 0)
                 return webResponse.Error("未获取到【" + tableName + "】表结构信息，请确认表是否存在");
 
-
             //获取现在配置好的表结构
             List<Sys_TableColumn> detailList = tableInfo.TableColumns ?? new List<Sys_TableColumn>();
             List<Sys_TableColumn> addColumns = new List<Sys_TableColumn>();
@@ -410,7 +417,7 @@ DISTINCT
                 //新加的列
                 if (tableColumn == null)
                 {
-                    item.TableName = tableInfo.TableName;
+                    item.TableName = tableInfo.TableTrueName;
                     item.Table_Id = tableInfo.Table_Id;
                     addColumns.Add(item);
                     continue;
@@ -449,13 +456,16 @@ DISTINCT
         /// <returns></returns>
         public string CreateServices(string tableName, string nameSpace, string foldername, bool webController, bool apiController)
         {
-            var tableColumn = repository.FindAsyncFirst<Sys_TableColumn>(x => x.TableName == tableName).Result;
-
+            var tableinfo = repository.FindFirstAsync(x => x.TableName == tableName).Result;
+            if (tableinfo == null)
+            {
+                return $"没有查到{tableName}表信息";
+            }
+            var tableColumn = repository.FindAsyncFirst<Sys_TableColumn>(x => x.TableName == tableinfo.TableTrueName).Result;
             if (tableColumn == null)
             {
                 return $"没有查到{tableName}表信息";
             }
-
             if (string.IsNullOrEmpty(nameSpace) || string.IsNullOrEmpty(foldername))
             {
                 return $"命名空间、项目文件夹都不能为空";
@@ -500,8 +510,7 @@ DISTINCT
             frameworkFolder + string.Format("\\{0}\\IRepositories\\{1}\\", nameSpace, foldername),
                    "I" + tableName + "Repository.cs", domainContent);
 
-
-            string path = $"{frameworkFolder}\\{nameSpace}\\IServices\\{ foldername}\\";
+            string path = $"{frameworkFolder}\\{nameSpace}\\IServices\\{foldername}\\";
 
             string fileName = "I" + tableName + "Service.cs";
 
@@ -516,8 +525,7 @@ DISTINCT
             domainContent = FileHelper.ReadFile("Template\\IServices\\IServiceBase.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StratName);
             FileHelper.WriteFile(path, fileName, domainContent);
 
-
-            path = $"{frameworkFolder}\\{nameSpace}\\Services\\{ foldername}\\";
+            path = $"{frameworkFolder}\\{nameSpace}\\Services\\{foldername}\\";
             fileName = tableName + "Service.cs";
             //生成Partial Service类
             domainContent = FileHelper.ReadFile("Template\\Services\\ServiceBasePartial.html").Replace("{Namespace}", nameSpace).Replace("{TableName}", tableName).Replace("{StartName}", StratName);
@@ -533,10 +541,9 @@ DISTINCT
                 .Replace("{StartName}", StratName);
             FileHelper.WriteFile(path, fileName, domainContent);
 
-
             if (webController)
             {
-                path = $"{frameworkFolder}\\{nameSpace}\\Controllers\\{ foldername}\\";
+                path = $"{frameworkFolder}\\{nameSpace}\\Controllers\\{foldername}\\";
                 fileName = tableName + "Controller.cs";
                 //生成Partial web控制器
                 if (!FileHelper.FileExists(path + "Partial\\" + fileName))
@@ -738,7 +745,6 @@ DISTINCT
                 pageContent = FileHelper.ReadFile("Template\\Page\\VueSearchPage.html");
             }
 
-
             if (string.IsNullOrEmpty(pageContent))
             {
                 return "未找到Template模板文件";
@@ -780,6 +786,7 @@ DISTINCT
                             Replace("#Foots", " ").
                             Replace("#cnName", sysTableInfo.ColumnCNName).
                             Replace("#url", "/" + sysTableInfo.TableName + "/").
+                            Replace("$TableName", sysTableInfo.TableName).
                             Replace("#folder", spaceFolder).
                             Replace("#editFormFileds", formFileds).
                             Replace("#editFormOptions", formOptions.
@@ -787,17 +794,15 @@ DISTINCT
                             Replace("],[", "],\r\n                              ["));
             vuePath = vuePath.Replace("//", "\\").Trim('\\');
 
-
-
             //如果有明细，加载明细的数据
             if (!string.IsNullOrEmpty(sysTableInfo.DetailName) && !isApp)
             {
-                Sys_TableInfo detailTable = repository.FindAsIQueryable(x => x.TableName == sysTableInfo.DetailName)
+                Sys_TableInfo detailTable = repository.FindAsIQueryable(x => x.TableTrueName == sysTableInfo.DetailName)
                     .Includes(x => x.TableColumns).FirstOrDefault();
                 if (detailTable == null)
-                    return $"请先生成明细表{ sysTableInfo.DetailName}的配置!";
+                    return $"请先生成明细表{sysTableInfo.DetailName}的配置!";
                 if (detailTable.TableColumns == null || detailTable.TableColumns.Count == 0)
-                    return $"明细表{ sysTableInfo.DetailName}没有列的信息,请确认是否有列数据或列数据是否被删除!";
+                    return $"明细表{sysTableInfo.DetailName}没有列的信息,请确认是否有列数据或列数据是否被删除!";
                 var _name = detailTable.TableColumns.Where(x => x.IsImage < 4 && x.EditRowNo > 0).Select(s => s.ColumnName).FirstOrDefault();
                 //if (!string.IsNullOrEmpty(_name))
                 //{
@@ -823,7 +828,6 @@ DISTINCT
                     .Replace("#detailSortName", "");
             }
 
-
             //生成扩展逻辑页面(只创建一次)
             //获取view的上一级目录
             string srcPath = new DirectoryInfo(vuePath.MapPath()).Parent.FullName;
@@ -835,19 +839,17 @@ DISTINCT
             if (!isApp)
             {
                 if (!FileHelper.FileExists(extensionPath + exFileName)
-                    || FileHelper.FileExists($"{extensionPath}+\\{ sysTableInfo.FolderName.ToLower()}\\{ exFileName}"))
+                    || FileHelper.FileExists($"{extensionPath}+\\{sysTableInfo.FolderName.ToLower()}\\{exFileName}"))
                 {
                     //2021.03.06增加前端生成文件到指定文件夹(以前生成过的文件不受影响)
-                    extensionPath = $"{srcPath}\\extension\\{spaceFolder}\\{ sysTableInfo.FolderName.ToLower()}\\";
+                    extensionPath = $"{srcPath}\\extension\\{spaceFolder}\\{sysTableInfo.FolderName.ToLower()}\\";
                     spaceFolder = spaceFolder + "\\" + sysTableInfo.FolderName.ToLower();
                     tableName = sysTableInfo.FolderName.ToLower() + "/" + tableName;
                 }
             }
 
-
             if (!isApp && !FileHelper.FileExists(extensionPath + exFileName))
             {
-
                 string exContent = FileHelper.ReadFile("Template\\Page\\VueExtension.html");
                 FileHelper.WriteFile(extensionPath, exFileName, exContent);
             }
@@ -856,20 +858,20 @@ DISTINCT
 
             if (isApp)
             {
-                if (!FileHelper.FileExists($"{vuePath}\\{ spaceFolder}\\{sysTableInfo.TableName}\\{sysTableInfo.TableName}Extend.js"))
+                if (!FileHelper.FileExists($"{vuePath}\\{spaceFolder}\\{sysTableInfo.TableName}\\{sysTableInfo.TableName}Extend.js"))
                 {
                     //生成扩展文件
                     string pageContentEx = FileHelper.ReadFile("Template\\Page\\app\\extension.html");
-                    FileHelper.WriteFile($"{vuePath}\\{ spaceFolder}\\{sysTableInfo.TableName}\\", sysTableInfo.TableName + "Extend.js", pageContentEx);
+                    FileHelper.WriteFile($"{vuePath}\\{spaceFolder}\\{sysTableInfo.TableName}\\", sysTableInfo.TableName + "Extend.js", pageContentEx);
                 }
                 //生成app配置options.js文件
-                FileHelper.WriteFile($"{vuePath}\\{ spaceFolder}\\{sysTableInfo.TableName}\\", sysTableInfo.TableName + "Options.js", pageContent);
+                FileHelper.WriteFile($"{vuePath}\\{spaceFolder}\\{sysTableInfo.TableName}\\", sysTableInfo.TableName + "Options.js", pageContent);
 
-                if (!FileHelper.FileExists($"{vuePath}\\{ spaceFolder}\\{sysTableInfo.TableName}\\{sysTableInfo.TableName}.vue"))
+                if (!FileHelper.FileExists($"{vuePath}\\{spaceFolder}\\{sysTableInfo.TableName}\\{sysTableInfo.TableName}.vue"))
                 {
                     //生成vue文件
                     pageContent = FileHelper.ReadFile("Template\\Page\\app\\page.html").Replace("#TableName", sysTableInfo.TableName);
-                    FileHelper.WriteFile($"{vuePath}\\{ spaceFolder}\\{sysTableInfo.TableName}\\", sysTableInfo.TableName + ".vue", pageContent);
+                    FileHelper.WriteFile($"{vuePath}\\{spaceFolder}\\{sysTableInfo.TableName}\\", sysTableInfo.TableName + ".vue", pageContent);
                 }
 
                 string name = FileHelper.ReadFile(@$"{srcPath}\pages.json");
@@ -896,7 +898,7 @@ DISTINCT
             {
                 //   spaceFolder = spaceFolder; //+ "\\" + sysTableInfo.FolderName.ToLower();
                 //生成vue页面
-                FileHelper.WriteFile($"{vuePath}\\{ spaceFolder}\\", sysTableInfo.TableName + ".vue", pageContent);
+                FileHelper.WriteFile($"{vuePath}\\{spaceFolder}\\", sysTableInfo.TableName + ".vue", pageContent);
 
                 //生成路由
                 string routerPath = $"{srcPath}\\router\\viewGird.js";
@@ -913,9 +915,8 @@ DISTINCT
             return "页面创建成功!";
         }
 
-
         /// <summary>
-        /// 
+        ///
         /// </summary>
         /// <param name="tableInfo"></param>
         /// <returns></returns>
@@ -933,7 +934,7 @@ DISTINCT
         {
             return $@"SELECT  DISTINCT
                     Column_Name AS ColumnName,
-                     '{ tableName}'  as tableName,
+                     '{tableName}'  as tableName,
 	                Column_Comment AS ColumnCnName,
                         CASE
                           WHEN data_type IN( 'BIT', 'BOOL', 'bit', 'bool') THEN
@@ -953,11 +954,11 @@ DISTINCT
                 END AS ColumnType,
 	              case WHEN CHARACTER_MAXIMUM_LENGTH>8000 THEN 0 ELSE CHARACTER_MAXIMUM_LENGTH end  AS Maxlength,
             CASE
-                    WHEN COLUMN_KEY <> '' THEN  
+                    WHEN COLUMN_KEY <> '' THEN
                     1 ELSE 0
                 END AS IsKey,
             CASE
-                    WHEN Column_Name IN( 'CreateID', 'ModifyID', '' ) 
+                    WHEN Column_Name IN( 'CreateID', 'ModifyID', '' )
 		            OR COLUMN_KEY<> '' THEN
                         0 ELSE 1
                         END AS IsDisplay,
@@ -1239,6 +1240,20 @@ DISTINCT
         }
 
         /// <summary>
+        /// 重复别名检查
+        /// </summary>
+        /// <returns></returns>
+        private bool DuplicateAliasCheck(string tableName)
+        {
+            var duplicateNames = repository.Find(x => x.TableName == tableName)
+                .GroupBy(x => x.TableName)
+                .Where(group => group.Count() > 1)
+                .Select(group => group.Key)
+                .ToList();
+            return duplicateNames.Count >= 1;
+        }
+
+        /// <summary>
         /// 初始化生成配置对应表的数据信息
         /// </summary>
         /// <param name="parentId"></param>
@@ -1248,8 +1263,9 @@ DISTINCT
         /// <param name="foldername"></param>
         /// <param name="tableId"></param>
         /// <param name="isTreeLoad"></param>
+        /// <param name="isAlias">true则将文件夹名称作为别名,默认不启用</param>
         /// <returns></returns>
-        private int InitTable(int parentId, string tableName, string columnCNName, string nameSpace, string foldername, int tableId, bool isTreeLoad)
+        private int InitTable(int parentId, string tableName, string columnCNName, string nameSpace, string foldername, int tableId, bool isTreeLoad, bool isAlias)
         {
             if (isTreeLoad)
                 return tableId;
@@ -1259,12 +1275,18 @@ DISTINCT
             if (tableId > 0)
                 return tableId;
             bool isMySql = DBType.Name == DbCurrentType.MySql.ToString();
+            //检查别名是否重复
+            if (DuplicateAliasCheck(isAlias ? foldername : tableName))
+            {
+                return -2;
+            }
             Sys_TableInfo tableInfo = new Sys_TableInfo()
             {
                 ParentId = parentId,
                 ColumnCNName = columnCNName,
                 CnName = columnCNName,
-                TableName = tableName,
+                TableName = isAlias ? foldername : tableName,   //文件夹名是否启用作为别名
+                TableTrueName = tableName,  //实际表名
                 Namespace = nameSpace,
                 FolderName = foldername,
                 Enable = 1
@@ -1278,6 +1300,7 @@ DISTINCT
                 columns[i].OrderNo = orderNo;
                 orderNo = orderNo - 50;
                 columns[i].EditRowNo = 0;
+                columns[i].TableName = tableName;   //修正为实际表名
             }
 
             SetMaxLength(columns);
@@ -1296,14 +1319,19 @@ DISTINCT
         /// <param name="foldername"></param>
         /// <param name="tableId"></param>
         /// <param name="isTreeLoad">true只加载表数据</param>
+        /// <param name="isAlias">true则将文件夹名称作为别名,默认不启用</param>
         /// <returns></returns>
-        public object LoadTable(int parentId, string tableName, string columnCNName, string nameSpace, string foldername, int tableId, bool isTreeLoad)
+        public object LoadTable(int parentId, string tableName, string columnCNName, string nameSpace, string foldername, int tableId, bool isTreeLoad, bool isAlias)
         {
             if (!UserContext.Current.IsSuperAdmin && !isTreeLoad)
             {
                 return new WebResponseContent().Error("只有超级管理员才能进行此操作");
             }
-            tableId = InitTable(parentId, tableName?.Trim(), columnCNName, nameSpace, foldername, tableId, isTreeLoad);
+            tableId = InitTable(parentId, tableName?.Trim(), columnCNName, nameSpace, foldername, tableId, isTreeLoad, isAlias);
+            if (tableId == -2)
+            {
+                return new WebResponseContent().Error("表别名已经存,请重新命名");
+            }
             Sys_TableInfo tableInfo = repository
                 .FindAsIQueryable(x => x.Table_Id == tableId)
                 .Includes(c => c.TableColumns)
@@ -1433,15 +1461,16 @@ DISTINCT
                     }
                     else
                     {
-
                         switch (item.EditType)
                         {
                             case "date":
                                 sb.Append("editor:'datebox',");
                                 break;
+
                             case "datetime":
                                 sb.Append("editor:'datetimebox',");
                                 break;
+
                             case "drop":
                             case "dropList":
                             case "select":
@@ -1455,6 +1484,7 @@ DISTINCT
                                     sb.Append(editText + ": 'text',");
                                 }
                                 break;
+
                             default:
                                 sb.Append(editText + ":'text',");
                                 break;
@@ -1524,6 +1554,8 @@ DISTINCT
         /// <param name="createType">1、创建实体类,2创建apiinput类,3、创建apioutput类</param>
         private string CreateEntityModel(List<Sys_TableColumn> sysColumn, Sys_TableInfo tableInfo, List<TableColumnInfo> tableColumnInfoList, int createType)
         {
+            var detaileTable = repository.FindFirst(x => x.TableTrueName == tableInfo.DetailName);
+
             string template = "";
             if (createType == 1)
             {
@@ -1580,7 +1612,6 @@ DISTINCT
 
                 if (column.ColumnType == "string" && column.Maxlength > 0 && column.Maxlength < 8000)
                 {
-
                     AttributeBuilder.Append("       [MaxLength(" + column.Maxlength + ")]");
                     AttributeBuilder.Append("\r\n");
                 }
@@ -1601,14 +1632,13 @@ DISTINCT
                         AttributeBuilder.Append("       [DisplayFormat(DataFormatString=\"" + tableColumnInfo.Prec_Scale + "\")]");
                         AttributeBuilder.Append("\r\n");
                     }
-              
+
                     if ((column.IsKey == 1 && (column.ColumnType == "uniqueidentifier")) ||
                         tableColumnInfo.ColumnType.ToLower() == "guid"
                         || (IsMysql() && column.ColumnType == "string" && column.Maxlength == 36))
                     {
                         tableColumnInfo.ColumnType = "uniqueidentifier";
                     }
-
 
                     string maxLength = string.Empty;
                     if (tableColumnInfo.ColumnType != "uniqueidentifier")
@@ -1627,14 +1657,13 @@ DISTINCT
                                 maxLength = "(" + column.Maxlength + ")";
                             }
                         }
-                         else if (column.IsKey == 1 && column.ColumnType.ToLower() == "string" && column.Maxlength!=36)
+                        else if (column.IsKey == 1 && column.ColumnType.ToLower() == "string" && column.Maxlength != 36)
                         {
                             maxLength = "(" + column.Maxlength + ")";
                         }
                     }
                     AttributeBuilder.Append("       [Column(TypeName=\"" + tableColumnInfo.ColumnType + maxLength + "\")]");
                     AttributeBuilder.Append("\r\n");
-
 
                     //if ((tableColumnInfo.ColumnType == "int" || tableColumnInfo.ColumnType == "bigint" || tableColumnInfo.ColumnType == "long") && column.ColumnType.ToLower() == "string")
                     if (tableColumnInfo.ColumnType == "int" || tableColumnInfo.ColumnType == "bigint" || tableColumnInfo.ColumnType == "long")
@@ -1689,7 +1718,11 @@ DISTINCT
                 // [Navigate(NavigateType.OneToMany, nameof(Dic_ID), nameof(Dic_ID))]
                 AttributeBuilder.Append("[Navigate(NavigateType.OneToMany,nameof(" + keyName + "),nameof(" + keyName + "))]");
                 AttributeBuilder.Append("\r\n       ");
-                AttributeBuilder.Append("public List<" + tableInfo.DetailName + "> " + tableInfo.DetailName + " { get; set; }");
+                if (detaileTable != null)
+                {
+                    AttributeBuilder.Append("public List<" + detaileTable.TableName + "> " + tableInfo.DetailName + " { get; set; }");
+                }
+
                 AttributeBuilder.Append("\r\n");
             }
             if (addIgnore && createType == 1)
@@ -1718,13 +1751,23 @@ DISTINCT
             }
             if (!string.IsNullOrEmpty(tableInfo.DetailName) && createType == 1)
             {
-                //  'typeof('+[1,2].join('),typeof(')+')'
-                string typeArr = " new Type[] { typeof(" + string.Join("),typeof(", tableInfo.DetailName.Split(',')) + ")}";
+                string typeArr = string.Empty;
+
+                if (detaileTable != null)
+                {
+                    typeArr = " new Type[] { typeof(" + string.Join("),typeof(", detaileTable.TableName) + ")}";
+                }
+                else
+                {
+                    //  'typeof('+[1,2].join('),typeof(')+')'
+                    // typeArr = " new Type[] { typeof(" + string.Join("),typeof(", tableInfo.DetailName.Split(',')) + ")}";
+                    return "明细表别名出错";
+                }
+
                 entityAttribute.Add("DetailTable = " + typeArr + "");
             }
             if (!string.IsNullOrEmpty(tableInfo.DetailCnName))
             {
-
                 entityAttribute.Add("DetailTableCnName = \"" + tableInfo.DetailCnName + "\"");
             }
             if (!string.IsNullOrEmpty(tableInfo.DBServer) && createType == 1)
@@ -1763,7 +1806,9 @@ DISTINCT
                 {
                     tableTrueName = tableTrueName.ToLower();
                 }
-                tableAttr = tableAttr + "\r\n[Table(\"" + tableInfo.TableTrueName + "\")]";
+                tableAttr = tableAttr + "\r\n    [Table(\"" + tableInfo.TableTrueName + "\")]";
+                //添加SqlSugarROM特性
+                tableAttr = tableAttr + "\r\n    [SugarTable(\"" + tableInfo.TableTrueName + "\")]";
             }
             domainContent = domainContent.Replace("{AttributeManager}", tableAttr).Replace("{Namespace}", modelNameSpace);
 
@@ -1811,6 +1856,7 @@ DISTINCT
         }
 
         private static string[] formType = new string[] { "bigint", "int", "decimal", "float", "byte" };
+
         private string GetDisplayType(bool search, string searchType, string editType, string columnType)
         {
             string type = "";
@@ -1896,11 +1942,11 @@ DISTINCT
             }
         }
 
-
         private static bool IsMysql()
         {
             return DBType.Name.ToLower() == DbCurrentType.MySql.ToString().ToLower();
         }
+
         private WebResponseContent ValidColumnString(Sys_TableInfo tableInfo)
         {
             WebResponseContent webResponse = new WebResponseContent(true);
@@ -1913,17 +1959,17 @@ DISTINCT
                      // .Select(s => s.ColumnName)
                      .FirstOrDefault();
                 if (mainTableColumn == null)
-                    return webResponse.Error($"请勾选表[{tableInfo.TableName}]的主键");
+                    return webResponse.Error($"请勾选表[{tableInfo.TableTrueName}]的主键");
 
                 string key = mainTableColumn.ColumnName;
 
                 //明细表外键列的配置信息
                 Sys_TableColumn tableColumn = repository
-                    .Find<Sys_TableColumn>(x => x.TableName == tableInfo.DetailName && x.ColumnName == key)
+                    .Find<Sys_TableColumn>(x => x.Table_Id == tableInfo.Table_Id && x.ColumnName == key)
                     ?.FirstOrDefault();
 
                 if (tableColumn == null)
-                    return webResponse.Error($"明细表必须包括[{tableInfo.TableName}]主键字段[{key}]");
+                    return webResponse.Error($"明细表必须包括[{tableInfo.TableTrueName}]主键字段[{key}]");
 
                 if (mainTableColumn.ColumnType?.ToLower() != tableColumn.ColumnType?.ToLower())
                 {
@@ -1938,10 +1984,7 @@ DISTINCT
                     return webResponse.Error($"主表主键类型为Guid，明细表[{tableInfo.DetailName}]配置的字段[{key}]长度必须是36，请重将明细表字段[{key}]长度设置为36，点击保存与生成Model");
                 }
 
-
                 //mysql如果主键使用的是guid，需要判断明细表的外键是否配置正确
-
-
             }
 
             //if (tableInfo.TableColumns.Exists(x => x.ColumnType == "string" && (x.Maxlength ?? 0) <= 0))
@@ -1950,9 +1993,8 @@ DISTINCT
             //}
             return webResponse;
         }
-
-
     }
+
     public class PanelHtml
     {
         public string text { get; set; }
@@ -1967,4 +2009,3 @@ DISTINCT
         public int fileMaxCount { get; set; }
     }
 }
-

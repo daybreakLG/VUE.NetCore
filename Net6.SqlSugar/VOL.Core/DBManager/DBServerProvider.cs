@@ -14,16 +14,16 @@ using VOL.Core.Extensions;
 
 namespace VOL.Core.DBManager
 {
-    public partial class DBServerProvider: DbManger
+    public partial class DBServerProvider : DbManger
     {
         private static Dictionary<string, string> ConnectionArray = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-
         private static readonly string DefaultConnName = "defalut";
 
         static DBServerProvider()
         {
             SetConnection(DefaultConnName, AppSetting.DbConnectionString);
         }
+
         public static void SetConnection(string key, string val)
         {
             if (ConnectionArray.ContainsKey(key))
@@ -33,13 +33,14 @@ namespace VOL.Core.DBManager
             }
             ConnectionArray.Add(key, val);
         }
+
         /// <summary>
         /// 设置默认数据库连接
         /// </summary>
         /// <param name="val"></param>
         public static void SetDefaultConnection(string val)
         {
-            SetConnection(DefaultConnName, val); 
+            SetConnection(DefaultConnName, val);
         }
 
         public static string GetConnectionString(string key)
@@ -51,6 +52,7 @@ namespace VOL.Core.DBManager
             }
             return key;
         }
+
         /// <summary>
         /// 获取默认数据库连接
         /// </summary>
@@ -59,6 +61,7 @@ namespace VOL.Core.DBManager
         {
             return GetConnectionString(DefaultConnName);
         }
+
         public static VOLContext DbContext
         {
             get { return Utilities.HttpContext.Current.RequestServices.GetService(typeof(VOLContext)) as VOLContext; }

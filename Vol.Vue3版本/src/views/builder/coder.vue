@@ -13,6 +13,8 @@
           1、如果只是创建目录，父级id填0,其他随便填写;
           <br />
           2、如果是生成代码，父级id填写【代码生成配置】列表页面的id
+           <br />
+          3、文件夹名称可以作为表的别名,默认不启用
         </el-alert>
       </div>
       <div class="addModel" style="padding-right: 30px">
@@ -240,7 +242,8 @@ export default {
           this.layOutOptins.fields.namespace +
           '&foldername=' +
           this.layOutOptins.fields.folderName +
-          '&isTreeLoad=false';
+          '&isTreeLoad=false'+
+          '&isAlias='+this.layOutOptins.fields.isAlias;
         this.http
           .post('/api/builder/LoadTableInfo?' + queryParam, {}, true)
           .then((x) => {
@@ -390,7 +393,7 @@ export default {
       this.http
         .post(
           '/api/builder/syncTable?tableName=' +
-            this.layOutOptins.fields.tableName,
+            this.layOutOptins.fields.tableTrueName,
           {},
           true
         )
