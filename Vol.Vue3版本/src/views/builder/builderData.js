@@ -17,11 +17,12 @@ let dataType = [
   { "key": "month", "value": "年月" },
   { "key": "rate", "value": "rate评分" },
   { "key": "time", "value": "time" },
-  { "key": "checkbox", "value": "checkbox" },
+  { "key": "checkbox", "value": "checkbox多选" },
+  { "key": "password", "value": "密码输入框" },
   // 2021.05.16集成iview radio组件
-  { "key": "radio", "value": "radio" },
+  { "key": "radio", "value": "radio单选" },
   { "key": "cascader", "value": "级联" },//2020.11.01增加级联选择
-  { "key": "treeSelect", "value": "树形级联tree-select" },//2020.11.01增加级联选择
+  { "key": "treeSelect", "value": "树形级联(多选)tree-select" },//2020.11.01增加级联选择
   { "key": "editor", "value": "富文本编辑器" },
   { "key": "mail", "value": "mail" },
   { "key": "number", "value": "number" },
@@ -177,7 +178,18 @@ let data = {
     { field: 'isColumnData', title: '数据列', width: 120, align: 'left', edit: { type: "switch", keep: true } },
     { field: 'isDisplay', title: '是否显示', width: 120, align: 'left', edit: { type: "switch", keep: true } },
     { field: 'columnWidth', title: 'table列宽度', width: 120, align: 'left', edit: { type: "text" } },
-    { field: 'colSize', title: '编辑列标签宽度colSize', width: 180, align: 'left', edit: { type: "text" } },
+    { field: 'colSize', title: '编辑字段宽度colSize', width: 180, align: 'left', edit: { type: "select" },
+     bind: { data:[
+        {key:0,value:"自动宽度"},
+        {key:2,value:"20%"},
+        {key:3,value:"30%"},
+        {key:4,value:"40%"},
+        {key:6,value:"50%"},
+        {key:8,value:"60%"},
+        {key:10,value:"80%"},
+        {key:12,value:"100%"} ]
+       }
+    },
     // { field: 'import', title: '导入列', hidden: true, width: 100, align: 'left', edit: { type: "switch" } },
     // { field: 'apiInPut', title: 'Api输入列(待实现)', width: 100, align: 'left', edit: { type: "switch" } },
     // { field: 'apiIsNull', title: 'Api输入列可为空(待实现)', width: 130, align: 'left', edit: { type: "switch" } },
