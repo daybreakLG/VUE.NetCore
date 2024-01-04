@@ -83,3 +83,5 @@
 /Net6.SqlSugar/VOL.WebApi/bin
 /Net6.SqlSugar/App.Workspace/obj
 /Net6.SqlSugar/App.Workspace/bin
+/Net6.SqlSugar/VOL.Order/bin/Debug/net6.0
+/Net6.SqlSugar/VOL.Order/obj
