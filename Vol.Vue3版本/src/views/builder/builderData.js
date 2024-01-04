@@ -73,7 +73,8 @@ let data = {
       enable: 0,
       vuePath: '',
       appPath: "",
-      userPermissionDesc: '开启后当前用户只能操作自己(与下级角色)创建的数据,如:查询、删除、修改等操作'
+      userPermissionDesc: '开启后当前用户只能操作自己(与下级角色)创建的数据,如:查询、删除、修改等操作',
+      isAlias:false
     },
     addOptions: [
       [{ "title": "父 级 ID", min: 0, "field": "parentId", "required": true, type: 'number', placeholder: '放在【代码生成配置】列表的文件夹ID下,如果填入【0】就是一级目录' }],
@@ -87,7 +88,9 @@ let data = {
       }],
       [{ "title": "表中文名", "field": "columnCNName", "required": true, placeholder: "表对应的中文名字,界面上显示会用到" }],
       [{ "title": "实际表名", "field": "tableName", "required": true, placeholder: "数据库实际表名或者视图名(多表关联请创建视图再生成代码)" }],
-      [{ "title": "文件夹名", placeholder: "生成文件所在类库中的文件夹名(文件夹可以不存在);注意只需要填写文件夹名，不是路径", "field": "folderName", "required": true }]
+      [{ "title": "文件夹名", placeholder: "生成文件所在类库中的文件夹名(文件夹可以不存在);注意只需要填写文件夹名，不是路径", "field": "folderName", "required": true }],
+      [{ "title": "表别名", placeholder: "文件夹名作为表的别名,默认不启用", field: "isAlias",   bind: { data: [{ key: true, value: '是', key: false, value: '否' }] }, type: 'switch' }]
+      
     ],
     options: [
       [
