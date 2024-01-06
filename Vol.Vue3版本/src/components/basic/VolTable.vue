@@ -145,7 +145,7 @@
                     <img
                     v-for="(file, imgIndex) in getFilePath(
                       scope.row[column.field],
-                      column
+                      column,column.max
                     )"
                     :key="imgIndex"
                     :onerror="defaultImg"
@@ -380,7 +380,7 @@
               v-else-if="column.type == 'img'"
               v-for="(file, imgIndex) in getFilePath(
                 scope.row[column.field],
-                column
+                column,column.max
               )"
               :key="imgIndex"
               :onerror="defaultImg"
@@ -976,7 +976,7 @@ export default defineComponent({
         this.http.ipAddress
       );
     },
-    getFilePath(pathSring, column) {
+    getFilePath(pathSring, column, max) {
       // 获取表的图片与文件显示
       if (!pathSring) return [];
       // 增加图片自定义操作
@@ -998,8 +998,13 @@ export default defineComponent({
         filePath = pathSring.replace(/\\/g, '/').split(',');
       }
 
+      let length = filePath.length;
+      if (max > 0 && max < filePath.length) {
+        length = max;
+      }
+
       let fileInfo = [];
-      for (let index = 0; index < filePath.length; index++) {
+      for (let index = 0; index < length; index++) {
         let file = filePath[index];
         // 2020.12.19增加base64图片显示
         if (column.base64) {
