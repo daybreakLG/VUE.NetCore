@@ -80,6 +80,11 @@ namespace VOL.Core.Extensions
             {
                 services.AddDbContextPool<VOLContext>(optionsBuilder => { optionsBuilder.UseNpgsql(connectionString); }, 64);
             }
+            else if (DBType.Name == DbCurrentType.DM.ToString())
+            {
+                services.AddDbContextPool<VOLContext>(optionsBuilder => { optionsBuilder.UseDm(connectionString); }, 64);
+                services.AddEntityFrameworkDm();
+            }
             else
             {
                 services.AddDbContextPool<VOLContext>(optionsBuilder => { optionsBuilder.UseSqlServer(connectionString); }, 64);

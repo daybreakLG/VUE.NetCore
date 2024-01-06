@@ -1,5 +1,6 @@
 ﻿
 using Dapper;
+using Dm;
 using MySqlConnector;
 using System;
 using System.Collections.Generic;
@@ -719,6 +720,7 @@ namespace VOL.Core.Dapper
             {
                 tmpPath = tmpPath.ReplacePath();
             }
+
             if (DBType.Name == "MySql")
             {
                 return MySqlBulkInsert(table, tableName, fileName, tmpPath);
@@ -729,6 +731,12 @@ namespace VOL.Core.Dapper
                 PGSqlBulkInsert(table, tableName);
                 return table.Rows.Count;
             }
+
+            if (DBType.Name == "DM")
+            {
+                return DMBulkInsert(table, tableName);
+            }
+
             return MSSqlBulkInsert(table, tableName, sqlBulkCopyOptions ?? SqlBulkCopyOptions.KeepIdentity);
         }
 
@@ -800,6 +808,54 @@ namespace VOL.Core.Dapper
             }
             return insertCount;
         }
+
+        /// <summary>
+        /// 达梦大批量数据插入,返回成功插入行数
+        /// </summary>
+        /// <param name="table"></param>
+        /// <param name="tableName"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        private int DMBulkInsert(DataTable table, string tableName)
+        {
+            if (table.Rows.Count == 0) return 0;
+
+            try
+            {
+                using (var Connection = DBServerProvider.GetDbConnection(_connectionString, DbCurrentType.DM))
+                {
+                    if (Connection.State == ConnectionState.Closed)
+                    {
+                        Connection.Open();
+                    }
+                    using (IDbTransaction tran = Connection.BeginTransaction())
+                    {
+                        using (var bulk = new DmBulkCopy(Connection as DmConnection))
+                        {
+                            //设置插入的目标表
+                            bulk.DestinationTableName = tableName;
+
+                            //DataTable列名与数据库列名的映射
+                            for (int i = 0; i < table.Columns.Count; i++)
+                            {
+                                bulk.ColumnMappings.Add(table.Columns[i].ColumnName, table.Columns[i].ColumnName);
+                            }
+
+                            //写入数据库
+                            bulk.WriteToServer(table);
+                            tran.Commit();
+                        }
+                    }
+                }
+
+                return table.Rows.Count;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message, ex.InnerException);
+            }
+        }
+
         /// <summary>
         ///将DataTable转换为标准的CSV
         /// </summary>

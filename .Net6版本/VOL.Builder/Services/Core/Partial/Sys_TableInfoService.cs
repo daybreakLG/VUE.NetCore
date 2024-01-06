@@ -122,6 +122,25 @@ namespace VOL.Builder.Services
         }
 
         /// <summary>
+        /// 2023.11.14 增加达梦获取表结构时区分当前所在模式
+        /// </summary>
+        /// <param name="dbConnection"></param>
+        /// <returns></returns>
+        private string GetDMOwner()
+        {
+            try
+            {
+                string dbName = DBServerProvider.GetConnectionString().Split("schema=")[1].Split(";")[0]?.Trim();
+                return dbName;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"获取达梦数据库名异常:{ex.Message}");
+                return "";
+            }
+        }
+
+        /// <summary>
         /// 获取Mysql表结构信息
         /// 2020.06.14增加对mysql数据类型double区分
         /// </summary>
@@ -155,6 +174,29 @@ DISTINCT
                 table_name = ?tableName {GetMysqlTableSchema()};";
         }
 
+        /// <summary>
+        /// 获取达梦表结构信息 2023.11.14
+        /// </summary>
+        /// <returns></returns>
+        private string GetDMModelInfo()
+        {
+            return $@"SELECT DISTINCT
+                        IF(DATA_PRECISION IS NOT NULL, CONCAT(DATA_PRECISION,',',DATA_SCALE),'') as Prec_Scale,
+                        CASE
+                            WHEN data_type IN( 'BIT', 'BOOL','bit', 'bool') THEN 'bool'
+                            WHEN data_type in('smallint','SMALLINT') THEN 'short'
+                            WHEN data_type in('tinyint', 'TINYINT') THEN 'sbyte'
+                            WHEN data_type IN('MEDIUMINT','mediumint', 'int','INT','year', 'Year') THEN 'int'
+                            WHEN data_type in ( 'BIGINT','bigint') THEN 'bigint'
+                            WHEN data_type IN('FLOAT',  'DECIMAL','float', 'decimal') THEN 'decimal'
+							WHEN data_type IN( 'DOUBLE', 'double') THEN 'double'
+                            WHEN data_type IN('CHAR', 'VARCHAR', 'TINY TEXT', 'TEXT', 'MEDIUMTEXT', 'LONGTEXT', 'TINYBLOB', 'BLOB', 'MEDIUMBLOB', 'LONGBLOB', 'Time','char', 'varchar', 'tiny text', 'text', 'mediumtext', 'longtext', 'tinyblob', 'blob', 'mediumblob', 'longblob', 'time') THEN 'nvarchar'
+                            WHEN data_type IN('Date', 'DateTime', 'TimeStamp','date', 'datetime', 'timestamp') THEN 'datetime' ELSE 'nvarchar'
+                        END AS ColumnType,
+                        Column_Name AS ColumnName
+                        FROM user_tab_columns 
+                        WHERE table_name = :tableName ";
+        }
 
         /// <summary>
         /// 获取SqlServer表结构信息
@@ -297,6 +339,9 @@ DISTINCT
                 case "PgSql":
                     sql = GetPgSqlModelInfo();
                     break;
+                case "DM":
+                    sql = GetDMModelInfo();
+                    break;
                 default:
                     sql = GetSqlServerModelInfo();
                     break;
@@ -368,6 +413,10 @@ DISTINCT
             else if (DBType.Name.ToLower() == DbCurrentType.PgSql.ToString().ToLower())
             {
                 sql = GetPgSqlStructure(tableName);
+            }
+            else if (DBType.Name.ToLower() == DbCurrentType.DM.ToString().ToLower())
+            {
+                sql = GetDMStructure(tableName);
             }
             else
             {
@@ -970,7 +1019,7 @@ DISTINCT
                     120 AS ColumnWidth,
                     0 AS OrderNo,
                 CASE
-                        WHEN IS_NULLABLE = 'NO' THEN
+                        WHEN IS_NULLABLE = 'N' THEN
                         0 ELSE 1
                     END AS IsNull,
 	            CASE
@@ -983,6 +1032,65 @@ DISTINCT
                 WHERE
                     table_name = ?tableName {GetMysqlTableSchema()}
                order by ordinal_position";
+        }
+
+        /// <summary>
+        /// 获取达梦表结构信息 2023.11.14
+        /// </summary>
+        /// <param name="tableName"></param>
+        /// <param name="dbService"></param>
+        /// <returns></returns>
+        private string GetDMStructure(string tableName)
+        {
+            return $@"SELECT  DISTINCT
+                    tc.COLUMN_NAME AS ColumnName,
+                     '{tableName}'  as tableName,
+	                IFNULL(col.COMMENTS,'') AS ColumnCnName,
+                        CASE
+                          WHEN data_type IN( 'BIT', 'BOOL', 'bit', 'bool') THEN
+                'bool'
+		             WHEN data_type in('smallint','SMALLINT') THEN 'short'
+								WHEN data_type in('tinyint','TINYINT') THEN 'sbyte'
+                        WHEN data_type IN('MEDIUMINT','mediumint', 'int','INT','year', 'Year') THEN
+                    'int'
+                    WHEN data_type in ( 'BIGINT','bigint') THEN
+                    'bigint'
+                    WHEN data_type IN('FLOAT', 'DOUBLE', 'DECIMAL','float', 'double', 'decimal') THEN
+                    'decimal'
+                    WHEN data_type IN('CHAR', 'VARCHAR', 'TINY TEXT', 'TEXT', 'MEDIUMTEXT', 'LONGTEXT', 'TINYBLOB', 'BLOB', 'MEDIUMBLOB', 'LONGBLOB', 'Time','char', 'varchar', 'tiny text', 'text', 'mediumtext', 'longtext', 'tinyblob', 'blob', 'mediumblob', 'longblob', 'time') THEN
+                    'string'
+                    WHEN data_type IN('Date', 'DateTime', 'TimeStamp','date', 'datetime', 'timestamp') THEN
+                    'DateTime' ELSE 'string'
+                END AS ColumnType,
+	              case WHEN DATA_LENGTH>8000 THEN 0 ELSE DATA_LENGTH end  AS Maxlength,
+            CASE
+                    WHEN c.constraint_type='P' THEN  
+                    1 ELSE 0
+                END AS IsKey,
+            CASE
+                    WHEN tc.Column_Name IN( 'CreateID', 'ModifyID', '' ) 
+		            OR c.constraint_type='P' THEN
+                        0 ELSE 1
+                        END AS IsDisplay,
+		            1 AS IsColumnData,
+                    120 AS ColumnWidth,
+                    0 AS OrderNo,
+                CASE
+                        WHEN NULLABLE = 'NO' THEN
+                        0 ELSE 1
+                    END AS IsNull,
+	            CASE
+                        WHEN c.constraint_type='P' THEN
+                        1 ELSE 0
+                    END AS IsReadDataset
+                FROM
+                    user_tab_columns tc
+                INNER JOIN dba_tables t ON tc.TABLE_NAME=t.TABLE_NAME
+                LEFT JOIN dba_cons_columns cons ON tc.COLUMN_NAME=cons.COLUMN_NAME AND tc.TABLE_NAME=cons.TABLE_NAME
+                LEFT JOIN dba_constraints c ON c.constraint_name=cons.constraint_name
+                LEFT JOIN user_col_comments col ON  tc.TABLE_NAME=col.TABLE_NAME AND tc.COLUMN_NAME=col.COLUMN_NAME 
+
+                WHERE  tc.table_name = :tableName AND t.OWNER='{GetDMOwner()}'";
         }
 
         /// <summary>
@@ -1597,7 +1705,7 @@ DISTINCT
               
                     if ((column.IsKey == 1 && (column.ColumnType == "uniqueidentifier")) ||
                         tableColumnInfo.ColumnType.ToLower() == "guid"
-                        || (IsMysql() && column.ColumnType == "string" && column.Maxlength == 36))
+                        || ((IsMysql() || IsDM()) && column.ColumnType == "string" && column.Maxlength == 36))
                     {
                         tableColumnInfo.ColumnType = "uniqueidentifier";
                     }
@@ -1664,7 +1772,7 @@ DISTINCT
                 if ((column.IsKey == 1
                     && (column.ColumnType == "uniqueidentifier"))
                        || column.ColumnType == "guid"
-                   || (IsMysql() && column.ColumnType == "string" && column.Maxlength == 36))
+                   || ((IsMysql() || IsDM()) && column.ColumnType == "string" && column.Maxlength == 36))
                 {
                     columnType = "Guid" + (column.IsNull == 1 ? "?" : "");
                 }
@@ -1890,6 +1998,12 @@ DISTINCT
         {
             return DBType.Name.ToLower() == DbCurrentType.MySql.ToString().ToLower();
         }
+
+        private static bool IsDM()
+        {
+            return DBType.Name.ToLower() == DbCurrentType.DM.ToString().ToLower();
+        }
+
         private WebResponseContent ValidColumnString(Sys_TableInfo tableInfo)
         {
             WebResponseContent webResponse = new WebResponseContent(true);
@@ -1919,7 +2033,7 @@ DISTINCT
                     return webResponse.Error($"明细表的字段[{tableColumn.ColumnName}]类型必须与主表的主键的类型相同");
                 }
 
-                if (!IsMysql()) return webResponse;
+                if (!IsMysql()|| !IsDM()) return webResponse;
 
                 if (mainTableColumn.ColumnType?.ToLower() == "string"
                     && tableColumn.Maxlength != 36)
