@@ -43,7 +43,7 @@
       <el-table-column
         v-if="columnIndex"
         type="index"
-        :fixed="fixed"
+        :fixed="indexfixed"
         width="55"
       ></el-table-column>
       <el-table-column
@@ -670,6 +670,9 @@ export default defineComponent({
       type: Function,
       default: ({row,column,rowIndex, columnIndex}) => {
       }
+    },indexfixed:{
+      type: Boolean,
+      default: false
     }
   },
   data() {
