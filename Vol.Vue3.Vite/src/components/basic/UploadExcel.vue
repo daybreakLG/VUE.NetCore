@@ -3,7 +3,7 @@
     <a :href="template.url" ref="template"></a>
     <div class="button-group">
       <el-upload style="float: left" ref="uploadFile" :max-size="maxSize" :on-change="clearMsg"
-        :before-upload="beforeUpload" :action="url">
+        :before-upload="beforeUpload" :action="url" accept=".xlsx">
         <el-button size="small"><i class="el-icon-folder-opened"></i>选择文件</el-button>
       </el-upload>
       <el-button v-if="template.url && (template.showDowloadTemplate || template.showDowloadTemplate === undefined)"
