@@ -8,7 +8,7 @@
           style="display: none"
           @change="handleChange"
           :multiple="multiple"
-          :accept="accept"
+          :accept="accept ? accept:(img ? 'image/*':(excel==true ? '.xls,.xlsx':''))"
         />
         <div v-if="img" class="upload-img">
           <!-- v-for="(file,index) in fileInfo.length>0?fileInfo: files" -->
