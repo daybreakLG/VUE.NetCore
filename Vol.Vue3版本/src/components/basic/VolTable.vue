@@ -42,6 +42,7 @@
       :scrollbar-always-on="true"
       :span-method="spanMethod"
       @expand-change="expandChange"
+	  :header-cell-style='headerCellStyle'
     >
       <el-table-column
         v-if="columnIndex"
@@ -752,7 +753,8 @@ export default defineComponent({
       fileInfo:[],
       uploadUrl:"",
       uploadModel:false,
-      smallCell:true
+      smallCell:true,
+	  ordersList: [] //存储排序条件的
     };
   },
   created() {
@@ -945,6 +947,23 @@ export default defineComponent({
         }
       }
       // this.edit.rowIndex = -1;
+	   if (column.sortable !== 'custom') {
+				return;
+		}
+		if (column.order == null) {
+			this.handleOrderChange(column.property, column.order)
+			// 处理参数为后台要的格式
+			let a = {}
+			this.ordersList.forEach(item => {
+				if (item.order != null) {
+					a[item.sort] = item.order
+				} else {
+					delete a[item.sort]
+				}
+			})
+			this.paginations.sort = Object.keys(a).length > 0 ? JSON.stringify(a) : ''
+			this.load();
+		}
     },
     rowDbClick(row, column, event) {
       //2021.05.23增加双击行事件
@@ -1544,11 +1563,59 @@ export default defineComponent({
       this.paginations.page = val;
       this.load();
     },
-    sortChange(sort) {
-      this.paginations.sort = sort.prop;
-      this.paginations.order = sort.order == 'ascending' ? 'asc' : 'desc';
-      this.load();
-    },
+	  // 监听排序
+	sortChange (sort) {
+		// console.log(sort);
+		if (sort.column != null) {
+			if (sort.column.sortable !== 'custom') {
+				return;
+			}
+		}
+		if (sort.prop != null) {
+			this.handleOrderChange(sort.prop, sort.order)
+			// 处理参数为后台要的格式
+			let a = {}
+			this.ordersList.forEach(item => {
+				if (item.order != null) {
+					a[item.sort] = item.order
+				} else {
+					delete a[item.sort]
+				}
+			})
+			this.paginations.sort = Object.keys(a).length > 0 ? JSON.stringify(a) : ''
+			this.load();
+		}
+	},
+	// 处理参数存入this.ordersList
+	handleOrderChange (sort, order) {
+		let result = this.ordersList.find(e => e.sort === sort)
+		let a = ''
+		if (order == 'ascending') {
+			a = "asc"
+		}
+		if (order == 'descending') {
+			a = "desc"
+		}
+		if (order == null) {
+			a = null
+		}
+		if (result) {
+			result.order = a
+		} else {
+			this.ordersList.push({
+				sort: sort,
+				order: a
+			})
+		}
+	},
+	// 设置排序角标高亮  这个设置了可以规避点击小三角拿不到colmun的问题。导致清空不掉this.ordersList的上一次排序.总之有了它功能就完美了
+	headerCellStyle ({ row, column, rowIndex, columnIndex }) {
+		this.ordersList.forEach(item => {
+			if (item.sort == column.property) {
+				column.order = item.order ? `${item.order}ending` : ''
+			}
+		})
+	},
     resetPage() {
       // 重置查询分页
       // this.paginations.rows = 30;
