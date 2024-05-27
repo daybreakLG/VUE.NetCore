@@ -415,17 +415,22 @@ export default defineComponent({
           });
           navigation.splice(_index, 1);
           selectId.value = selectId.value - 1 + "";
+          currentMenuId.value = (
+          menuOptions.value.find((c) => {
+            return c.path == navigation[selectId.value * 1].path;
+          }) || { id: 0 }
+        ).id;
           return;
         }
         if (_index < selectId.value) {
           selectId.value = selectId.value - 1 + "";
         }
         navigation.splice(_index, 1);
-        currentMenuId.value = (
-          menuOptions.value.find((c) => {
-            return c.path == navigation[selectId.value * 1].path;
-          }) || { id: 0 }
-        ).id;
+        // currentMenuId.value = (
+        //   menuOptions.value.find((c) => {
+        //     return c.path == navigation[selectId.value * 1].path;
+        //   }) || { id: 0 }
+        // ).id;
       });
     };
 
@@ -468,6 +473,8 @@ export default defineComponent({
         visibleItem.right = selectMenuIndex.value != navigation.length - 1;
         //只有两个菜单时不显示关闭左边
         visibleItem.left = navigation.length != 2;
+        //当前右键菜单不是第二个是显示关闭左边
+        visibleItem.left = selectMenuIndex.value != 1;
         //只有两个菜单时不显示关闭其他
         visibleItem.other = navigation.length != 2;
       }
@@ -495,8 +502,11 @@ export default defineComponent({
      * @param {*} par 关闭类型(left,right,other)
      */
     const closeTabs = (value) => {
-      let _menuId = navigation[selectId.value * 1].id;
-      let currnetIndex = selectId.value * 1; // navigation.findIndex(c => { return c.id == selectId.value });
+      // let _menuId = navigation[selectId.value * 1].id;
+      // let currnetIndex = selectId.value * 1; // navigation.findIndex(c => { return c.id == selectId.value });
+      let currnetIndex = selectMenuIndex.value;
+      let currentNav = navigation[currnetIndex];//当前右键菜单tab
+      let selectedNav = navigation[selectId.value * 1];//选中的tab
       switch (value) {
         case "left": {
           // 删除左侧tab标签
@@ -531,6 +541,25 @@ export default defineComponent({
           toHome();
           break;
         }
+      }
+      //关闭的tab中包含当前选中tab时，将当前选中tab切换为右键菜单的tab
+      let _menuId;
+      if (selectMenuIndex.value != selectId.value && value && navigation.indexOf(selectedNav)===-1) {
+        _menuId = currentNav.id;
+        selectId.value = currentNav.name;
+        let _path = currentNav.path;
+        currentMenuId.value = (
+          menuOptions.value.find((c) => {
+            return c.path == _path;
+          }) || { id: 0 }
+        ).id;
+        router.push({
+          path: currentNav.path,
+          query: currentNav.query,
+        });
+      }
+      else{
+        _menuId = selectedNav.id; 
       }
       selectId.value =
         navigation.findIndex((c) => {
