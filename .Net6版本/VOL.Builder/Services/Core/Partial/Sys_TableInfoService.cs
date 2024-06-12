@@ -235,7 +235,7 @@ DISTINCT
 			c.TABLE_NAME TableName ,
 			cc.COLUMN_NAME COLUMNNAME,
 			cc.COMMENTS  as  ColumnCNName,
-			CASE WHEN  c.DATA_TYPE IN('smallint', 'INT') THEN 'int'  
+			CASE WHEN   c.DATA_TYPE IN('smallint', 'INT') or (c.DATA_TYPE='NUMBER' and c.DATA_LENGTH=0)   THEN 'int'  
             WHEN  c.DATA_TYPE IN('NUMBER') THEN 'decimal'  
 			WHEN c.DATA_TYPE IN('CHAR', 'VARCHAR', 'NVARCHAR','VARCHAR2', 'NVARCHAR2','text', 'image')
 			THEN 'nvarchar'
@@ -758,6 +758,8 @@ DISTINCT
         /// <returns></returns>
         public string CreateVuePage(Sys_TableInfo sysTableInfo, string vuePath)
         {
+            //2024.04.04增加vite代码生成
+            bool isVite = HttpContext.Current.Request.Query["vite"].GetInt() > 0;
             bool isApp = HttpContext.Current.Request.Query["app"].GetInt() > 0;
             if (string.IsNullOrEmpty(vuePath))
             {
@@ -920,8 +922,8 @@ DISTINCT
             //获取view的上一级目录
             string srcPath = new DirectoryInfo(vuePath.MapPath()).Parent.FullName;
             string extensionPath = isApp ? $"{srcPath}\\pages\\{spaceFolder}\\" : $"{srcPath}\\extension\\{spaceFolder}\\";
-            //  sysTableInfo.TableName = sysTableInfo.TableName.ToLower();
-            string exFileName = sysTableInfo.TableName + ".js";
+            //2024.03.16增加vite版本生成jsx文件
+            string exFileName = sysTableInfo.TableName + ".js" + (isVite ? "x" : "");
             string tableName = sysTableInfo.TableName;
 
             if (!isApp)
@@ -988,8 +990,12 @@ DISTINCT
             {
                 //   spaceFolder = spaceFolder; //+ "\\" + sysTableInfo.FolderName.ToLower();
                 //生成vue页面
+                //2024.04.04增加vite版本生成jsx文件
+                if (isVite)
+                {
+                    pageContent = pageContent.Replace(sysTableInfo.TableName + ".js", sysTableInfo.TableName + ".jsx");
+                }
                 FileHelper.WriteFile($"{vuePath}\\{spaceFolder}\\", sysTableInfo.TableName + ".vue", pageContent);
-
                 //生成路由
                 string routerPath = $"{srcPath}\\router\\viewGird.js";
                 string routerContent = FileHelper.ReadFile(routerPath);
@@ -1082,7 +1088,7 @@ DISTINCT
 			c.TABLE_NAME TableName ,
 			cc.COLUMN_NAME COLUMNNAME,
 			cc.COMMENTS  as  ColumnCNName,
-				CASE WHEN  c.DATA_TYPE IN('smallint', 'INT') THEN 'int'  
+		    CASE WHEN   c.DATA_TYPE IN('smallint', 'INT') or (c.DATA_TYPE='NUMBER' and c.DATA_LENGTH=0)   THEN 'int'  
            WHEN  c.DATA_TYPE IN('NUMBER') THEN 'decimal'  
 			WHEN c.DATA_TYPE IN('CHAR', 'VARCHAR', 'NVARCHAR','VARCHAR2', 'NVARCHAR2','text', 'image')
 			THEN 'string'
@@ -1773,9 +1779,11 @@ DISTINCT
                         AttributeBuilder.Append("\r\n");
                     }
 
-                    if ((column.IsKey == 1 && (column.ColumnType == "uniqueidentifier")) ||
+                    if (
+                        (DBType.Name.ToLower() == DbCurrentType.Oracle.ToString().ToLower() && (column.Maxlength == 36))
+                        || ((column.IsKey == 1 && (column.ColumnType == "uniqueidentifier")) ||
                         tableColumnInfo.ColumnType.ToLower() == "guid"
-                        || ((IsMysql() || IsDM()) && column.ColumnType == "string" && column.Maxlength == 36))
+                        || ((IsMysql() || IsDM()) && column.ColumnType == "string" && column.Maxlength == 36)))
                     {
                         tableColumnInfo.ColumnType = "uniqueidentifier";
                     }
@@ -1830,7 +1838,7 @@ DISTINCT
                     AttributeBuilder.Append("\r\n");
                 }
                 string columnType = (column.ColumnType == "Date" ? "DateTime" : column.ColumnType).Trim();
-                if (tableColumnInfo?.ColumnType?.ToLower() == "guid")
+                if (new string[] { "guid", "uniqueidentifier" }.Contains(tableColumnInfo?.ColumnType?.ToLower()))
                 {
                     columnType = "Guid";
                 }
@@ -1842,7 +1850,7 @@ DISTINCT
                 if ((column.IsKey == 1
                     && (column.ColumnType == "uniqueidentifier"))
                        || column.ColumnType == "guid"
-                   || ((IsMysql() || IsDM()) && column.ColumnType == "string" && column.Maxlength == 36))
+                   || ((IsMysql() || IsDM()|| IsOracle()) && column.ColumnType == "string" && column.Maxlength == 36))
                 {
                     columnType = "Guid" + (column.IsNull == 1 ? "?" : "");
                 }
@@ -1901,14 +1909,14 @@ DISTINCT
 
             if (createType == 1)
             {
-                if (sysColumn.Any(x => x.ApiInPut > 0))
-                {
-                    entityAttribute.Add("ApiInput = typeof(Api" + tableInfo.TableName + "Input)");
-                }
-                if (sysColumn.Any(x => x.ApiOutPut > 0))
-                {
-                    entityAttribute.Add("ApiOutput = typeof(Api" + tableInfo.TableName + "Output)");
-                }
+                //if (sysColumn.Any(x => x.ApiInPut > 0))
+                //{
+                //    entityAttribute.Add("ApiInput = typeof(Api" + tableInfo.TableName + "Input)");
+                //}
+                //if (sysColumn.Any(x => x.ApiOutPut > 0))
+                //{
+                //    entityAttribute.Add("ApiOutput = typeof(Api" + tableInfo.TableName + "Output)");
+                //}
             }
             string modelNameSpace = StratName + ".Entity";
             string tableAttr = string.Join(",", entityAttribute);
@@ -2063,7 +2071,10 @@ DISTINCT
             }
         }
 
-
+        private static bool IsOracle()
+        {
+            return DBType.Name.ToLower() == DbCurrentType.Oracle.ToString().ToLower();
+        }
         private static bool IsMysql()
         {
             return DBType.Name.ToLower() == DbCurrentType.MySql.ToString().ToLower();

@@ -40,7 +40,7 @@
       :cell-style="getCellStyle"
       style="width: 100%"
       :scrollbar-always-on="true"
-      :span-method="spanMethod"
+      :span-method="cellSpanMethod"
       @expand-change="expandChange"
     >
       <el-table-column
@@ -92,12 +92,20 @@
           >
             <template #default="scopeChildren">
               <a
-                href="javascript:void(0);line-height: 1.3;"
+                href="javascript:void(0);"
                 style="text-decoration: none"
                 @click="link(scopeChildren.row, columnChildren, $event)"
                 v-if="columnChildren.link"
                 v-text="scopeChildren.row[columnChildren.field]"
               ></a>
+              <table-render
+                  v-else-if="columnChildren.render && typeof columnChildren.render == 'function'"
+                  :row="scopeChildren.row"
+                  key="rd-01"
+                  :index="scope.$index"
+                  :column="columnChildren"
+                  :render="columnChildren.render"
+                ></table-render>
               <div
                 v-else-if="columnChildren.formatter"
                 @click="
@@ -309,7 +317,7 @@
                   :multiple="column.multiple===undefined?true:column.multiple"
                   :render-after-expand="false"
                   :show-checkbox="true"
-                  :check-strictly="true"
+                  :check-strictly="column.checkStrictly===undefined?true:column.checkStrictly"
                   check-on-click-node
                   node-key="key"
                   @change="column.onChange && column.onChange(scope.row, column)"
@@ -342,6 +350,7 @@
                   class="table-input"
                   v-else-if="!column.summary && !column.onKeyPress"
                   v-model.lazy="scope.row[column.field]"
+                  :placeholder="column.placeholder || column.title"
                   :disabled="initColumnDisabled(scope.row, column)"
                 />
                 <el-input
@@ -1357,7 +1366,7 @@ export default defineComponent({
       this.rowData.push(row);
     },
     viewImg(row, column, url, $event,index) {
-        $event.stopPropagation();
+         $event && $event.stopPropagation();
         const imgs=  this.getFilePath(row[column.field], column).map(x=>{return x.path});
         this.$refs.viewer.show(imgs,index);
       //this.base.previewImg(url);
@@ -1730,6 +1739,12 @@ export default defineComponent({
       );
     },
     getDateFormat(column) {
+      if(column.format){
+        return column.format;
+      }
+      if (column.edit.type == "month") {
+        return "YYYY-MM";
+      }
       //见https://day.js.org/docs/zh-CN/display/format
       return column.edit.type == 'date' ? 'YYYY-MM-DD' : 'YYYY-MM-DD HH:mm:ss';
     },
@@ -1812,6 +1827,9 @@ export default defineComponent({
             }
           }
       }    
+    },
+    cellSpanMethod({row,column,rowIndex, columnIndex}){
+      return this.spanMethod({row,column,rowIndex, columnIndex},this.url?this.rowData:this.tableData)
     }
   }
 });

@@ -21,8 +21,8 @@
  - 移动端开发、app、微信小程序(uniapp)，见下面介绍
  - 在现有的代码生成器功能上，继续定制开发代码生成器功能,解决重复性工作
 ## 框架开发依赖环境
- - 后台：VS2019、vs2022 、.NetCore3.1 、.Net6、EFCore3.1/6.0、SqlSugar、JWT、Dapper、SignalR、Quartz.Net、Autofac、SqlServer/MySql/PGSql/Oracle、Redis
- - 前端：VsCode、Vue2/vue3（需要安装nodejs)、vuex、axios、promise、element ui、element plus
+ - 后台：VS2022 、.Net6、EFCor6.0、SqlSugar、JWT、Dapper、SignalR、Quartz.Net、Autofac、SqlServer/MySql/PGSql/Oracle、Redis
+ - 前端：VsCode、Vue2/vue3、Vite、TypeScript、vuex、axios、promise、element ui、element plus
  - 2023.10已支持sqlsugar,见后台项目代码Vol.Net.SqlSugar
 ## 链接
 
@@ -127,8 +127,8 @@ excel导入整个页面都由代码生成器生成，导入的字段、字段是
  - 框架不仅仅是快速开发，更多的是倾向于业务代码扩展的编写与代码规范。
  - 如果有什么问题或建议，提issue或加QQ：283591387
 
- - QQ2群：913189178(已满)
- - QQ3群：743852316
+ - QQ3群：743852316(已满)
+ - QQ4群：959924606
  - 
  - vue3地址：http://www.volcore.xyz
  - vue2地址：http://v2.volcore.xyz
