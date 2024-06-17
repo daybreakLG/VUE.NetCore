@@ -442,7 +442,9 @@ export default {
           'cascader'
         ], // 2020.05.31增加级联类型
         phone: /^[1][3,4,5,6,7,8,9][0-9]{9}$/,
-        decimal: /(^[\-0-9][0-9]*(.[0-9]+)?)$/,
+        // 2024.06.17 修复decimal验证模式
+        // decimal: /(^[\-0-9][0-9]*(.[0-9]+)?)$/,
+        decimal:/^(-?\d+(\.\d+)?)$/,
         number: /(^[\-0-9][0-9]*([0-9]+)?)$/
       },
       inputTypeArr: ['text', 'string', 'mail', 'textarea', 'password'],
