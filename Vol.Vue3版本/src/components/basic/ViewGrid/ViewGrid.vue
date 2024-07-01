@@ -109,7 +109,7 @@
             <span>{{ table.cnName }}</span>
           </div>
           <div class="notice">
-            <a class="text" :title="extend.text">{{ extend.text }}</a>
+            <a class="text" v-html="text||extend.text"></a>
           </div>
           <!--快速查询字段-->
           <div class="search-line" v-if="!fiexdSearchForm&&!searchBoxShow">
@@ -221,7 +221,8 @@
         >
           <!--明细头部自定义组件-->
           <template #content>
-            <div class="box-com">
+            <div class="box-com vol-edit-box">
+              <div class="vol-edit-content">
               <component
                 :is="dynamicComponent.modelHeader"
                 ref="modelHeader"
@@ -310,6 +311,14 @@
                 ref="modelFooter"
                 @parentCall="parentCall"
               ></component>
+            </div>
+              <div class="vol-edit-box-right">
+                <component
+                  :is="dynamicComponent.modelRight"
+                  ref="modelRight"
+                  @parentCall="parentCall"
+                ></component>
+              </div>
             </div>
           </template>
           <template #footer>
@@ -470,6 +479,7 @@ var vueParam = {
       gridFooter: Empty,
       modelHeader: Empty,
       modelBody: Empty,
+      modelRight: Empty,
       modelFooter: Empty
     };
     //合并扩展组件
@@ -624,7 +634,8 @@ var vueParam = {
       lazy:true,//树形表格是否默认延迟加载
       defaultExpandAll:false,//树形表格是否展开所有
       paginationHide:false,//是否隐藏分页
-      rowParentField:"" //树形表格父级id
+      rowParentField:"", //树形表格父级id
+      text:""//界面上标题后显示的文本，可以是html标签
     };
   },
   methods: {},
