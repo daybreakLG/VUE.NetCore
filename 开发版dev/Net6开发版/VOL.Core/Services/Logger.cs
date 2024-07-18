@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Timers;
 using System.Web;
 using VOL.Core.Configuration;
 using VOL.Core.Const;
@@ -27,24 +28,53 @@ namespace VOL.Core.Services
         public static ConcurrentQueue<Sys_Log> loggerQueueData = new ConcurrentQueue<Sys_Log>();
         private static DateTime lastClearFileDT = DateTime.Now.AddDays(-1);
         private static string _loggerPath = AppSetting.DownLoadPath + "Logger\\Queue\\";
+        private static System.Timers.Timer _timer; // 静态构造函数，初始化定时器
+
         static Logger()
         {
-            Task.Run(() =>
+            _timer = new System.Timers.Timer(10000); // 创建一个新的定时器，并设置其间隔为10秒
+            _timer.Elapsed += OnTimedEvent; // 当定时器达到设定的间隔时间时，触发OnTimedEvent方法
+            _timer.AutoReset = true; // 定时器在触发事件后应自动重置，以便再次触发
+            _timer.Enabled = true; // 启用定时器
+        }
+
+        // 定时器触发时执行的方法
+        private static void OnTimedEvent(Object source, ElapsedEventArgs e)
+        {
+            List<Sys_Log> list = new List<Sys_Log>(); // 创建一个新的Sys_Log列表，用于存储从队列中取出的日志
+            int dequeueCount = 0; // 初始化一个计数器，用于记录从队列中取出的日志数量
+            var beginTime = DateTime.Now; // 当前时间作为日志记录的起始时间
+
+            // 当队列不为空、取出的日志数量少于100，并且成功从队列中取出日志时，循环继续
+            while (!loggerQueueData.IsEmpty && dequeueCount < 100 && loggerQueueData.TryDequeue(out Sys_Log log))
             {
-                Start();
-                //if (DBType.Name != "MySql")
-                //{
-                //    return;
-                //}
-                //try
-                //{ 
-                //    DBServerProvider.SqlDapper.ExcuteNonQuery("set global local_infile = 'ON';", null);
-                //}
-                //catch (Exception ex)
-                //{
-                //    Console.WriteLine($"日志启动调用mysql数据库异常：{ex.Message},{ex.StackTrace}");
-                //}
-            });
+                list.Add(log); // 将取出的日志添加到列表中
+                dequeueCount++; // 增加取出的日志数量计数
+            }
+
+            try
+            {
+                DBServerProvider.SqlDapper.AddRange(list); // 尝试将取出的日志列表批量写入数据库
+            }
+            catch (Exception ex) // 如果在写入过程中出现异常，则捕获该异常
+            {
+                // 输出异常信息到控制台（在实际应用中，可能需要更复杂的异常处理逻辑）
+                Console.WriteLine($"日志批量写入数据时出错:{ex.Message}");
+
+                // 创建一个新的错误日志，记录异常信息，并将其重新加入队列中以便后续处理
+                var errlog = new Sys_Log()
+                {
+                    BeginDate = beginTime,  // 设置错误日志的开始时间
+                    EndDate = DateTime.Now, // 设置错误日志的结束时间为当前时间
+                    LogType = "System", // 设置日志类型为“System”
+                    Success = (int)LoggerStatus.Error, // 设置日志状态为“Error”
+                    ExceptionInfo = $"日志批量写入失败，ex：{ex}，ex.Message:{ex.Message}" // 记录异常信息和异常消息
+                };
+                loggerQueueData.Enqueue(errlog); // 将错误日志加入队列中
+
+                // 也可以选择写入本地txt文件
+                // WriteText(ex.Message + ex.StackTrace + ex.Source);
+            }
         }
 
         public static void Info(string message)
