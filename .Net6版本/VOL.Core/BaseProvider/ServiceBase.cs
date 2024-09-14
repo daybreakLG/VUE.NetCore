@@ -1,3 +1,4 @@
+using KR.CoreBase.Extensions;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using System;
@@ -151,63 +152,78 @@ namespace VOL.Core.BaseProvider
         }
 
         private const string _asc = "asc";
-        /// <summary>
-        /// 生成排序字段
-        /// </summary>
-        /// <param name="pageData"></param>
-        /// <param name="propertyInfo"></param>
         private Dictionary<string, QueryOrderBy> GetPageDataSort(PageDataOptions pageData, PropertyInfo[] propertyInfo)
         {
             if (base.OrderByExpression != null)
             {
                 return base.OrderByExpression.GetExpressionToDic();
             }
-            if (!string.IsNullOrEmpty(pageData.Sort))
+            //如果没有排序字段，则使用主键作为排序字段
+            Dictionary<string, QueryOrderBy> sort = new Dictionary<string, QueryOrderBy>();
+
+            if (!string.IsNullOrEmpty(pageData.Sort) && pageData.Sort != "{}")
             {
-                if (pageData.Sort.Contains(","))
+                if (pageData.Sort.IsJson())
                 {
-                    var sortArr = pageData.Sort.Split(",").Where(x => propertyInfo.Any(c => c.Name == x)).Select(s => s).Distinct().ToList();
-                    Dictionary<string, QueryOrderBy> sortDic = new Dictionary<string, QueryOrderBy>();
-                    foreach (var name in sortArr)
+                    var thisSort = pageData.Sort.DeserializeObject<Dictionary<string, string>>();
+                    if (pageData.Sort != null && thisSort.Count > 0)
                     {
-                        sortDic[name] = pageData.Order?.ToLower() == _asc ? QueryOrderBy.Asc : QueryOrderBy.Desc;
+                        foreach (var item in thisSort)
+                        {
+                            if (propertyInfo.Any(x => x.Name == item.Key))
+                            {
+                                sort.Add(item.Key, item.Value.ToString() == _asc ? QueryOrderBy.Asc : QueryOrderBy.Desc);
+                            }
+                        }
+
+                        if (sort.Count > 0)
+                        {
+                            return sort;
+                        }
                     }
-                    return sortDic;
                 }
-                else if (propertyInfo.Any(x => x.Name == pageData.Sort))
+                else
                 {
-                    return new Dictionary<string, QueryOrderBy>() { {
-                            pageData.Sort,
-                            pageData.Order?.ToLower() == _asc? QueryOrderBy.Asc: QueryOrderBy.Desc
-                     } };
+                    string thisSort = pageData.Sort.ToString();
+                    if (propertyInfo.Any(x => x.Name == thisSort))
+                    {
+                        sort.Add(thisSort, pageData.Order == _asc ? QueryOrderBy.Asc : QueryOrderBy.Desc);
+                        return sort;
+                    }
                 }
             }
-            //如果没有排序字段，则使用主键作为排序字段
 
             PropertyInfo property = propertyInfo.GetKeyProperty();
             //如果主键不是自增类型则使用appsettings.json中CreateMember->DateField配置的创建时间作为排序
             if (property.PropertyType == typeof(int) || property.PropertyType == typeof(long))
             {
-                if (!propertyInfo.Any(x => x.Name.ToLower() == pageData.Sort))
-                {
-                    pageData.Sort = propertyInfo.GetKeyName();
-                }
+                sort = new Dictionary<string, QueryOrderBy> {
+                        {
+                            propertyInfo.GetKeyName(),pageData.Order== _asc ? QueryOrderBy.Asc : QueryOrderBy.Desc
+                        }
+                    };
             }
             else
             {
                 if (!string.IsNullOrEmpty(AppSetting.CreateMember.DateField)
                     && propertyInfo.Any(x => x.Name == AppSetting.CreateMember.DateField))
                 {
-                    pageData.Sort = AppSetting.CreateMember.DateField;
+                    sort = new Dictionary<string, QueryOrderBy> {
+                        {
+                            AppSetting.CreateMember.DateField,pageData.Order== _asc ? QueryOrderBy.Asc : QueryOrderBy.Desc
+                        }
+                    };
                 }
                 else
                 {
-                    pageData.Sort = propertyInfo.GetKeyName();
+                    sort = new Dictionary<string, QueryOrderBy> {
+                        {
+                            propertyInfo.GetKeyName(),pageData.Order== _asc ? QueryOrderBy.Asc : QueryOrderBy.Desc
+                        }
+                    };
                 }
             }
-            return new Dictionary<string, QueryOrderBy>() { {
-                    pageData.Sort, pageData.Order?.ToLower() == _asc? QueryOrderBy.Asc: QueryOrderBy.Desc
-                } };
+            return sort;
         }
 
         /// <summary>

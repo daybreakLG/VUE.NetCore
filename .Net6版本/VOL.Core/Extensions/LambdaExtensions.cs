@@ -318,7 +318,7 @@ namespace VOL.Core.Extensions
         /// </summary>
         /// <typeparam name="TEntity"></typeparam>
         /// <param name="queryable"></param>
-        /// <param name="orderBySelector">string=排序的字段,bool=true降序/false升序</param>
+        /// <param name="orderBySelector"></param>
         /// <returns></returns>
         public static IQueryable<TEntity> GetIQueryableOrderBy<TEntity>(this IQueryable<TEntity> queryable, Dictionary<string, QueryOrderBy> orderBySelector)
         {
@@ -327,12 +327,12 @@ namespace VOL.Core.Extensions
 
             IOrderedQueryable<TEntity> queryableOrderBy = null;
             //  string orderByKey = orderByKeys[^1];
-            string orderByKey = orderByKeys[orderByKeys.Length - 1];
+            string orderByKey = orderByKeys[0];
             queryableOrderBy = orderBySelector[orderByKey] == QueryOrderBy.Desc
                 ? queryableOrderBy = queryable.OrderByDescending(orderByKey.GetExpression<TEntity>())
                 : queryable.OrderBy(orderByKey.GetExpression<TEntity>());
 
-            for (int i = orderByKeys.Length - 2; i >= 0; i--)
+            for (int i = 1; i < orderByKeys.Length; i++)
             {
                 queryableOrderBy = orderBySelector[orderByKeys[i]] == QueryOrderBy.Desc
                     ? queryableOrderBy.ThenByDescending(orderByKeys[i].GetExpression<TEntity>())
