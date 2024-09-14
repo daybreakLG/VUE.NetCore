@@ -130,6 +130,9 @@
               <span v-else-if="columnChildren.type == 'date'">{{
                 formatterDate(scopeChildren.row, columnChildren)
               }}</span>
+              <span v-else-if="columnChildren.type == 'time'">{{
+                formatterDate(scopeChildren.row, columnChildren)
+              }}</span>
               <template v-else>
                 {{ scopeChildren.row[columnChildren.field] }}
               </template>
@@ -413,6 +416,9 @@
               >{{ file.name }}</a
             >
             <span v-else-if="column.type == 'date'">{{
+              formatterDate(scope.row, column)
+            }}</span>
+            <span v-else-if="column.type == 'time'">{{
               formatterDate(scope.row, column)
             }}</span>
             <div
@@ -1617,7 +1623,10 @@ export default defineComponent({
       return this.colors[index];
     },
     formatterDate(row, column) {
-      return (row[column.field] || '').substr(0, 10);
+      if(column.type=='date')
+        return (row[column.field] || '').substr(0, 10);
+      else if(column.type=='time')
+        return (row[column.field] || '').substr(11);
     },
     formatter(row, column, template) {
       if (!template) return row[column.property];
