@@ -827,6 +827,9 @@ export default defineComponent({
                 cl.bind.valueType = cl.type;
                 columnBind.push(cl.bind);
                }
+               if (cl.cellStyle) {
+                this.cellStyleColumns[cl.field] = cl.cellStyle;
+               }
           })
       }else if (x.bind && x.bind.key && (!x.bind.data || x.bind.data.length == 0)) {
         // 写入远程
