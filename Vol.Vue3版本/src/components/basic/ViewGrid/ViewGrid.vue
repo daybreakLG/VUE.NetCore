@@ -294,8 +294,6 @@
                   :beginEdit="detailOptions.beginEdit"
                   :endEditBefore="detailOptions.endEditBefore"
                   :endEditAfter="detailOptions.endEditAfter"
-                  :summary="detailOptions.summary"
-                  :click-edit="detailOptions.clickEdit"
                   :double-edit="detailOptions.doubleEdit"
                   :column-index="detailOptions.columnIndex"
                   :ck="detailOptions.ck"
@@ -305,7 +303,6 @@
                   :spanMethod="detailSpanMethod"
                 ></vol-table>
               </div>
-              <!--明细footer自定义组件-->
               <component
                 :is="dynamicComponent.modelFooter"
                 ref="modelFooter"
@@ -398,12 +395,10 @@
           :url="url"
           :load-key="false"
           :defaultLoadPage="load"
-          :summary="summary"
           :double-edit="doubleEdit"
           :index="doubleEdit"
           :beginEdit="tableBeginEdit"
           :endEditBefore="tableEndEditBefore"
-          :click-edit="true"
           :column-index="columnIndex"
           :text-inline="textInline"
           :ck="ck"
@@ -412,7 +407,9 @@
           :spanMethod="spanMethod"
           :lazy="lazy"
           :defaultExpandAll="defaultExpandAll"
+          :expandRowKeys="expandRowKeys"
           :rowParentField="rowParentField"
+          :reserveSelection="reserveSelection"
         ></vol-table>
       </div>
     </div>
@@ -426,7 +423,7 @@
   </div>
 </template>
 
-<script>
+<script lang="jsx">
 const _const = {
   EDIT: 'update',
   ADD: 'Add',
@@ -533,7 +530,7 @@ var vueParam = {
       initActivated: false,
       load: true, //是否默认加载表数据
       activatedLoad: false, //页面触发actived时是否刷新页面数据
-      summary: false, //查询界面table是否显示合计
+     // summary: false, //查询界面table是否显示合计
       //需要从远程绑定数据源的字典编号,如果字典数据源的查询结果较多，请在onInit中将字典编号添加进来
       //只对自定sql有效
       remoteKeys: [],
@@ -633,9 +630,11 @@ var vueParam = {
       queryFields:[],//快捷查询字段2024.01.18增加多个快捷查询字段
       lazy:true,//树形表格是否默认延迟加载
       defaultExpandAll:false,//树形表格是否展开所有
+      expandRowKeys:[],//默认展开行的主键值2024.09.03
       paginationHide:false,//是否隐藏分页
       rowParentField:"", //树形表格父级id
-      text:""//界面上标题后显示的文本，可以是html标签
+      text:"",//界面上标题后显示的文本，可以是html标签
+      reserveSelection: false, //分页或者刷新表格数据后是否保留复选框选择状态
     };
   },
   methods: {},
@@ -679,7 +678,7 @@ var vueParam = {
 };
 
 import props from './props.js';
-import methods from './methods.js';
+import methods from './methods.jsx';
 
 //合并属性
 vueParam.props = Object.assign(vueParam.props, props);
