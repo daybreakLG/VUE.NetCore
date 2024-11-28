@@ -274,7 +274,7 @@
                 :size="size"
                 clearable
                 :disabled="item.readonly || item.disabled"
-                style="width: 100%"
+                style="width: 100%" 
                 v-model="formFields[item.field]"
                 @change="item.onChange"
                 :type="item.type"
@@ -296,6 +296,7 @@
               :value-format="item.format || 'YYYY-MM-DD HH:mm:ss'"
               :format="item.format"
               style="width: 100%"
+              @change="item.onChange"
             >
             </el-time-picker>
 
