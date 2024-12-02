@@ -1,4 +1,4 @@
-﻿using VOL.Builder.Utility;
+using VOL.Builder.Utility;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyModel;
 using Newtonsoft.Json;
@@ -1393,6 +1393,10 @@ DISTINCT
                     else if (item.IsImage == 4)
                     {
                         colType = "date";
+                    }
+                    else if (item.IsImage == 5)
+                    {
+                        colType = "time";
                     }
                     sb.Append("type:'" + colType + "',");
                     if (!string.IsNullOrEmpty(item.DropNo))
