@@ -522,9 +522,12 @@ export default {
             } else {
               this.changed = true;
             }
-            this.$message.success(x.message);
             this.changed = x.status;
-            if (!x.status) {
+            if (x.status) {
+              this.$message.success(x.message);
+            }
+            else {
+              this.$message.error(x.message);
               // this.files = null;
               return;
             }
