@@ -173,7 +173,8 @@ namespace VOL.Core.ManageUser
         /// <returns></returns>
         public Permissions GetPermissions(string tableName)
         {
-            return GetPermissions(RoleId).Where(x => x.TableName == tableName).FirstOrDefault();
+            //2025.04.09 同时转换为小写，避免大小写不一致导致获取权限对象为null
+            return GetPermissions(RoleId).Where(x => x.TableName.ToLower() == tableName.ToLower()).FirstOrDefault();
         }
         /// <summary>
         /// 2022.03.26
