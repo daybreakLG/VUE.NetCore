@@ -2,25 +2,11 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 
 namespace VOL.Core.Utilities
 {
     public static class VierificationCodeServices
-    {        //验证码字体集合
-        private static readonly string[] fonts = null;
-
-        static VierificationCodeServices()
-        {
-            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            {
-                fonts = new string[] { "Verdana", "Microsoft Sans Serif", "Comic Sans MS", "Arial", "宋体" };
-            }
-            else
-            {
-                fonts = new string[] { "Arial", "Arial", "宋体", "宋体" };
-            }
-        }
+    {
 
         private static readonly SKColor[] colors = { SKColors.Black, SKColors.Green, SKColors.Brown };
 
@@ -47,8 +33,10 @@ namespace VOL.Core.Utilities
             for (int i = 0; i < code.Length; i++)
             {
                 pen.Color = random.GetRandom(colors);//随机颜色索引值
-
-                pen.Typeface = SKTypeface.FromFamilyName(random.GetRandom(fonts), 700, 20, SKFontStyleSlant.Italic);//配置字体
+                //获取字体
+                var fontPath = Path.Combine(AppContext.BaseDirectory, "wwwroot", "font", "songti.ttf");
+                pen.Typeface = SKTypeface.FromFile(fontPath);
+                //pen.Typeface = SKTypeface.FromFamilyName(random.GetRandom(fonts), 700, 20, SKFontStyleSlant.Italic);//配置字体
                 var point = new SKPoint()
                 {
                     X = i * 16,
@@ -89,26 +77,5 @@ namespace VOL.Core.Utilities
             }
             return bitmap.ToBase64String(SKEncodedImageFormat.Png);
         }
-
-        //public static T GetRandom<T>(this Random random, T[] tArray)
-        //{
-        //    if (random == null) random = new Random();
-        //    return tArray[random.Next(tArray.Length)];
-        //}
-
-        /// <summary>
-        /// SKBitmap转Base64String
-        /// </summary>
-        /// <param name="bitmap"></param>
-        /// <param name="format"></param>
-        /// <returns></returns>
-        //public static string ToBase64String(this SKBitmap bitmap, SKEncodedImageFormat format)
-        //{
-        //    using var memStream = new MemoryStream();
-        //    using var wstream = new SKManagedWStream(memStream);
-        //    bitmap.Encode(wstream, format, 32);
-        //    memStream.TryGetBuffer(out ArraySegment<byte> buffer);
-        //    return $"{Convert.ToBase64String(buffer.Array, 0, (int)memStream.Length)}";
-        //}
     }
 }
