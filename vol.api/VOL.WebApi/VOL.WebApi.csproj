@@ -46,5 +46,11 @@
     <Folder Include="Download\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Update="wwwroot\font\songti.ttf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 
 </Project>
