@@ -21,17 +21,21 @@ namespace VOL.Core.Controllers.Basic
     {
         protected IServiceBase Service;
         private WebResponseContent _baseWebResponseContent { get; set; }
+
         public ApiBaseController()
         {
         }
+
         public ApiBaseController(IServiceBase service)
         {
             Service = service;
         }
+
         public ApiBaseController(string projectName, string folder, string tablename, IServiceBase service)
         {
             Service = service;
         }
+
         [ActionLog("查询")]
         [ApiActionPermission(Enums.ActionPermissionOptions.Search)]
         [HttpPost, Route("GetPageData")]
@@ -67,6 +71,7 @@ namespace VOL.Core.Controllers.Basic
         {
             return Json(InvokeService("Upload", new object[] { fileInput }));
         }
+
         /// <summary>
         /// 下载导入Excel模板
         /// </summary>
@@ -86,6 +91,7 @@ namespace VOL.Core.Controllers.Basic
                     Path.GetFileName(_baseWebResponseContent.Data.ToString())
                 );
         }
+
         /// <summary>
         /// 导入表数据Excel
         /// </summary>
@@ -135,6 +141,7 @@ namespace VOL.Core.Controllers.Basic
             Logger.Info(Enums.LoggerType.Del, keys.Serialize(), _baseWebResponseContent.Status ? "Ok" : _baseWebResponseContent.Message);
             return Json(_baseWebResponseContent);
         }
+
         /// <summary>
         /// 审核
         /// </summary>
@@ -150,12 +157,13 @@ namespace VOL.Core.Controllers.Basic
             Logger.Info(Enums.LoggerType.Del, id?.Serialize() + "," + (auditStatus ?? -1) + "," + auditReason, _baseWebResponseContent.Status ? "Ok" : _baseWebResponseContent.Message);
             return Json(_baseWebResponseContent);
         }
+
         /// <summary>
         /// 新增支持主子表
         /// </summary>
         /// <param name="saveDataModel"></param>
         /// <returns></returns>
-        [ActionLog("新建")]
+        //[ActionLog("新建")]
         [ApiActionPermission(Enums.ActionPermissionOptions.Add)]
         [HttpPost, Route("Add")]
         [ApiExplorerSettings(IgnoreApi = true)]
@@ -168,13 +176,14 @@ namespace VOL.Core.Controllers.Basic
             _baseWebResponseContent.Data = _baseWebResponseContent.Data?.Serialize();
             return Json(_baseWebResponseContent);
         }
+
         /// <summary>
         /// 编辑支持主子表
         /// [ModelBinder(BinderType =(typeof(ModelBinder.BaseModelBinder)))]可指定绑定modelbinder
         /// </summary>
         /// <param name="saveDataModel"></param>
         /// <returns></returns>
-        [ActionLog("编辑")]
+        //[ActionLog("编辑")]
         [ApiActionPermission(Enums.ActionPermissionOptions.Update)]
         [HttpPost, Route("Update")]
         [ApiExplorerSettings(IgnoreApi = true)]
@@ -196,6 +205,7 @@ namespace VOL.Core.Controllers.Basic
         {
             return Service.GetType().GetMethod(methodName).Invoke(Service, parameters);
         }
+
         /// <summary>
         /// 调用service方法
         /// </summary>
