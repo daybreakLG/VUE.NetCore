@@ -1,4 +1,4 @@
-﻿using OfficeOpenXml;
+using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using System;
 using System.Collections.Generic;
@@ -187,6 +187,11 @@ namespace VOL.Core.Utilities
 
                         property.SetValue(entity, value.ChangeType(property.PropertyType));
                     }
+
+                    PropertyInfo entityKey = typeof(T).GetKeyProperty();
+                    if (AppSetting.EnableSnowFlakeID && entityKey.PropertyType == typeof(long))
+                        entityKey.SetValue(entity, YitIdHelper.NextId());
+                        
                     entity.SetCreateDefaultVal();
                     entities.Add(entity);
                 }
