@@ -252,8 +252,8 @@ namespace VOL.Core.BaseProvider
                     x.Value = string.Join(",", values);
                 LinqExpressionType expressionType = x.DisplayType.GetLinqCondition();
                 queryable = LinqExpressionType.In == expressionType
-                              ? queryable.Where(x.Name.CreateExpression<T>(values, expressionType))
-                              : queryable.Where(x.Name.CreateExpression<T>(x.Value, expressionType));
+                              ? queryable.Where(property.Name.CreateExpression<T>(values, expressionType))
+                              : queryable.Where(property.Name.CreateExpression<T>(x.Value, expressionType));
             }
             options.TableName = base.TableName ?? typeof(T).Name;
             return options;
