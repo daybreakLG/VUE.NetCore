@@ -409,7 +409,9 @@ export const exportData = async (proxy, props, dataConfig, isDetail) => {
     if (isDetail) {
       fileName = proxy.$ts(props.detail.cnName) + '.xlsx'
     }
-    fileName = proxy.$ts(props.table.cnName) + '.xlsx'
+    else{
+      fileName = proxy.$ts(props.table.cnName) + '.xlsx'
+    }
   }
   //url, params, fileName, loading
   proxy.http.download(url, param, fileName, 'loading....', (res) => {
